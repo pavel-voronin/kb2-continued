@@ -3,7 +3,7 @@
   "scope": "Недостижимые пути при указанных контрактах. Они не считаются выполненными тестами.",
   "modules": {
     "KBADVENT": "efb6a7fd774b5180f144ddbe0cac139f8b7b6f0e22acda4f2f31dc34310d2cff",
-    "KBBAI": "fbe4fcf9ae2744492466ec68b242ca6bbca69fb05eb01acab5070b41b27fc095",
+    "KBBAI": "f758cc8d06d6aa4d0469ff5e75ba0796ac7515da926706ae265c19803170f15d",
     "KBBATTLE": "0bfe6bad0e9d9bc9720b5aafd48528d28ae318a27e66d190af5cf1494fcf5437",
     "KBBDMG": "f3d79b26ef1d1112a52a3bc0b020e5388c6df3e5441aad8b2697703ebfec0240",
     "KBBDRAW": "ed7def47c2b0e6ffa9db63028510d7861eb136c0e4c801db950d5a7b2c043c33",
@@ -473,8 +473,8 @@
         },
         {
           "module": "KBBAI",
-          "local_id": 412,
-          "line": 475,
+          "local_id": 417,
+          "line": 477,
           "shape": {
             "routine": "enemyphase",
             "kind": "loop-exit",

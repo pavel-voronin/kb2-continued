@@ -413,14 +413,16 @@ SameFound:
         EnemyAI.PreferredTargets[1] := EnemyAI.ScanIndex;
       end;
 
-    EnemyAI.Distance := 0;
     for EnemyAI.ScanIndex := 0 to 4 do
       if IsLivingTarget(EnemyAI.ScanIndex) then
-        if Combat.Player[EnemyAI.ScanIndex].AttackPower > EnemyAI.Distance then
-        begin
-          EnemyAI.Distance := Combat.Player[EnemyAI.ScanIndex].AttackPower;
-          EnemyAI.PreferredTargets[2] := EnemyAI.ScanIndex;
-        end;
+        if Combat.Player[EnemyAI.ScanIndex].AttackPower > 0 then
+          if EnemyAI.PreferredTargets[2] < 5 then
+          begin
+            if Combat.Player[EnemyAI.ScanIndex].AttackPower >
+              Combat.Player[EnemyAI.PreferredTargets[2]].AttackPower then
+              EnemyAI.PreferredTargets[2] := EnemyAI.ScanIndex;
+          end
+          else EnemyAI.PreferredTargets[2] := EnemyAI.ScanIndex;
 
     if (EnemyAI.PreferredTargets[0] = 100) and
       (EnemyAI.PreferredTargets[1] = 100) and (EnemyAI.PreferredTargets[2] = 100) then

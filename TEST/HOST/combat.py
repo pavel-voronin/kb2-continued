@@ -501,6 +501,27 @@ def cases(module):
             assert v.game().Runtime.BattleResult == 0
 
         yield Case("B030.living-target-without-attack-power", living_target_without_attack_power)
+
+        for label, first, second, expected_row in (
+            ("strongest-first", (6, 8193), (0, 25), 0),
+            ("strongest-last", (0, 25), (6, 8193), 1),
+            ("equal-wide-power", (6, 8193), (3, 32772), 0),
+            ("ordinary-power", (6, 3), (0, 25), 1),
+        ):
+            specimen = trial(
+                module, "EnemyPhase", "strongest-target." + label,
+                units=[("Player", 0, *first, 0, 0), ("Player", 1, *second, 0, 1),
+                       ("Enemy", 0, 5, 5, 5, 4)],
+                changes={"Combat.Player.0.Shots": 0, "Combat.Player.1.Shots": 0},
+            )
+
+            def strongest_target(v, specimen=specimen, expected_row=expected_row):
+                specimen.run(v)
+                attacks = [args[1:] for _, name, args in v.calls if name == "AttackUnit"]
+                assert attacks == [[5, 4, 0, expected_row]], attacks
+
+            yield Case(specimen.name, strongest_target, specimen.identity)
+
         for species in (0, 4):
             yield trial(
                 module,
