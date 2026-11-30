@@ -439,7 +439,8 @@ end;
 
 procedure TransferAttack;
 begin
-  WorkshopState.Creature.Attack := WorkshopState.AttackTotal div Game.Campaign.Army[WorkshopState.DonorCursor].Count;
+  WorkshopState.Creature.Attack :=
+    CreatureDefinitions[Game.Campaign.Army[WorkshopState.DonorCursor].Species].Attack;
   Str(WorkshopState.AttackTotal: 6, WorkshopState.Number);
   DrawText(false, 17, 278, WorkshopState.Number);
 end;

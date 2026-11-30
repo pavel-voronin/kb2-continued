@@ -1,11 +1,53 @@
 """Local world effects with independent coordinate and visibility checks."""
 
+import ctypes as C
 import struct
 from cases import Case, ready
-from runtime import linear
+from runtime import Creature, linear
 
 
 def cases(module):
+    if module == "KBEVENTS":
+        for count in (2499, 2500):
+            for separate in (False, True):
+
+                def workshop_attack(v, count=count, separate=separate):
+                    g = v.fixture()
+                    c = g.Campaign
+                    c.Difficulty = 3
+                    c.MagicPower = 12
+                    c.RitualPower = 100
+                    c.RitualStoneIsland = c.Island = 1
+                    c.RitualStonePosition.X = g.World.GenerationX = c.Hero.X = 30
+                    c.RitualStonePosition.Y = g.World.GenerationY = 30
+                    c.Hero.Y = 31
+                    for i in range(8):
+                        c.Flags.SpellAvailable[i] = i in (0, 2)
+                    for unit in c.Army:
+                        unit.Species = 100
+                    c.Army[0].Species = 0 if separate else 24
+                    c.Army[0].Count = 20 if separate else count
+                    if separate:
+                        c.Army[1].Species = 24
+                        c.Army[1].Count = count
+                    v.set_game(g)
+                    v.responses["CountRitualSpells"] = 2
+                    v.scans.extend([28, 28, 80, 28, 28, 1] if separate else [28, 28, 1])
+                    ready(v, v.invoke("TalkingStoneVisit"))
+                    after = v.game().Campaign
+                    mutant = after.Army[0].Species
+                    assert 25 <= mutant < 30, mutant
+                    assert after.Army[0].Count == (20 if separate else count)
+                    assert after.Army[1].Species == 100
+                    record_size = C.sizeof(Creature)
+                    creature = Creature.from_buffer_copy(
+                        v.read(v.addresses[1][0] + mutant * record_size, record_size)
+                    )
+                    assert creature.Attack == 400, creature.Attack
+
+                mode = "transfer" if separate else "creation"
+                yield Case(f"workshop-attack.{mode}.{count}", workshop_attack)
+        return
     if module == "KBVISIT":
         for island in (1, 5):
             for slot in (0, 20, None):
