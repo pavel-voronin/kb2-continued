@@ -71,6 +71,8 @@ begin
     Inc(Game.Runtime.BattleTextColumn);
   Game.Runtime.BattleDistances[X, Y] := Game.Runtime.BattleTextColumn;
   Combat.Player[Slot].Count := Game.Runtime.BattleTextColumn;
+  Combat.Player[Slot].AttackPower :=
+    LongInt(CreatureDefinitions[Combat.Player[Slot].Species].Attack) * Combat.Player[Slot].Count;
   DrawCellCount(X, Y);
   if ConsumeScroll and (Game.Campaign.Scrolls[Spell] > 0) then Dec(Game.Campaign.Scrolls[Spell]);
 end;
@@ -116,6 +118,8 @@ begin
       CreatureDefinitions[Combat.Player[Slot].Species].Defense;
   end;
 
+  Combat.Player[Slot].AttackPower :=
+    LongInt(CreatureDefinitions[Combat.Player[Slot].Species].Attack) * Combat.Player[Slot].Count;
   DrawCellCount(X, Y);
   if ConsumeScroll and (Game.Campaign.Scrolls[Spell] > 0) then Dec(Game.Campaign.Scrolls[Spell]);
 end;

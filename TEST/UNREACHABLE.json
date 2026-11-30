@@ -5,9 +5,9 @@
     "KBADVENT": "efb6a7fd774b5180f144ddbe0cac139f8b7b6f0e22acda4f2f31dc34310d2cff",
     "KBBAI": "f758cc8d06d6aa4d0469ff5e75ba0796ac7515da926706ae265c19803170f15d",
     "KBBATTLE": "0bfe6bad0e9d9bc9720b5aafd48528d28ae318a27e66d190af5cf1494fcf5437",
-    "KBBDMG": "f3d79b26ef1d1112a52a3bc0b020e5388c6df3e5441aad8b2697703ebfec0240",
+    "KBBDMG": "77ba8d7215faa1528d88f7a0f1d1339952f99327971101bcc8d611ae0a671c13",
     "KBBDRAW": "ed7def47c2b0e6ffa9db63028510d7861eb136c0e4c801db950d5a7b2c043c33",
-    "KBBMAGIC": "5b7b2db8e0142cc6ed0cd32ff3c50d9cda35cca0299f0e946e74015fd48362fd",
+    "KBBMAGIC": "b2f93653d4dc56d7d580747364dab736b353f2c90000fef229b34d1de23103b4",
     "KBBRES": "a1ff5666dc910ed0d2952dd47178b3d2fd2f1e7389361fbe8f5b7d78ed29c58a",
     "KBBTYPE": "a1f683ea51f8f8f7ab4ad6f5f46085c2014391b4bb0c566b368444353ed40030",
     "KBCAL": "120185a08d77caa24cdb82d07cc7183a741dee1679b24eb971679fc0fda4dbf9",
@@ -554,8 +554,8 @@
       "points": [
         {
           "module": "KBBMAGIC",
-          "local_id": 265,
-          "line": 237,
+          "local_id": 267,
+          "line": 241,
           "shape": {
             "routine": "magicmenu",
             "kind": "case-unmatched",

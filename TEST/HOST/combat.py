@@ -781,11 +781,13 @@ def cases(module):
 
                 yield Case(loss.name, attack_power_after_loss, loss.identity)
 
-        for label, species, count, health, healed_health in (
-            ("wounded-ghost", 12, 1, 10, 25),
-            ("wounded-vampire", 17, 1, 10, 50),
-            ("ghost-at-limit", 12, 65535, 65535 * 70, 65535 * 70),
-            ("vampire-at-limit", 17, 1, 90, 110),
+        for label, species, count, initial_count, health, expected_count, healed_health, attack in (
+            ("wounded-ghost", 12, 1, 1, 10, 1, 25, 15),
+            ("wounded-vampire", 17, 1, 1, 10, 1, 50, 40),
+            ("growing-ghost", 12, 1, 1, 70, 2, 85, 15),
+            ("growing-vampire", 17, 1, 2, 110, 2, 150, 40),
+            ("ghost-at-limit", 12, 65535, 65535, 65535 * 70, 65535, 65535 * 70, 15),
+            ("vampire-at-limit", 17, 1, 1, 90, 1, 110, 40),
         ):
             strike = trial(
                 module,
@@ -797,15 +799,19 @@ def cases(module):
                     "Campaign.WeeklySpecies": species,
                     "Campaign.DamageBonus": 0,
                     "Combat.Player.0.HitPoints": health,
+                    "Combat.Player.0.InitialCount": initial_count,
                 },
             )
 
-            def preserve_healed_unit(v, strike=strike, count=count, health=healed_health):
+            def preserve_healed_unit(
+                v, strike=strike, count=expected_count, health=healed_health, attack=attack
+            ):
                 result = strike.run(v)
                 state = Battle.from_buffer_copy(bytes.fromhex(result["buffers"]["combat"]))
                 attacker = state.Player[0]
                 assert attacker.HitPoints == health, (attacker.HitPoints, health)
                 assert attacker.Count == count, (attacker.Count, count)
+                assert attacker.AttackPower == count * attack, attacker.AttackPower
                 field_count = v.game().Runtime.BattleDistances[0][0]
                 assert field_count == count, (field_count, count)
 
@@ -975,20 +981,21 @@ def cases(module):
                     changes={"Campaign.Island": island},
                 )
     elif module == "KBBMAGIC":
-        for label, scans, count, health, expected in (
-            ("ordinary", [28], 20, 39, (35, 69, 0)),
-            ("partial", [28], 65521, 131042, (65535, 131070, 0)),
-            ("full-wounded", [28], 65535, 131069, (65535, 131070, 0)),
-            ("full-healthy", [28], 65535, 131070, (65535, 131070, 1)),
-            ("cancelled", [1], 20, 40, (20, 40, 1)),
-            ("empty-cell", [77, 28], 20, 40, (20, 40, 1)),
+        for label, scans, species, count, health, attack, expected in (
+            ("ordinary", [28], 0, 20, 39, 1, (35, 69, 0)),
+            ("wide-attack", [28], 6, 8191, 204775, 8, (8193, 204805, 0)),
+            ("partial", [28], 0, 65521, 131042, 1, (65535, 131070, 0)),
+            ("full-wounded", [28], 0, 65535, 131069, 1, (65535, 131070, 0)),
+            ("full-healthy", [28], 0, 65535, 131070, 1, (65535, 131070, 1)),
+            ("cancelled", [1], 0, 20, 40, 1, (20, 40, 1)),
+            ("empty-cell", [77, 28], 0, 20, 40, 1, (20, 40, 1)),
         ):
             cast = trial(
                 module,
                 "MagicMenu",
                 "multiply." + label,
                 scans=[3, *scans],
-                units=[("Player", 0, 0, count, 0, 0)],
+                units=[("Player", 0, species, count, 0, 0)],
                 changes={
                     "Campaign.MagicPower": 1,
                     "Campaign.Scrolls.8": 1,
@@ -996,13 +1003,14 @@ def cases(module):
                 },
             )
 
-            def multiply(v, cast=cast, expected=expected):
+            def multiply(v, cast=cast, expected=expected, attack=attack):
                 result = cast.run(v)
                 combat = Battle.from_buffer_copy(bytes.fromhex(result["buffers"]["combat"]))
                 unit = combat.Player[0]
                 game = v.game()
                 actual = unit.Count, unit.HitPoints, game.Campaign.Scrolls[8]
                 assert actual == expected, (actual, expected)
+                assert unit.AttackPower == expected[0] * attack, unit.AttackPower
                 assert game.Runtime.BattleDistances[0][0] == expected[0]
 
             yield Case(cast.name, multiply, cast.identity)
@@ -1050,13 +1058,14 @@ def cases(module):
                 },
             )
 
-            def resurrect(v, cast=cast, expected=expected):
+            def resurrect(v, cast=cast, expected=expected, attack=15 if species == 12 else 1):
                 result = cast.run(v)
                 combat = Battle.from_buffer_copy(bytes.fromhex(result["buffers"]["combat"]))
                 unit = combat.Player[0]
                 game = v.game()
                 actual = unit.Count, unit.HitPoints, game.Campaign.Scrolls[12]
                 assert actual == expected, (actual, expected)
+                assert unit.AttackPower == expected[0] * attack, unit.AttackPower
                 assert game.Runtime.BattleDistances[0][0] == expected[0]
 
             yield Case(cast.name, resurrect, cast.identity)

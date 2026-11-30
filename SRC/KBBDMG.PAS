@@ -293,6 +293,7 @@ begin
     HitPointsPerUnit := CreatureDefinitions[Attacker.Species].Defense;
     Attacker.Count := Attacker.HitPoints div HitPointsPerUnit;
     if Attacker.HitPoints mod HitPointsPerUnit > 0 then Inc(Attacker.Count);
+    Attacker.AttackPower := LongInt(CreatureDefinitions[Attacker.Species].Attack) * Attacker.Count;
     Game.Runtime.BattleDistances[AttackerX, AttackerY] := Attacker.Count;
     DrawCellCount(AttackerX, AttackerY);
   end;
