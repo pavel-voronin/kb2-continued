@@ -160,7 +160,8 @@ begin
       end;
 
       2: DismissHighest;
-      3: Inc(Game.Campaign.DamageBonus, 500);
+      3: if Game.Campaign.DamageBonus <= 65035 then Inc(Game.Campaign.DamageBonus, 500)
+         else Game.Campaign.DamageBonus := 65535;
       4: if Game.Campaign.Flags.ShipOwned then AbandonShip;
       6: ForgetDiscovery;
       7: Game.Campaign.Gold := 0;

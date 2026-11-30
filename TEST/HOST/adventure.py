@@ -195,6 +195,29 @@ def cases(module):
                     [0] if event == 1 else [5, 0])
 
             yield Case(f"paper-result-wait.event-{event}.wizard-scratch-{scratch}", paper_wait)
+        for bonus, expected in (
+            (1000, 1500),
+            (65035, 65535),
+            (65036, 65535),
+            (65535, 65535),
+        ):
+
+            def paper_damage_bonus(v, bonus=bonus, expected=expected):
+                g = v.fixture()
+                g.Campaign.Flags.PaperChartPresent[0] = False
+                g.Campaign.DamageBonus = bonus
+                v.set_game(g)
+                seed = 7  # Random(149) yields 32 and selects paper event 3.
+                v.cpu.mem_write(v.addresses[2][0], struct.pack("<I", seed))
+                v.responses["ReadScanCode"] = 1
+                ready(v, v.invoke("PaperScrollVisit"))
+                after = v.game()
+                assert after.Runtime.ActionScratch == 3, after.Runtime.ActionScratch
+                assert after.Campaign.DamageBonus == expected, (
+                    bonus, after.Campaign.DamageBonus, expected,
+                )
+
+            yield Case(f"paper-damage-bonus.{bonus}", paper_damage_bonus)
         return
     if module != "KBADVENT":
         return
