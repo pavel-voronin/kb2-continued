@@ -207,7 +207,7 @@ def trial(
                     )
             pa = vm.alloc(struct.pack("<i", hpa))
             pd = vm.alloc(struct.pack("<i", hpd))
-            values.extend((attacker, defender, pa, pd))
+            values.extend((attacker, defender, pa, pd, True))
             watch.extend((("attacker_hp", pa, 4), ("defender_hp", pd, 4)))
         before = tree(vm.game())
         disk = vm.disk.copy()
@@ -760,6 +760,26 @@ def cases(module):
                 changes={"Combat.Enemy.0.Shots": 0},
             )
     elif module == "KBBDMG":
+        for side, target in (("Player", "Enemy"), ("Enemy", "Player")):
+            for week, base_damage in ((0, 177), (5, 300)):
+                for bonus in (0, 1000):
+                    strike = trial(
+                        module, "AttackUnit", f"campaign-bonus.{side}.{week}.{bonus}",
+                        units=[(side, 0, 5, 50, 0, 0), (target, 0, 6, 1000, 1, 0)],
+                        args=[0, 0, 1, 0],
+                        seed=12345,
+                        changes={"Campaign.WeeklySpecies": week, "Campaign.DamageBonus": bonus},
+                    )
+                    expected_damage = base_damage + (bonus if side == "Player" else 0)
+
+                    def campaign_bonus(v, strike=strike, target=target, expected=expected_damage):
+                        result = strike.run(v)
+                        state = Battle.from_buffer_copy(bytes.fromhex(result["buffers"]["combat"]))
+                        damage = 25000 - getattr(state, target)[0].HitPoints
+                        assert damage == expected, (damage, expected)
+
+                    yield Case(strike.name, campaign_bonus, strike.identity)
+
         for species, count, attack, defense, weekly in (
             (24, 245, 400, 600, False),
             (6, 12288, 8, 25, False),

@@ -39,7 +39,7 @@ begin
         DefenderHP := longint(CreatureDefinitions[D].Defense) * 30;
         for Strike := 1 to 6 do
         begin
-          Killed := ResolveStrike(Combat, A, D, AttackerHP, DefenderHP);
+          Killed := ResolveStrike(Combat, A, D, AttackerHP, DefenderHP, true);
           Put(Killed, SizeOf(Killed));
           Put(AttackerHP, SizeOf(AttackerHP));
           Put(DefenderHP, SizeOf(DefenderHP));

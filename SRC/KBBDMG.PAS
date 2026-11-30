@@ -9,7 +9,7 @@ procedure AnimateImpact(X, Y: byte);
 procedure RelocateUnit(var X, Y: byte; NewX, NewY: byte);
 function ApplyDamage(Species: byte; Damage: longint; var HitPoints: longint): word;
 function ResolveStrike(var Combat: TBattleState; Attacker, Defender: byte; var AttackerHitPoints,
-    DefenderHitPoints: longint): word;
+    DefenderHitPoints: longint; AttackerIsPlayer: boolean): word;
 procedure ReportEnemyLoss(var Combat: TBattleState; Slot, X, Y: byte);
 procedure AttackUnit(var Combat: TBattleState; AttackerX, AttackerY, DefenderX, DefenderY: byte);
 
@@ -144,7 +144,7 @@ begin
 end;
 
 function ResolveStrike(var Combat: TBattleState; Attacker, Defender: byte; var AttackerHitPoints,
-    DefenderHitPoints: longint): word;
+    DefenderHitPoints: longint; AttackerIsPlayer: boolean): word;
 var
   Count: word;
   Temporary, Damage: longint;
@@ -155,8 +155,10 @@ begin
   Damage := CreatureDefinitions[Attacker].Attack;
   Temporary := CreatureDefinitions[Defender].Defense;
 
-  if Attacker = Game.Campaign.WeeklySpecies then Damage := Game.Campaign.DamageBonus + Damage * Count
-  else Damage := Game.Campaign.DamageBonus + (RandomLong(Damage * Count * 2 div 3) + Damage * Count div 3);
+  if Attacker = Game.Campaign.WeeklySpecies then Damage := Damage * Count
+  else Damage := RandomLong(Damage * Count * 2 div 3) + Damage * Count div 3;
+
+  if AttackerIsPlayer then Inc(Damage, Game.Campaign.DamageBonus);
   case Attacker of
     12: begin
       Inc(AttackerHitPoints, Damage);
@@ -280,7 +282,8 @@ begin
 
   OldHitPoints := Attacker.HitPoints;
   Combat.VampireInitialCount := Attacker.InitialCount;
-  Killed := ResolveStrike(Combat, Attacker.Species, Defender.Species, Attacker.HitPoints, Defender.HitPoints);
+  Killed := ResolveStrike(Combat, Attacker.Species, Defender.Species, Attacker.HitPoints,
+    Defender.HitPoints, AttackerIsPlayer);
 
   if Combat.DemonHalved then
   begin
