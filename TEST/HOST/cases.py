@@ -291,6 +291,18 @@ def cases(module):
 
             yield Case(f"relocate.{island}", relocate)
     elif module == "KBRANDOM":
+        for limit in (0, 1, 65534, 65535, 65536, 65537, 65600, 34952000, 2147483647):
+            for seed in (0, 1, 31, 12345, -1, 32767, 2147483647, -2147483647):
+
+                def long_random(v, limit=limit, seed=seed):
+                    v.fixture()
+                    ready(v, v.invoke("UseRandomSeed", seed))
+                    expected_seed = (seed * 134775813 + 1) & 0xffffffff
+                    assert ready(v, v.invoke("RandomLong", limit)) == (expected_seed * limit) >> 32
+                    assert int.from_bytes(v.read(v.addresses[2][0], 4), "little") == expected_seed
+
+                yield Case(f"random-long.{limit}.{seed}", long_random)
+
         for seed in (0, 1, -1, 12345, 2147483647):
 
             def setseed(v, seed=seed):

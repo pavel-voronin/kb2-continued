@@ -5,7 +5,7 @@ import json
 import struct
 from cases import Case, ready
 from characterise import preset, battle, tree, projection
-from runtime import Battle, Creature, linear
+from runtime import INDEX, TYPES, Battle, Creature, linear
 
 
 def adjacent(v, args):
@@ -63,6 +63,7 @@ def trial(
     seed=None,
     outcomes=None,
     flush_keyboard=False,
+    entry_probe=None,
 ):
     spec = dict(
         module=module,
@@ -84,9 +85,20 @@ def trial(
     )
     if spends_scroll is not None:
         spec["spends_scroll"] = spends_scroll
+    if entry_probe is not None:
+        spec["entry_probe"] = entry_probe.__name__
 
     def execute(vm):
         g = preset(vm, True)
+        if entry_probe is not None:
+            entry = next(
+                point["id"]
+                for point in INDEX["points"]
+                if point["file"] == module + ".PAS"
+                and point["routine"] == routine
+                and point["kind"] == "routine"
+            )
+            vm.entry_probes[entry] = entry_probe
         b = battle(vm, False)
         b.CursorX, b.CursorY = cursor
         for side, slot, species, count, x, y in units:
@@ -748,6 +760,36 @@ def cases(module):
                 changes={"Combat.Enemy.0.Shots": 0},
             )
     elif module == "KBBDMG":
+        for species, count, attack, defense, weekly in (
+            (24, 245, 400, 600, False),
+            (6, 12288, 8, 25, False),
+            (24, 246, 400, 600, False),
+            (24, 246, 400, 600, True),
+        ):
+            seed = 12345
+            strike = trial(
+                module, "ResolveStrike", f"damage-range.{species}.{count}.weekly-{weekly}",
+                args=[species, 0, count * defense, 131070],
+                seed=seed,
+                changes={"Campaign.WeeklySpecies": species if weekly else 100,
+                         "Campaign.DamageBonus": 0},
+            )
+            power = count * attack
+            if weekly:
+                expected_seed, expected_damage = seed, power
+            else:
+                expected_seed = (seed * 134775813 + 1) & 0xffffffff
+                expected_damage = power // 3 + (expected_seed * (power * 2 // 3) >> 32)
+
+            def damage_range(v, strike=strike, expected_seed=expected_seed,
+                             expected_damage=expected_damage):
+                result = strike.run(v)
+                health = int.from_bytes(bytes.fromhex(result["buffers"]["defender_hp"]), "little")
+                assert 131070 - health == expected_damage, (131070 - health, expected_damage)
+                assert result["random_seed"] & 0xffffffff == expected_seed
+
+            yield Case(strike.name, damage_range, strike.identity)
+
         for count in (21, 8193):
             losses = []
             for side, other in (("Player", "Enemy"), ("Enemy", "Player")):
@@ -1221,12 +1263,21 @@ def cases(module):
             keys=[9, 50, 27],
             units=[("Player", 5, 0, 20, -1, -1)],
         )
+        def seed_unlisted_row(vm):
+            reserve_state = TYPES["treservestate"]
+            stack = vm.r("ss") * 16
+            menu_bp = vm.word(stack + vm.r("bp"))
+            state = stack + menu_bp - C.sizeof(reserve_state)
+            # Only row 1 is populated. Map row 2 to empty player slot 0.
+            vm.cpu.mem_write(state + reserve_state.ActiveSlots.offset + 1, bytes([0]))
+
         yield trial(
             module,
             "ReserveMenu",
             "unpopulated-active-row",
             keys=[50, 27],
             units=[("Player", 1, 0, 20, 0, 0)],
+            entry_probe=seed_unlisted_row,
         )
         yield trial(
             module,

@@ -143,6 +143,9 @@ class UnitVM(VM):
 
     def on_code(self, cpu, address, size, user):
         entry = self.functions.get(address)
+        if entry and entry[0] == "KBRANDOM" and entry[1]["name"] == "RandomLong":
+            # Run this pure helper with the caller's actual RandSeed.
+            return
         if entry and (
             entry[0] != self.target
             or entry[1]["name"] in self.mock_own

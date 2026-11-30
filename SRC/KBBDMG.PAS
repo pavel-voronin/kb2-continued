@@ -15,7 +15,7 @@ procedure AttackUnit(var Combat: TBattleState; AttackerX, AttackerY, DefenderX, 
 
 implementation
 
-uses KBState, KBTables, KBGfx, KBSound, Crt, KBBDraw;
+uses KBState, KBTables, KBGfx, KBSound, Crt, KBBDraw, KBRandom;
 
 procedure AnimateImpact(X, Y: byte);
 begin
@@ -156,7 +156,7 @@ begin
   Temporary := CreatureDefinitions[Defender].Defense;
 
   if Attacker = Game.Campaign.WeeklySpecies then Damage := Game.Campaign.DamageBonus + Damage * Count
-  else Damage := Game.Campaign.DamageBonus + (Random(Damage * Count * 2 div 3) + Damage * Count div 3);
+  else Damage := Game.Campaign.DamageBonus + (RandomLong(Damage * Count * 2 div 3) + Damage * Count div 3);
   case Attacker of
     12: begin
       Inc(AttackerHitPoints, Damage);
