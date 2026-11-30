@@ -188,7 +188,7 @@ begin
       end;
     end;
   until (Game.Runtime.LastScan = 28) or (Game.Runtime.LastScan = 1);
-  Combat.EnemyPhaseFinished := false;
+  if ConsumeScroll then Combat.EnemyPhaseFinished := false;
 end;
 
 procedure MagicMenu(var Combat: TBattleState);

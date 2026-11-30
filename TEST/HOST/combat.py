@@ -217,9 +217,10 @@ def trial(
         if routine == "SelectSpellTarget":
             spent = consume if spends_scroll is None else spends_scroll
             assert vm.game().Campaign.Scrolls[spell] == g.Campaign.Scrolls[spell] - int(spent)
-            assert not Battle.from_buffer_copy(
-                vm.read(linear(p), C.sizeof(Battle))
-            ).EnemyPhaseFinished
+            if consume:
+                assert not Battle.from_buffer_copy(
+                    vm.read(linear(p), C.sizeof(Battle))
+                ).EnemyPhaseFinished
         return projection(vm, before, watch, result, disk, before_creatures)
 
     return Case(routine + ".combat." + label, execute, json.dumps(spec, sort_keys=True))
@@ -227,6 +228,48 @@ def trial(
 
 def cases(module):
     if module == "KBBATTLE":
+        for spent, commands, expected in (
+            (False, [33, 22, 68], ["flight", "magic"]),
+            (True, [22, 33, 22, 18, 22, 68], ["magic", "flight", "blocked", "enemy", "magic"]),
+        ):
+
+            def flight_magic_gate(v, commands=commands, expected=expected):
+                g = preset(v, True)
+                g.Campaign.Army[0].Species = 23
+                v.set_game(g)
+                # The starting initiative roll is 15, so the player acts first.
+                v.cpu.mem_write(v.addresses[2][0], struct.pack("<I", 16))
+                v.scans.extend(commands)
+
+                def set_magic_gate(vm, args, available):
+                    address = linear(args[0])
+                    combat = Battle.from_buffer_copy(vm.read(address, C.sizeof(Battle)))
+                    combat.EnemyPhaseFinished = available
+                    if available:
+                        combat.ReadyPlayerCount = 0
+                    vm.cpu.mem_write(address, bytes(combat))
+                    return 0
+
+                v.responses["MagicMenu"] = lambda vm, args: set_magic_gate(vm, args, False)
+                v.responses["EnemyPhase"] = lambda vm, args: set_magic_gate(vm, args, True)
+                enemies = v.alloc(bytes([0, 100, 100, 100, 100]))
+                counts = v.alloc(struct.pack("<5H", 20, 0, 0, 0, 0))
+                ready(v, v.invoke("Battle", enemies, counts, 0))
+                observed = []
+                for _, routine, args in v.calls:
+                    if routine == "SelectSpellTarget":
+                        assert args[1:] == [7, 0], args
+                        observed.append("flight")
+                    elif routine == "MagicMenu":
+                        observed.append("magic")
+                    elif routine == "EnemyPhase":
+                        observed.append("enemy")
+                    elif routine == "HeaderPrompt" and args == [19]:
+                        observed.append("blocked")
+                assert observed == expected, observed
+
+            yield Case(f"battle.flight-magic-gate.spent-{spent}", flight_magic_gate)
+
         scripts = [
             (f"boundary-{scan}.{x}-{y}", [scan, 68], x, y, 0, 0, 0)
             for scan in (71, 72, 73, 75, 77, 79, 80, 81)
@@ -1043,6 +1086,28 @@ def cases(module):
                     changes={"Campaign.Island": island},
                 )
     elif module == "KBBMAGIC":
+        for available in (False, True):
+            for cancel in (False, True):
+                flight = trial(
+                    module, "SelectSpellTarget", f"flight-magic-gate.{available}.{cancel}",
+                    consume=False,
+                    scans=[1] if cancel else [77, 28],
+                    units=[("Player", 0, 23, 1, 0, 0)],
+                    changes={
+                        "Combat.TeleportSelected": True,
+                        "Combat.EnemyPhaseFinished": available,
+                    },
+                )
+
+                def flight_magic_gate(v, flight=flight, available=available, cancel=cancel):
+                    result = flight.run(v)
+                    combat = Battle.from_buffer_copy(bytes.fromhex(result["buffers"]["combat"]))
+                    assert combat.EnemyPhaseFinished == available, combat.EnemyPhaseFinished
+                    relocations = [args[-2:] for _, name, args in v.calls if name == "RelocateUnit"]
+                    assert relocations == ([] if cancel else [[1, 0]]), relocations
+
+                yield Case(flight.name, flight_magic_gate, flight.identity)
+
         for label, scans, species, count, health, attack, expected in (
             ("ordinary", [28], 0, 20, 39, 1, (35, 69, 0)),
             ("wide-attack", [28], 6, 8191, 204775, 8, (8193, 204805, 0)),

@@ -167,7 +167,6 @@ begin
         Combat.TeleportY := Combat.CursorY;
         SelectSpellTarget(Combat, 7, false);
         NextPlayerUnit(Combat);
-        Combat.EnemyPhaseFinished := true;
       end;
 
       50: if (Game.Runtime.BattleField[Combat.CursorX, Combat.CursorY] > 111) and Combat.CanMove[Combat.TargetSlot]
