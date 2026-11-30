@@ -447,8 +447,8 @@ end;
 
 procedure TransferDefense;
 begin
-  WorkshopState.Creature.Defense := WorkshopState.DefenseTotal div
-    Game.Campaign.Army[WorkshopState.DonorCursor].Count;
+  WorkshopState.Creature.Defense :=
+    CreatureDefinitions[Game.Campaign.Army[WorkshopState.DonorCursor].Species].Defense;
   Str(WorkshopState.DefenseTotal: 6, WorkshopState.Number);
   DrawText(false, 17, 288, WorkshopState.Number);
 end;

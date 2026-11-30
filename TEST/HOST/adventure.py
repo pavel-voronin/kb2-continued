@@ -8,10 +8,18 @@ from runtime import Creature, linear
 
 def cases(module):
     if module == "KBEVENTS":
-        for count in (2499, 2500):
+        for stat, donor, effect, count, expected in (
+            ("Attack", 24, 2, 2499, 400),
+            ("Attack", 24, 2, 2500, 400),
+            ("Defense", 23, 3, 999, 1000),
+            ("Defense", 23, 3, 1000, 1000),
+        ):
             for separate in (False, True):
 
-                def workshop_attack(v, count=count, separate=separate):
+                def workshop_transfer(
+                    v, stat=stat, donor=donor, effect=effect,
+                    count=count, expected=expected, separate=separate,
+                ):
                     g = v.fixture()
                     c = g.Campaign
                     c.Difficulty = 3
@@ -22,13 +30,13 @@ def cases(module):
                     c.RitualStonePosition.Y = g.World.GenerationY = 30
                     c.Hero.Y = 31
                     for i in range(8):
-                        c.Flags.SpellAvailable[i] = i in (0, 2)
+                        c.Flags.SpellAvailable[i] = i in (0, effect)
                     for unit in c.Army:
                         unit.Species = 100
-                    c.Army[0].Species = 0 if separate else 24
+                    c.Army[0].Species = 0 if separate else donor
                     c.Army[0].Count = 20 if separate else count
                     if separate:
-                        c.Army[1].Species = 24
+                        c.Army[1].Species = donor
                         c.Army[1].Count = count
                     v.set_game(g)
                     v.responses["CountRitualSpells"] = 2
@@ -43,10 +51,11 @@ def cases(module):
                     creature = Creature.from_buffer_copy(
                         v.read(v.addresses[1][0] + mutant * record_size, record_size)
                     )
-                    assert creature.Attack == 400, creature.Attack
+                    value = getattr(creature, stat)
+                    assert value == expected, (value, expected)
 
                 mode = "transfer" if separate else "creation"
-                yield Case(f"workshop-attack.{mode}.{count}", workshop_attack)
+                yield Case(f"workshop-{stat.lower()}.{mode}.{count}", workshop_transfer)
         return
     if module == "KBVISIT":
         for island in (1, 5):
