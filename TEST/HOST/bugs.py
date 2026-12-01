@@ -1,4 +1,4 @@
-"""Characterise existing defects. No corrected behaviour is substituted."""
+"""Characterise existing defects and guard their fixes."""
 
 import ctypes as C
 from cases import Case, ready
@@ -9,63 +9,40 @@ from runtime import INDEX, Battle, linear
 def cases(module):
     if module == "KBEVENTS":
 
-        def spirit_only_workshop(v):
-            g = preset(v, True)
-            g.Campaign.RitualStoneIsland = 1
-            g.Campaign.RitualStonePosition.X = 30
-            g.Campaign.RitualStonePosition.Y = 30
-            g.Campaign.Hero.Y = 31
-            g.Campaign.RitualPower = 100
-            for i in range(7):
-                g.Campaign.Flags.SpellAvailable[i] = False
-            v.set_game(g)
-            v.responses["CountRitualSpells"] = 1
-            addresses = []
-            observed = []
-            entry = next(
-                p["id"]
-                for p in INDEX["points"]
-                if p["file"] == "KBEVENTS.PAS"
-                and p["routine"] == "TalkingStoneVisit.Workshop"
-                and p["kind"] == "routine"
-            )
-            check = next(
-                p["id"]
-                for p in INDEX["points"]
-                if p["file"] == "KBEVENTS.PAS"
-                and p["source"].startswith(
-                    "if Game.Runtime.LastScan = 28 then SelectDonor"
-                )
-            )
+        for name, spells, expected_prompts in (
+            ("no-spells", (), [11, 0]),
+            ("spirit-only", (7,), [30, 0]),
+            ("workshop-only", (0,), [0]),
+            ("workshop-and-spirit", (0, 7), [0]),
+        ):
 
-            def background(vm):
-                ss = vm.r("ss") * 16
-                parent = vm.word(ss + vm.r("bp"))
-                base = ss + parent - 58
-                addresses.append(base)
-                vm.cpu.mem_write(base + 26, bytes([0] + [7] * 7))
+            def workshop(v, spells=spells, expected_prompts=expected_prompts):
+                g = preset(v, True)
+                c = g.Campaign
+                c.RitualStoneIsland = c.Island = 1
+                c.RitualStonePosition.X = g.World.GenerationX = c.Hero.X = 30
+                c.RitualStonePosition.Y = g.World.GenerationY = 30
+                c.Hero.Y = 31
+                c.RitualPower = 100
+                for i in range(8):
+                    c.Flags.SpellAvailable[i] = i in spells
+                v.set_game(g)
+                v.responses["CountRitualSpells"] = len(spells)
+                v.scans.extend([28, 28, 1] if 0 in spells else [1])
 
-            def cursor(vm):
-                base = addresses[0]
-                observed.append(
-                    tuple(vm.read(base + offset, 1)[0] for offset in (47, 52, 57))
-                )
+                ready(v, v.invoke("TalkingStoneVisit"))
 
-            v.entry_probes[entry] = background
-            v.entry_probes[check] = cursor
-            v.scans.extend([28, 28] + [80] * 7 + [28, 28, 1])
-            ready(v, v.invoke("TalkingStoneVisit"))
-            assert observed and all(
-                last == 255 and effect == 0 and current == 0
-                for last, effect, current in observed
-            ), observed
-            assert not v.game().Campaign.Flags.SpellAvailable[0]
-            assert any(a.Species == 25 for a in v.game().Campaign.Army)
+                prompts = [args[0] for _, n, args in v.calls if n == "HeaderPrompt"]
+                assert prompts == expected_prompts, prompts
+                after = v.game().Campaign
+                if 0 in spells:
+                    assert after.Army[0].Species == 25
+                    assert after.RitualPower < c.RitualPower
+                else:
+                    assert bytes(after.Army) == bytes(c.Army)
+                    assert after.RitualPower == c.RitualPower
 
-        yield Case(
-            "B019.spirit-only-workshop-uses-uninitialized-effect-zero",
-            spirit_only_workshop,
-        )
+            yield Case(f"B019.workshop-{name}", workshop)
     elif module == "KBBATTLE":
 
         def partial_initialization(v):

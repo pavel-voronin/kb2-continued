@@ -12,7 +12,7 @@
     "KBBTYPE": "a1f683ea51f8f8f7ab4ad6f5f46085c2014391b4bb0c566b368444353ed40030",
     "KBCAL": "120185a08d77caa24cdb82d07cc7183a741dee1679b24eb971679fc0fda4dbf9",
     "KBCASTLE": "81294e4e1eee1f2cc30e9fefe5adb5ff4cce5f8b1f75907baae73f556fa09e6e",
-    "KBEVENTS": "688365c456ad445a8ef464df3357a85e05fc3615414c4fba38fc5e7024fd6e9c",
+    "KBEVENTS": "bccc5ae7c7e72ddc9e1266edb6471d252f9b974c07684abda1174c4c1f582508",
     "KBGEN": "54ff0ac35022625f9507b193778f60e7d65322a2318618db68e0e94a08e4d5ad",
     "KBMAGIC": "4690255aa428da1eab4489e90c1eb0fd21099d256ca6c632f7514dc3ff1d0b8c",
     "KBPLAYER": "47a9a6f8242d1f60d9eaaa4503315aba11e1ddc9fdf098bec97e0dbe2e463414",
@@ -768,7 +768,7 @@
     },
     {
       "id": "workshop-effect",
-      "reason": "PrepareWorkshop заполняет доступную часть Spells только эффектами 0..6, а курсор ограничен LastEffect. При пустом списке LastEffect=-1 и Cursor остаётся 0 (проверено B019): положительный неопределённый Effect при DonorSpecies=100 уходит в ConsumeDonor до case; Effect=0 относится к существующей ветви и не меняется при следующих выборах.",
+      "reason": "Workshop запускает выбор заклинания только при наличии хотя бы одного изученного эффекта 0..6. PrepareWorkshop записывает в Spells только эти эффекты, а курсор ограничен заполненной частью списка. Поэтому Effect всегда входит в варианты case.",
       "depends_on": [
         "KBEVENTS",
         "KBSTATE",

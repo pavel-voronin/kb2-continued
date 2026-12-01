@@ -542,9 +542,10 @@ begin
     LoadScreenPicture;
     SetVideoPage(1);
 
-    if CountRitualSpells = 0 then
+    if CountRitualSpells = Ord(Game.Campaign.Flags.SpellAvailable[7]) then
     begin
-      HeaderPrompt(11);
+      if Game.Campaign.Flags.SpellAvailable[7] then HeaderPrompt(30)
+      else HeaderPrompt(11);
       Game.Runtime.LastScan := ReadScanCode
     end
     else if not PrepareWorkshop then

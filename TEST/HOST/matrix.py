@@ -863,7 +863,10 @@ def cases(module):
             "TalkingStoneVisit",
             "workshop.no-spells",
             scans=[1],
-            changes=workshop,
+            changes={
+                **workshop,
+                **{f"Campaign.Flags.SpellAvailable.{i}": False for i in range(8)},
+            },
         )
         yield sample(
             module,
@@ -1187,7 +1190,7 @@ def cases(module):
             yield sample(
                 module, "ShowNotice", f"boundary-{notice}", values=[notice], scans=[28]
             )
-        for prompt in range(31):
+        for prompt in range(32):
             yield sample(module, "HeaderPrompt", str(prompt), values=[prompt])
         for notice in range(24):
             yield sample(module, "ShowNotice", str(notice), values=[notice], scans=[28])

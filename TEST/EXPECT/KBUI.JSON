@@ -1897,6 +1897,43 @@
           560,
           15
         ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          2,
+          8,
+          "\u0423 \u0412\u0430\u0441 \u043d\u0435\u0442 \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0439 \u0434\u043b\u044f \u043c\u0430\u0441\u0442\u0435\u0440\u0441\u043a\u043e\u0439."
+        ]
+      ]
+    ],
+    "creature_delta": {},
+    "random_seed": 12345
+  },
+  "HeaderPrompt.matrix.31": {
+    "result": 0,
+    "phase": "ready",
+    "state_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "exit_code": null,
+    "output": "",
+    "ports": [],
+    "os_events": [],
+    "calls_at_entry": [
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          16,
+          8,
+          560,
+          15
+        ]
       ]
     ],
     "creature_delta": {},
