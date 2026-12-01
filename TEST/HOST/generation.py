@@ -50,8 +50,9 @@ def cases(module):
             p["id"]
             for p in INDEX["points"]
             if p["file"] == "KBGEN.PAS"
-            and p["line"] == 755
+            and p["routine"] == "GenerateWorld.GeneratePaperScrolls"
             and p["kind"] == "branch-false"
+            and "Random(Game.World.GenerationCount)" in p["source"]
         )
 
         def fixture_at_entry(vm):

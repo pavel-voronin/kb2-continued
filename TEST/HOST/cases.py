@@ -531,10 +531,7 @@ def cases(module):
                             list(castle.Counts),
                         )
                     for town in c.Towns[island]:
-                        # B014: this fixed seed places a castle wall over a town.
-                        known = (level, island, town.X, town.Y) == (1, 4, 60, 42)
-                        wanted = 3 if known else 7
-                        assert c.Map[island][town.X][town.Y] == wanted, (
+                        assert c.Map[island][town.X][town.Y] == 7, (
                             "town-tile",
                             level,
                             island,

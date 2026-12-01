@@ -461,6 +461,10 @@ begin
          (Game.Campaign.Castles[Game.World.GenerationIsland, Index].Y < Game.World.GenerationY + 5) and
          (Game.Campaign.Castles[Game.World.GenerationIsland, Index].Y > Game.World.GenerationY - 5) then goto
     RetrySite;
+    for Index := 1 to 5 do
+      with Game.Campaign.Towns[Game.World.GenerationIsland, Index] do
+        if (Abs(Integer(X) - Game.World.GenerationX) <= 1) and
+          ((Y = Game.World.GenerationY) or (Y = Game.World.GenerationY + 1)) then goto RetrySite;
     Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] := 2;
     Game.Campaign.Castles[Game.World.GenerationIsland, Number].X := Game.World.GenerationX;
     Game.Campaign.Castles[Game.World.GenerationIsland, Number].Y := Game.World.GenerationY;
