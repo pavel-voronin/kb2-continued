@@ -108,7 +108,9 @@ begin
     46: SearchRitualSpell;
     47: HeroStatus;
     48: CargoReport;
-    49: if Game.Runtime.ShipAbandonBlocked then SeaVoyage;
+    49: if Game.Runtime.ShipAbandonBlocked and
+      (Game.Campaign.Map[Game.Campaign.Island, Game.Campaign.Hero.X, Game.Campaign.Hero.Y] in [48..63]) then
+      SeaVoyage;
     50: MapVisit(Game.Campaign.Island);
   else Game.Runtime.LastScan := 71;
   end;

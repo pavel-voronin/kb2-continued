@@ -76,6 +76,26 @@ def cases(module):
 
         yield Case("notice.save-failure", save_notice)
     elif module == "KBAPP":
+        for tile, aboard, allowed in (
+            (0, True, False),
+            (47, True, False),
+            (48, True, True),
+            (63, True, True),
+            (64, True, False),
+            (48, False, False),
+        ):
+
+            def sea_voyage(v, tile=tile, aboard=aboard, allowed=allowed):
+                g = v.fixture()
+                g.Runtime.LastScan = 49
+                g.Runtime.ShipAbandonBlocked = aboard
+                g.Campaign.Map[0][g.Campaign.Hero.X][g.Campaign.Hero.Y] = tile
+                v.set_game(g)
+                ready(v, v.invoke("DispatchCommand"))
+                opened = any(name == "SeaVoyage" for _, name, _ in v.calls)
+                assert opened == allowed, (opened, allowed)
+
+            yield Case(f"sea-voyage.tile-{tile}.aboard-{aboard}", sea_voyage)
 
         def quick_write_denied(v):
             g = v.fixture()
