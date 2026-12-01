@@ -2,7 +2,7 @@
 
 import ctypes as C
 from cases import Case, ready
-from characterise import preset, battle
+from characterise import preset
 from runtime import INDEX, Battle, linear
 
 
@@ -111,30 +111,6 @@ def cases(module):
         yield Case(
             "B008.enemy-reserve-records-retain-stack-bytes", partial_initialization
         )
-    elif module == "KBBMAGIC":
-
-        def resurrect(v):
-            g = v.fixture()
-            g.Campaign.MagicPower = 1
-            g.Campaign.Scrolls[12] = 1
-            g.Runtime.BattleField[0][0] = 112
-            g.Runtime.BattleDistances[0][0] = 4
-            v.set_game(g)
-            combat = battle(v)
-            combat.PlayerCount = 1
-            p = combat.Player[0]
-            p.Species = 23
-            p.Count = 4
-            p.InitialCount = 10
-            p.HitPoints = 4000
-            pointer = v.alloc(bytes(combat))
-            v.scans.append(28)
-            ready(v, v.invoke("SelectSpellTarget", pointer, 12, 1))
-            after = Battle.from_buffer_copy(v.read(linear(pointer), C.sizeof(Battle)))
-            assert (after.Player[0].Count, after.Player[0].HitPoints) == (8, 4050)
-            assert v.game().Campaign.Scrolls[12] == 0
-
-        yield Case("B009.resurrection-count-includes-existing-distance", resurrect)
     elif module == "KBHERO":
 
         def surrounded(v):

@@ -101,8 +101,8 @@ begin
     CreatureDefinitions[Combat.Player[Slot].Species].Defense then Exit;
 
   NewHitPoints := Game.Campaign.MagicPower * 50 + Combat.Player[Slot].HitPoints;
-  NewCount := LongInt(Game.Runtime.BattleDistances[X, Y]) +
-    NewHitPoints div CreatureDefinitions[Combat.Player[Slot].Species].Defense;
+  NewCount := NewHitPoints div CreatureDefinitions[Combat.Player[Slot].Species].Defense;
+  if NewHitPoints mod CreatureDefinitions[Combat.Player[Slot].Species].Defense > 0 then Inc(NewCount);
   if NewCount <= Combat.Player[Slot].InitialCount then
   begin
     Game.Runtime.BattleTextColumn := NewCount;

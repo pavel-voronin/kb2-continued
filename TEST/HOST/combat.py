@@ -1162,14 +1162,18 @@ def cases(module):
 
             yield Case(cast.name, check_direct_cast, cast.identity)
 
-        for label, scans, species, count, initial, health, expected in (
-            ("ordinary", [28], 0, 20, 100, 39, (89, 139, 0)),
-            ("overflow", [28], 0, 32743, 32744, 65486, (32744, 65488, 0)),
-            ("wide-health", [28], 12, 999, 1000, 69930, (1000, 70000, 0)),
-            ("full-wounded", [28], 0, 20, 20, 39, (20, 40, 0)),
-            ("full-healthy", [28], 0, 32743, 32743, 65486, (32743, 65486, 1)),
-            ("cancelled", [1], 0, 20, 30, 40, (20, 40, 1)),
-            ("empty-cell", [77, 28], 0, 20, 30, 40, (20, 40, 1)),
+        for label, scans, species, power, count, initial, health, expected in (
+            ("ordinary", [28], 0, 2, 20, 100, 39, (70, 139, 0)),
+            ("peasants", [28], 0, 1, 40, 100, 80, (65, 130, 0)),
+            ("dragon-wounded", [28], 23, 1, 4, 10, 4000, (5, 4050, 0)),
+            ("dragon-healthy", [28], 23, 20, 4, 10, 4000, (5, 5000, 0)),
+            ("exact-limit", [28], 0, 1, 75, 100, 150, (100, 200, 0)),
+            ("overflow", [28], 0, 2, 32743, 32744, 65486, (32744, 65488, 0)),
+            ("wide-health", [28], 12, 2, 999, 1000, 69930, (1000, 70000, 0)),
+            ("full-wounded", [28], 0, 2, 20, 20, 39, (20, 40, 0)),
+            ("full-healthy", [28], 0, 2, 32743, 32743, 65486, (32743, 65486, 1)),
+            ("cancelled", [1], 0, 2, 20, 30, 40, (20, 40, 1)),
+            ("empty-cell", [77, 28], 0, 2, 20, 30, 40, (20, 40, 1)),
         ):
             cast = trial(
                 module,
@@ -1178,14 +1182,14 @@ def cases(module):
                 scans=[7, *scans],
                 units=[("Player", 0, species, count, 0, 0)],
                 changes={
-                    "Campaign.MagicPower": 2,
+                    "Campaign.MagicPower": power,
                     "Campaign.Scrolls.12": 1,
                     "Combat.Player.0.InitialCount": initial,
                     "Combat.Player.0.HitPoints": health,
                 },
             )
 
-            def resurrect(v, cast=cast, expected=expected, attack=15 if species == 12 else 1):
+            def resurrect(v, cast=cast, expected=expected, attack={0: 1, 12: 15, 23: 250}[species]):
                 result = cast.run(v)
                 combat = Battle.from_buffer_copy(bytes.fromhex(result["buffers"]["combat"]))
                 unit = combat.Player[0]
@@ -1195,7 +1199,7 @@ def cases(module):
                 assert unit.AttackPower == expected[0] * attack, unit.AttackPower
                 assert game.Runtime.BattleDistances[0][0] == expected[0]
 
-            yield Case(cast.name, resurrect, cast.identity)
+            yield Case(cast.name, resurrect, f"{cast.identity}|{expected}")
 
         for consume, stock in ((False, 1), (True, 0)):
             cast = trial(
