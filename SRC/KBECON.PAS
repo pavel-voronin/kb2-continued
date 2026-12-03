@@ -10,7 +10,7 @@ procedure BuyByteQuantity(Capacity, Price: word; var Destination: word; var Stoc
 
 implementation
 
-uses KBHud, KBUI, KBGfx, KBSound, Crt, KBState;
+uses KBHud, KBUI, KBGfx, KBSound, Crt, KBState, KBRandom;
 
 function PaymentFailed(Cost: longint): boolean;
 var
@@ -79,7 +79,7 @@ begin
       if Capacity >= Quantity then
       begin
         if Game.Campaign.Gold > 5000 then Cost := Price * Quantity
-        else Cost := Random(Price * Quantity);
+        else Cost := RandomLong(Price * Quantity);
 
         if PaymentFailed(Cost) then Game.Runtime.LastScan := 27
         else

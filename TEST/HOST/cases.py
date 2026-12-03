@@ -251,6 +251,45 @@ def cases(module):
                 yield Case(
                     f"{function}.{stock}.{capacity}.{wanted}.{gold}.{price}", buy
                 )
+        for name, gold, price, wanted, seed in (
+            ("small-total", 5000, 100, 3, 36),
+            ("large-total-accepted", 5000, 3000, 22, 1),
+            ("large-total-rejected", 5000, 3000, 22, 36),
+            ("above-threshold", 5001, 3000, 22, 1),
+        ):
+
+            def hire_price(v, gold=gold, price=price, wanted=wanted, seed=seed):
+                g = v.fixture()
+                g.Campaign.Gold = gold
+                v.set_game(g)
+                v.cpu.mem_write(v.addresses[2][0], struct.pack("<I", seed))
+                destination = v.alloc(struct.pack("<H", 7))
+                stock = v.alloc(struct.pack("<H", 50))
+
+                ready(
+                    v,
+                    v.invoke(
+                        "BuyQuantity", 50, price, destination, stock,
+                        keys=[ord(ch) for ch in str(wanted)] + [13],
+                    ),
+                )
+
+                full_price = price * wanted
+                if gold <= 5000:
+                    seed = (seed * 134775813 + 1) & 0xffffffff
+                    cost = (seed * full_price) >> 32
+                else:
+                    cost = full_price
+                bought = wanted if cost <= gold else 0
+                expected_gold = gold - cost if cost <= gold else gold
+                assert v.game().Campaign.Gold == expected_gold, (
+                    v.game().Campaign.Gold, expected_gold
+                )
+                assert v.read(linear(destination), 2) == struct.pack("<H", 7 + bought)
+                assert v.read(linear(stock), 2) == struct.pack("<H", 50 - bought)
+                assert v.read(v.addresses[2][0], 4) == struct.pack("<I", seed)
+
+            yield Case(f"B020.hire-price.{name}", hire_price)
     elif module == "KBWORLD":
 
         def discovery(v):
