@@ -14,7 +14,7 @@ procedure RegrowMountain;
 
 implementation
 
-uses KBAdvent, KBBattle, KBSess, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBSound, Crt, KBTypes, KBState;
+uses KBTown, KBAdvent, KBBattle, KBSess, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBSound, Crt, KBTypes, KBState;
 
 procedure TreasureVisit;
 begin
@@ -178,18 +178,8 @@ begin
 end;
 
 procedure BoardShip;
-var
-  OldHeading: boolean;
-
 begin
-  Game.Campaign.Hero.X := Game.World.GenerationX;
-  Game.Campaign.Hero.Y := Game.World.GenerationY;
-  Game.Runtime.ShipAbandonBlocked := true;
-  AbandonShip;
-  Game.Campaign.Flags.ShipOwned := true;
-  OldHeading := Game.Campaign.Flags.Heading;
-  Game.Campaign.Flags.Heading := boolean(Game.Campaign.ShipHeading);
-  Game.Campaign.ShipHeading := Ord(OldHeading);
+  BoardShipAt(Game.World.GenerationX, Game.World.GenerationY);
 end;
 
 procedure SandLanding;

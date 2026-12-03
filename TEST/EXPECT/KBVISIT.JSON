@@ -152,10 +152,7 @@
   "BoardShip.empty": {
     "result": 0,
     "phase": "ready",
-    "state_delta": {
-      "Campaign.Flags.ShipOwned": 1,
-      "Runtime.ShipAbandonBlocked": 1
-    },
+    "state_delta": {},
     "buffers": {},
     "disk": {},
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
@@ -166,9 +163,12 @@
     "os_events": [],
     "calls_at_entry": [
       [
-        "KBADVENT",
-        "AbandonShip",
-        []
+        "KBTOWN",
+        "BoardShipAt",
+        [
+          30,
+          30
+        ]
       ]
     ],
     "creature_delta": {},
@@ -177,10 +177,7 @@
   "BoardShip.army": {
     "result": 0,
     "phase": "ready",
-    "state_delta": {
-      "Campaign.Flags.ShipOwned": 1,
-      "Runtime.ShipAbandonBlocked": 1
-    },
+    "state_delta": {},
     "buffers": {},
     "disk": {},
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
@@ -191,9 +188,12 @@
     "os_events": [],
     "calls_at_entry": [
       [
-        "KBADVENT",
-        "AbandonShip",
-        []
+        "KBTOWN",
+        "BoardShipAt",
+        [
+          30,
+          30
+        ]
       ]
     ],
     "creature_delta": {},

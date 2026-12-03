@@ -1701,6 +1701,7 @@ def cases(module):
                 f"ship-owned-{owned}.aboard-{blocked}",
                 keys=[50, 27],
                 changes={
+                    "Campaign.Map.0.9.9": 48,
                     "Campaign.Flags.ShipOwned": owned,
                     "Runtime.ShipAbandonBlocked": blocked,
                 },
@@ -1731,7 +1732,8 @@ def cases(module):
                 )
         for key in range(49, 57):
             yield sample(
-                module, "TownVisit", f"menu-{key - 48}", keys=[key, 27, 27, 27, 27]
+                module, "TownVisit", f"menu-{key - 48}", keys=[key, 27, 27, 27, 27],
+                changes={"Campaign.Map.0.9.9": 48} if key == 50 else None,
             )
         for balance in (0, 499, 500, 3000):
             yield sample(
@@ -1739,7 +1741,7 @@ def cases(module):
                 "TownVisit",
                 f"ship-money-{balance}",
                 keys=[50, 27],
-                changes={"Campaign.Gold": balance},
+                changes={"Campaign.Map.0.9.9": 48, "Campaign.Gold": balance},
             )
     if module == "KBWIZARD":
         for island in (1, 5):

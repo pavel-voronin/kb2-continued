@@ -4,6 +4,7 @@ unit KBTown;
 interface
 
 procedure PlaceShip(X, Y: byte);
+procedure BoardShipAt(X, Y: byte);
 procedure TownVisit;
 
 implementation
@@ -18,6 +19,21 @@ begin
   Game.Campaign.ShipBackground := Game.Campaign.Map[Game.Campaign.Island, X, Y];
   Game.Campaign.Map[Game.Campaign.Island, X, Y] := 14;
   ComposeTile(Game.Campaign.ShipBackground);
+end;
+
+procedure BoardShipAt(X, Y: byte);
+var
+  OldHeading: boolean;
+
+begin
+  Game.Campaign.Hero.X := X;
+  Game.Campaign.Hero.Y := Y;
+  Game.Runtime.ShipAbandonBlocked := true;
+  AbandonShip;
+  Game.Campaign.Flags.ShipOwned := true;
+  OldHeading := Game.Campaign.Flags.Heading;
+  Game.Campaign.Flags.Heading := boolean(Game.Campaign.ShipHeading);
+  Game.Campaign.ShipHeading := Ord(OldHeading);
 end;
 
 procedure TownVisit;
@@ -102,34 +118,31 @@ label
 
 var
   DX, DY: shortint;
+  TownX, TownY, X, Y: byte;
 
 begin
   if Game.Campaign.Flags.ShipOwned then
-    if Game.Runtime.ShipAbandonBlocked then Exit
-    else
-    begin
-      AbandonShip;
-      Exit
-    end;
-
   begin
-    if PaymentFailed(ShipPurchasePrice) then Exit;
-    for DX := -1 to 1 do
-      for DY := -1 to 1 do
-        if (Game.Campaign.Map[Game.Campaign.Island, Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].X +
-    DX, Game.Campaign.Towns[Game.Campaign.Island,
-          TownState.Slot].Y + DY] >= 48) and
-          (Game.Campaign.Map[Game.Campaign.Island, Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].X + DX,
-          Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Y + DY] < 64) then goto Found;
-    for DX := -1 to 1 do
-      for DY := -1 to 1 do
-        if Game.Campaign.Map[Game.Campaign.Island, Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].X + DX,
-          Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Y + DY] = 4 then goto Found;
-Found:
-    PlaceShip(Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].X + DX,
-    Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Y + DY);
-    Game.Campaign.Flags.ShipOwned := true;
+    if not Game.Runtime.ShipAbandonBlocked then AbandonShip;
+    Exit;
   end;
+
+  TownX := Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].X;
+  TownY := Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Y;
+  for DX := -1 to 1 do
+    for DY := -1 to 1 do
+      if Game.Campaign.Map[Game.Campaign.Island, TownX + DX, TownY + DY] in [48..63] then goto Found;
+  for DX := -1 to 1 do
+    for DY := -1 to 1 do
+      if Game.Campaign.Map[Game.Campaign.Island, TownX + DX, TownY + DY] = 4 then goto Found;
+  Exit;
+
+Found:
+  if PaymentFailed(ShipPurchasePrice) then Exit;
+  X := TownX + DX;
+  Y := TownY + DY;
+  PlaceShip(X, Y);
+  BoardShipAt(X, Y);
 end;
 
 procedure BuyScroll(Price: word);

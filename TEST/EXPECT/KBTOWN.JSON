@@ -1437,7 +1437,11 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ShipAbandonBlocked": 1,
+      "Campaign.ShipBackground": 48,
+      "Campaign.Hero.Y": 9,
+      "Campaign.Hero.X": 9
     },
     "buffers": {},
     "disk": {},
@@ -1609,8 +1613,13 @@
         "KBGFX",
         "ComposeTile",
         [
-          0
+          48
         ]
+      ],
+      [
+        "KBADVENT",
+        "AbandonShip",
+        []
       ],
       [
         "KBUI",
@@ -5531,7 +5540,11 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ShipAbandonBlocked": 1,
+      "Campaign.ShipBackground": 48,
+      "Campaign.Hero.Y": 9,
+      "Campaign.Hero.X": 9
     },
     "buffers": {},
     "disk": {},
@@ -5703,8 +5716,13 @@
         "KBGFX",
         "ComposeTile",
         [
-          0
+          48
         ]
+      ],
+      [
+        "KBADVENT",
+        "AbandonShip",
+        []
       ],
       [
         "KBUI",
@@ -6040,7 +6058,11 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ShipAbandonBlocked": 1,
+      "Campaign.ShipBackground": 48,
+      "Campaign.Hero.Y": 9,
+      "Campaign.Hero.X": 9
     },
     "buffers": {},
     "disk": {},
@@ -6212,8 +6234,13 @@
         "KBGFX",
         "ComposeTile",
         [
-          0
+          48
         ]
+      ],
+      [
+        "KBADVENT",
+        "AbandonShip",
+        []
       ],
       [
         "KBUI",
@@ -6549,7 +6576,11 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ShipAbandonBlocked": 1,
+      "Campaign.ShipBackground": 48,
+      "Campaign.Hero.Y": 9,
+      "Campaign.Hero.X": 9
     },
     "buffers": {},
     "disk": {},
@@ -6721,8 +6752,13 @@
         "KBGFX",
         "ComposeTile",
         [
-          0
+          48
         ]
+      ],
+      [
+        "KBADVENT",
+        "AbandonShip",
+        []
       ],
       [
         "KBUI",
@@ -7058,7 +7094,11 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ShipAbandonBlocked": 1,
+      "Campaign.ShipBackground": 48,
+      "Campaign.Hero.Y": 9,
+      "Campaign.Hero.X": 9
     },
     "buffers": {},
     "disk": {},
@@ -7230,8 +7270,13 @@
         "KBGFX",
         "ComposeTile",
         [
-          0
+          48
         ]
+      ],
+      [
+        "KBADVENT",
+        "AbandonShip",
+        []
       ],
       [
         "KBUI",
@@ -33316,7 +33361,11 @@
           "Slot": 0
         }
       ],
-      "Campaign.Flags.ShipOwned": 1
+      "Campaign.Flags.ShipOwned": 1,
+      "Runtime.ShipAbandonBlocked": 1,
+      "Campaign.ShipBackground": 48,
+      "Campaign.Hero.Y": 9,
+      "Campaign.Hero.X": 9
     },
     "creature_delta": {},
     "buffers": {},
@@ -33486,8 +33535,13 @@
         "KBGFX",
         "ComposeTile",
         [
-          0
+          48
         ]
+      ],
+      [
+        "KBADVENT",
+        "AbandonShip",
+        []
       ],
       [
         "KBUI",
@@ -43982,7 +44036,11 @@
         0,
         0
       ],
-      "Runtime.LastScan": 48
+      "Runtime.LastScan": 48,
+      "Runtime.ShipAbandonBlocked": 1,
+      "Campaign.ShipBackground": 48,
+      "Campaign.Hero.Y": 9,
+      "Campaign.Hero.X": 9
     },
     "calls_at_entry": [
       [
@@ -44145,8 +44203,13 @@
         "KBGFX",
         "ComposeTile",
         [
-          0
+          48
         ]
+      ],
+      [
+        "KBADVENT",
+        "AbandonShip",
+        []
       ],
       [
         "KBUI",
@@ -47020,7 +47083,10 @@
         0,
         0
       ],
-      "Runtime.LastScan": 48
+      "Runtime.LastScan": 48,
+      "Runtime.ShipAbandonBlocked": 1,
+      "Campaign.Hero.Y": 7,
+      "Campaign.Hero.X": 7
     },
     "calls_at_entry": [
       [
@@ -47185,6 +47251,11 @@
         [
           4
         ]
+      ],
+      [
+        "KBADVENT",
+        "AbandonShip",
+        []
       ],
       [
         "KBUI",
@@ -47530,7 +47601,10 @@
         0,
         0
       ],
-      "Runtime.LastScan": 48
+      "Runtime.LastScan": 48,
+      "Runtime.ShipAbandonBlocked": 1,
+      "Campaign.Hero.Y": 7,
+      "Campaign.Hero.X": 7
     },
     "calls_at_entry": [
       [
@@ -47695,6 +47769,11 @@
         [
           48
         ]
+      ],
+      [
+        "KBADVENT",
+        "AbandonShip",
+        []
       ],
       [
         "KBUI",
@@ -53002,5 +53081,59 @@
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
     "ports": [],
     "random_seed": 12345
+  },
+  "BoardShipAt.empty": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Campaign.Flags.ShipOwned": 1,
+      "Campaign.Hero.Y": 1,
+      "Campaign.Hero.X": 1,
+      "Runtime.ShipAbandonBlocked": 1
+    },
+    "calls_at_entry": [
+      [
+        "KBADVENT",
+        "AbandonShip",
+        []
+      ]
+    ],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "BoardShipAt.army": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Campaign.Flags.ShipOwned": 1,
+      "Campaign.Hero.Y": 1,
+      "Campaign.Hero.X": 1,
+      "Runtime.ShipAbandonBlocked": 1
+    },
+    "calls_at_entry": [
+      [
+        "KBADVENT",
+        "AbandonShip",
+        []
+      ]
+    ],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   }
 }

@@ -852,6 +852,64 @@ def cases(module):
 
                 yield Case(f"recruit.{army}.grace-{grace}", recruit)
     elif module == "KBTOWN":
+        for label, tile, gold, bought in (
+            ("across-town", 48, 500, True),
+            ("road", 4, 500, True),
+            ("insufficient-gold", 48, 499, False),
+            ("no-site", 0, 500, False),
+        ):
+
+            def ship(v, tile=tile, gold=gold, bought=bought):
+                g = preset(v)
+                c = g.Campaign
+                c.Hero.X, c.Hero.Y = 9, 8
+                c.Map[0][8][8] = 7
+                c.Map[0][7][7] = tile
+                c.ShipHeading = 1
+                c.Gold = gold
+                v.set_game(g)
+
+                def pay(vm, args):
+                    assert list(args) == [500]
+                    state = vm.game()
+                    if state.Campaign.Gold < 500:
+                        return 1
+                    state.Campaign.Gold -= 500
+                    vm.set_game(state)
+                    return 0
+
+                def abandon(vm, _):
+                    state = vm.game()
+                    campaign = state.Campaign
+                    position = campaign.Ship
+                    assert campaign.Map[0][position.X][position.Y] == 14
+                    campaign.Map[0][position.X][position.Y] = campaign.ShipBackground
+                    campaign.Flags.ShipOwned = False
+                    vm.set_game(state)
+                    return 0
+
+                ready(v, v.invoke("TownVisit", keys=[50, 27], responses={
+                    "PaymentFailed": pay, "AbandonShip": abandon,
+                }))
+                state = v.game()
+                after = state.Campaign
+                expected_position = (7, 7) if bought else (9, 8)
+                assert (after.Hero.X, after.Hero.Y) == expected_position, (
+                    (after.Hero.X, after.Hero.Y), expected_position
+                )
+                assert bool(state.Runtime.ShipAbandonBlocked) == bought
+                assert bool(after.Flags.ShipOwned) == bought
+                assert after.Gold == gold - (500 if bought else 0)
+                assert bytes(after.Map) == bytes(c.Map)
+                assert (state.World.GenerationX, state.World.GenerationY) == (8, 8)
+                assert not v.keys
+                if bought:
+                    assert (after.Ship.X, after.Ship.Y, after.ShipIsland) == (7, 7, 1)
+                    assert after.ShipBackground == tile
+                    assert after.Flags.Heading and after.ShipHeading == 0
+
+            yield Case(f"town-ship-boarding.{label}", ship)
+
         for label, owned, gold, presses, expected_gold, expected_owned, payments in (
             ("first-and-repeat", False, 9000, 2, 6000, True, 1),
             ("already-owned", True, 9000, 1, 9000, True, 0),
@@ -961,6 +1019,7 @@ def cases(module):
                     "TownVisit",
                     f"purchase-{key}.payment-failed-{failed}",
                     keys=[key, 27],
+                    changes={"Campaign.Map.0.9.9": 48} if key == 50 else None,
                     responses={"PaymentFailed": failed},
                 )
         for tile in (4, 48):
