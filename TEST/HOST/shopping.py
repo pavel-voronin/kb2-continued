@@ -198,6 +198,17 @@ def cases(module):
 
             yield Case(f"damage-purchase.bonus-{bonus}.gold-{gold}", damage_purchase)
     if module == "KBWIZARD":
+        for affinity, expected in ((0, 1), (1, 2), (9, 10), (10, 10)):
+
+            def leave_wizard(v, affinity=affinity, expected=expected):
+                g = preset(v)
+                g.Campaign.WizardRelations[0] = affinity
+                v.set_game(g)
+                ready(v, v.invoke("WizardVisit", keys=[27]))
+                assert v.game().Campaign.WizardRelations[0] == expected
+
+            yield Case(f"wizard-relations.leave-at-{affinity}", leave_wizard)
+
         for charges, gold, affinity in ((0, 10000, 4), (1, 10000, 4),
                                         (254, 10000, 4), (254, 9999, 4),
                                         (255, 20000, 4), (255, 0, 4),
@@ -228,6 +239,7 @@ def cases(module):
                 after = v.game().Campaign
                 assert after.Gold == gold - (10000 if paid else 0)
                 assert after.TornadoCharges == charges + int(paid)
+                assert after.WizardRelations[0] == affinity + 1
                 assert payments == ([10000] if allowed else [])
                 assert any(n == "DrawText" and a[3] ==
                            "*) Запас смерчей достиг максимума"
@@ -264,6 +276,7 @@ def cases(module):
                 after = v.game().Campaign
                 assert after.Gold == gold - (5000 if paid else 0)
                 assert after.MagicPower == power + int(paid)
+                assert after.WizardRelations[0] == 2
                 assert charges == ([5000] if power < 255 else [])
                 assert any(n == "DrawText" and a[3] ==
                            "*) Волшебная сила достигла максимума"
@@ -544,6 +557,7 @@ def cases(module):
                 paid = active and gold >= 1000
                 assert v.game().Campaign.Gold == gold - (1000 if paid else 0)
                 assert charged == ([1000] if active else [])
+                assert v.game().Campaign.WizardRelations[0] == 4
                 assert any(n == "ShowNotice" and list(a) == [8]
                            for _, n, a in v.calls) == (not active)
                 assert any(n == "DrawText" and a[3] == "ЗАМОК ПО КОНТРАКТУ"

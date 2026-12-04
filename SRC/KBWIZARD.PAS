@@ -22,7 +22,7 @@ const
   TornadoMenuItem = '5) Ñ†‚Ï ëåÖêó.($10000)';
 
 var
-  Successful, WorkersNeeded, DwellingsNeeded: boolean;
+  WorkersNeeded, DwellingsNeeded: boolean;
   I, Offer: word;
 
 procedure HireWorkers;
@@ -80,11 +80,7 @@ const
 begin
   if Game.Campaign.ContractIsland < 6 then
   begin
-    if PaymentFailed(1000) then
-    begin
-      Successful := false;
-      Exit;
-    end;
+    if PaymentFailed(1000) then Exit;
     DrawDialog(8, 230, 488, 320);
     DrawText(false, 2, 240, ContractCaption);
     DrawText(false, 2, 256, IslandCaption);
@@ -296,7 +292,6 @@ end;
 begin
   DrawDialog(8, 230, 488, 320);
   HeaderPrompt(29);
-  Successful := true;
   DrawText(false, 2, 240, WizardCaption);
   DrawText(false, 42, 240, GoldCaption);
   Str(Game.Campaign.Gold, Game.Runtime.TextBuffer);
@@ -359,8 +354,7 @@ begin
         Inc(Game.Campaign.MagicPower);
         RefreshMagic;
         RefreshDwellings;
-      end
-      else Successful := false;
+      end;
     51: if Game.Campaign.WizardRelations[Game.Campaign.Island] > 1 then IslandTravel;
     52: if Game.Campaign.WizardRelations[Game.Campaign.Island] > 2 then
       if Game.Campaign.MagicPower < 10 then
@@ -368,8 +362,7 @@ begin
       else InstructionBook;
     53: if Game.Campaign.WizardRelations[Game.Campaign.Island] > 3 then
       if Game.Campaign.TornadoCharges < 255 then
-      if not PaymentFailed(10000) then Inc(Game.Campaign.TornadoCharges)
-      else Successful := false;
+      if not PaymentFailed(10000) then Inc(Game.Campaign.TornadoCharges);
     54: if Game.Campaign.WizardRelations[Game.Campaign.Island] > 4 then
       if (Offer <> 2) or (Game.Campaign.WizardVisited[Game.Campaign.Island] and 2 = 0) then
         if (Offer <> 5) or (Game.Campaign.MagicPower > 1) then
@@ -407,7 +400,7 @@ begin
 
   byte(Game.World.WizardAge) := Game.Campaign.Difficulty + 1;
   MoveRoamer(Game.Campaign.Island, 12, Game.World.WizardPosition);
-  if Successful and (Game.Campaign.WizardRelations[Game.Campaign.Island] < 10) then
+  if Game.Campaign.WizardRelations[Game.Campaign.Island] < 10 then
     Inc(Game.Campaign.WizardRelations[Game.Campaign.Island]);
   HeaderPrompt(0);
 end;

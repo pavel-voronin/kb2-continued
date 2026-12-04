@@ -22,7 +22,7 @@
     "KBTABLES": "b407142fc1a6b2028fe8ca07812e8098763be1fb33a33e6cd4d4e72bd2c13382",
     "KBTOWN": "c1d3cc455f5010be502ef169553ddb9bffca7b2f3ec9c7f746f0a38be5448e73",
     "KBTYPES": "2ee1c73d93fb50edeff9dd01985c94f9b04fe0500f1bda3a5cb1972fb512e6cb",
-    "KBWIZARD": "79efc4916aa07b250f9012d17c33abca8b8c00b87e9af2eeac68e0afcbe99e74",
+    "KBWIZARD": "5b2d56dda5220be689ae763b97da3137fb85fcf9c75224129faee31419dbdc23",
     "KBWORLD": "112d8756b13899a330646840c341320a6ba131cf1b59a2ce9ef92772898b57ca"
   },
   "compiler": {
@@ -932,8 +932,8 @@
       "points": [
         {
           "module": "KBWIZARD",
-          "local_id": 387,
-          "line": 381,
+          "local_id": 383,
+          "line": 373,
           "shape": {
             "routine": "wizardvisit",
             "kind": "case-unmatched",
