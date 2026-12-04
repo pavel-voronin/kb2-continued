@@ -151,40 +151,37 @@ begin
   Game.Campaign.RitualPower := Game.Campaign.MagicPower;
   Game.World.TimeStopAccumulated := 0;
 
+  for I := 0 to 9 do
+    if Game.Campaign.Army[I].Species in [25..29] then
+      if CreatureDefinitions[Game.Campaign.Army[I].Species].Cost.Price and 255 = 1 then
+        Game.Campaign.Army[I].Species := 100
+      else
+      begin
+        Remaining := CreatureDefinitions[Game.Campaign.Army[I].Species].Cost.Price and 255;
+        Dec(Remaining);
+        CreatureDefinitions[Game.Campaign.Army[I].Species].Cost.Price :=
+          (CreatureDefinitions[Game.Campaign.Army[I].Species].Cost.Price and $FF00) or Remaining;
+      end;
+
   repeat
     Payroll := 0;
     Largest := 0;
     LargestSlot := 0;
 
     for I := 0 to 9 do
-      if Game.Campaign.Army[I].Species < 100 then
-        if Game.Campaign.Army[I].Species < 25 then
+      if Game.Campaign.Army[I].Species < 25 then
+      begin
+        Cost := CreatureDefinitions[Game.Campaign.Army[I].Species].Cost.Price;
+        Cost := Cost * Game.Campaign.Army[I].Count div 20;
+
+        if Cost > Largest then
         begin
-          Cost := CreatureDefinitions[Game.Campaign.Army[I].Species].Cost.Price;
-          Cost := Cost * Game.Campaign.Army[I].Count div 20;
+          Largest := Cost;
+          LargestSlot := I
+        end;
 
-          if Cost > Largest then
-          begin
-            Largest := Cost;
-            LargestSlot := I
-          end;
-
-          Payroll := Cost + Payroll;
-        end
-        else
-          if CreatureDefinitions[Game.Campaign.Army[I].Species].Cost.Price and 255 = 1 then
-    Game.Campaign.Army[I].Species := 100
-          else
-          begin
-            Remaining := CreatureDefinitions[Game.Campaign.Army[I].Species].Cost.Price and 255;
-            Dec(Remaining);
-            CreatureDefinitions[Game.Campaign.Army[I].Species].Cost.Price :=
-    CreatureDefinitions[Game.Campaign.Army[I].Species].Cost
-              .Price and $FF00;
-            CreatureDefinitions[Game.Campaign.Army[I].Species].Cost.Price :=
-    CreatureDefinitions[Game.Campaign.Army[I].Species].Cost
-              .Price or Remaining;
-          end;
+        Payroll := Cost + Payroll;
+      end;
 
     if Payroll > Game.Campaign.Gold then
     begin

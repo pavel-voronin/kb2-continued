@@ -86,6 +86,38 @@ def cases(module):
 
         yield Case(f"mutant-lifetime.{lifetime}", mutant)
 
+    for gold, expected_species in ((3000, [25, 18, 23]), (0, [25, 100, 100])):
+
+        def mutant_payroll(v, gold=gold, expected_species=expected_species):
+            g = v.fixture()
+            g.Campaign.Gold = gold
+            g.Campaign.Income = 500
+            for stack in g.Campaign.Army:
+                stack.Species = 100
+                stack.Count = 0
+            for stack, species, count in zip(g.Campaign.Army, (25, 18, 23), (10, 10, 2)):
+                stack.Species = species
+                stack.Count = count
+            v.set_game(g)
+            size = C.sizeof(Creature)
+            address = v.addresses[1][0] + 25 * size
+            definition = Creature.from_buffer_copy(v.read(address, size))
+            definition.Cost.Price = 0x1202
+            v.cpu.mem_write(address, bytes(definition))
+
+            ready(v, v.invoke("EndWeek"))
+
+            after = v.game().Campaign
+            assert after.Weeks == g.Campaign.Weeks - 1
+            assert after.Gold == 1000
+            species = [stack.Species for stack in after.Army[:3]]
+            assert species == expected_species, species
+            assert after.Army[0].Count == 10
+            remaining = Creature.from_buffer_copy(v.read(address, size)).Cost.Price
+            assert remaining == 0x1201, remaining
+
+        yield Case(f"mutant-lifetime.payroll-gold-{gold}", mutant_payroll)
+
     for label, authority, free, species, counts in (
         ("existing-empty-result", 0, False, (5, 100, 4, 100, 6), (10, 0, 10, 0, 10)),
         ("existing-partial-result", 20, False, (5, 100, 1, 0, 100), (1, 0, 2, 10, 0)),
