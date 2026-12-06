@@ -1010,6 +1010,33 @@ def cases(module):
                 return projection(v, before, [], result, disk, tables)
 
             yield Case(f"goods.buy.cancel-{cancel}.prior-price-{cap}", market)
+        for amount, expected_stock in ((5, 101), (159, 255), (160, 255)):
+
+            def sell_market_stock(v, amount=amount, expected_stock=expected_stock):
+                g = preset(v, True)
+                g.Runtime.GoodsMarketTown = 1
+                g.Runtime.GoodsMarketIsland = 1
+                g.Runtime.GoodsMarketAge = 0
+                g.Runtime.GoodsStock[0] = 96
+                g.Runtime.GoodsSellPrices[0] = 100
+                g.Campaign.Cargo[0] = 160
+                g.Campaign.Gold = 50000
+                v.set_game(g)
+
+                def read_sale(vm, args):
+                    vm.cpu.mem_write(linear(args[0]), struct.pack("<i", amount))
+                    return 1
+
+                ready(v, v.invoke("TownVisit", keys=[55, 9, 49, 27, 27],
+                                  responses={"ReadQuantity": read_sale}))
+
+                after = v.game()
+                assert after.Campaign.Gold == 50000 + amount * 100
+                assert after.Campaign.Cargo[0] == 160 - amount
+                assert after.Runtime.GoodsStock[0] == expected_stock, after.Runtime.GoodsStock[0]
+
+            yield Case(f"goods.sell.stock-after-{amount}", sell_market_stock)
+
         from matrix import sample
 
         yield sample(

@@ -190,7 +190,8 @@ begin
   begin
     Game.Campaign.Gold := Game.Runtime.GoodsSellPrices[Product] * Quantity + Game.Campaign.Gold;
     Cargo := Cargo - Quantity;
-    Stock := Stock + Quantity;
+    if Quantity > 255 - Stock then Stock := 255
+    else Stock := Stock + Quantity;
   end;
 end;
 
