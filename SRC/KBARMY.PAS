@@ -145,6 +145,14 @@ begin
     DrawArrangement;
     goto Finished;
 ActiveFree:
+    if Game.Runtime.ArrangementCount = 6 then
+    begin
+      Game.Campaign.Army[I] := Game.Runtime.ArrangementOverflow;
+      Game.Runtime.ArrangementOverflow.Species := 100;
+      goto Redraw
+    end;
+
+
     Game.Campaign.Army[I] := Game.Campaign.Army[Game.Runtime.ReserveArmyRows[Game.Runtime.ArrangementCount]];
 
     if Game.Runtime.ArrangementOverflow.Species < 100 then

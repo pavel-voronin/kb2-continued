@@ -40,6 +40,29 @@ def cases(module):
         yield Case(
             "dismiss.unpopulated-row-with-defined-stack-background", unpopulated_row
         )
+    elif module == "KBARMY":
+        for name, keys, expected in (
+            ("return-first", [49, 54], list(range(10))),
+            ("return-second", [50, 54], list(range(10))),
+            ("exchange-with-reserve", [50, 49], [0, 5, 2, 3, 4, 1, 6, 7, 8, 9]),
+        ):
+
+            def arrange_full_reserve(v, keys=keys, expected=expected):
+                g = preset(v)
+                g.Campaign.Flags.ArmyAvailable = True
+                for i, stack in enumerate(g.Campaign.Army):
+                    stack.Species = i
+                    stack.Count = i + 10
+                v.set_game(g)
+
+                ready(v, v.invoke("ArmyOverview", keys=[9, *keys, 27, 27]))
+
+                after = v.game()
+                stacks = [(stack.Species, stack.Count) for stack in after.Campaign.Army]
+                assert stacks == [(i, i + 10) for i in expected], stacks
+                assert after.Runtime.ArrangementOverflow.Species == 100
+
+            yield Case(f"army-arrangement.full-reserve.{name}", arrange_full_reserve)
     elif module == "KBSAVEUI":
 
         def named_write_denied(v):
