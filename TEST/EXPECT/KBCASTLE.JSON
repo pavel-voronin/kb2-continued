@@ -11210,50 +11210,9 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Campaign.Army": [
-        {
-          "Species": 100,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        }
-      ],
       "Runtime.TextBuffer": [
         1,
         51,
@@ -11794,8 +11753,7 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "CastleVisit.matrix.transfer-(9, 49, 49, 27).castle-full-True.army-full-False": {
     "result": 0,
@@ -12650,50 +12608,9 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Campaign.Army": [
-        {
-          "Species": 100,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        }
-      ],
       "Runtime.TextBuffer": [
         1,
         51,
@@ -13489,8 +13406,7 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "CastleVisit.matrix.transfer-(49, 27).castle-full-True.army-full-True": {
     "result": 0,
@@ -14043,50 +13959,9 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Campaign.Army": [
-        {
-          "Species": 100,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        },
-        {
-          "Species": 6,
-          "Count": 0
-        },
-        {
-          "Species": 7,
-          "Count": 0
-        },
-        {
-          "Species": 8,
-          "Count": 0
-        },
-        {
-          "Species": 9,
-          "Count": 0
-        },
-        {
-          "Species": 10,
-          "Count": 0
-        }
-      ],
       "Runtime.TextBuffer": [
         1,
         51,
@@ -14627,8 +14502,7 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "CastleVisit.matrix.transfer-(9, 49, 49, 27).castle-full-True.army-full-True": {
     "result": 0,
@@ -15483,50 +15357,9 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Campaign.Army": [
-        {
-          "Species": 100,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        },
-        {
-          "Species": 6,
-          "Count": 0
-        },
-        {
-          "Species": 7,
-          "Count": 0
-        },
-        {
-          "Species": 8,
-          "Count": 0
-        },
-        {
-          "Species": 9,
-          "Count": 0
-        },
-        {
-          "Species": 10,
-          "Count": 0
-        }
-      ],
       "Runtime.TextBuffer": [
         1,
         51,
@@ -16322,8 +16155,7 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "CastleVisit.matrix.garrison-recruit.match-False": {
     "result": 0,

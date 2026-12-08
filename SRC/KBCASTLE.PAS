@@ -353,6 +353,13 @@ begin
 
   for J := 0 to 4 do
   begin
+    if (Overflow.Species < 100) and
+      (Game.Campaign.Army[J].Species = 100) then
+    begin
+      Game.Campaign.Army[J] := Overflow;
+      Overflow.Species := 100
+    end;
+
     if Game.Campaign.Castles[Game.Campaign.Island, Slot].Species[J] in [25..29] then
     Game.Campaign.Castles[Game.Campaign.Island, Slot].Species[J] := 100;
 

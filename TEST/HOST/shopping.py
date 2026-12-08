@@ -778,6 +778,38 @@ def cases(module):
                     assert notices == ([[27]] if count == 65535 else []), notices
 
                 yield Case(f"garrison-transfer.{label}", transfer_garrison)
+
+            for label, garrison, keys, active_expected, guards_expected in (
+                ("temporary", [5, 6, 7, 8, 9], [9, 50], (1, 11), [5, 6, 7, 8, 9]),
+                ("exchange", [5, 6, 7, 8, 9], [9, 50, 49], (5, 25), [1, 6, 7, 8, 9]),
+                ("free-slot", [5, 6, 7, 8, 100], [9, 50], (100, 11), [5, 6, 7, 8, 1]),
+            ):
+
+                def exit_garrison(v, garrison=garrison, keys=keys,
+                                  active_expected=active_expected, guards_expected=guards_expected):
+                    g = preset(v)
+                    for stack in g.Campaign.Army:
+                        stack.Species = 100
+                        stack.Count = 0
+                    g.Campaign.Army[0].Species, g.Campaign.Army[0].Count = 0, 10
+                    g.Campaign.Army[1].Species, g.Campaign.Army[1].Count = 1, 11
+                    castle = g.Campaign.Castles[0][0]
+                    castle.Owned = True
+                    castle.Species[:] = garrison
+                    castle.Counts[:] = [25, 26, 27, 28, 29 if garrison[-1] != 100 else 0]
+                    v.set_game(g)
+
+                    ready(v, v.invoke("CastleVisit", keys=[*keys, 27]))
+
+                    after = v.game().Campaign
+                    assert (after.Army[0].Species, after.Army[0].Count) == (0, 10)
+                    active = (after.Army[1].Species, after.Army[1].Count)
+                    assert active == active_expected, active
+                    guard = after.Castles[0][0]
+                    assert list(guard.Species) == guards_expected
+                    assert list(guard.Counts) == [11 if s == 1 else s + 20 for s in guards_expected]
+
+                yield Case(f"garrison-exit.{label}", exit_garrison)
     if module == "KBUI":
 
         for label, notice, column, message in (
