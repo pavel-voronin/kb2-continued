@@ -44,6 +44,7 @@ def cases(module):
         for name, keys, expected in (
             ("return-first", [49, 54], list(range(10))),
             ("return-second", [50, 54], list(range(10))),
+            ("escape-with-temporary-stack", [50], list(range(10))),
             ("exchange-with-reserve", [50, 49], [0, 5, 2, 3, 4, 1, 6, 7, 8, 9]),
         ):
 

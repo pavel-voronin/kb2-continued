@@ -219,6 +219,14 @@ begin
   until Game.Runtime.LastScan = 27;
 
   for I := 0 to 4 do
+    if (Game.Runtime.ArrangementOverflow.Species < 100) and
+      (Game.Campaign.Army[I].Species = 100) then
+    begin
+      Game.Campaign.Army[I] := Game.Runtime.ArrangementOverflow;
+      Game.Runtime.ArrangementOverflow.Species := 100
+    end;
+
+  for I := 0 to 4 do
     if (Game.Runtime.ArrangementOriginal[I].Species <> Game.Campaign.Army[I].Species) and
     (Game.Campaign.Army[I].Species < 100) then
     begin
