@@ -3,6 +3,9 @@ unit KBUI;
 
 interface
 
+const
+  ArmyCaption = #129#142#133#130#142#137#32#144#128#145#151#133#146;
+
 procedure DrawDialog(X1, Y1, X2, Y2: word);
 procedure DrawTime;
 procedure HeaderPrompt(Prompt: byte);
@@ -14,7 +17,6 @@ implementation
 uses KBState, KBGfx, KBTables, KBInput;
 
 const
-  ArmyCaption = #129#142#133#130#142#137#32#144#128#145#151#133#146;
   DaysCaption = #132#72#136#58;
   WeeksCaption = #141#133#132#133#139#136#58;
 

@@ -180,7 +180,8 @@ end;
 procedure ToggleGarrison;
 begin
   ReserveSelected := not ReserveSelected;
-  DrawArmyCaption(ReserveSelected, 256, '•€€ ‡€ŒŠ€');
+  DrawText(SelectionHighlights[not ReserveSelected], 5, 256, ArmyCaption);
+  DrawText(SelectionHighlights[ReserveSelected], 44, 248, '•€€ ‡€ŒŠ€');
 end;
 
 procedure DrawGarrison;
@@ -213,7 +214,7 @@ begin
     begin
       Inc(I);
       ReserveRows[I] := J;
-      Game.Runtime.AuthorityChange := I * 8 + 264;
+      Game.Runtime.AuthorityChange := I * 8 + 256;
       Str(I, Game.Runtime.TextBuffer);
       Text := Game.Runtime.TextBuffer + ') ' + CreatureDefinitions[Game.Campaign.Castles[Game.Campaign.Island,
     Slot].Species[J]].Name;

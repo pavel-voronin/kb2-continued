@@ -786,7 +786,7 @@ def cases(module):
                 ("free-slot", [5, 6, 7, 8, 100], [9, 50], (100, 11), [5, 6, 7, 8, 1]),
             ):
 
-                def exit_garrison(v, garrison=garrison, keys=keys,
+                def exit_garrison(v, garrison=garrison, keys=keys, label=label,
                                   active_expected=active_expected, guards_expected=guards_expected):
                     g = preset(v)
                     for stack in g.Campaign.Army:
@@ -801,6 +801,19 @@ def cases(module):
                     v.set_game(g)
 
                     ready(v, v.invoke("CastleVisit", keys=[*keys, 27]))
+
+                    if label == "temporary":
+                        texts = [args for _, name, args in v.calls if name == "DrawText"]
+                        rows = [(y, text[:2]) for _, x, y, text in texts if x == 42]
+                        expected_rows = [(256 + row * 8, f"{row})") for row in range(1, 6)]
+                        assert rows == expected_rows + expected_rows + [(304, "6)")], rows
+                        counts = [(y, text) for _, x, y, text in texts if x == 55]
+                        expected_counts = [(256 + row * 8, str(24 + row)) for row in range(1, 6)]
+                        assert counts == expected_counts + expected_counts + [(304, "11")], counts
+                        guard_captions = [(highlight, y) for highlight, x, y, _ in texts if x == 44]
+                        assert guard_captions == [(1, 248), (0, 248), (1, 248)], guard_captions
+                        army_captions = [(highlight, y) for highlight, x, y, _ in texts if x == 5]
+                        assert army_captions == [(0, 256), (1, 256), (0, 256)], army_captions
 
                     after = v.game().Campaign
                     assert (after.Army[0].Species, after.Army[0].Count) == (0, 10)
