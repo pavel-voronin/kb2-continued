@@ -259,9 +259,10 @@ begin
       goto Finished;
     end;
 
-    for J := 0 to 9 do
-      if Game.Campaign.Army[J].Species = Game.Campaign.Castles[Game.Campaign.Island, Slot].Species[ReserveRows[I]]
-    then goto MergeStack;
+    if I <> 6 then
+      for J := 0 to 9 do
+        if Game.Campaign.Army[J].Species = Game.Campaign.Castles[Game.Campaign.Island, Slot].Species[ReserveRows[I]]
+        then goto MergeStack;
     for J := 0 to 4 do if Game.Campaign.Army[J].Species = 100 then goto ActiveFree;
     ShowNotice(10);
     DrawGarrison;
@@ -285,6 +286,12 @@ MergeStack:
     Inc(Game.Campaign.Army[J].Count, Available);
     goto ReplaceCastle;
 ActiveFree:
+    if I = 6 then
+    begin
+      Game.Campaign.Army[J] := Overflow;
+      Overflow.Species := 100;
+      goto Redraw
+    end;
     Game.Campaign.Army[J].Species := Game.Campaign.Castles[Game.Campaign.Island, Slot].Species[ReserveRows[I]];
     Game.Campaign.Army[J].Count := Game.Campaign.Castles[Game.Campaign.Island, Slot].Counts[ReserveRows[I]];
 ReplaceCastle:

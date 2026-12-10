@@ -781,6 +781,7 @@ def cases(module):
 
             for label, garrison, keys, active_expected, guards_expected in (
                 ("temporary", [5, 6, 7, 8, 9], [9, 50], (1, 11), [5, 6, 7, 8, 9]),
+                ("temporary-row-six", [5, 6, 7, 8, 9], [9, 50, 54], (1, 11), [5, 6, 7, 8, 9]),
                 ("exchange", [5, 6, 7, 8, 9], [9, 50, 49], (5, 25), [1, 6, 7, 8, 9]),
                 ("free-slot", [5, 6, 7, 8, 100], [9, 50], (100, 11), [5, 6, 7, 8, 1]),
             ):
