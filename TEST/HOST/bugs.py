@@ -43,6 +43,35 @@ def cases(module):
                     assert after.RitualPower == c.RitualPower
 
             yield Case(f"B019.workshop-{name}", workshop)
+
+        def unaffordable_second_ritual(v):
+            g = preset(v, True)
+            c = g.Campaign
+            c.RitualStoneIsland = c.Island = 1
+            c.RitualStonePosition.X = g.World.GenerationX = c.Hero.X = 30
+            c.RitualStonePosition.Y = g.World.GenerationY = 30
+            c.Hero.Y = 31
+            c.RitualPower = 16
+            for relic in c.Relics:
+                relic.Owned = False
+            for i in range(8):
+                c.Flags.SpellAvailable[i] = i == 0
+            for stack in c.Army:
+                stack.Species = 100
+            for stack, species, count in zip(c.Army, (0, 18, 23), (10, 10, 2)):
+                stack.Species, stack.Count = species, count
+            v.set_game(g)
+            v.responses["CountRitualSpells"] = 1
+            v.scans.extend([28, 28, 28, 28, 1])
+
+            ready(v, v.invoke("TalkingStoneVisit"))
+
+            after = v.game().Campaign
+            army = [(stack.Species, stack.Count) for stack in after.Army[:3]]
+            assert army == [(25, 10), (18, 10), (23, 2)], army
+            assert after.RitualPower == 1, after.RitualPower
+
+        yield Case("workshop.unaffordable-second-ritual", unaffordable_second_ritual)
     elif module == "KBBATTLE":
 
         def partial_initialization(v):

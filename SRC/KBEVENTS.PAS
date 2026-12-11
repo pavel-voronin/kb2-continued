@@ -489,41 +489,34 @@ label
   ConsumeDonor;
 
 begin
+  if Game.Campaign.RitualPower + WorkshopState.Discount <= RitualCosts[WorkshopState.Effect] then Exit;
+
   ClearPicturePlanes(WorkshopArmyPositions[WorkshopState.DonorCursor], 2);
-  if Game.Campaign.RitualPower + WorkshopState.Discount > RitualCosts[WorkshopState.Effect] then
-  begin
-    Game.Campaign.RitualPower := Game.Campaign.RitualPower + WorkshopState.Discount -
+  Game.Campaign.RitualPower := Game.Campaign.RitualPower + WorkshopState.Discount -
     RitualCosts[WorkshopState.Effect];
-    Dec(WorkshopState.ArmyCount);
+  Dec(WorkshopState.ArmyCount);
 
-    if (WorkshopState.DonorSpecies = 100) and (WorkshopState.Effect > 0) then
-    begin
-      HeaderPrompt(27);
-      goto ConsumeDonor
-    end;
-
-    case WorkshopState.Effect of
-      0: begin
-        TransferSpecies;
-        TransferMovement;
-        TransferAttack;
-        TransferDefense;
-           TransferRetaliations;
-           TransferFlight;
-           TransferShots end;
-      1: TransferMovement;
-      2: TransferAttack;
-      3: TransferDefense;
-      4: TransferRetaliations;
-      5: TransferFlight;
-      6: TransferShots;
-    end;
-  end
-  else
+  if (WorkshopState.DonorSpecies = 100) and (WorkshopState.Effect > 0) then
   begin
-    ClearPicturePlanes(11385, 7);
-    Game.Campaign.RitualPower := 0;
-    WorkshopState.DonorSpecies := 100;
+    HeaderPrompt(27);
+    goto ConsumeDonor
+  end;
+
+  case WorkshopState.Effect of
+    0: begin
+      TransferSpecies;
+      TransferMovement;
+      TransferAttack;
+      TransferDefense;
+         TransferRetaliations;
+         TransferFlight;
+         TransferShots end;
+    1: TransferMovement;
+    2: TransferAttack;
+    3: TransferDefense;
+    4: TransferRetaliations;
+    5: TransferFlight;
+    6: TransferShots;
   end;
 
 ConsumeDonor:
