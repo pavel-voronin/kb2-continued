@@ -100,6 +100,31 @@ def cases(module):
 
         yield Case("notice.save-failure", save_notice)
     elif module == "KBAPP":
+        for tile, frequency, delay in ((0, 600, 2), (64, 200, 30)):
+            for muted in (False, True):
+
+                def movement_sound(v, tile=tile, frequency=frequency, delay=delay, muted=muted):
+                    g = v.fixture()
+                    g.Runtime.SoundDisabled = not muted
+                    g.Runtime.LastScan = 33
+                    g.World.GenerationX = 31
+                    g.Campaign.Map[0][31][30] = tile
+                    v.set_game(g)
+
+                    ready(v, v.invoke("DispatchCommand"))
+                    assert v.game().Runtime.SoundDisabled == muted
+                    ready(v, v.invoke("ResolveMovement"))
+
+                    expected = [("delay", delay)]
+                    if not muted:
+                        expected = [("sound", frequency), *expected, ("no-sound", 0)]
+                    assert v.effects == expected, v.effects
+                    result = v.game()
+                    assert result.World.GenerationX == (30 if tile == 64 else 31)
+                    assert result.Runtime.GoodsMarketAge == (0 if tile == 64 else 1)
+
+                yield Case(f"movement.speaker-{frequency}.muted-{muted}", movement_sound)
+
         for tile, aboard, allowed in (
             (0, True, False),
             (47, True, False),

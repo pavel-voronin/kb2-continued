@@ -60,10 +60,10 @@ begin
     DrawMaskedTile(Destination, Game.Runtime.BattleField[X, Y], 4);
     DrawMaskedTile(Destination, Game.Runtime.BattleField[X, Y], 8);
     Destination := Destination + DeltaOffset;
-    Sound(I * 10);
+    if not Game.Runtime.SoundDisabled then Sound(I * 10);
   end;
 
-  NoSound;
+  if not Game.Runtime.SoundDisabled then NoSound;
   Game.Runtime.BattleDistances[X, Y] := 0;
   Game.Runtime.BattleField[X, Y] := 0;
   I := X;
