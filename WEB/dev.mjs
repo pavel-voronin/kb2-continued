@@ -13,7 +13,7 @@ const classic=fs.readFileSync(path.join(web,'assets/classic.jsdos'));
 let current,server,timer,building=false,pending=false;
 const sourceFile=file=>{
   const relative=path.relative(root,file).replaceAll('\\','/');
-  return /^(BUILD\.BAT|PASCAL\/(TPC\.EXE|TURBO\.TPL)|SRC\/[^/]+\.(PAS|INC)|SRC\/PACK\.LST|SRC\/(ART|DOC)\/.*)$/i.test(relative);
+  return /^(BUILD\.BAT|PASCAL\/(TPC\.EXE|TURBO\.TPL)|SRC\/[^/]+\.(PAS|INC)|SRC\/PACK\.LST|SRC\/(ART|DOC|MUSIC)\/.*)$/i.test(relative);
 };
 function compile() {
   return new Promise((resolve,reject)=>{
@@ -46,7 +46,7 @@ async function rebuild() {
 await rebuild();
 server=await createServer({
   root:web,configFile:false,publicDir:false,
-  server:{host:'127.0.0.1',port:5173,strictPort:true,watch:{ignored:['**/.build/**','**/dist/**']},fs:{allow:[web]}},
+  server:{host:'127.0.0.1',port:Number(process.env.KB2_PORT||5173),strictPort:true,watch:{ignored:['**/.build/**','**/dist/**']},fs:{allow:[web]}},
   plugins:[{
     name:'kb2-local-game',
     transformIndexHtml:{order:'pre',handler(html){

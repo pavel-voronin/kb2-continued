@@ -151,6 +151,9 @@ class Pascal:
         while self.at(j) in ("assembler", "far", "near", "interrupt", "forward"):
             qualifier = self.at(j)
             j = self.until(j + 1, {";"}) + 1
+            if qualifier in ("interrupt", "far"):
+                # Keep callbacks with explicit calling conventions private.
+                header = ""
             if qualifier == "forward":
                 return j
         while self.at(j) not in ("begin", "asm"):

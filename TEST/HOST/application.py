@@ -99,7 +99,35 @@ def cases(module):
             assert [a[3] for _, n, a in v.calls if n == "DrawText"] == ["Не удалось сохранить игру."]
 
         yield Case("notice.save-failure", save_notice)
+    elif module == "KBHELP":
+        def audio_captions(v):
+            g = v.fixture()
+            g.Runtime.MusicDisabled = True
+            v.set_game(g)
+            ready(v, v.invoke("AdventureHelp", keys=[27]))
+            captions = [a[3] for _, n, a in v.calls if n == "DrawText"]
+            assert "( F ) выключить звук" in captions
+            assert "( H ) включить музыку" in captions
+
+        yield Case("help.independent-audio-captions", audio_captions)
     elif module == "KBAPP":
+        def audio_keys(v):
+            g = v.fixture()
+            for scan, effects_off, music_off in (
+                (35, False, True), (33, True, True),
+                (35, True, False), (33, False, False),
+            ):
+                g.Runtime.LastScan = scan
+                v.set_game(g)
+                v.calls.clear()
+                ready(v, v.invoke("DispatchCommand"))
+                g = v.game()
+                assert g.Runtime.SoundDisabled == effects_off
+                assert g.Runtime.MusicDisabled == music_off
+                assert sum(n == "SyncMusic" for _, n, _ in v.calls) == (scan == 35)
+
+        yield Case("audio.independent-f-and-h", audio_keys)
+
         for tile, frequency, delay in ((0, 600, 2), (64, 200, 30)):
             for muted in (False, True):
 

@@ -48,5 +48,6 @@ begin
   Game.Campaign.ShipHeading := 1;
   AllocateArtwork;
   Game.Runtime.SoundDisabled := false;
+  Game.Runtime.MusicDisabled := false;
 end;
 end.

@@ -175,6 +175,8 @@ def resources():
     inputs = [
         ROOT / "SRC/RSPACK.PAS",
         ROOT / "SRC/PACK.LST",
+        ROOT / "SRC/MUSIC/MUSPACK.PAS",
+        ROOT / "SRC/MUSIC/RAVNOLES.VGM",
         *sorted((ROOT / "SRC/ART").glob("*.PCX")),
         ROOT / "PASCAL/TPC.EXE",
         ROOT / "PASCAL/TURBO.TPL",
@@ -192,10 +194,10 @@ def resources():
     if valid and prior.get("outputs"):
         return folder / "DIST"
     for path in inputs[:-2]:
-        dest = folder / ("ART" if path.suffix == ".PCX" else "") / path.name
+        dest = folder / path.relative_to(ROOT / "SRC")
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(path, dest)
-    (folder / "DIST").mkdir(exist_ok=True)
+    (folder / "DIST/MUSIC").mkdir(parents=True, exist_ok=True)
     (folder / "DONE.OK").unlink(missing_ok=True)
     write(
         folder / "ASSETS.BAT",
@@ -203,6 +205,10 @@ def resources():
 ..\\..\\PASCAL\\TPC.EXE RSPACK.PAS /B /L > BUILD.LOG
 if errorlevel 1 goto done
 RSPACK.EXE > PACK.LOG
+if errorlevel 1 goto done
+..\\..\\PASCAL\\TPC.EXE MUSIC\\MUSPACK.PAS /B /L /E. > MUSIC.LOG
+if errorlevel 1 goto done
+MUSPACK.EXE >> MUSIC.LOG
 if errorlevel 1 goto done
 echo OK>DONE.OK
 :done
@@ -224,8 +230,8 @@ echo OK>DONE.OK
     if not (folder / "DONE.OK").exists():
         raise RuntimeError("Unit fixture artwork build failed: " + str(folder))
     outputs = {
-        p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-        for p in (folder / "DIST").iterdir()
+        p.relative_to(folder / "DIST").as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in (folder / "DIST").rglob("*")
         if p.is_file()
     }
     manifest.write_text(
@@ -424,7 +430,7 @@ def build():
         if not metadata["entries"]:
             continue
         commands += [
-            rf"..\..\PASCAL\TPC.EXE ..\{name}\CODE\SGHOST.PAS /M /U. /GD /E..\{name}\CODE > ..\{name}\BUILD.LOG",
+            rf"..\..\PASCAL\TPC.EXE ..\{name}\CODE\SGHOST.PAS /M /L /U. /GD /E..\{name}\CODE > ..\{name}\BUILD.LOG",
             "if errorlevel 1 goto bad",
         ]
     commands += [

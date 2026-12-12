@@ -119,8 +119,10 @@ class VM:
                 )
         self.symbols.sort()
         self.cpu.hook_add(uc.UC_HOOK_INTR, self.interrupt)
+        self.port_input = lambda port: 0
         self.cpu.hook_add(
-            uc.UC_HOOK_INSN, lambda c, p, s, u: 0, None, 1, 0, x86_const.UC_X86_INS_IN
+            uc.UC_HOOK_INSN, lambda c, p, s, u: self.port_input(p), None, 1, 0,
+            x86_const.UC_X86_INS_IN,
         )
         self.cpu.hook_add(
             uc.UC_HOOK_INSN, lambda c, p, s, v, u: None, None, 1, 0, x86_const.UC_X86_INS_OUT

@@ -18,6 +18,173 @@ def ready(vm, result):
     return result[0]
 
 
+def call_music_handler(vm, handler, ticks=None):
+    # Run the installed far callback at real-mode addresses. An IRQ handler
+    # expects FLAGS as well as CS:IP, whereas ExitProc returns with RETF.
+    saved = {name: vm.r(name) for name in ("cs", "ip", "ax", "cx")}
+    await_unit_host = bytes.fromhex("b8 40 f1 cd f0")
+    if ticks is None:
+        call = bytes.fromhex("2e ff 1e 0a 00")
+    else:
+        call = b"\xb9" + struct.pack("<H", ticks) + bytes.fromhex(
+            "9c fa 2e ff 1e 11 00 e2 f7"
+        )
+    thunk = call + await_unit_host + handler
+    vm.cpu.mem_write(0x700, thunk)
+    vm.cpu.ctl_remove_cache(0x700, 0x700 + len(thunk))
+    vm.w("cs", 0x70)
+    vm.w("ip", 0)
+    try:
+        assert vm.execute(instructions=40_000_000, seconds=45) == {"kind": "ready"}
+    finally:
+        for name, value in saved.items():
+            vm.w(name, value)
+
+
+def music_cases():
+    from config import ROOT, WORK
+
+    master = (ROOT / "SRC/MUSIC/RAVNOLES.VGM").read_bytes()
+    filename = "RAVNOLES.MUS"
+    packed = (WORK / "UNIT/ASSETS/DIST/MUSIC" / filename).read_bytes()
+    irq0 = 8 * 4
+    for name, payload in (
+        ("short-read", packed[:128]),
+        ("truncated-literal", packed[:765] + bytes(3839) + b"\xff"),
+        ("unsupported-command", b"\x67" * 765 + packed[765:]),
+        ("no-adlib", packed),
+    ):
+        def rejected(v, payload=payload):
+            v.fixture()
+            v.disk[filename] = payload
+            old_vector = v.read(irq0, 4)
+            ready(v, v.invoke("SyncMusic"))
+            assert v.read(irq0, 4) == old_vector
+            assert not any(p == 0x40 for p, _, _ in v.ega.port_log)
+            assert not v.files
+
+        yield Case("sync." + name, rejected)
+
+    for function in (0x3F, 0x3E):
+        def io_failure(v, function=function):
+            v.fixture()
+            v.disk[filename] = packed
+
+            def fail(vm, command):
+                if command != function:
+                    return False
+                if command == 0x3E:
+                    vm.files.pop(vm.r("bx"))
+                vm.w("ax", 5)
+                vm.carry(True)
+                return True
+
+            ready(v, v.invoke("SyncMusic", responses={"DOS21": fail}))
+            assert not v.ega.port_log
+            assert not v.files
+
+        yield Case(f"sync.io-error-{function:x}", io_failure)
+
+    def low_memory(v):
+        v.fixture()
+        symbols = {name: address for address, name in v.symbols}
+        v.cpu.mem_write(symbols["HeapEnd"], v.read(symbols["HeapPtr"], 4))
+        assert v.support(65533) == 0
+        v.disk[filename] = packed
+        ready(v, v.invoke("SyncMusic"))
+        assert not v.ega.port_log
+        assert not v.files
+
+    yield Case("sync.insufficient-memory", low_memory)
+
+    def loop(v):
+        # Compare all writes and waits, including escaped commands.
+        stream = iter(packed[765:])
+        decoded = bytearray()
+        for code in stream:
+            if code == 255:
+                decoded.extend(next(stream) for _ in range(3))
+            else:
+                decoded.extend(packed[3 * code:3 * code + 3])
+        assert decoded == master[128:-1]
+        g = v.fixture()
+        g.Runtime.SoundDisabled = True
+        v.set_game(g)
+        free = v.support(65533)
+        v.disk[filename] = packed
+        old_vector = struct.pack("<HH", 0, 0x74)
+        v.cpu.mem_write(irq0, old_vector)
+        # Stand-in for the chain target. A separate output identifies BIOS ticks.
+        v.cpu.mem_write(0x740, bytes.fromhex("e6 70 cf"))
+        exit_proc = next(address for address, name in v.symbols if name == "ExitProc")
+        old_exit = v.read(exit_proc, 4)
+
+        def opl_status(port):
+            if port == 0x388 and v.ega.port_log[-1] == (0x389, 1, 0x21):
+                return 0xC0
+            return 0
+
+        original_input = v.port_input
+        v.port_input = opl_status
+        try:
+            ready(v, v.invoke("SyncMusic"))
+            timer = v.read(irq0, 4)
+            assert timer != old_vector
+            ports = len(v.ega.port_log)
+            ready(v, v.invoke("SyncMusic"))
+            assert v.read(irq0, 4) == timer
+            assert len(v.ega.port_log) == ports
+            samples = struct.unpack_from("<I", master, 0x20)[0]
+            numerator, denominator = samples * 1193182, 44100 * 4096
+            ticks = (numerator + denominator - 1) // denominator
+            call_music_handler(v, timer, ticks - 1)
+            writes = [
+                value for port, _, value in v.ega.port_log if port in (0x388, 0x389)
+            ]
+            expected = bytes(
+                value
+                for offset in range(128, len(master) - 1, 3)
+                if master[offset] == 0x5A
+                for value in master[offset + 1:offset + 3]
+            )
+            assert bytes(writes[12:]) == expected
+            assert sum(port == 0x70 for port, _, _ in v.ega.port_log) == (ticks - 1) // 16
+            v.ega.port_log.clear()
+            call_music_handler(v, timer, 1)
+            writes = [
+                value for port, _, value in v.ega.port_log if port in (0x388, 0x389)
+            ]
+            first_wait = next(offset for offset in range(128, len(master), 3)
+                              if master[offset] == 0x61)
+            assert bytes(writes) == expected[:(first_wait - 128) // 3 * 2]
+            assert v.support(65533) < free
+            g.Campaign.Island = 2
+            v.set_game(g)
+            ready(v, v.invoke("SyncMusic"))
+            assert v.read(irq0, 4) == old_vector
+            assert v.read(exit_proc, 4) == old_exit
+            assert v.support(65533) == free
+            g.Campaign.Island = 1
+            v.set_game(g)
+            ready(v, v.invoke("SyncMusic"))
+            assert v.read(irq0, 4) == timer
+            v.ega.port_log.clear()
+            call_music_handler(v, v.read(exit_proc, 4))
+            assert v.read(irq0, 4) == old_vector
+            assert v.read(exit_proc, 4) == old_exit
+            assert [value for port, _, value in v.ega.port_log if port == 0x40] == [0, 0]
+            v.ega.port_log.clear()
+            call_music_handler(v, timer, 1)
+            assert [port for port, _, _ in v.ega.port_log] == [0x70]
+            g.Runtime.MusicDisabled = True
+            v.set_game(g)
+            ready(v, v.invoke("SyncMusic"))
+        finally:
+            v.port_input = original_input
+
+    yield Case("irq.vgm-cycle-and-dos-teardown", loop, (master + packed).hex())
+
+
 def cases(module):
     if module == "KBRANDOM":
 
@@ -290,6 +457,33 @@ def cases(module):
                 assert v.read(v.addresses[2][0], 4) == struct.pack("<I", seed)
 
             yield Case(f"B020.hire-price.{name}", hire_price)
+    elif module == "KBMUSIC":
+        for name, island, disabled, expected_attempts in (
+            ("missing-track", 1, False, [r"MUSIC\RAVNOLES.MUS"]),
+            ("other-continent", 2, False, []),
+            ("music-off", 1, True, []),
+        ):
+            def sync(v, island=island, disabled=disabled, expected_attempts=expected_attempts):
+                g = v.fixture()
+                g.Campaign.Island = island
+                g.Runtime.MusicDisabled = disabled
+                v.set_game(g)
+                attempts = []
+
+                def dos_call(vm, function):
+                    if function == 0x3D:
+                        attempts.append(vm.string(vm.r("ds") * 16 + vm.r("dx")))
+                    return False
+
+                v.responses["DOS21"] = dos_call
+                ready(v, v.invoke("SyncMusic"))
+                ready(v, v.invoke("SyncMusic"))
+                assert attempts == expected_attempts
+                assert bytes(v.game().Campaign) == bytes(g.Campaign)
+                assert not v.effects
+
+            yield Case("sync." + name, sync)
+        yield from music_cases()
     elif module == "KBWORLD":
 
         def discovery(v):

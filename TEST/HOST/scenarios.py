@@ -24,7 +24,7 @@ def run(record=False):
     folder.mkdir(parents=True, exist_ok=True)
     inputs = [
         *sorted((ROOT / "SRC").glob("*.PAS")),
-        *sorted(artwork.glob("*")),
+        *sorted(p for p in artwork.rglob("*") if p.is_file()),
         ROOT / "PASCAL/TPC.EXE",
         ROOT / "PASCAL/TURBO.TPL",
         Path(__file__),
@@ -52,9 +52,7 @@ def run(record=False):
             for path in (ROOT / "SRC").glob("*.PAS"):
                 shutil.copy2(path, code / path.name)
             shutil.copy2(source, code / source.name)
-            for path in artwork.glob("*"):
-                if path.is_file():
-                    shutil.copy2(path, data / path.name)
+            shutil.copytree(artwork, data, dirs_exist_ok=True)
             ok = target / "DONE.OK"
             ok.unlink(missing_ok=True)
             write(target / "RUN.BAT", f"""@echo off

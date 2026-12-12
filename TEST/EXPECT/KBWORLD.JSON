@@ -51,7 +51,13 @@
       "World.WizardPosition.Y": 5,
       "World.WizardPosition.X": 18
     },
-    "calls_at_entry": [],
+    "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "SyncMusic",
+        []
+      ]
+    ],
     "creature_delta": {},
     "buffers": {},
     "disk": {},
@@ -74,7 +80,13 @@
       "World.WizardPosition.Y": 18,
       "World.WizardPosition.X": 25
     },
-    "calls_at_entry": [],
+    "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "SyncMusic",
+        []
+      ]
+    ],
     "creature_delta": {},
     "buffers": {},
     "disk": {},

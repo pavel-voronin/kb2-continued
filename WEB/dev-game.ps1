@@ -29,7 +29,7 @@ if (-not $dosbox) {
 Get-ChildItem -LiteralPath $source -File | Remove-Item
 Get-ChildItem (Join-Path $repository 'SRC') -File |
     Where-Object { $_.Extension -in '.PAS','.INC' } | Copy-Item -Destination $source
-foreach ($folder in 'ART','DOC','DIST') {
+foreach ($folder in 'ART','DOC','MUSIC','DIST') {
     $target=Join-Path $source $folder
     if (Test-Path $target) {
         $resolved=[IO.Path]::GetFullPath($target)
@@ -43,7 +43,7 @@ foreach ($name in 'TPC.EXE','TURBO.TPL') { Copy-Item (Join-Path $repository "PAS
 Copy-Item (Join-Path $repository 'BUILD.BAT') $build
 & (Join-Path $repository 'TEST/HOST/dos.ps1') -Commands 'call BUILD.BAT' -Work $build -DosBox $dosbox -Core normal -TimeoutSeconds 120
 if (-not (Test-Path (Join-Path $source 'BUILD.OK'))) {
-    foreach ($log in 'GAME.LOG','RSPACK.LOG','PACK.LOG') {
+    foreach ($log in 'GAME.LOG','RSPACK.LOG','PACK.LOG','MUSIC.LOG') {
         $file=Join-Path $source $log
         if (Test-Path $file) { Write-Host ([Text.Encoding]::GetEncoding(866).GetString([IO.File]::ReadAllBytes($file))) }
     }
