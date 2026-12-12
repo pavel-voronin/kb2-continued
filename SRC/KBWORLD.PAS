@@ -15,7 +15,7 @@ procedure RelocateArmy(Island, Slot: byte);
 
 implementation
 
-uses KBState, KBMusic;
+uses KBState, KBMusic, KBMap;
 
 procedure ForgetDiscovery;
 begin
@@ -42,6 +42,7 @@ begin
   if Island > 5 then Island := 5;
   PlaceRoamingObject(Island, 12, Game.World.WizardPosition);
   PlaceRoamingObject(Island, 28, Game.World.MagePosition);
+  if Island <> Game.Campaign.Island then ResetMapView;
   Game.Campaign.Island := Island;
   SyncMusic;
 end;

@@ -3,11 +3,21 @@ unit KBMap;
 
 interface
 
+procedure ResetMapView;
+
 procedure MapVisit(Island: byte);
 
 implementation
 
 uses KBReport, KBTables, KBUI, KBGfx, KBInput, Crt, KBState;
+
+var
+  RevealAll: boolean;
+
+procedure ResetMapView;
+begin
+  RevealAll := false;
+end;
 
 procedure MapVisit(Island: byte);
 label
@@ -25,7 +35,6 @@ var
   X, Y: word;
   Phase: byte;
   CursorOffset, CursorOldColor: word;
-  RevealAll: boolean;
 
 procedure MapDot(Update: byte; X, Y, Color: byte; var CursorOffset: word; var CursorOldColor: byte);
 begin
@@ -170,7 +179,6 @@ begin
 end;
 
 begin
-  RevealAll := false;
   DrawDialog(104, 24, 392, 254);
 
   if Game.Campaign.Flags.LocalMapOwned[Island] then HeaderPrompt(4)
@@ -196,7 +204,8 @@ Render:
     begin
       Phase := Phase xor 255;
 
-      if Game.Campaign.Flags.Discovery[Island, X, Y] or RevealAll then
+      if Game.Campaign.Flags.Discovery[Island, X, Y] or
+        (RevealAll and Game.Campaign.Flags.LocalMapOwned[Island]) then
         case Game.Campaign.Map[Island, X, Y] of
           32..47: MapDot(Phase, X, Y, 14, CursorOffset, byte(CursorOldColor));
           48..63: MapDot(Phase, X, Y, 9, CursorOffset, byte(CursorOldColor));
@@ -254,4 +263,6 @@ Render:
   HeaderPrompt(0);
 end;
 
+begin
+  ResetMapView;
 end.

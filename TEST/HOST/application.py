@@ -289,6 +289,26 @@ def cases(module):
             printer=True,
         )
 
+        def remember_map(v):
+            preset(v, rich=True)
+
+            def visit(*scans):
+                v.scans.extend((*scans, 1))
+                ready(v, v.invoke("MapVisit", 1, instructions=120_000_000, seconds=30))
+                return bytes(v.ega.snapshot())
+
+            explored = visit()
+            full = visit(57)
+            assert full != explored
+            assert visit() == full, "reopening lost the full map"
+            assert visit(57) == explored
+            assert visit() == explored
+            assert visit(57) == full
+            ready(v, v.invoke("ResetMapView"))
+            assert visit() == explored
+
+        yield Case("map.remembers-space", remember_map)
+
         def blink(v):
             preset(v)
             polls = 0

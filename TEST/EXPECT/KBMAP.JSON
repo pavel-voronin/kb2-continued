@@ -788845,7 +788845,7 @@
     "disk": {
       "LPT1": {
         "size": 26455,
-        "sha256": "31659e12311af2ae6b4297ec28fe44c69529f7b8901156977f188db3d2b0c47d"
+        "sha256": "0d341b1b12c45162779fc9a521dfa5a9f78e4dcd2248d107676a36a37d0011f9"
       }
     },
     "effects": [
@@ -788874,7 +788874,7 @@
         32979
       ]
     ],
-    "video": "1284f1ecfa3dc5eda1dad4691e26ca8c566ebf2d00876b1dac3ef711b13e69b8",
+    "video": "eb45ca1fb819d40a3150b7db5d8caab42d0e769a3509244f54d47213a308f6bc",
     "ports": [
       [
         964,
@@ -963554,5 +963554,37 @@
       ]
     ],
     "random_seed": 12345
+  },
+  "ResetMapView.empty": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {},
+    "calls_at_entry": [],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "ResetMapView.army": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {},
+    "calls_at_entry": [],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   }
 }

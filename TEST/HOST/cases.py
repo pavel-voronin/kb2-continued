@@ -501,9 +501,11 @@ def cases(module):
         for island in range(1, 6):
 
             def enter(v, island=island):
-                v.fixture()
+                g = v.fixture()
                 ready(v, v.invoke("EnterIsland", island))
                 assert v.game().Campaign.Island == island
+                reset = any(name == "ResetMapView" for _, name, _ in v.calls)
+                assert reset == (island != g.Campaign.Island)
 
             yield Case(f"enter.{island}", enter)
 

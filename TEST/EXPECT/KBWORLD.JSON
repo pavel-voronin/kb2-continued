@@ -53,6 +53,11 @@
     },
     "calls_at_entry": [
       [
+        "KBMAP",
+        "ResetMapView",
+        []
+      ],
+      [
         "KBMUSIC",
         "SyncMusic",
         []
@@ -81,6 +86,11 @@
       "World.WizardPosition.X": 25
     },
     "calls_at_entry": [
+      [
+        "KBMAP",
+        "ResetMapView",
+        []
+      ],
       [
         "KBMUSIC",
         "SyncMusic",
