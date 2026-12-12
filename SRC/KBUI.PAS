@@ -125,6 +125,7 @@ begin
     25: DrawText(false, 18, 272, 'Не удалось сохранить игру.');
     26: DrawText(false, 13, 272, 'Отряд полон. Выберите другую награду.');
     27: DrawText(false, 25, 272, 'Отряд полон.');
+    28: DrawText(false, 15, 272, 'Придется сначала сойти с корабля');
   end;
 
   Game.Runtime.LastScan := ReadScanCode;

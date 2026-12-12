@@ -123,7 +123,8 @@ var
 begin
   if Game.Campaign.Flags.ShipOwned then
   begin
-    if not Game.Runtime.ShipAbandonBlocked then AbandonShip;
+    if Game.Runtime.ShipAbandonBlocked then ShowNotice(28)
+    else AbandonShip;
     Exit;
   end;
 

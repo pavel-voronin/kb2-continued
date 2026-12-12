@@ -827,11 +827,12 @@ def cases(module):
     if module == "KBUI":
 
         for label, notice, column, message in (
-            ("ruler-reward", 26, 13, "Отряд полон. Выберите другую награду."),
-            ("garrison-transfer", 27, 25, "Отряд полон."),
+            ("ruler-reward.full-army-notice", 26, 13, "Отряд полон. Выберите другую награду."),
+            ("garrison-transfer.full-army-notice", 27, 25, "Отряд полон."),
+            ("town-ship-sale.disembark-notice", 28, 15, "Придется сначала сойти с корабля"),
         ):
 
-            def full_army_notice(v, notice=notice, column=column, message=message):
+            def show_notice(v, notice=notice, column=column, message=message):
                 v.fixture()
                 v.scans.append(57)
                 ready(v, v.invoke("ShowNotice", notice))
@@ -840,7 +841,7 @@ def cases(module):
                 assert v.calls[-1][1] == "ReadScanCode"
                 assert v.game().Runtime.LastScan == 57
 
-            yield Case(f"{label}.full-army-notice", full_army_notice)
+            yield Case(label, show_notice)
     if module == "KBDWELL":
         for wanted in (0, 11):
 
@@ -912,6 +913,23 @@ def cases(module):
 
                 yield Case(f"recruit.{army}.grace-{grace}", recruit)
     elif module == "KBTOWN":
+        def sale_while_aboard(v):
+            g = preset(v)
+            g.Campaign.Flags.ShipOwned = True
+            g.Runtime.ShipAbandonBlocked = True
+            v.set_game(g)
+
+            ready(v, v.invoke("TownVisit", keys=[50, 27]))
+
+            notices = [args for _, name, args in v.calls if name == "ShowNotice"]
+            assert notices == [[28]], notices
+            assert all(name != "AbandonShip" for _, name, _ in v.calls)
+            after = v.game()
+            assert after.Campaign.Flags.ShipOwned and after.Runtime.ShipAbandonBlocked
+            assert after.Campaign.Gold == g.Campaign.Gold
+
+        yield Case("town-ship-sale.while-aboard", sale_while_aboard)
+
         for label, tile, gold, bought in (
             ("across-town", 48, 500, True),
             ("road", 4, 500, True),
