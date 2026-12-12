@@ -241,6 +241,28 @@ echo OK>DONE.OK
     return folder / "DIST"
 
 
+# UHit takes a word. Append slots, never renumber existing modules.
+COVERAGE_SLOTS = """
+KB2 KBADVENT KBAPP KBARMY KBART KBBAI KBBATTLE KBBDMG KBBDRAW KBBMAGIC
+KBBRES KBBSCENE KBBTYPE KBCAL KBCASTLE KBDWELL KBECON KBEVENTS KBFILES KBGEN
+KBGFX KBHELP KBHERO KBHUD KBINIT KBINPUT KBLOAD KBLPT KBMAGIC KBMAP
+KBMOTION KBMUSIC KBPLAYER KBRANDOM KBREPORT KBSAVE KBSAVEUI KBSCROLL KBSESS KBSOUND
+KBSTART KBSTATE KBTABLES KBTOWN KBTYPES KBUI KBVIEW KBVISIT KBWIZARD KBWORKER
+KBWORLD RSPACK
+""".split()
+SLOT_SIZE = 1024
+
+
+def instrument(parser, module):
+    if module not in COVERAGE_SLOTS:
+        raise ValueError(f"Append {module} to COVERAGE_SLOTS")
+    parser.offset = COVERAGE_SLOTS.index(module) * SLOT_SIZE
+    transformed = parser.instrument()
+    if len(parser.points) > SLOT_SIZE or parser.offset + len(parser.points) > 65535:
+        raise ValueError(f"Coverage slot overflow: {module}")
+    return transformed
+
+
 def prepare():
     artwork = resources()
     source = UNIT / "SRC"
@@ -272,8 +294,7 @@ def prepare():
                 + original[declarations:]
             )
         parser = Pascal(original, path.name).parse()
-        parser.offset = len(points)
-        transformed = parser.instrument()
+        transformed = instrument(parser, path.stem)
         points.extend(parser.points)
         body, entries = dispatch(parser.routines)
         data_types = {

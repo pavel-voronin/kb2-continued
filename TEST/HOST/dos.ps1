@@ -1,6 +1,7 @@
 param(
  [Parameter(Mandatory=$true)][string]$Commands,
  [Parameter(Mandatory=$true)][string]$Work,
+ [ValidateSet('HOST','WORLD','COMBAT')][string]$ConfigName='HOST',
  [string]$DosBox=$env:KB2_DOSBOX,
  [int]$TimeoutSeconds = 600,
  [ValidateSet('normal','dynamic')][string]$Core = 'dynamic',
@@ -30,7 +31,7 @@ config -securemode
 $Commands
 exit
 "@
-$configPath=Join-Path $Work 'HOST.CNF'
+$configPath=Join-Path $Work "$ConfigName.CNF"
 [IO.File]::WriteAllText($configPath,($conf -replace "`r?`n","`r`n"),[Text.Encoding]::ASCII)
 $info=[Diagnostics.ProcessStartInfo]::new()
 $info.FileName=[IO.Path]::GetFullPath($DosBox)

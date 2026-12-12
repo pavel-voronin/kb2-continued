@@ -1,6 +1,8 @@
 """Run short independent module tests and report only their actual coverage."""
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor
+from config import WORKERS
 import hashlib
 import inspect
 import importlib
@@ -157,6 +159,197 @@ for name in (
     FAMILIES[name] += CHARACTERISATION
 
 
+def lookup(versions, fingerprint):
+    for i, entry in enumerate(versions):
+        if entry["fingerprint"] == fingerprint and entry["result"]["status"] == "pass":
+            versions.insert(0, versions.pop(i))
+            return entry
+
+
+def remember(versions, entry):
+    versions.insert(0, entry)
+    del versions[3:]
+
+
+def run_batch(job):
+    module, part, count, record = job
+    hits, asm_hits, asm_edges = set(), set(), set()
+    results = []
+    tests = (
+        list(cases(module))
+        + list(examples(module))
+        + list(matrices(module))
+        + list(resource_cases(module))
+        + list(graphics_cases(module))
+        + list(bug_cases(module))
+        + list(combat_cases(module))
+        + list(motion_cases(module))
+        + list(storage_cases(module))
+        + list(adventure_cases(module))
+        + list(reporting_cases(module))
+        + list(calendar_cases(module))
+        + list(shopping_cases(module))
+        + list(application_cases(module))
+        + list(generation_cases(module))
+        + list(bios_cases(module))
+    )
+    tests = tests[part::count]
+    if not tests:
+        return [], set(), set(), set(), None, 0
+    expected_path = ROOT / "TEST/EXPECT" / f"{module}.JSON"
+    expected = (
+        json.loads(expected_path.read_text()) if expected_path.exists() else {}
+    )
+    cache_path = WORK / "UNIT/CACHE" / f"{module}.{part}.JSON"
+    previous = json.loads(cache_path.read_text()) if cache_path.exists() else {}
+    cache = previous.get("tests", {})
+    binary = hashlib.sha256(
+        (WORK / "UNIT" / module / "CODE/SGHOST.EXE").read_bytes()
+    ).hexdigest()
+    data = WORK / "UNIT" / module / "DATA"
+    binary += hashlib.sha256(
+        b"".join(
+            p.name.encode() + hashlib.sha256(p.read_bytes()).digest()
+            for p in sorted(data.iterdir())
+            if p.is_file()
+        )
+    ).hexdigest()
+    binary += hashlib.sha256(
+        (WORK / "UNIT" / module / "CODE/SGHOST.MAP").read_bytes()
+    ).hexdigest()
+    runtime = HARNESS
+    vm = None
+    reused = 0
+    for test in tests:
+        identity = (test.identity or repr(test.run.__defaults__)) + FAMILIES[
+            test.run.__module__
+        ]
+        code = hashlib.sha256(signature(test.run.__code__)).hexdigest()
+        fingerprint = hashlib.sha256(
+            (
+                binary
+                + runtime
+                + code
+                + identity
+                + json.dumps(expected.get(test.name), sort_keys=True)
+            ).encode()
+        ).hexdigest()
+        versions = cache.setdefault(test.name, [])
+        prior = lookup(versions, fingerprint)
+        if prior is not None and not record:
+            hits.update(prior["hits"])
+            results.append(prior["result"])
+            asm_hits.update(prior["assembly_hits"])
+            asm_edges.update(prior["assembly_edges"])
+            reused += 1
+            continue
+        if vm is None:
+            vm = UnitVM(module)
+        started = time.monotonic()
+        try:
+            output = test.run(vm)
+            if output is not None:
+                output = json.loads(json.dumps(output))
+                if test.name not in expected:
+                    assert record, ("Missing frozen expectation", test.name)
+                    expected[test.name] = output
+                if record:
+                    for key, value in output.items():
+                        if key not in expected[test.name]:
+                            expected[test.name][key] = value
+                if output != expected[test.name]:
+                    failures = WORK / "UNIT/FAILURES"
+                    failures.mkdir(exist_ok=True)
+                    artifact = failures / (
+                        module
+                        + "-"
+                        + hashlib.sha256(test.name.encode()).hexdigest()[:16]
+                        + ".JSON"
+                    )
+                    artifact.write_text(
+                        json.dumps(
+                            dict(
+                                test=test.name,
+                                actual=output,
+                                expected=expected[test.name],
+                            ),
+                            ensure_ascii=True,
+                            indent=2,
+                        ),
+                        encoding="ascii",
+                    )
+                    fields = [
+                        k
+                        for k in output.keys() | expected[test.name].keys()
+                        if output.get(k) != expected[test.name].get(k)
+                    ]
+                    raise AssertionError(
+                        (
+                            "Characterisation differs",
+                            test.name,
+                            fields,
+                            str(artifact),
+                        )
+                    )
+            hits.update(vm.hits)
+            hits.update(vm.boot_hits)
+            asm_hits.update(vm.asm_hits)
+            asm_edges.update(vm.asm_edges)
+            result = dict(
+                module=module,
+                name=test.name,
+                status="pass",
+                seconds=time.monotonic() - started,
+            )
+            results.append(result)
+            remember(versions, dict(
+                fingerprint=fingerprint,
+                result=result,
+                hits=list(vm.hits.keys() | vm.boot_hits.keys()),
+                assembly_hits=sorted(vm.asm_hits),
+                assembly_edges=sorted(vm.asm_edges),
+            ))
+        except Exception as error:
+            results.append(
+                dict(
+                    module=module,
+                    name=test.name,
+                    status="fail",
+                    error=repr(error),
+                    seconds=time.monotonic() - started,
+                )
+            )
+            print("FAIL", module, test.name, repr(error), flush=True)
+    if record:
+        expected_path.parent.mkdir(parents=True, exist_ok=True)
+        names = {test.name for test in tests}
+        expected = {
+            name: value for name, value in expected.items() if name in names
+        }
+        expected_path.write_text(
+            json.dumps(expected, ensure_ascii=True, indent=2), encoding="ascii"
+        )
+    # Only the first batch owns the module's instruction inventory. On a
+    # version switch recover it from the current EXE even on a full cache hit.
+    assembly = None
+    if part == 0:
+        if vm is None and previous.get("binary") == binary:
+            assembly = previous.get("assembly")
+        if assembly is None:
+            assembly = (vm or UnitVM(module)).assembly
+    if not record:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        snapshot = dict(binary=binary, assembly=assembly, tests=cache)
+        temporary = cache_path.with_suffix(".tmp")
+        temporary.write_text(json.dumps(snapshot), encoding="utf-8")
+        temporary.replace(cache_path)
+    return results, hits, asm_hits, asm_edges, assembly, reused
+
+
+# Keep partitions independent of machine size so cache entries survive CPU changes.
+PARTS = {"RSPACK": 6, "KBMAP": 2, "KBGEN": 2}
+
+
 def run(modules=None, record=False):
     stale = [
         name
@@ -179,185 +372,42 @@ def run(modules=None, record=False):
     results = []
     asm_hits = {}
     asm_edges = {}
+    jobs = []
     for module in selected:
-        tests = (
-            list(cases(module))
-            + list(examples(module))
-            + list(matrices(module))
-            + list(resource_cases(module))
-            + list(graphics_cases(module))
-            + list(bug_cases(module))
-            + list(combat_cases(module))
-            + list(motion_cases(module))
-            + list(storage_cases(module))
-            + list(adventure_cases(module))
-            + list(reporting_cases(module))
-            + list(calendar_cases(module))
-            + list(shopping_cases(module))
-            + list(application_cases(module))
-            + list(generation_cases(module))
-            + list(bios_cases(module))
-        )
-        if not tests:
-            continue
-        expected_path = ROOT / "TEST/EXPECT" / f"{module}.JSON"
-        expected = (
-            json.loads(expected_path.read_text()) if expected_path.exists() else {}
-        )
-        cache_path = WORK / "UNIT/CACHE" / f"{module}.JSON"
-        cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
-        binary = hashlib.sha256(
-            (WORK / "UNIT" / module / "CODE/SGHOST.EXE").read_bytes()
-        ).hexdigest()
-        data = WORK / "UNIT" / module / "DATA"
-        binary += hashlib.sha256(
-            b"".join(
-                p.name.encode() + hashlib.sha256(p.read_bytes()).digest()
-                for p in sorted(data.iterdir())
-                if p.is_file()
-            )
-        ).hexdigest()
-        runtime = HARNESS
-        vm = None
-        reused = 0
-        for test in tests:
-            identity = (test.identity or repr(test.run.__defaults__)) + FAMILIES[
-                test.run.__module__
-            ]
-            code = hashlib.sha256(signature(test.run.__code__)).hexdigest()
-            fingerprint = hashlib.sha256(
-                (
-                    binary
-                    + runtime
-                    + code
-                    + identity
-                    + json.dumps(expected.get(test.name), sort_keys=True)
-                ).encode()
-            ).hexdigest()
-            prior = cache.get(test.name)
-            if (
-                prior
-                and prior["fingerprint"] == fingerprint
-                and prior["result"]["status"] == "pass"
-            ):
-                hits.update(prior["hits"])
-                results.append(prior["result"])
-                asm_hits.setdefault(module, set()).update(
-                    prior.get("assembly_hits", [])
-                )
-                asm_edges.setdefault(module, set()).update(
-                    prior.get("assembly_edges", [])
-                )
-                reused += 1
-                continue
-            if vm is None:
-                vm = UnitVM(module)
-            started = time.monotonic()
-            try:
-                output = test.run(vm)
-                if output is not None:
-                    output = json.loads(json.dumps(output))
-                    if test.name not in expected:
-                        assert record, ("Missing frozen expectation", test.name)
-                        expected[test.name] = output
-                    if record:
-                        for key, value in output.items():
-                            if key not in expected[test.name]:
-                                expected[test.name][key] = value
-                    if output != expected[test.name]:
-                        failures = WORK / "UNIT/FAILURES"
-                        failures.mkdir(exist_ok=True)
-                        artifact = failures / (
-                            module
-                            + "-"
-                            + hashlib.sha256(test.name.encode()).hexdigest()[:16]
-                            + ".JSON"
-                        )
-                        artifact.write_text(
-                            json.dumps(
-                                dict(
-                                    test=test.name,
-                                    actual=output,
-                                    expected=expected[test.name],
-                                ),
-                                ensure_ascii=True,
-                                indent=2,
-                            ),
-                            encoding="ascii",
-                        )
-                        fields = [
-                            k
-                            for k in output.keys() | expected[test.name].keys()
-                            if output.get(k) != expected[test.name].get(k)
-                        ]
-                        raise AssertionError(
-                            (
-                                "Characterisation differs",
-                                test.name,
-                                fields,
-                                str(artifact),
-                            )
-                        )
-                hits.update(vm.hits)
-                hits.update(vm.boot_hits)
-                asm_hits.setdefault(module, set()).update(vm.asm_hits)
-                asm_edges.setdefault(module, set()).update(vm.asm_edges)
-                result = dict(
-                    module=module,
-                    name=test.name,
-                    status="pass",
-                    seconds=time.monotonic() - started,
-                )
-                results.append(result)
-                fingerprint = hashlib.sha256(
-                    (
-                        binary
-                        + runtime
-                        + code
-                        + identity
-                        + json.dumps(expected.get(test.name), sort_keys=True)
-                    ).encode()
-                ).hexdigest()
-                cache[test.name] = dict(
-                    version=3,
-                    fingerprint=fingerprint,
-                    result=result,
-                    hits=list(vm.hits.keys() | vm.boot_hits.keys()),
-                    assembly_hits=sorted(vm.asm_hits),
-                    assembly_edges=sorted(vm.asm_edges),
-                )
-            except Exception as error:
-                results.append(
-                    dict(
-                        module=module,
-                        name=test.name,
-                        status="fail",
-                        error=repr(error),
-                        seconds=time.monotonic() - started,
-                    )
-                )
-                print("FAIL", module, test.name, repr(error), flush=True)
-        expected_path.parent.mkdir(parents=True, exist_ok=True)
-        if record:
-            names = {test.name for test in tests}
-            expected = {
-                name: value for name, value in expected.items() if name in names
+        count = 1 if record else PARTS.get(module, 1)
+        jobs.extend((module, part, count, record) for part in range(count))
+    batches = {}
+    if record or WORKERS == 1 or len(jobs) == 1:
+        for job in jobs:
+            batches[job] = run_batch(job)
+    else:
+        with ProcessPoolExecutor(max_workers=min(WORKERS, len(jobs))) as pool:
+            # Start the longest jobs first, but merge in original test order.
+            pending = {
+                job: pool.submit(run_batch, job)
+                for job in sorted(jobs, key=lambda j: -PARTS.get(j[0], 1))
             }
-            expected_path.write_text(
-                json.dumps(expected, ensure_ascii=True, indent=2), encoding="ascii"
-            )
-        cache_path.parent.mkdir(parents=True, exist_ok=True)
-        cache_path.write_text(json.dumps(cache), encoding="utf-8")
-        print(
-            module,
-            sum(r["status"] == "pass" for r in results if r["module"] == module),
-            "/",
-            len(tests),
-            "cached",
-            reused,
-            flush=True,
-        )
-        del vm
+            for job, future in pending.items():
+                batches[job] = future.result()
+    for module in selected:
+        ordered = []
+        reused = 0
+        for job in jobs:
+            if job[0] != module:
+                continue
+            rows, points_hit, instructions, edges, assembly, cached = batches[job]
+            ordered.extend((i * job[2] + job[1], row) for i, row in enumerate(rows))
+            hits.update(points_hit)
+            asm_hits.setdefault(module, set()).update(instructions)
+            asm_edges.setdefault(module, set()).update(edges)
+            reused += cached
+            if assembly is not None:
+                inventory = WORK / "UNIT/ASSEMBLY" / f"{module}.JSON"
+                inventory.parent.mkdir(parents=True, exist_ok=True)
+                inventory.write_text(json.dumps(assembly), encoding="utf-8")
+        results.extend(row for _, row in sorted(ordered))
+        passed = sum(row["status"] == "pass" for _, row in ordered)
+        print(module, passed, "/", len(ordered), "cached", reused, flush=True)
     coverage = []
     unreachable, audit_errors = audit(ROOT, INDEX, hits, selected)
     unreachable_ids = {p["id"] for p in unreachable}

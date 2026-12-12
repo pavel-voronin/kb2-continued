@@ -1,7 +1,12 @@
 """Formatting must preserve cache keys; executable changes must not."""
 
 import unittest
-from run import signature
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from run import signature, lookup, remember
+from prepare import instrument, COVERAGE_SLOTS
+from pascal import Pascal
+from scenarios import dependencies, fingerprint
 
 
 def function(source, filename):
@@ -15,6 +20,49 @@ class CacheTests(unittest.TestCase):
         first = function("def f(x): return x+1", "first.py")
         moved = function("\n\n\ndef f(x):\n    return x + 1\n", "moved.py")
         self.assertEqual(signature(first), signature(moved))
+
+    def test_independent_coverage_slots(self):
+        def build(module, statements):
+            parser = Pascal(f"program P; begin {statements} end.", module + ".PAS").parse()
+            code = instrument(parser, module)
+            return code, {p["id"] for p in parser.points}
+
+        self.assertEqual(len(COVERAGE_SLOTS), len(set(COVERAGE_SLOTS)))
+        before = build("RSPACK", "Y:=2")
+        _, changed = build("KBAPP", "X:=1; X:=2")
+        self.assertEqual(before, build("RSPACK", "Y:=2"))
+        self.assertTrue(changed.isdisjoint(before[1]))
+
+    def test_return_to_previous_result_and_evict_least_recent(self):
+        versions = []
+        for key in "abc":
+            remember(versions, dict(fingerprint=key, result=dict(status="pass")))
+        self.assertEqual(lookup(versions, "a")["fingerprint"], "a")
+        remember(versions, dict(fingerprint="d", result=dict(status="pass")))
+        self.assertIsNone(lookup(versions, "b"))
+        self.assertEqual(len(versions), 3)
+        versions[0]["result"]["status"] = "fail"
+        self.assertIsNone(lookup(versions, "d"))
+
+    def test_scenario_uses_compiler_dependencies(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "CODE").mkdir()
+            (root / "CODE/USED.TPU").touch()
+            log = root / "BUILD.LOG"
+            log.write_text("WORLD.PAS(1)\nUSED.PAS(1)\n")
+            sources = {name: root / name for name in ("USED.PAS", "OTHER.PAS")}
+            for path in sources.values():
+                path.touch()
+            names = dependencies(log, sources)
+            self.assertEqual(names, ["USED.PAS"])
+            original = fingerprint([], sources, names)
+            sources["OTHER.PAS"].write_text("changed")
+            self.assertEqual(original, fingerprint([], sources, names))
+            sources["USED.PAS"].write_text("changed")
+            self.assertNotEqual(original, fingerprint([], sources, names))
+            log.write_text("incomplete")
+            self.assertEqual(dependencies(log, sources), sorted(sources))
 
     def test_changed_constant_invalidates_key(self):
         first = function("def f(x): return x+1", "same.py")

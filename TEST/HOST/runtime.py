@@ -102,9 +102,6 @@ class UnitVM(VM):
                         address,
                         start + stop - 1,
                     )
-        inventory = WORK / "UNIT/ASSEMBLY" / f"{self.target}.JSON"
-        inventory.parent.mkdir(parents=True, exist_ok=True)
-        inventory.write_text(json.dumps(self.assembly), encoding="utf-8")
         self.execute()
         if self.pending != {"kind": "ready"}:
             raise RuntimeError(("Unit host initialization", self.pending))
