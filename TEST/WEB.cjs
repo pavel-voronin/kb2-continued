@@ -58,6 +58,7 @@ try {
   assert.match(pageData.dosboxConf,/parallel1=file append:.*print\.prn timeout:1000 addFF/);
   assert.ok(html.includes('src="print.js?v='));assert.ok(fs.existsSync(path.join(out,'print.js')));
   assert.ok(!html.includes('/__scenarios/'));
+  assert.doesNotMatch(html,/http:\/\/127\.0\.0\.1:5175\/|Лаборатория/);
   assert.ok(!fs.existsSync(path.join(out,'scenarios')));
   assert.ok(!fs.readFileSync(path.join(out,'vendor/wdosbox-x.js'),'utf8').includes('kb2-scenario'));
   assert.ok(!fs.readFileSync(path.join(out,'vendor/wdosbox-x.js'),'utf8').includes('kb2-snapshot'));
