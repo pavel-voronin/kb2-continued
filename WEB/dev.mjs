@@ -50,6 +50,8 @@ server=await createServer({
   plugins:[{
     name:'kb2-local-game',
     transformIndexHtml:{order:'pre',handler(html){
+      html=html.replace('        <select id="aspect"',
+        '        <a href="http://127.0.0.1:5175/" target="_blank" rel="noopener" style="color:inherit;margin-right:auto;text-underline-offset:3px">Лаборатория</a>\n        <select id="aspect"');
       const markdown=fs.readFileSync(path.join(root,'CHANGELOG.md'),'utf8');
       const release=page.readRelease(markdown);
       const runtime=sha(Buffer.concat(['wdosbox-x.js','wdosbox-x.wasm'].map(name=>fs.readFileSync(path.join(web,'runtime/vendor',name))))).slice(0,16);
