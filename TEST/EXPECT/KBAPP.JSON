@@ -355,6 +355,11 @@
         []
       ],
       [
+        "KBMUSIC",
+        "SyncMusic",
+        []
+      ],
+      [
         "KBVIEW",
         "DrawAdventureField",
         []
@@ -454,6 +459,11 @@
       [
         "KBSESS",
         "RestoreControls",
+        []
+      ],
+      [
+        "KBMUSIC",
+        "SyncMusic",
         []
       ],
       [
@@ -1031,37 +1041,37 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.SoundDisabled": 1
     },
+    "calls_at_entry": [],
+    "creature_delta": {},
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
-    "calls_at_entry": [],
-    "random_seed": 12345
+    "ports": []
   },
   "DispatchCommand.matrix.scan-33.ship-True": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.SoundDisabled": 1
     },
+    "calls_at_entry": [],
+    "creature_delta": {},
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
-    "calls_at_entry": [],
-    "random_seed": 12345
+    "ports": []
   },
   "DispatchCommand.matrix.scan-34.ship-False": {
     "result": 0,
@@ -5933,6 +5943,11 @@
       [
         "KBSESS",
         "RestoreControls",
+        []
+      ],
+      [
+        "KBMUSIC",
+        "SyncMusic",
         []
       ],
       [

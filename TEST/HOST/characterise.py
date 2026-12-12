@@ -253,6 +253,9 @@ def cases(module):
         "KBECON",
         "KBRANDOM",
         "KBWORLD",
+        # The asynchronous player is exercised through its public entry point
+        # and the DOSBox-X mixer. Its IRQ helpers require internal state.
+        "KBMUSIC",
         "RSPACK",
         "KBTYPES",
         "KBBTYPE",

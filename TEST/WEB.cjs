@@ -34,6 +34,9 @@ try {
   fs.mkdirSync(input);
   const classic=fs.readFileSync(path.join(web,'assets/classic.jsdos'));
   for(const [name,bytes] of Object.entries(unzipSync(classic)))if(/\.(EXE|FNT|PIC)$/.test(name))fs.writeFileSync(path.join(input,name),bytes);
+  const music=Buffer.from('packed music fixture');
+  fs.mkdirSync(path.join(input,'MUSIC'));
+  fs.writeFileSync(path.join(input,'MUSIC/RAVNOLES.MUS'),music);
   const exe=Buffer.from('MZ continued release packaging fixture');fs.writeFileSync(path.join(input,'KB2.EXE'),exe);
   const build=tag=>spawnSync(process.execPath,[path.join(web,'build.cjs'),'--game-dir',input,'--tag',tag],{encoding:'utf8',env:{...process.env,NODE_PATH:path.join(root,'WEB/node_modules'),GITHUB_SHA:'fixture-sha'}});
   const result=build('v1.2.3');assert.equal(result.status,0,result.stderr);
@@ -41,13 +44,17 @@ try {
   const data=JSON.parse(fs.readFileSync(path.join(out,'version.json')));
   assert.equal(data.version,'1.2.3');assert.equal(data.commit,'fixture-sha');
   assert.equal(data.continuedExeSha256,crypto.createHash('sha256').update(exe).digest('hex'));
-  assert.deepEqual(unzipSync(fs.readFileSync(path.join(out,'games/continued.jsdos')))['KB2.EXE'],new Uint8Array(exe));
+  const continued=unzipSync(fs.readFileSync(path.join(out,'games/continued.jsdos')));
+  assert.deepEqual(continued['KB2.EXE'],new Uint8Array(exe));
+  assert.deepEqual(continued['MUSIC/RAVNOLES.MUS'],new Uint8Array(music));
   assert.deepEqual(fs.readFileSync(path.join(out,'games/classic.jsdos')),classic);
   assert.equal(fs.readFileSync(path.join(out,'CHANGELOG.md'),'utf8'),markdown);
   assert.ok(fs.existsSync(path.join(out,'vendor/licenses/GPL-2.0.txt')));
   assert.ok(fs.existsSync(path.join(out,'vendor/save-files.patch')));
   const html=fs.readFileSync(path.join(out,'index.html'),'utf8');assert.ok(html.includes('"version":"1.2.3"'));assert.ok(!html.includes('{{'));
   const pageData=JSON.parse(html.match(/<script type="application\/json" id="release-data">(.*?)<\/script>/s)[1]);
+  assert.match(pageData.dosboxConf,/\[sblaster\]\noplmode=opl2/);
+  assert.match(pageData.dosboxConf,/\nmixer fm 600 \/noshow\n/);
   assert.match(pageData.dosboxConf,/parallel1=file append:.*print\.prn timeout:1000 addFF/);
   assert.ok(html.includes('src="print.js?v='));assert.ok(fs.existsSync(path.join(out,'print.js')));
   assert.ok(!html.includes('/__scenarios/'));

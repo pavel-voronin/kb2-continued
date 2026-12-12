@@ -13,6 +13,11 @@ RSPACK.EXE > PACK.LOG
 if errorlevel 1 goto suberr
 copy /b KB2.EXE DIST\KB2.EXE > COPY.LOG
 if errorlevel 1 goto suberr
+if not exist DIST\MUSIC\NUL mkdir DIST\MUSIC
+..\PASCAL\TPC.EXE MUSIC\MUSPACK.PAS /B /L /E. > MUSIC.LOG
+if errorlevel 1 goto suberr
+MUSPACK.EXE >> MUSIC.LOG
+if errorlevel 1 goto suberr
 copy /b DOC\KB2.DOC DIST\KB2.DOC >> COPY.LOG
 if errorlevel 1 goto suberr
 copy /b DOC\MAPS.TXT DIST\MAPS.TXT >> COPY.LOG

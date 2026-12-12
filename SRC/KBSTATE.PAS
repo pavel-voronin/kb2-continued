@@ -82,7 +82,7 @@ type
 
     CueFrequency: word;
     SoundDisabled: boolean;
-    Unknown_0F67: array[1..1] of byte;
+    MusicDisabled: boolean;
     Font: array[0..255, 0..7] of byte;
     PictureBanks: array[0..14] of pointer;
     PictureMask: array[0..719] of byte;

@@ -9,7 +9,7 @@ implementation
 
 uses KBMotion, KBArmy, KBCastle, KBDwell, KBHelp, KBHero, KBHud, KBLoad, KBMagic, KBMap, KBSaveUI, KBScroll,
     KBTown, KBVisit, KBWizard, Dos, Crt, KBState, KBGfx, KBInput, KBFiles, KBUI, KBView, KBSave, KBStart, KBWorker,
-    KBCal, KBAdvent, KBSess, KBEvents;
+    KBCal, KBAdvent, KBSess, KBEvents, KBMusic;
 
 procedure WaitForCommand;
 label
@@ -105,6 +105,10 @@ begin
     32: DismissArmy;
     33: Game.Runtime.SoundDisabled := not Game.Runtime.SoundDisabled;
     34: Credits;
+    35: begin
+      Game.Runtime.MusicDisabled := not Game.Runtime.MusicDisabled;
+      SyncMusic;
+    end;
     46: SearchRitualSpell;
     47: HeroStatus;
     48: CargoReport;
@@ -244,6 +248,7 @@ begin
   RefreshDwellings;
   PrepareLoadedCampaign;
   RestoreControls;
+  SyncMusic;
   Finished := false;
   repeat
     DrawAdventureField;

@@ -18,7 +18,7 @@ function localBundle(archive) {
 }
 function compatibility(root,game) {
   const assets=crypto.createHash('sha256');
-  for(const name of Object.keys(game).filter(n=>/\.(EXE|FNT|PIC)$/i.test(n)).sort()){assets.update(name+'\0');assets.update(game[name]);}
+  for(const name of Object.keys(game).filter(n=>/\.(EXE|FNT|PIC|MUS)$/i.test(n)).sort()){assets.update(name+'\0');assets.update(game[name]);}
   return {exeSha256:sha(game['KB2.EXE']),assetsSha256:assets.digest('hex'),runtimeSha256:sha(fs.readFileSync(path.join(root,'WEB/runtime/vendor/wdosbox-x.wasm'))),configSha256:sha(config(game['.jsdos/dosbox.conf']))};
 }
 function validate(bytes) {
