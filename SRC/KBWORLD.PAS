@@ -53,6 +53,7 @@ begin
     Game.World.GenerationX := Random(65);
     Game.World.GenerationY := Random(65);
   until Game.Campaign.Map[Island, Game.World.GenerationX, Game.World.GenerationY] = 0;
+  LastSeen[Island, Slot].X := 0;
   Game.Campaign.WanderingArmies[Island, Slot].X := Game.World.GenerationX;
   Game.Campaign.WanderingArmies[Island, Slot].Y := Game.World.GenerationY;
   Game.Campaign.Map[Island, Game.World.GenerationX, Game.World.GenerationY] := 5;

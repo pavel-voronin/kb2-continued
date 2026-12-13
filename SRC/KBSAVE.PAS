@@ -218,6 +218,7 @@ begin
 
   if Loaded then
   begin
+    FillChar(LastSeen, SizeOf(LastSeen), 0);
     Game.Campaign.Flags.ArmyAvailable := false;
     for I := 0 to 9 do
       if Game.Campaign.Army[I].Species < 100 then

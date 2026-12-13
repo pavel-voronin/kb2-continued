@@ -232,6 +232,7 @@ type
 
 var
   Game: TGameState;
+  LastSeen: array[1..5, 0..20] of TPosition;
 
 implementation
 

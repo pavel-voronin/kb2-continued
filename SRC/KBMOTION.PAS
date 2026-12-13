@@ -40,6 +40,186 @@ asm
   mov word ptr Game.Runtime.ViewportBufferOffset, di
 end;
 
+function PursuitStep(Slot: byte; InView: boolean; var NX, NY: byte): boolean;
+const
+  { В памяти отряда X = 0 без цели, старший бит отмечает потерю из виду. }
+  Searching = 255;
+  LostSight = $80;
+  CoordMask = $7F;
+var
+  Island, X, Y, TX, TY: byte;
+  DX, DY: integer;
+
+  function Clear(A, B: byte): boolean;
+  begin
+    Clear := not (Game.Campaign.Map[Island, A, B] in [1..3, 7, 8, 11, 18, 64..95]);
+  end;
+
+  function Visible(A, B: byte): boolean;
+  var
+    I, J, MX, MY: integer;
+  begin
+    I := Abs(Integer(A) - X);
+    J := Abs(Integer(B) - Y);
+    MX := (Integer(X) + A) div 2;
+    MY := (Integer(Y) + B) div 2;
+    Visible := false;
+    if (I > 2) or (J > 2) then Exit;
+    if (I < 2) and (J < 2) then Visible := true
+    else if (I = 2) and (J = 2) then
+      { На дальней диагонали обзор закрывают и углы препятствий. }
+      Visible := Clear(MX, MY) and Clear(X, MY) and Clear(MX, Y)
+        and Clear(A, MY) and Clear(MX, B)
+    else if I = 2 then Visible := Clear(MX, Y) or Clear(MX, B)
+    else Visible := Clear(X, MY) or Clear(A, MY);
+  end;
+
+  function FreeTile(A, B: byte): boolean;
+  begin
+    FreeTile := Game.Campaign.Map[Island, A, B] in [0, 9, 10];
+  end;
+
+  procedure Detour;
+  var
+    AX, AY, BX, BY: byte;
+  begin
+    { Два обхода по сторонам от прямого пути. }
+    if (DX = 0) or (DY = 0) then
+    begin
+      AX := NX - DY div 2;
+      AY := NY + DX div 2;
+      BX := NX + DY div 2;
+      BY := NY - DX div 2;
+    end
+    else
+    begin
+      AX := X + (DX - DY) div 4;
+      AY := Y + (DY + DX) div 4;
+      BX := X + (DX + DY) div 4;
+      BY := Y + (DY - DX) div 4;
+    end;
+    if FreeTile(BX, BY) and
+       (not FreeTile(AX, AY) or
+        ((BX = Game.Campaign.Hero.X) and (BY = Game.Campaign.Hero.Y) and
+         (LastSeen[Island, Slot].X < LostSight))) then
+    begin
+      NX := BX;
+      NY := BY;
+    end
+    else
+    begin
+      NX := AX;
+      NY := AY;
+    end;
+  end;
+
+begin
+  PursuitStep := false;
+  Island := Game.Campaign.Island;
+  X := Game.Campaign.WanderingArmies[Island, Slot].X;
+  Y := Game.Campaign.WanderingArmies[Island, Slot].Y;
+  TX := Game.Campaign.Hero.X;
+  TY := Game.Campaign.Hero.Y;
+  with LastSeen[Island, Slot] do
+  begin
+    if X = Searching then
+    begin
+      X := 0;
+      Exit;
+    end;
+    if InView and Visible(Game.World.GenerationX, Game.World.GenerationY) then
+    begin
+      X := Game.World.GenerationX;
+      Y := Game.World.GenerationY;
+    end
+    else
+    begin
+      if InView and Visible(TX, TY) then
+      begin
+        X := TX;
+        Y := TY;
+      end;
+      { Отряд тратит ход на поиски, только если герой скрылся за препятствием. }
+      if InView and (X <> 0) and
+         (Abs(Integer(Game.World.GenerationX) - Game.Campaign.WanderingArmies[Island, Slot].X) <= 2) and
+         (Abs(Integer(Game.World.GenerationY) - Game.Campaign.WanderingArmies[Island, Slot].Y) <= 2) then
+        X := X or LostSight;
+    end;
+    if X = 0 then Exit;
+    TX := X and CoordMask;
+    TY := Y;
+  end;
+  DX := Integer(TX) - X;
+  DY := Integer(TY) - Y;
+  NX := X + Ord(DX > 0) - Ord(DX < 0);
+  NY := Y + Ord(DY > 0) - Ord(DY < 0);
+  { При равной длине пути предпочтителен прямой шаг. }
+  if (Abs(DX) = 2) and (Abs(DY) = 1) and FreeTile(NX, Y) then NY := Y;
+  if (Abs(DY) = 2) and (Abs(DX) = 1) and FreeTile(X, NY) then NX := X;
+  if ((Abs(DX) = 2) or (Abs(DY) = 2)) and (Abs(DX) <> 1) and (Abs(DY) <> 1) and
+     (Game.Campaign.Map[Island, NX, NY] in [22, 32..63]) then Detour;
+  { При каждом шаге корабля отряды решают независимо, продолжать ли погоню. }
+  if not FreeTile(NX, NY) or
+     (Game.Runtime.ShipAbandonBlocked and
+      ((Game.World.GenerationX <> Game.Campaign.Hero.X) or
+       (Game.World.GenerationY <> Game.Campaign.Hero.Y)) and
+      (Game.Campaign.Map[Island, Game.World.GenerationX, Game.World.GenerationY] in [48..63]) and
+      (Random(2) = 1)) then
+  begin
+    LastSeen[Island, Slot].X := 0;
+    Exit;
+  end;
+  if (NX = TX) and (NY = TY) then
+    with LastSeen[Island, Slot] do
+      if X >= LostSight then X := Searching
+      else X := 0;
+  PursuitStep := true;
+end;
+
+function ArmyDestination: word;
+var
+  Island, Slot, X, Y, NX, NY: byte;
+begin
+  Island := Game.Campaign.Island;
+  X := Game.Runtime.ViewportLeftX + Game.Runtime.StepX;
+  Y := Game.Runtime.ViewportTopY + Game.Runtime.StepY;
+  { Если хода нет, занятая исходная клетка не пройдёт проверку. }
+  ArmyDestination := Ofs(Game.Campaign.Map[Island, X, Y]);
+  for Slot := 0 to 20 do
+    if (Game.Campaign.WanderingArmies[Island, Slot].X = X) and
+       (Game.Campaign.WanderingArmies[Island, Slot].Y = Y) then
+    begin
+      if PursuitStep(Slot, true, NX, NY) then
+        ArmyDestination := Ofs(Game.Campaign.Map[Island, NX, NY]);
+      Exit;
+    end;
+end;
+
+{ Вне окна отряд может только закончить погоню по памяти. }
+procedure FinishPursuit;
+var
+  Island, Slot, NX, NY: byte;
+begin
+  Island := Game.Campaign.Island;
+  for Slot := 0 to 20 do
+    with Game.Campaign.WanderingArmies[Island, Slot] do
+      if (X <= 65) and (Y <= 65) and
+         ((Abs(Integer(X) - Game.Campaign.Hero.X) > 2) or
+          (Abs(Integer(Y) - Game.Campaign.Hero.Y) > 2)) then
+      begin
+        if Game.Campaign.Map[Island, X, Y] = 255 then
+          Game.Campaign.Map[Island, X, Y] := 5
+        else if (Game.Campaign.EnemyGrace = 0) and (LastSeen[Island, Slot].X <> 0) and
+                PursuitStep(Slot, false, NX, NY) then
+        begin
+          Game.Campaign.Map[Island, X, Y] := 0;
+          Game.Campaign.Map[Island, NX, NY] := 5;
+          X := NX;
+          Y := NY;
+        end;
+      end;
+end;
+
 procedure AdvanceNearbyRoamers; assembler;
 asm
   push bp
@@ -93,6 +273,19 @@ asm
   mov ax, si
   mov byte ptr Game.Runtime.StepX, al
   mov byte ptr Game.Runtime.StepY, ah
+  cmp byte ptr [di-1], cl
+  jne @MageDestination
+  push cx
+  push di
+  push bp
+  call ArmyDestination
+  pop bp
+  pop di
+  pop cx
+  mov bx, ax
+  jmp @TestRoamerDestination
+
+@MageDestination:
   mov dx, ax
   xor bx, bx
   inc bl
@@ -282,6 +475,7 @@ asm
 
 @WorldMapDone:
   pop bp
+  call FinishPursuit
 end;
 
 procedure RevealNearbyTiles; assembler;

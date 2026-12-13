@@ -36,6 +36,7 @@ var
   I: byte;
 
 begin
+  FillChar(LastSeen, SizeOf(LastSeen), 0);
   FillIsland(1, 0);
   FillIsland(2, 48);
   FillIsland(3, 64);
