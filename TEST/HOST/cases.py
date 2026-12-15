@@ -97,6 +97,100 @@ def music_cases():
 
     yield Case("sync.insufficient-memory", low_memory)
 
+    entry = (ROOT / "SRC/MUSIC/BATENTRY.VGM").read_bytes()
+    battle = (ROOT / "SRC/MUSIC/ZASTAVA.VGM").read_bytes()
+    combat = (WORK / "UNIT/ASSETS/DIST/MUSIC/ZASTAVA.MUS").read_bytes()
+
+    def install_bios_timer(v):
+        old_vector = struct.pack("<HH", 0, 0x74)
+        v.cpu.mem_write(irq0, old_vector)
+        # Stand-in for the chain target. A separate output identifies BIOS ticks.
+        v.cpu.mem_write(0x740, bytes.fromhex("e6 70 cf"))
+        return old_vector
+
+    def transitions(v):
+        g = v.fixture()
+        v.disk[filename] = packed
+        v.disk["ZASTAVA.MUS"] = combat
+        old_vector = install_bios_timer(v)
+        original_input = v.port_input
+        v.port_input = lambda port: (
+            0xC0 if port == 0x388 and v.ega.port_log[-1] == (0x389, 1, 0x21) else 0
+        )
+
+        def writes():
+            return bytes(x for port, _, x in v.ega.port_log if port in (0x388, 0x389))
+
+        try:
+            ready(v, v.invoke("SyncMusic"))
+            intro = writes()[12:]
+            assert intro
+            v.ega.port_log.clear()
+            ready(v, v.invoke("SetBattleMusic", 1))
+            timer = v.read(irq0, 4)
+            assert timer != old_vector
+            # Skip the map shutdown and the AdLib detection sequence.
+            start = writes()[9 * 6 + 12:]
+            def opl_events(track):
+                return bytes(
+                    x for i in range(128, len(track) - 1, 3) if track[i] == 0x5A
+                    for x in track[i+1:i+3]
+                )
+
+            def opening(track):
+                wait = next(i for i in range(128, len(track), 3) if track[i] == 0x61)
+                return opl_events(track)[:(wait - 128) // 3 * 2]
+
+            def ticks(samples):
+                return (samples * 1193182 + 44100 * 4096 - 1) // (44100 * 4096)
+
+            assert start == opening(entry)
+            loop_start = opening(battle)
+            assert loop_start != start
+            boundary = ticks(101769)
+            v.ega.port_log.clear()
+            call_music_handler(v, timer, boundary - 1)
+            assert start + writes() == opl_events(entry)
+            v.ega.port_log.clear()
+            call_music_handler(v, timer, 1)
+            assert writes() == loop_start
+            call_music_handler(v, timer, ticks(101769 + 2646000) - boundary - 1)
+            assert writes() == opl_events(battle)
+            v.ega.port_log.clear()
+            call_music_handler(v, timer, 1)
+            assert writes() == loop_start
+            v.ega.port_log.clear()
+            ready(v, v.invoke("SetBattleMusic", 0))
+            assert writes()[9 * 6 + 12:] == intro
+            # A battle can end before the entry finishes.
+            ready(v, v.invoke("SetBattleMusic", 1))
+            v.ega.port_log.clear()
+            ready(v, v.invoke("SetBattleMusic", 0))
+            assert writes()[9 * 6 + 12:] == intro
+            for island in range(2, 6):
+                g.Campaign.Island = island
+                v.set_game(g)
+                ready(v, v.invoke("SyncMusic"))
+                assert v.read(irq0, 4) == old_vector
+                v.ega.port_log.clear()
+                ready(v, v.invoke("SetBattleMusic", 1))
+                assert writes()[12:] == start
+                g.Runtime.MusicDisabled = True
+                v.set_game(g)
+                ready(v, v.invoke("SyncMusic"))
+                assert v.read(irq0, 4) == old_vector
+                g.Runtime.MusicDisabled = False
+                v.set_game(g)
+                v.ega.port_log.clear()
+                ready(v, v.invoke("SyncMusic"))
+                assert writes()[12:] == loop_start
+                ready(v, v.invoke("SetBattleMusic", 0))
+                assert v.read(irq0, 4) == old_vector
+        finally:
+            v.port_input = original_input
+
+    yield Case("battle.music-cycle-and-return", transitions, (entry + battle + combat + packed).hex())
+
     def loop(v):
         # Compare all writes and waits, including escaped commands.
         stream = iter(packed[765:])
@@ -112,10 +206,7 @@ def music_cases():
         v.set_game(g)
         free = v.support(65533)
         v.disk[filename] = packed
-        old_vector = struct.pack("<HH", 0, 0x74)
-        v.cpu.mem_write(irq0, old_vector)
-        # Stand-in for the chain target. A separate output identifies BIOS ticks.
-        v.cpu.mem_write(0x740, bytes.fromhex("e6 70 cf"))
+        old_vector = install_bios_timer(v)
         exit_proc = next(address for address, name in v.symbols if name == "ExitProc")
         old_exit = v.read(exit_proc, 4)
 
@@ -259,6 +350,21 @@ def cases(module):
 
         yield Case("artwork.allocate-release-no-overlap", artwork)
     if module == "KBBDRAW":
+        def toggle(v):
+            v.fixture()
+            v.scans.extend([35, 35, 77])
+            states = []
+
+            def sync(vm, args):
+                states.append(bool(vm.game().Runtime.MusicDisabled))
+                return 0
+
+            ready(v, v.invoke("AwaitCellKey", v.alloc(bytes(360)), 0, 0, 15, 0,
+                              responses={"SyncMusic": sync}))
+            assert states == [True, False]
+            assert v.game().Runtime.LastScan == 77
+
+        yield Case("battle.music-key-preserves-command", toggle)
         for x in range(6):
             for y in range(5):
 

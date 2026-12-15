@@ -177,6 +177,8 @@ def resources():
         ROOT / "SRC/PACK.LST",
         ROOT / "SRC/MUSIC/MUSPACK.PAS",
         ROOT / "SRC/MUSIC/RAVNOLES.VGM",
+        ROOT / "SRC/MUSIC/BATENTRY.VGM",
+        ROOT / "SRC/MUSIC/ZASTAVA.VGM",
         *sorted((ROOT / "SRC/ART").glob("*.PCX")),
         ROOT / "PASCAL/TPC.EXE",
         ROOT / "PASCAL/TURBO.TPL",

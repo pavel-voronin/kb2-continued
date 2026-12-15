@@ -13,7 +13,7 @@ procedure AwaitCellKey(var Combat: TBattleState; X, Y, Color, Movement: byte);
 
 implementation
 
-uses KBState, KBTables, KBUI, KBGfx, KBInput, Crt;
+uses KBState, KBTables, KBUI, KBGfx, KBInput, Crt, KBMusic;
 
 procedure DrawCellCount(X, Y: byte);
 begin
@@ -147,8 +147,16 @@ begin
   end;
 
   repeat
-    PulseCell(X, Y, Color)
-  until BIOSKeyPressed;
+    repeat
+      PulseCell(X, Y, Color)
+    until BIOSKeyPressed;
+    Game.Runtime.LastScan := ReadScanCode;
+    if Game.Runtime.LastScan = 35 then
+    begin
+      Game.Runtime.MusicDisabled := not Game.Runtime.MusicDisabled;
+      SyncMusic;
+    end;
+  until Game.Runtime.LastScan <> 35;
 
   case Game.Runtime.BattleField[X, Y] of
     0, 48, 64, 80: DrawPictureTile(BattleCellOffsets[X + Y * 6], Game.Runtime.BattleField[X, Y]);
@@ -158,8 +166,6 @@ begin
     DrawCellCount(X, Y);
   end;
   end;
-
-  Game.Runtime.LastScan := ReadScanCode;
 end;
 
 end.

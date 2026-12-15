@@ -37,6 +37,8 @@ try {
   const music=Buffer.from('packed music fixture');
   fs.mkdirSync(path.join(input,'MUSIC'));
   fs.writeFileSync(path.join(input,'MUSIC/RAVNOLES.MUS'),music);
+  const battle=Buffer.from('packed battle fixture');
+  fs.writeFileSync(path.join(input,'MUSIC/ZASTAVA.MUS'),battle);
   const exe=Buffer.from('MZ continued release packaging fixture');fs.writeFileSync(path.join(input,'KB2.EXE'),exe);
   const build=tag=>spawnSync(process.execPath,[path.join(web,'build.cjs'),'--game-dir',input,'--tag',tag],{encoding:'utf8',env:{...process.env,NODE_PATH:path.join(root,'WEB/node_modules'),GITHUB_SHA:'fixture-sha'}});
   const result=build('v1.2.3');assert.equal(result.status,0,result.stderr);
@@ -47,6 +49,7 @@ try {
   const continued=unzipSync(fs.readFileSync(path.join(out,'games/continued.jsdos')));
   assert.deepEqual(continued['KB2.EXE'],new Uint8Array(exe));
   assert.deepEqual(continued['MUSIC/RAVNOLES.MUS'],new Uint8Array(music));
+  assert.deepEqual(continued['MUSIC/ZASTAVA.MUS'],new Uint8Array(battle));
   assert.deepEqual(fs.readFileSync(path.join(out,'games/classic.jsdos')),classic);
   assert.equal(fs.readFileSync(path.join(out,'CHANGELOG.md'),'utf8'),markdown);
   assert.ok(fs.existsSync(path.join(out,'vendor/licenses/GPL-2.0.txt')));

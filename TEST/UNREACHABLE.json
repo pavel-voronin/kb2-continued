@@ -4,9 +4,9 @@
   "modules": {
     "KBADVENT": "efb6a7fd774b5180f144ddbe0cac139f8b7b6f0e22acda4f2f31dc34310d2cff",
     "KBBAI": "f758cc8d06d6aa4d0469ff5e75ba0796ac7515da926706ae265c19803170f15d",
-    "KBBATTLE": "20b8096a796db56c3e7ae5d8480d98a997d5695ffb1bf68ddf3870d9d6c16e0e",
+    "KBBATTLE": "264e42b57125b6b5b53e11a261fed12549ab0071102b040c8cbe89be27ffa415",
     "KBBDMG": "ab1af8c6bdc563bbfd1e9a3b3eccd4c69d02575d1557a9f208c69fab26ab0b90",
-    "KBBDRAW": "ed7def47c2b0e6ffa9db63028510d7861eb136c0e4c801db950d5a7b2c043c33",
+    "KBBDRAW": "003a599ea9d1d2dc3a7e189ba2364ad3339066d08bfaaec929d8a6e71e017e7d",
     "KBBMAGIC": "de7d92a7e3eeb10fbeaaa41ca127406dc3eaa887da75765bcb5db670de44f967",
     "KBBRES": "a1ff5666dc910ed0d2952dd47178b3d2fd2f1e7389361fbe8f5b7d78ed29c58a",
     "KBBTYPE": "a1f683ea51f8f8f7ab4ad6f5f46085c2014391b4bb0c566b368444353ed40030",
@@ -516,8 +516,8 @@
       "points": [
         {
           "module": "KBBATTLE",
-          "local_id": 234,
-          "line": 219,
+          "local_id": 236,
+          "line": 221,
           "shape": {
             "routine": "battle",
             "kind": "loop-exit",

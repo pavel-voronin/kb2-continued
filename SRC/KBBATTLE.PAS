@@ -8,7 +8,7 @@ procedure Battle(EnemyTypes, EnemyCounts: pointer; TerrainDensity: byte);
 implementation
 
 uses KBState, KBBType, KBUI, KBArt, KBGfx, KBFiles, KBTables, Crt, KBBDraw, KBPlayer, KBBAI, KBBMagic, KBBRes,
-    KBBScene;
+    KBBScene, KBMusic;
 
 procedure Battle(EnemyTypes, EnemyCounts: pointer; TerrainDensity: byte);
 label
@@ -39,6 +39,7 @@ begin
   Combat.DragonResists := 0;
 
   for Combat.MainI := 25 to 29 do Combat.MutantResists[Combat.MainI] := 0;
+  SetBattleMusic(true);
   PaintBattleTerrain(Combat, TerrainDensity);
   for Combat.MainI := 0 to 4 do
     if PEnemySpecies(EnemyTypes)^[Combat.MainI] < 100 then
@@ -192,6 +193,7 @@ begin
   until Game.Runtime.BattleResult >= 1;
   Game.Runtime.LastScan := 11;
 Finished:
+  SetBattleMusic(false);
   LoadResourceFile(Game.Runtime.PictureBanks[2], Game.Runtime.BattlePictureFileName);
 
   for Combat.MainI := 0 to 4 do

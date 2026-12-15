@@ -19,10 +19,24 @@
     "creature_delta": {},
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
           "<buffer>",
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -191,6 +205,13 @@
     "creature_delta": {},
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -361,6 +382,13 @@
           0,
           0,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -519,6 +547,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -728,6 +763,13 @@
           0,
           0,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -895,6 +937,13 @@
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
       [
         "KBBSCENE",
         "PaintBattleTerrain",
@@ -1116,6 +1165,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -1279,6 +1335,13 @@
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
       [
         "KBBSCENE",
         "PaintBattleTerrain",
@@ -1498,6 +1561,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -1661,6 +1731,13 @@
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
       [
         "KBBSCENE",
         "PaintBattleTerrain",
@@ -1882,6 +1959,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -2045,6 +2129,13 @@
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
       [
         "KBBSCENE",
         "PaintBattleTerrain",
@@ -2259,6 +2350,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -2422,6 +2520,13 @@
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
       [
         "KBBSCENE",
         "PaintBattleTerrain",
@@ -2659,6 +2764,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -2822,6 +2934,13 @@
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
       [
         "KBBSCENE",
         "PaintBattleTerrain",
@@ -3043,6 +3162,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -3206,6 +3332,13 @@
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
       [
         "KBBSCENE",
         "PaintBattleTerrain",
@@ -3423,6 +3556,13 @@
           0,
           0,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -3591,6 +3731,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -3815,6 +3962,13 @@
           0,
           0,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -3983,6 +4137,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -4270,6 +4431,13 @@
           0,
           0,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -4438,6 +4606,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -4725,6 +4900,13 @@
           1,
           0,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -4893,6 +5075,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -5180,6 +5369,13 @@
           2,
           0,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -5348,6 +5544,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -5635,6 +5838,13 @@
           0,
           1,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -5803,6 +6013,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -6090,6 +6307,13 @@
           2,
           1,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -6258,6 +6482,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -6545,6 +6776,13 @@
           0,
           2,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -6713,6 +6951,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -7000,6 +7245,13 @@
           1,
           2,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -7168,6 +7420,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -7459,6 +7718,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -7621,6 +7887,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -7749,6 +8022,13 @@
           0,
           0,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -7915,6 +8195,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -8043,6 +8330,13 @@
           0,
           0,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -8211,6 +8505,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -8392,6 +8693,13 @@
           0,
           0,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -8560,6 +8868,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -8741,6 +9056,13 @@
           4,
           3,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -8909,6 +9231,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -9090,6 +9419,13 @@
           0,
           0,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -9258,6 +9594,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -9439,6 +9782,13 @@
           5,
           3,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -9607,6 +9957,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -9788,6 +10145,13 @@
           0,
           0,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -9956,6 +10320,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -10137,6 +10508,13 @@
           5,
           4,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -10305,6 +10683,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -10486,6 +10871,13 @@
           0,
           0,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -10654,6 +11046,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -10835,6 +11234,13 @@
           4,
           4,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -11003,6 +11409,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -11184,6 +11597,13 @@
           1,
           0,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -11352,6 +11772,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -11533,6 +11960,13 @@
           5,
           4,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -11701,6 +12135,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -11882,6 +12323,13 @@
           0,
           0,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -12050,6 +12498,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -12231,6 +12686,13 @@
           5,
           4,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -12399,6 +12861,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -12580,6 +13049,13 @@
           0,
           1,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -12748,6 +13224,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -12929,6 +13412,13 @@
           5,
           4,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -13097,6 +13587,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -13282,6 +13779,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -13445,6 +13949,13 @@
       "Runtime.BattleTextColumn": 11
     },
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
       [
         "KBBSCENE",
         "PaintBattleTerrain",
@@ -13631,6 +14142,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -13794,6 +14312,13 @@
       "Runtime.BattleTextColumn": 11
     },
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
       [
         "KBBSCENE",
         "PaintBattleTerrain",
@@ -13992,6 +14517,13 @@
           0,
           0,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -14160,6 +14692,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -14343,6 +14882,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -14506,6 +15052,13 @@
       "Runtime.BattleTextColumn": 11
     },
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
       [
         "KBBSCENE",
         "PaintBattleTerrain",
@@ -14689,6 +15242,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -14852,6 +15412,13 @@
       "Runtime.BattleTextColumn": 11
     },
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
       [
         "KBBSCENE",
         "PaintBattleTerrain",
@@ -15045,6 +15612,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -15208,6 +15782,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -15347,6 +15928,13 @@
         "EnemyPhase",
         [
           "<buffer>"
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          0
         ]
       ],
       [
@@ -15513,6 +16101,13 @@
       "Runtime.BattleTextColumn": 11
     },
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
       [
         "KBBSCENE",
         "PaintBattleTerrain",
@@ -15684,6 +16279,13 @@
           0,
           0,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -15852,6 +16454,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -16033,6 +16642,13 @@
           5,
           4,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -16201,6 +16817,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -16382,6 +17005,13 @@
           5,
           4,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],
@@ -16551,6 +17181,13 @@
     },
     "calls_at_entry": [
       [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBBSCENE",
         "PaintBattleTerrain",
         [
@@ -16707,6 +17344,13 @@
           0,
           0,
           0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
           0
         ]
       ],

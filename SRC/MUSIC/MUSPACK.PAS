@@ -1,10 +1,10 @@
 program MusPack;
 {$G+,R+,S+,I+,A-}
 
-{ Ravnolesye VGM 1.51: 255 common three-byte commands, then a stream
+{ OPL2 VGM 1.51: 255 common three-byte commands, then a stream
   of dictionary indices. $FF escapes a single literal command. }
 const
-  EventCount = 3699;
+  MaxEvents = 3831;
   MaxEntries = 512;
 type
   TEvent = packed record
@@ -14,18 +14,18 @@ type
 var
   Source, Target: file;
   Header: array[0..31] of longint;
-  Events: array[1..EventCount] of TEvent;
+  Events: array[1..MaxEvents] of TEvent;
   Entries: array[0..MaxEntries-1] of TEvent;
   Frequency: array[0..MaxEntries-1] of word;
-  Stream: array[0..EventCount*4-1] of byte;
-  Count, I, J, Best, Size: word;
+  Stream: array[0..MaxEvents*4-1] of byte;
+  EventCount, Count, I, J, Best, Size: word;
   Samples: longint;
   Last: byte;
   Temp: TEvent;
 
-procedure Invalid;
+procedure Invalid(Name: string);
 begin
-  WriteLn('Unsupported RAVNOLES.VGM');
+  WriteLn('Unsupported ', Name, '.VGM');
   Halt(1);
 end;
 
@@ -39,39 +39,61 @@ begin
   FindEvent := K;
 end;
 
+procedure AppendTrack(Name: string; Length: word; Duration: longint; Loops: boolean);
+var
+  LoopOffset, LoopSamples: longint;
 begin
-  Assign(Source, 'MUSIC\RAVNOLES.VGM');
+  if Loops then
+  begin
+    LoopOffset := $80-$1C;
+    LoopSamples := Duration;
+  end
+  else
+  begin
+    LoopOffset := 0;
+    LoopSamples := 0;
+  end;
+  Assign(Source, 'MUSIC\' + Name + '.VGM');
   Reset(Source, 1);
   BlockRead(Source, Header, SizeOf(Header));
-  BlockRead(Source, Events, SizeOf(Events));
+  BlockRead(Source, Events[EventCount+1], Length * SizeOf(TEvent));
   BlockRead(Source, Last, 1);
   if not Eof(Source) or (Last <> $66) or (Header[0] <> $206D6756) or
     (Header[1] <> FileSize(Source)-4) or (Header[2] <> $151) or
     (Header[$50 div 4] <> 3579545) or (Header[$34 div 4] <> $80-$34) or
-    (Header[$1C div 4] <> $80-$1C) then Invalid;
+    (Header[6] <> Duration) or
+    (Header[$1C div 4] <> LoopOffset) or (Header[8] <> LoopSamples) then Invalid(Name);
   Close(Source);
 
-  Count := 0;
   Samples := 0;
-  for I := 1 to EventCount do
+  for I := EventCount+1 to EventCount+Length do
   begin
     case Events[I].Op of
       $5A: ;
       $61: Inc(Samples, Events[I].Data);
-    else Invalid
+    else Invalid(Name)
     end;
+  end;
+  if Samples <> Duration then Invalid(Name);
+  Inc(EventCount, Length);
+end;
+
+procedure PackTrack(Name: string; PackedSize: word);
+begin
+  Count := 0;
+  for I := 1 to EventCount do
+  begin
     J := FindEvent(I, Count);
     if J = Count then
     begin
-      if Count = MaxEntries then Invalid;
+      if Count = MaxEntries then Invalid(Name);
       Entries[J] := Events[I];
       Frequency[J] := 0;
       Inc(Count);
     end;
     Inc(Frequency[J]);
   end;
-  if (Count < 255) or (Samples <> 6615000) or
-    (Header[6] <> Samples) or (Header[8] <> Samples) then Invalid;
+  if Count < 255 then Invalid(Name);
 
   for I := 0 to 254 do
   begin
@@ -96,10 +118,21 @@ begin
       Inc(Size, SizeOf(TEvent));
     end;
   end;
-  if Size <> 3840 then Invalid;
-  Assign(Target, 'DIST\MUSIC\RAVNOLES.MUS');
+  if Size + 255 * SizeOf(TEvent) <> PackedSize then Invalid(Name);
+  Assign(Target, 'DIST\MUSIC\' + Name + '.MUS');
   Rewrite(Target, 1);
   BlockWrite(Target, Entries, 255 * SizeOf(TEvent));
   BlockWrite(Target, Stream, Size);
   Close(Target);
+  EventCount := 0;
+end;
+
+begin
+  EventCount := 0;
+  AppendTrack('RAVNOLES', 3699, 6615000, true);
+  PackTrack('RAVNOLES', 4605);
+  { One dictionary for the one-shot entry and the repeating battle theme. }
+  AppendTrack('BATENTRY', 185, 101769, false);
+  AppendTrack('ZASTAVA', 3646, 2646000, true);
+  PackTrack('ZASTAVA', 4980);
 end.
