@@ -913,6 +913,16 @@ def cases(module):
 
                 yield Case(f"recruit.{army}.grace-{grace}", recruit)
     elif module == "KBTOWN":
+        def town_music(v):
+            preset(v)
+            ready(v, v.invoke("TownVisit", keys=[104, 72, 27]))
+            assert [(name, args) for unit, name, args in v.calls if unit == "KBMUSIC"] == [
+                ("SetTownMusic", [1]), ("SyncMusic", []), ("SyncMusic", []),
+                ("SetTownMusic", [0]),
+            ]
+
+        yield Case("town.music-toggle", town_music)
+
         def sale_while_aboard(v):
             g = preset(v)
             g.Campaign.Flags.ShipOwned = True

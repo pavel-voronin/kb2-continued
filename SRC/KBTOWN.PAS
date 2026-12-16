@@ -9,7 +9,7 @@ procedure TownVisit;
 
 implementation
 
-uses KBAdvent, KBEcon, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBFiles, Crt, KBTypes, KBState;
+uses KBAdvent, KBEcon, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBFiles, Crt, KBTypes, KBState, KBMusic;
 
 procedure PlaceShip(X, Y: byte);
 begin
@@ -390,6 +390,7 @@ begin
   end;
 
   SetVideoPage(1);
+  SetTownMusic(true);
   TownState.Slot := 0;
   TownState.JournalIndex := -1;
 
@@ -438,6 +439,10 @@ begin
     Game.Runtime.LastScan := Ord(ReadKey);
 
     case Game.Runtime.LastScan of
+      72, 104: begin
+        Game.Runtime.MusicDisabled := not Game.Runtime.MusicDisabled;
+        SyncMusic;
+      end;
       49: OfferContract;
       50: BuyShip;
       51: begin
@@ -473,6 +478,7 @@ begin
     end;
   until Game.Runtime.LastScan = 27;
   SetVideoPage(0);
+  SetTownMusic(false);
 
   if TownState.LoadedTownArtwork then
   begin

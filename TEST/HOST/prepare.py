@@ -179,6 +179,7 @@ def resources():
         ROOT / "SRC/MUSIC/RAVNOLES.VGM",
         ROOT / "SRC/MUSIC/BATENTRY.VGM",
         ROOT / "SRC/MUSIC/ZASTAVA.VGM",
+        ROOT / "SRC/MUSIC/TOWN.VGM",
         *sorted((ROOT / "SRC/ART").glob("*.PCX")),
         ROOT / "PASCAL/TPC.EXE",
         ROOT / "PASCAL/TURBO.TPL",

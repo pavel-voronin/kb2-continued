@@ -37,6 +37,8 @@ try {
   const music=Buffer.from('packed music fixture');
   fs.mkdirSync(path.join(input,'MUSIC'));
   fs.writeFileSync(path.join(input,'MUSIC/RAVNOLES.MUS'),music);
+  const town=Buffer.from('packed town fixture');
+  fs.writeFileSync(path.join(input,'MUSIC/TOWN.MUS'),town);
   const battle=Buffer.from('packed battle fixture');
   fs.writeFileSync(path.join(input,'MUSIC/ZASTAVA.MUS'),battle);
   const exe=Buffer.from('MZ continued release packaging fixture');fs.writeFileSync(path.join(input,'KB2.EXE'),exe);
@@ -49,6 +51,7 @@ try {
   const continued=unzipSync(fs.readFileSync(path.join(out,'games/continued.jsdos')));
   assert.deepEqual(continued['KB2.EXE'],new Uint8Array(exe));
   assert.deepEqual(continued['MUSIC/RAVNOLES.MUS'],new Uint8Array(music));
+  assert.deepEqual(continued['MUSIC/TOWN.MUS'],new Uint8Array(town));
   assert.deepEqual(continued['MUSIC/ZASTAVA.MUS'],new Uint8Array(battle));
   assert.deepEqual(fs.readFileSync(path.join(out,'games/classic.jsdos')),classic);
   assert.equal(fs.readFileSync(path.join(out,'CHANGELOG.md'),'utf8'),markdown);

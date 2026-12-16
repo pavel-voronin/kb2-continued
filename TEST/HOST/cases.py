@@ -101,6 +101,9 @@ def music_cases():
     battle = (ROOT / "SRC/MUSIC/ZASTAVA.VGM").read_bytes()
     combat = (WORK / "UNIT/ASSETS/DIST/MUSIC/ZASTAVA.MUS").read_bytes()
 
+    town = (ROOT / "SRC/MUSIC/TOWN.VGM").read_bytes()
+    city = (WORK / "UNIT/ASSETS/DIST/MUSIC/TOWN.MUS").read_bytes()
+
     def install_bios_timer(v):
         old_vector = struct.pack("<HH", 0, 0x74)
         v.cpu.mem_write(irq0, old_vector)
@@ -112,6 +115,7 @@ def music_cases():
         g = v.fixture()
         v.disk[filename] = packed
         v.disk["ZASTAVA.MUS"] = combat
+        v.disk["TOWN.MUS"] = city
         old_vector = install_bios_timer(v)
         original_input = v.port_input
         v.port_input = lambda port: (
@@ -167,6 +171,18 @@ def music_cases():
             v.ega.port_log.clear()
             ready(v, v.invoke("SetBattleMusic", 0))
             assert writes()[9 * 6 + 12:] == intro
+            v.ega.port_log.clear()
+            ready(v, v.invoke("SetTownMusic", 1))
+            assert writes()[9 * 6 + 12:] == opening(town)
+            v.ega.port_log.clear()
+            call_music_handler(v, timer, ticks(882000) - 1)
+            assert opening(town) + writes() == opl_events(town)
+            v.ega.port_log.clear()
+            call_music_handler(v, timer, 1)
+            assert writes() == opening(town)
+            v.ega.port_log.clear()
+            ready(v, v.invoke("SetTownMusic", 0))
+            assert writes()[9 * 6 + 12:] == intro
             for island in range(2, 6):
                 g.Campaign.Island = island
                 v.set_game(g)
@@ -186,10 +202,15 @@ def music_cases():
                 assert writes()[12:] == loop_start
                 ready(v, v.invoke("SetBattleMusic", 0))
                 assert v.read(irq0, 4) == old_vector
+                v.ega.port_log.clear()
+                ready(v, v.invoke("SetTownMusic", 1))
+                assert writes()[12:] == opening(town)
+                ready(v, v.invoke("SetTownMusic", 0))
+                assert v.read(irq0, 4) == old_vector
         finally:
             v.port_input = original_input
 
-    yield Case("battle.music-cycle-and-return", transitions, (entry + battle + combat + packed).hex())
+    yield Case("battle-and-town.music-cycle-and-return", transitions, (entry + battle + combat + packed + town + city).hex())
 
     def loop(v):
         # Compare all writes and waits, including escaped commands.

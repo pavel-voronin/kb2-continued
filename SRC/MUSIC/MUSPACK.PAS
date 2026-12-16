@@ -93,8 +93,11 @@ begin
     end;
     Inc(Frequency[J]);
   end;
-  if Count < 255 then Invalid(Name);
+  { Short tracks may not use every dictionary slot. }
+  if Count < 255 then
+    FillChar(Entries[Count], (255-Count) * SizeOf(TEvent), 0);
 
+  if Count > 255 then
   for I := 0 to 254 do
   begin
     Best := I;
@@ -135,4 +138,6 @@ begin
   AppendTrack('BATENTRY', 185, 101769, false);
   AppendTrack('ZASTAVA', 3646, 2646000, true);
   PackTrack('ZASTAVA', 4980);
+  AppendTrack('TOWN', 889, 882000, true);
+  PackTrack('TOWN', 1654);
 end.

@@ -102,7 +102,7 @@ if ($process.ExitCode -ne 0 -or -not (Test-Path -LiteralPath (Join-Path $source 
     throw "Game build failed. Compiler logs: $source"
 }
 $game = Join-Path $source 'DIST'
-$required = @('KB2.EXE','KB2.DOC','MAPS.TXT','MUSIC/RAVNOLES.MUS','MUSIC/ZASTAVA.MUS')
+$required = @('KB2.EXE','KB2.DOC','MAPS.TXT','MUSIC/RAVNOLES.MUS','MUSIC/ZASTAVA.MUS','MUSIC/TOWN.MUS')
 foreach ($entry in Get-Content -LiteralPath (Join-Path $source 'PACK.LST')) {
     if ($entry -match '^([TSF])\s+(\w+)\s+\d+\s*$') {
         $required += if ($Matches[1] -eq 'F') { 'KB2.FNT' } else { $Matches[2] + '.PIC' }

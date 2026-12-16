@@ -4,6 +4,7 @@ unit KBMusic;
 interface
 
 procedure SyncMusic;
+procedure SetTownMusic(Active: boolean);
 procedure SetBattleMusic(Active: boolean);
 
 implementation
@@ -23,17 +24,18 @@ const
   { 255 three-byte commands followed by indices or $FF and a literal. }
   TrackStart = 255 * 3;
   MapSize = 4605;
+  TownSize = 1654;
   BattleSize = 4980;
   EntrySamples = 101769;
 
 type
-  TTheme = (Silent, MapTheme, BattleTheme);
+  TTheme = (Silent, MapTheme, TownTheme, BattleTheme);
   TTrack = array[0..BattleSize-1] of byte;
   PTrack = ^TTrack;
 
 var
   Track: PTrack;
-  InBattle, Playing: boolean;
+  InBattle, InTown, Playing: boolean;
   Selected: TTheme;
   TrackSize, LoopStart: word;
   TrackSamples: longint;
@@ -134,6 +136,12 @@ begin
     TrackSize := BattleSize;
     TrackSamples := EntrySamples + 2646000;
     Assign(Source, 'MUSIC\ZASTAVA.MUS');
+  end
+  else if Selected = TownTheme then
+  begin
+    TrackSize := TownSize;
+    TrackSamples := 882000;
+    Assign(Source, 'MUSIC\TOWN.MUS');
   end
   else
   begin
@@ -263,6 +271,7 @@ begin
   Wanted := Silent;
   if not Game.Runtime.MusicDisabled then
     if InBattle then Wanted := BattleTheme
+    else if InTown then Wanted := TownTheme
     else if Game.Campaign.Island = 1 then Wanted := MapTheme;
 
   if Wanted = Selected then Exit;
@@ -283,6 +292,12 @@ begin
   SelectMusic(false);
 end;
 
+procedure SetTownMusic(Active: boolean);
+begin
+  InTown := Active;
+  SyncMusic;
+end;
+
 procedure SetBattleMusic(Active: boolean);
 begin
   InBattle := Active;
@@ -293,5 +308,6 @@ begin
   Track := nil;
   Selected := Silent;
   InBattle := false;
+  InTown := false;
   Playing := false;
 end.

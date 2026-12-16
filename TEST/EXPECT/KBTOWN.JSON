@@ -235,6 +235,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -374,6 +381,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -589,6 +603,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -728,6 +749,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -939,6 +967,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -1248,6 +1283,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -1461,6 +1503,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -1766,6 +1815,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -1971,6 +2027,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -2271,6 +2334,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -2493,6 +2563,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -2821,6 +2898,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -3026,6 +3110,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -3312,6 +3403,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -3517,6 +3615,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -3935,6 +4040,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -4170,6 +4282,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -4860,6 +4979,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -5065,6 +5191,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -5346,6 +5479,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -5569,6 +5709,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -5864,6 +6011,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -6087,6 +6241,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -6382,6 +6543,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -6605,6 +6773,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -6905,6 +7080,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -7118,6 +7300,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -7418,6 +7607,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -7667,6 +7863,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -8496,6 +8699,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -8760,6 +8970,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -9589,6 +9806,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -9834,6 +10058,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -10668,6 +10899,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -10912,6 +11150,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -11741,6 +11986,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -12005,6 +12257,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -12834,6 +13093,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -13079,6 +13345,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -13913,6 +14186,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -14157,6 +14437,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -14986,6 +15273,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -15250,6 +15544,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -16079,6 +16380,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -16324,6 +16632,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -17158,6 +17473,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -17402,6 +17724,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -18231,6 +18560,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -18495,6 +18831,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -19324,6 +19667,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -19569,6 +19919,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -20403,6 +20760,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -20647,6 +21011,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -21476,6 +21847,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -21740,6 +22118,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -22569,6 +22954,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -22814,6 +23206,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -23648,6 +24047,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -23892,6 +24298,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -24721,6 +25134,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -24985,6 +25405,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -25814,6 +26241,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -26059,6 +26493,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -26893,6 +27334,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -27137,6 +27585,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -27966,6 +28421,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -28230,6 +28692,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -29059,6 +29528,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -29304,6 +29780,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -30138,6 +30621,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -30343,6 +30833,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -30891,6 +31388,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -31106,6 +31610,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -31654,6 +32165,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -31859,6 +32377,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -32407,6 +32932,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -32622,6 +33154,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -33165,6 +33704,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -33383,6 +33929,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -33688,6 +34241,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -33893,6 +34453,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -34184,6 +34751,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -34389,6 +34963,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -34682,6 +35263,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -34887,6 +35475,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -35175,6 +35770,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -35390,499 +35992,8 @@
         ]
       ],
       [
-        "KBUI",
-        "HeaderPrompt",
-        [
-          2
-        ]
-      ],
-      [
-        "KBUI",
-        "DrawDialog",
-        [
-          8,
-          230,
-          488,
-          320
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          240,
-          "\u0413\u043ep\u043e\u0434"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          9,
-          240,
-          "\u0411\u041e\u0420\u041c\u0410\u0428\u041e\u0412"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          42,
-          240,
-          "\u0414\u0435\u043d\u044c\u0433\u0438: $"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          51,
-          240,
-          "2000000"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          256,
-          "1) \u0417\u0430\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u043a\u043e\u043d\u0442p\u0430\u043a\u0442"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          264,
-          "2) \u041a\u0443\u043f\u0438\u0442\u044c \u043a\u043ep\u0430\u0431\u043b\u044c($500)."
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          272,
-          "3) \u0421\u043fp\u043e\u0441\u0438\u0442\u044c \u043e \u0437\u0430\u043c\u043a\u0435"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          280,
-          "4) "
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          5,
-          280,
-          "\u041e\u0421\u0422\u0410\u041d\u041e\u0412\u041a\u0410 \u0412\u0420\u0415\u041c\u0415\u041d\u0418 ($500)"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          288,
-          "*) \u0421\u0442\u0435\u043d\u043e\u0431\u0438\u0442\u043d\u043e\u0435 \u043e\u0440\u0443\u0434\u0438\u0435 \u043a\u0443\u043f\u043b\u0435\u043d\u043e"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          296,
-          "6) \u0420\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0438"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          304,
-          "7) \u0422\u043e\u0432\u0430p"
-        ]
-      ],
-      [
-        "KBUI",
-        "ShowNotice",
-        [
-          3
-        ]
-      ],
-      [
-        "KBUI",
-        "HeaderPrompt",
-        [
-          2
-        ]
-      ],
-      [
-        "KBUI",
-        "DrawDialog",
-        [
-          8,
-          230,
-          488,
-          320
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          240,
-          "\u0413\u043ep\u043e\u0434"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          9,
-          240,
-          "\u0411\u041e\u0420\u041c\u0410\u0428\u041e\u0412"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          42,
-          240,
-          "\u0414\u0435\u043d\u044c\u0433\u0438: $"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          51,
-          240,
-          "2000000"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          256,
-          "1) \u0417\u0430\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u043a\u043e\u043d\u0442p\u0430\u043a\u0442"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          264,
-          "2) \u041a\u0443\u043f\u0438\u0442\u044c \u043a\u043ep\u0430\u0431\u043b\u044c($500)."
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          272,
-          "3) \u0421\u043fp\u043e\u0441\u0438\u0442\u044c \u043e \u0437\u0430\u043c\u043a\u0435"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          280,
-          "4) "
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          5,
-          280,
-          "\u041e\u0421\u0422\u0410\u041d\u041e\u0412\u041a\u0410 \u0412\u0420\u0415\u041c\u0415\u041d\u0418 ($500)"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          288,
-          "*) \u0421\u0442\u0435\u043d\u043e\u0431\u0438\u0442\u043d\u043e\u0435 \u043e\u0440\u0443\u0434\u0438\u0435 \u043a\u0443\u043f\u043b\u0435\u043d\u043e"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          296,
-          "6) \u0420\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0438"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          304,
-          "7) \u0422\u043e\u0432\u0430p"
-        ]
-      ],
-      [
-        "KBGFX",
-        "SetVideoPage",
-        [
-          0
-        ]
-      ],
-      [
-        "KBFILES",
-        "LoadResourceFile",
-        [
-          "<buffer>",
-          ""
-        ]
-      ],
-      [
-        "KBFILES",
-        "LoadResourceFile",
-        [
-          "<buffer>",
-          ""
-        ]
-      ],
-      [
-        "KBUI",
-        "HeaderPrompt",
-        [
-          0
-        ]
-      ],
-      [
-        "KBHUD",
-        "RefreshGold",
-        []
-      ]
-    ],
-    "random_seed": 12345
-  },
-  "TownVisit.matrix.scroll-capacity-28": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "Runtime.TextBuffer": [
-        7,
-        50,
-        48,
-        48,
-        48,
-        48,
-        48,
-        48,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.TownPictureLoaded": 1,
-      "Runtime.LastScan": 48,
-      "Runtime.PictureFileName": [
-        8,
-        84,
-        79,
-        87,
-        78,
-        46,
-        80,
-        73,
-        67,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Campaign.VisitedTowns": [
-        {
-          "Island": 1,
-          "Slot": 1
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        },
-        {
-          "Island": 0,
-          "Slot": 0
-        }
-      ]
-    },
-    "creature_delta": {},
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "calls_at_entry": [
-      [
-        "KBGFX",
-        "LoadScreenPicture",
-        []
-      ],
-      [
-        "KBGFX",
-        "SetVideoPage",
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -36171,6 +36282,525 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
+        "KBFILES",
+        "LoadResourceFile",
+        [
+          "<buffer>",
+          ""
+        ]
+      ],
+      [
+        "KBFILES",
+        "LoadResourceFile",
+        [
+          "<buffer>",
+          ""
+        ]
+      ],
+      [
+        "KBUI",
+        "HeaderPrompt",
+        [
+          0
+        ]
+      ],
+      [
+        "KBHUD",
+        "RefreshGold",
+        []
+      ]
+    ],
+    "random_seed": 12345
+  },
+  "TownVisit.matrix.scroll-capacity-28": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "output": "",
+    "state_delta": {
+      "Runtime.TextBuffer": [
+        7,
+        50,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Runtime.TownPictureLoaded": 1,
+      "Runtime.LastScan": 48,
+      "Runtime.PictureFileName": [
+        8,
+        84,
+        79,
+        87,
+        78,
+        46,
+        80,
+        73,
+        67,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Campaign.VisitedTowns": [
+        {
+          "Island": 1,
+          "Slot": 1
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        },
+        {
+          "Island": 0,
+          "Slot": 0
+        }
+      ]
+    },
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": [],
+    "calls_at_entry": [
+      [
+        "KBGFX",
+        "LoadScreenPicture",
+        []
+      ],
+      [
+        "KBGFX",
+        "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
+        "KBUI",
+        "HeaderPrompt",
+        [
+          2
+        ]
+      ],
+      [
+        "KBUI",
+        "DrawDialog",
+        [
+          8,
+          230,
+          488,
+          320
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          2,
+          240,
+          "\u0413\u043ep\u043e\u0434"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          9,
+          240,
+          "\u0411\u041e\u0420\u041c\u0410\u0428\u041e\u0412"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          42,
+          240,
+          "\u0414\u0435\u043d\u044c\u0433\u0438: $"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          51,
+          240,
+          "2000000"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          2,
+          256,
+          "1) \u0417\u0430\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u043a\u043e\u043d\u0442p\u0430\u043a\u0442"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          2,
+          264,
+          "2) \u041a\u0443\u043f\u0438\u0442\u044c \u043a\u043ep\u0430\u0431\u043b\u044c($500)."
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          2,
+          272,
+          "3) \u0421\u043fp\u043e\u0441\u0438\u0442\u044c \u043e \u0437\u0430\u043c\u043a\u0435"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          2,
+          280,
+          "4) "
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          5,
+          280,
+          "\u041e\u0421\u0422\u0410\u041d\u041e\u0412\u041a\u0410 \u0412\u0420\u0415\u041c\u0415\u041d\u0418 ($500)"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          2,
+          288,
+          "*) \u0421\u0442\u0435\u043d\u043e\u0431\u0438\u0442\u043d\u043e\u0435 \u043e\u0440\u0443\u0434\u0438\u0435 \u043a\u0443\u043f\u043b\u0435\u043d\u043e"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          2,
+          296,
+          "6) \u0420\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0438"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          2,
+          304,
+          "7) \u0422\u043e\u0432\u0430p"
+        ]
+      ],
+      [
+        "KBUI",
+        "ShowNotice",
+        [
+          3
+        ]
+      ],
+      [
+        "KBUI",
+        "HeaderPrompt",
+        [
+          2
+        ]
+      ],
+      [
+        "KBUI",
+        "DrawDialog",
+        [
+          8,
+          230,
+          488,
+          320
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          2,
+          240,
+          "\u0413\u043ep\u043e\u0434"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          9,
+          240,
+          "\u0411\u041e\u0420\u041c\u0410\u0428\u041e\u0412"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          42,
+          240,
+          "\u0414\u0435\u043d\u044c\u0433\u0438: $"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          51,
+          240,
+          "2000000"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          2,
+          256,
+          "1) \u0417\u0430\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u043a\u043e\u043d\u0442p\u0430\u043a\u0442"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          2,
+          264,
+          "2) \u041a\u0443\u043f\u0438\u0442\u044c \u043a\u043ep\u0430\u0431\u043b\u044c($500)."
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          2,
+          272,
+          "3) \u0421\u043fp\u043e\u0441\u0438\u0442\u044c \u043e \u0437\u0430\u043c\u043a\u0435"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          2,
+          280,
+          "4) "
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          5,
+          280,
+          "\u041e\u0421\u0422\u0410\u041d\u041e\u0412\u041a\u0410 \u0412\u0420\u0415\u041c\u0415\u041d\u0418 ($500)"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          2,
+          288,
+          "*) \u0421\u0442\u0435\u043d\u043e\u0431\u0438\u0442\u043d\u043e\u0435 \u043e\u0440\u0443\u0434\u0438\u0435 \u043a\u0443\u043f\u043b\u0435\u043d\u043e"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          2,
+          296,
+          "6) \u0420\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0438"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          2,
+          304,
+          "7) \u0422\u043e\u0432\u0430p"
+        ]
+      ],
+      [
+        "KBGFX",
+        "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -36397,6 +37027,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -36725,6 +37362,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -36948,6 +37592,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -37241,6 +37892,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -37446,6 +38104,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -37727,6 +38392,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -37960,6 +38632,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -38248,6 +38927,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -38453,6 +39139,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -38734,6 +39427,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -38967,6 +39667,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -39255,6 +39962,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -39460,6 +40174,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -39741,6 +40462,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -39974,6 +40702,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -40262,6 +40997,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -40467,6 +41209,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -40753,6 +41502,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -40981,6 +41737,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -41815,6 +42578,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -42050,6 +42820,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -42920,6 +43697,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -43155,6 +43939,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -43845,6 +44636,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -44058,6 +44856,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -44363,6 +45168,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -44585,6 +45397,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -44913,6 +45732,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -45118,6 +45944,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -45399,6 +46232,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -45614,6 +46454,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -45897,6 +46744,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -46112,6 +46966,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -46400,6 +47261,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -46605,6 +47473,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -46886,6 +47761,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -47104,6 +47986,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -47409,6 +48298,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -47622,6 +48518,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -47927,6 +48830,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -48139,6 +49049,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -48432,6 +49349,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -48640,6 +49564,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -48964,6 +49895,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -49041,6 +49979,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -49341,6 +50286,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -49531,6 +50483,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -49840,6 +50799,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -50050,6 +51016,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -50189,6 +51162,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -50433,6 +51413,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -51175,6 +52162,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          0
+        ]
+      ],
+      [
         "KBFILES",
         "LoadResourceFile",
         [
@@ -51380,6 +52374,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          1
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           1
         ]
@@ -52075,6 +53076,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
@@ -52310,6 +53318,13 @@
         ]
       ],
       [
+        "KBMUSIC",
+        "SetTownMusic",
+        [
+          1
+        ]
+      ],
+      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -53047,6 +54062,13 @@
       [
         "KBGFX",
         "SetVideoPage",
+        [
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetTownMusic",
         [
           0
         ]
