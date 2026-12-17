@@ -143,15 +143,16 @@ def cases(module):
                     assert v.game().Runtime.SoundDisabled == muted
                     ready(v, v.invoke("ResolveMovement"))
 
-                    expected = [("delay", delay)]
-                    if not muted:
-                        expected = [("sound", frequency), *expected, ("no-sound", 0)]
-                    assert v.effects == expected, v.effects
+                    expected = [] if muted else [
+                        ("PlayTone", [8 if tile == 64 else 9, frequency]), ("EndTone", [])
+                    ]
+                    assert [(n, a) for u, n, a in v.calls if u == "KBMUSIC"] == expected
+                    assert v.effects == [("delay", delay)]
                     result = v.game()
                     assert result.World.GenerationX == (30 if tile == 64 else 31)
                     assert result.Runtime.GoodsMarketAge == (0 if tile == 64 else 1)
 
-                yield Case(f"movement.speaker-{frequency}.muted-{muted}", movement_sound)
+                yield Case(f"movement.sound-{frequency}.muted-{muted}", movement_sound)
 
         for tile, aboard, allowed in (
             (0, True, False),

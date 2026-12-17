@@ -111,6 +111,143 @@ def music_cases():
         v.cpu.mem_write(0x740, bytes.fromhex("e6 70 cf"))
         return old_vector
 
+    def opl_status(v, opl3=False):
+        signature = 0 if opl3 else 6
+
+        def read(port):
+            if port != 0x388:
+                return 0
+            armed = v.ega.port_log[-1:] == [(0x389, 1, 0x21)]
+            return signature | (0xC0 if armed else 0)
+
+        return read
+
+    def speaker(v):
+        v.fixture()
+        ready(v, v.invoke("PlayTone", 6, 3000))
+        ready(v, v.invoke("EndTone"))
+        assert v.effects == [("delay", 1), ("sound", 3000), ("no-sound", 0)]
+        assert not any(p in (0x38A, 0x38B) for p, _, _ in v.ega.port_log)
+        v.ega.port_log.clear()
+        for cue, frequency in [(8, 200), (9, 600), (10, 10)]:
+            v.effects.clear()
+            ready(v, v.invoke("PlayTone", cue, frequency))
+            ready(v, v.invoke("EndTone"))
+            assert v.effects == [("sound", frequency), ("no-sound", 0)]
+        v.effects.clear()
+        ready(v, v.invoke("PlayTone", 5, 0))
+        assert v.effects == [
+            event for hz in range(500, 9, -1)
+            for event in (("sound", hz), ("delay", 2), ("no-sound", 0))
+        ]
+
+        assert not v.ega.port_log  # No repeated probes or FM writes.
+
+    yield Case("effects.speaker", speaker)
+
+    def map_boundary(v):
+        v.fixture()
+        # Put the map's channel 7 reset during the step. Fill the remaining
+        # commands with waits that preserve the original size and duration.
+        remaining = len(packed) - 765 - 2
+        wait, extra = divmod(struct.unpack_from("<I", master, 0x20)[0] - 150, remaining)
+        commands = b"\x61\x96\x00\x5a\xb7\x00" + struct.pack("<BHBH", 0x61, wait, 0x61, wait+1)
+        stream = bytes([0, 1]) + bytes([2]) * (remaining-extra) + bytes([3]) * extra
+        v.disk[filename] = commands.ljust(765, b"\0") + stream
+        install_bios_timer(v)
+        original = v.port_input
+        v.port_input = opl_status(v)
+        try:
+            ready(v, v.invoke("SyncMusic"))
+            ready(v, v.invoke("PlayTone", 9, 600))
+            v.ega.port_log.clear()
+            call_music_handler(v, v.read(irq0, 4), 1)
+            assert not any(p == 0x388 for p, _, _ in v.ega.port_log)
+            ready(v, v.invoke("EndTone"))
+        finally:
+            v.port_input = original
+
+    yield Case("effects.map-boundary", map_boundary)
+
+    for opl3 in (False, True):
+        def effects(v, opl3=opl3):
+            v.fixture()
+            v.disk[filename] = packed
+            v.disk["ZASTAVA.MUS"] = combat
+            install_bios_timer(v)
+            original = v.port_input
+            base = 0x38A if opl3 else 0x388
+            log = v.ega.port_log
+
+            def regs(port):
+                data = [x for p, _, x in log if p in (port, port+1)]
+                return list(zip(data[::2], data[1::2]))
+
+            def tone(cue, hz, count):
+                log.clear()
+                ready(v, v.invoke("PlayTone", cue, hz))
+                keys = [r for r, x in regs(base) if 0xB0 <= r <= 0xB8 and x & 32]
+                assert len(keys) == count, (cue, keys)
+                assert not regs(0x388 if opl3 else 0x38A)
+                return keys
+
+            v.port_input = opl_status(v, opl3)
+            try:
+                ready(v, v.invoke("SyncMusic"))
+                assert ((5, 1) in regs(0x38A)) == opl3
+                if opl3:
+                    assert all(x & 48 == 48 for r, x in regs(0x388) if 0xC0 <= r <= 0xC8)
+                timer = v.read(irq0, 4)
+                # Unknown cue and unsupported note must leave both banks alone.
+                for cue in (11, 0):
+                    tone(cue, 0, 0)
+                    assert not log
+                step = tone(9, 600, 3)
+                assert step == ([176, 177, 178] if opl3 else [181, 182, 183])
+                log.clear()
+                call_music_handler(v, timer, 240)
+                assert regs(0x388)
+                log.clear()
+                ready(v, v.invoke("EndTone"))
+                assert regs(base) == [(key, 0) for key in step]
+                for cue, notes in [
+                    (0, [(524, 4), (660, 4), (784, 4), (1048, 4), (1168, 4), (1320, 3)]),
+                    (1, [(500, 4)]), (2, [(392, 7), (440, 6), (330, 7), (262, 7)]),
+                    (3, [(50, 3), (2500, 3)]), (4, [(65535, 6)]), (5, [(0, 8)]),
+                    (7, [(220, 7), (175, 7)]), (8, [(200, 7)]),
+                ]:
+                    for hz, count in notes:
+                        tone(cue, hz, count)
+                    if cue == 2:
+                        log.clear()
+                        call_music_handler(v, timer, 240)
+                        assert bool(regs(0x388)) == opl3
+                        assert sum(p == 0x70 for p, _, _ in log) == 15
+                    ready(v, v.invoke("EndTone"))
+                log.clear()
+                call_music_handler(v, timer, 240)
+                assert regs(0x388)  # The score resumed on OPL2.
+                ready(v, v.invoke("SetBattleMusic", 1))
+                call_music_handler(v, timer, 520)  # Voice 8 is busy in the entry.
+                for cue, hz in [(6, 3000), (10, 10)]:
+                    keys = tone(cue, hz, int(cue != 10))
+                    if cue == 10:
+                        keys = tone(10, 20, 1)
+                        assert tone(10, 140, 1) == keys
+                    log.clear()
+                    call_music_handler(v, timer, 750)
+                    assert regs(0x388)
+                    assert not regs(0x38A)
+                    if not opl3:
+                        assert keys[0] not in dict(regs(0x388))
+                    ready(v, v.invoke("EndTone"))
+                    assert v.read(irq0, 4) == timer
+                assert not any(name == "sound" for name, _ in v.effects)
+            finally:
+                v.port_input = original
+
+        yield Case("effects.opl" + ("3" if opl3 else "2"), effects, (packed + combat).hex())
+
     def transitions(v):
         g = v.fixture()
         v.disk[filename] = packed
@@ -118,9 +255,7 @@ def music_cases():
         v.disk["TOWN.MUS"] = city
         old_vector = install_bios_timer(v)
         original_input = v.port_input
-        v.port_input = lambda port: (
-            0xC0 if port == 0x388 and v.ega.port_log[-1] == (0x389, 1, 0x21) else 0
-        )
+        v.port_input = opl_status(v)
 
         def writes():
             return bytes(x for port, _, x in v.ega.port_log if port in (0x388, 0x389))
@@ -133,8 +268,8 @@ def music_cases():
             ready(v, v.invoke("SetBattleMusic", 1))
             timer = v.read(irq0, 4)
             assert timer != old_vector
-            # Skip the map shutdown and the AdLib detection sequence.
-            start = writes()[9 * 6 + 12:]
+            # Skip the map shutdown (card detection is cached).
+            start = writes()[9 * 6:]
             def opl_events(track):
                 return bytes(
                     x for i in range(128, len(track) - 1, 3) if track[i] == 0x5A
@@ -165,15 +300,15 @@ def music_cases():
             assert writes() == loop_start
             v.ega.port_log.clear()
             ready(v, v.invoke("SetBattleMusic", 0))
-            assert writes()[9 * 6 + 12:] == intro
+            assert writes()[9 * 6:] == intro
             # A battle can end before the entry finishes.
             ready(v, v.invoke("SetBattleMusic", 1))
             v.ega.port_log.clear()
             ready(v, v.invoke("SetBattleMusic", 0))
-            assert writes()[9 * 6 + 12:] == intro
+            assert writes()[9 * 6:] == intro
             v.ega.port_log.clear()
             ready(v, v.invoke("SetTownMusic", 1))
-            assert writes()[9 * 6 + 12:] == opening(town)
+            assert writes()[9 * 6:] == opening(town)
             v.ega.port_log.clear()
             call_music_handler(v, timer, ticks(882000) - 1)
             assert opening(town) + writes() == opl_events(town)
@@ -182,7 +317,7 @@ def music_cases():
             assert writes() == opening(town)
             v.ega.port_log.clear()
             ready(v, v.invoke("SetTownMusic", 0))
-            assert writes()[9 * 6 + 12:] == intro
+            assert writes()[9 * 6:] == intro
             for island in range(2, 6):
                 g.Campaign.Island = island
                 v.set_game(g)
@@ -190,7 +325,7 @@ def music_cases():
                 assert v.read(irq0, 4) == old_vector
                 v.ega.port_log.clear()
                 ready(v, v.invoke("SetBattleMusic", 1))
-                assert writes()[12:] == start
+                assert writes() == start
                 g.Runtime.MusicDisabled = True
                 v.set_game(g)
                 ready(v, v.invoke("SyncMusic"))
@@ -199,12 +334,12 @@ def music_cases():
                 v.set_game(g)
                 v.ega.port_log.clear()
                 ready(v, v.invoke("SyncMusic"))
-                assert writes()[12:] == loop_start
+                assert writes() == loop_start
                 ready(v, v.invoke("SetBattleMusic", 0))
                 assert v.read(irq0, 4) == old_vector
                 v.ega.port_log.clear()
                 ready(v, v.invoke("SetTownMusic", 1))
-                assert writes()[12:] == opening(town)
+                assert writes() == opening(town)
                 ready(v, v.invoke("SetTownMusic", 0))
                 assert v.read(irq0, 4) == old_vector
         finally:
@@ -231,13 +366,8 @@ def music_cases():
         exit_proc = next(address for address, name in v.symbols if name == "ExitProc")
         old_exit = v.read(exit_proc, 4)
 
-        def opl_status(port):
-            if port == 0x388 and v.ega.port_log[-1] == (0x389, 1, 0x21):
-                return 0xC0
-            return 0
-
         original_input = v.port_input
-        v.port_input = opl_status
+        v.port_input = opl_status(v)
         try:
             ready(v, v.invoke("SyncMusic"))
             timer = v.read(irq0, 4)

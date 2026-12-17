@@ -15,7 +15,7 @@ procedure AttackUnit(var Combat: TBattleState; AttackerX, AttackerY, DefenderX, 
 
 implementation
 
-uses KBState, KBTables, KBGfx, KBSound, Crt, KBBDraw, KBRandom;
+uses KBState, KBTables, KBGfx, KBSound, Crt, KBBDraw, KBRandom, KBMusic;
 
 procedure AnimateImpact(X, Y: byte);
 begin
@@ -60,10 +60,10 @@ begin
     DrawMaskedTile(Destination, Game.Runtime.BattleField[X, Y], 4);
     DrawMaskedTile(Destination, Game.Runtime.BattleField[X, Y], 8);
     Destination := Destination + DeltaOffset;
-    if not Game.Runtime.SoundDisabled then Sound(I * 10);
+    if not Game.Runtime.SoundDisabled then PlayTone(10, I * 10);
   end;
 
-  if not Game.Runtime.SoundDisabled then NoSound;
+  if not Game.Runtime.SoundDisabled then EndTone;
   Game.Runtime.BattleDistances[X, Y] := 0;
   Game.Runtime.BattleField[X, Y] := 0;
   I := X;

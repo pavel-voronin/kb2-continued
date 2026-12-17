@@ -80,22 +80,28 @@
     "output": "",
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "ports": [],
     "os_events": [],
     "creature_delta": {},
-    "calls_at_entry": [],
+    "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ]
+    ],
     "random_seed": 12345
   },
   "ResolveMovement.army": {
@@ -111,22 +117,28 @@
     "output": "",
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "ports": [],
     "os_events": [],
     "creature_delta": {},
-    "calls_at_entry": [],
+    "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ]
+    ],
     "random_seed": 12345
   },
   "AdvanceAdventureTime.empty": {
@@ -2571,16 +2583,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -2588,6 +2592,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -2627,16 +2644,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -2644,6 +2653,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -2683,16 +2705,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -2700,6 +2714,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -2739,16 +2766,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -2756,6 +2775,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -2795,16 +2827,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -2812,6 +2836,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -2846,16 +2883,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -2863,6 +2892,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -2897,16 +2939,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -2914,6 +2948,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -2953,16 +3000,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -2970,6 +3009,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -3009,16 +3061,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -3026,6 +3070,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -3065,16 +3122,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -3082,6 +3131,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -3121,16 +3183,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -3138,6 +3192,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -3177,16 +3244,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -3194,6 +3253,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -3233,16 +3305,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -3250,6 +3314,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -3289,16 +3366,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -3306,6 +3375,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -3345,16 +3427,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -3362,6 +3436,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -3401,16 +3488,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -3418,6 +3497,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -3457,16 +3549,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -3474,6 +3558,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -3513,16 +3610,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -3530,6 +3619,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -3569,16 +3671,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -3586,6 +3680,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -3625,16 +3732,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -3642,6 +3741,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -3681,16 +3793,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -3698,6 +3802,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -3737,16 +3854,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -3754,6 +3863,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -3793,16 +3915,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -3810,6 +3924,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -3849,16 +3976,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -3866,6 +3985,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -3905,16 +4037,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -3922,6 +4046,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -3961,16 +4098,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -3978,6 +4107,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -4017,16 +4159,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -4034,6 +4168,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -4073,16 +4220,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -4090,6 +4229,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -4129,16 +4281,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -4146,6 +4290,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -4185,16 +4342,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -4202,6 +4351,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -4241,16 +4403,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -4258,6 +4412,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -4297,16 +4464,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -4314,6 +4473,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -4353,16 +4525,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -4370,6 +4534,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -4404,16 +4581,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        600
-      ],
-      [
         "delay",
         2
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -4421,6 +4590,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          9,
+          600
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -4453,16 +4635,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        200
-      ],
-      [
         "delay",
         30
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -4470,6 +4644,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          8,
+          200
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -4502,16 +4689,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        200
-      ],
-      [
         "delay",
         30
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -4519,6 +4698,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          8,
+          200
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -4551,16 +4743,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        200
-      ],
-      [
         "delay",
         30
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -4568,6 +4752,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          8,
+          200
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",
@@ -4600,16 +4797,8 @@
     "disk": {},
     "effects": [
       [
-        "sound",
-        200
-      ],
-      [
         "delay",
         30
-      ],
-      [
-        "no-sound",
-        0
       ]
     ],
     "os_events": [],
@@ -4617,6 +4806,19 @@
     "ports": [],
     "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "PlayTone",
+        [
+          8,
+          200
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "EndTone",
+        []
+      ],
       [
         "KBVISIT",
         "RegrowMountain",

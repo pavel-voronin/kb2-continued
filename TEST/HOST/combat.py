@@ -814,14 +814,15 @@ def cases(module):
 
                 ready(v, v.invoke("RemoveFallenUnit", 2, 1))
                 expected = [] if muted else [
-                    *(("sound", i * 10) for i in range(1, 10)), ("no-sound", 0)
+                    *(("PlayTone", [10, i * 10]) for i in range(1, 10)), ("EndTone", [])
                 ]
-                assert v.effects == expected, v.effects
+                assert [(n, a) for u, n, a in v.calls if u == "KBMUSIC"] == expected
+                assert not v.effects
                 assert sum(name == "DrawMaskedTile" for _, name, _ in v.calls) == 36
                 assert v.game().Runtime.BattleField[2][1] == 0
                 assert v.game().Runtime.BattleDistances[2][1] == 0
 
-            yield Case(f"fallen-unit.speaker.muted-{muted}", fallen_unit_sound)
+            yield Case(f"fallen-unit.sound.muted-{muted}", fallen_unit_sound)
 
         for side, target in (("Player", "Enemy"), ("Enemy", "Player")):
             for week, base_damage in ((0, 177), (5, 300)):

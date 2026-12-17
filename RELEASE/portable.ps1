@@ -151,7 +151,7 @@ xms=false
 ems=false
 umb=false
 [sblaster]
-oplmode=opl2
+oplmode=opl3
 [autoexec]
 @echo off
 mount c "GAME"

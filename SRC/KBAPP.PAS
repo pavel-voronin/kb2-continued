@@ -142,17 +142,17 @@ procedure ResolveMovement;
 begin
   if Game.Campaign.Map[Game.Campaign.Island, Game.World.GenerationX, Game.World.GenerationY] >= 64 then
   begin
-    if not Game.Runtime.SoundDisabled then Sound(200);
+    if not Game.Runtime.SoundDisabled then PlayTone(8, 200);
     Delay(30);
-    if not Game.Runtime.SoundDisabled then NoSound;
+    if not Game.Runtime.SoundDisabled then EndTone;
     Game.World.GenerationX := Game.Campaign.Hero.X;
     Game.World.GenerationY := Game.Campaign.Hero.Y;
   end
   else
   begin
-    if not Game.Runtime.SoundDisabled then Sound(600);
+    if not Game.Runtime.SoundDisabled then PlayTone(9, 600);
     Delay(2);
-    if not Game.Runtime.SoundDisabled then NoSound;
+    if not Game.Runtime.SoundDisabled then EndTone;
     Inc(Game.Runtime.GoodsMarketAge);
   end;
 

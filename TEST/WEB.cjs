@@ -59,7 +59,7 @@ try {
   assert.ok(fs.existsSync(path.join(out,'vendor/save-files.patch')));
   const html=fs.readFileSync(path.join(out,'index.html'),'utf8');assert.ok(html.includes('"version":"1.2.3"'));assert.ok(!html.includes('{{'));
   const pageData=JSON.parse(html.match(/<script type="application\/json" id="release-data">(.*?)<\/script>/s)[1]);
-  assert.match(pageData.dosboxConf,/\[sblaster\]\noplmode=opl2/);
+  assert.match(pageData.dosboxConf,/\[sblaster\]\noplmode=opl3/);
   assert.match(pageData.dosboxConf,/\nmixer fm 600 \/noshow\n/);
   assert.match(pageData.dosboxConf,/parallel1=file append:.*print\.prn timeout:1000 addFF/);
   assert.ok(html.includes('src="print.js?v='));assert.ok(fs.existsSync(path.join(out,'print.js')));
