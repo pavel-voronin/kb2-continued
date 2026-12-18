@@ -17,8 +17,8 @@ var
   I, Terrain: byte;
 
 begin
+  for I := 0 to 4 do DrawGrassStrip(BattleCellOffsets[I * 6 + 5] + 12);
   for I := 0 to 29 do DrawPictureTile(BattleCellOffsets[I], 0);
-  for I := 0 to 7 do DrawLine(I + 584, 23, I + 584, 321, 10);
 
   case Game.Campaign.Island of
     1, 3: Terrain := 64;

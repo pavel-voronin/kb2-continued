@@ -13,6 +13,8 @@ procedure ClearRectangle(X1, Y1, X2, Y2: word);
 
 procedure DrawPictureTile(Destination: word; Picture: byte);
 
+procedure DrawGrassStrip(Destination: word);
+
 procedure DrawTile(Destination: word; Foreground, Background: byte);
 
 procedure ComposeTile(Picture: byte);
@@ -294,6 +296,34 @@ begin
     pop di
     shr ah, 1
     jae @PortraitPlane
+    pop ds
+  end;
+end;
+
+procedure DrawGrassStrip(Destination: word);
+begin
+  { Copy the first eight pixels of each row of tile zero. }
+  asm
+    push ds
+    mov ax, $a000
+    mov es, ax
+    mov di, Destination
+    add di, word ptr Game.Runtime.PicturePage
+    lds si, dword ptr Game.Runtime.PictureBanks[0]
+    mov dx, $3c4
+    mov ax, $802
+  @StripPlane:
+    out dx, ax
+    push di
+    mov cx, 60
+  @StripRow:
+    movsb
+    add si, 11
+    add di, 79
+    loop @StripRow
+    pop di
+    shr ah, 1
+    jnc @StripPlane
     pop ds
   end;
 end;

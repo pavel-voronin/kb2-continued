@@ -194,6 +194,21 @@ def cases(module):
                     )
 
         yield Case(f"clear.quantized-width.{width}", clear)
+    def grass_strip(v):
+        g = v.fixture()
+        source = bytes(i % 251 for i in range(2880))
+        v.cpu.mem_write(linear(g.Runtime.PictureBanks[0]), source)
+        destination = 22 * 80 + 73
+        expected = [bytearray(plane) for plane in v.ega.planes]
+        for p in range(4):
+            for y in range(60):
+                expected[3 - p][destination + y * 80] = source[p * 720 + y * 12]
+        ready(v, v.invoke("DrawGrassStrip", destination))
+        for plane, wanted in zip(v.ega.planes, expected):
+            assert plane == wanted
+
+    yield Case("grass-strip.first-eight-pixels", grass_strip)
+
     for picture in (0, 1, 15, 16, 96, 160, 224):
 
         def portrait(v, picture=picture):
