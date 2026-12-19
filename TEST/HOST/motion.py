@@ -6,6 +6,20 @@ from cases import Case, ready
 def cases(module):
     if module != "KBMOTION":
         return
+    def origin(v):
+        g = v.fixture()
+        g.Campaign.Hero.X, g.Campaign.Hero.Y = 31, 29
+        g.World.GenerationX, g.World.GenerationY = 31, 29
+        v.set_game(g)
+        ready(v, v.invoke("AdvanceNearbyRoamers", 30, 30))
+        view = v.game().Runtime
+        assert (view.ViewportLeftX, view.ViewportTopY) == (28, 28)
+        ready(v, v.invoke("RevealNearbyTiles"))
+        view = v.game().Runtime
+        assert (view.ViewportLeftX, view.ViewportTopY) == (29, 27)
+
+    yield Case("pursuit.start-and-reveal-end", origin)
+
     for destination in (9, 10):
 
         def collectible(v, destination=destination):
@@ -15,7 +29,7 @@ def cases(module):
             g.Campaign.WanderingArmies[0][0].X = 28
             g.Campaign.WanderingArmies[0][0].Y = 28
             v.set_game(g)
-            ready(v, v.invoke("AdvanceNearbyRoamers"))
+            ready(v, v.invoke("AdvanceNearbyRoamers", g.Campaign.Hero.X, g.Campaign.Hero.Y))
             after = v.game().Campaign
             assert after.Map[0][29][29] == 5 and after.Map[0][28][28] == 0
             assert (after.WanderingArmies[0][0].X, after.WanderingArmies[0][0].Y) == (
@@ -34,7 +48,7 @@ def cases(module):
             g.Campaign.WanderingArmies[0][1].X = 28
             g.Campaign.WanderingArmies[0][1].Y = y
             v.set_game(g)
-            ready(v, v.invoke("AdvanceNearbyRoamers"))
+            ready(v, v.invoke("AdvanceNearbyRoamers", g.Campaign.Hero.X, g.Campaign.Hero.Y))
             after = v.game().Campaign
             assert after.WanderingArmies[0][1].X == (28 if grace else 29)
             assert after.WanderingArmies[0][1].Y == (y if grace else 29)
@@ -92,7 +106,7 @@ def cases(module):
                             else:
                                 tx = x
                         v.set_game(g)
-                        ready(v, v.invoke("AdvanceNearbyRoamers"))
+                        ready(v, v.invoke("AdvanceNearbyRoamers", g.Campaign.Hero.X, g.Campaign.Hero.Y))
                         after = v.game()
                         c = after.Campaign
                         position = (
@@ -122,7 +136,7 @@ def cases(module):
         g.Campaign.WanderingArmies[0][0].X = 28
         g.Campaign.WanderingArmies[0][0].Y = 28
         v.set_game(g)
-        ready(v, v.invoke("AdvanceNearbyRoamers"))
+        ready(v, v.invoke("AdvanceNearbyRoamers", g.Campaign.Hero.X, g.Campaign.Hero.Y))
         after = v.game().Campaign
         assert after.EnemyGrace == 0 and after.Map[0][28][28] == 5
         assert (after.WanderingArmies[0][0].X, after.WanderingArmies[0][0].Y) == (
@@ -135,7 +149,7 @@ def cases(module):
     def pursue(v, g, x, y):
         g.World.GenerationX, g.World.GenerationY = x, y
         v.set_game(g)
-        ready(v, v.invoke("AdvanceNearbyRoamers"))
+        ready(v, v.invoke("AdvanceNearbyRoamers", g.Campaign.Hero.X, g.Campaign.Hero.Y))
         g = v.game()
         g.Campaign.Hero.X, g.Campaign.Hero.Y = x, y
         return g

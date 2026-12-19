@@ -14,12 +14,13 @@ procedure RegrowMountain;
 
 implementation
 
-uses KBTown, KBAdvent, KBBattle, KBSess, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBSound, KBTypes, KBState;
+uses KBTown, KBAdvent, KBView, KBBattle, KBSess, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBSound, KBTypes, KBState;
 
 procedure TreasureVisit;
 begin
   EncounterLanding;
   Game.Campaign.Map[Game.Campaign.Island, Game.World.GenerationX, Game.World.GenerationY] := 0;
+  DrawAdventureField;
   Game.World.GenerationCount := Random(IslandFactors[Game.Campaign.Island]);
   DrawDialog(8, 230, 488, 320);
 

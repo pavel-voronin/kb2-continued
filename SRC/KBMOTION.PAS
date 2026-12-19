@@ -4,14 +4,14 @@ unit KBMotion;
 
 interface
 
-procedure AdvanceNearbyRoamers;
+procedure AdvanceNearbyRoamers(FromX, FromY: byte);
 procedure RevealNearbyTiles;
 
 implementation
 
 uses KBState;
 
-procedure LocateViewportBuffer; assembler;
+procedure LocateViewportBuffer(X, Y: byte); assembler;
 asm
   mov ax, ds
   mov es, ax
@@ -22,16 +22,14 @@ asm
   mul dx
   add di, ax
   mov word ptr Game.Runtime.IslandBufferOffset, di
-  lea bx, Game.Campaign.Hero
-  mov al, byte ptr [bx]
+  mov al, X
   dec al
   dec al
   mov byte ptr Game.Runtime.ViewportLeftX, al
   mov cl, $42
   mul cl
   add di, ax
-  inc bx
-  mov al, byte ptr [bx]
+  mov al, Y
   dec al
   dec al
   mov byte ptr Game.Runtime.ViewportTopY, al
@@ -100,7 +98,7 @@ var
     end;
     if FreeTile(BX, BY) and
        (not FreeTile(AX, AY) or
-        ((BX = Game.Campaign.Hero.X) and (BY = Game.Campaign.Hero.Y) and
+        ((BX = PursuitOrigin.X) and (BY = PursuitOrigin.Y) and
          (LastSeen[Island, Slot].X < LostSight))) then
     begin
       NX := BX;
@@ -118,8 +116,8 @@ begin
   Island := Game.Campaign.Island;
   X := Game.Campaign.WanderingArmies[Island, Slot].X;
   Y := Game.Campaign.WanderingArmies[Island, Slot].Y;
-  TX := Game.Campaign.Hero.X;
-  TY := Game.Campaign.Hero.Y;
+  TX := PursuitOrigin.X;
+  TY := PursuitOrigin.Y;
   with LastSeen[Island, Slot] do
   begin
     if X = Searching then
@@ -161,8 +159,8 @@ begin
   { При каждом шаге корабля отряды решают независимо, продолжать ли погоню. }
   if not FreeTile(NX, NY) or
      (Game.Runtime.ShipAbandonBlocked and
-      ((Game.World.GenerationX <> Game.Campaign.Hero.X) or
-       (Game.World.GenerationY <> Game.Campaign.Hero.Y)) and
+      ((Game.World.GenerationX <> PursuitOrigin.X) or
+       (Game.World.GenerationY <> PursuitOrigin.Y)) and
       (Game.Campaign.Map[Island, Game.World.GenerationX, Game.World.GenerationY] in [48..63]) and
       (Random(2) = 1)) then
   begin
@@ -204,8 +202,8 @@ begin
   for Slot := 0 to 20 do
     with Game.Campaign.WanderingArmies[Island, Slot] do
       if (X <= 65) and (Y <= 65) and
-         ((Abs(Integer(X) - Game.Campaign.Hero.X) > 2) or
-          (Abs(Integer(Y) - Game.Campaign.Hero.Y) > 2)) then
+         ((Abs(Integer(X) - PursuitOrigin.X) > 2) or
+          (Abs(Integer(Y) - PursuitOrigin.Y) > 2)) then
       begin
         if Game.Campaign.Map[Island, X, Y] = 255 then
           Game.Campaign.Map[Island, X, Y] := 5
@@ -220,8 +218,11 @@ begin
       end;
 end;
 
-procedure AdvanceNearbyRoamers; assembler;
+procedure AdvanceNearbyRoamers(FromX, FromY: byte); assembler;
 asm
+  mov al, FromX
+  mov ah, FromY
+  mov word ptr PursuitOrigin, ax
   push bp
   xor al, al
   cmp byte ptr Game.Runtime.WorldMapRedraw, al
@@ -232,6 +233,10 @@ asm
   inc al
   mov byte ptr Game.Runtime.WorldMapPending, al
   lea di, Game.Campaign.Map
+  mov al, PursuitOrigin.X
+  push ax
+  mov al, PursuitOrigin.Y
+  push ax
   call LocateViewportBuffer
   mov al, 5
   mov cl, 5
@@ -481,6 +486,10 @@ end;
 procedure RevealNearbyTiles; assembler;
 asm
   lea di, Game.Campaign.Flags.Discovery
+  mov al, Game.Campaign.Hero.X
+  push ax
+  mov al, Game.Campaign.Hero.Y
+  push ax
   call LocateViewportBuffer
   xor al, al
   inc al

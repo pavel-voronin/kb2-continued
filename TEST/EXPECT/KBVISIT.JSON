@@ -422,6 +422,11 @@
         []
       ],
       [
+        "KBVIEW",
+        "DrawAdventureField",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
@@ -547,6 +552,11 @@
       [
         "KBADVENT",
         "EncounterLanding",
+        []
+      ],
+      [
+        "KBVIEW",
+        "DrawAdventureField",
         []
       ],
       [
@@ -679,6 +689,11 @@
         []
       ],
       [
+        "KBVIEW",
+        "DrawAdventureField",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
@@ -721,6 +736,11 @@
       [
         "KBADVENT",
         "EncounterLanding",
+        []
+      ],
+      [
+        "KBVIEW",
+        "DrawAdventureField",
         []
       ],
       [
@@ -783,6 +803,11 @@
       [
         "KBADVENT",
         "EncounterLanding",
+        []
+      ],
+      [
+        "KBVIEW",
+        "DrawAdventureField",
         []
       ],
       [
@@ -858,6 +883,11 @@
         []
       ],
       [
+        "KBVIEW",
+        "DrawAdventureField",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
@@ -930,6 +960,11 @@
         []
       ],
       [
+        "KBVIEW",
+        "DrawAdventureField",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
@@ -999,6 +1034,11 @@
       [
         "KBADVENT",
         "EncounterLanding",
+        []
+      ],
+      [
+        "KBVIEW",
+        "DrawAdventureField",
         []
       ],
       [
@@ -1083,6 +1123,11 @@
       [
         "KBADVENT",
         "EncounterLanding",
+        []
+      ],
+      [
+        "KBVIEW",
+        "DrawAdventureField",
         []
       ],
       [
@@ -1192,6 +1237,11 @@
         []
       ],
       [
+        "KBVIEW",
+        "DrawAdventureField",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
@@ -1295,6 +1345,11 @@
       [
         "KBADVENT",
         "EncounterLanding",
+        []
+      ],
+      [
+        "KBVIEW",
+        "DrawAdventureField",
         []
       ],
       [
@@ -1404,6 +1459,11 @@
         []
       ],
       [
+        "KBVIEW",
+        "DrawAdventureField",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
@@ -1509,6 +1569,11 @@
       [
         "KBADVENT",
         "EncounterLanding",
+        []
+      ],
+      [
+        "KBVIEW",
+        "DrawAdventureField",
         []
       ],
       [
@@ -1640,6 +1705,11 @@
         []
       ],
       [
+        "KBVIEW",
+        "DrawAdventureField",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
@@ -1760,6 +1830,11 @@
       [
         "KBADVENT",
         "EncounterLanding",
+        []
+      ],
+      [
+        "KBVIEW",
+        "DrawAdventureField",
         []
       ],
       [
@@ -1891,6 +1966,11 @@
         []
       ],
       [
+        "KBVIEW",
+        "DrawAdventureField",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
@@ -2011,6 +2091,11 @@
       [
         "KBADVENT",
         "EncounterLanding",
+        []
+      ],
+      [
+        "KBVIEW",
+        "DrawAdventureField",
         []
       ],
       [
@@ -2139,6 +2224,11 @@
       [
         "KBADVENT",
         "EncounterLanding",
+        []
+      ],
+      [
+        "KBVIEW",
+        "DrawAdventureField",
         []
       ],
       [
@@ -3902,6 +3992,11 @@
       [
         "KBADVENT",
         "EncounterLanding",
+        []
+      ],
+      [
+        "KBVIEW",
+        "DrawAdventureField",
         []
       ],
       [

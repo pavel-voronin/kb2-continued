@@ -232,6 +232,7 @@ type
 
 var
   Game: TGameState;
+  PursuitOrigin: TPosition;
   LastSeen: array[1..5, 0..20] of TPosition;
 
 implementation

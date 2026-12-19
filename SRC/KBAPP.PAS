@@ -139,6 +139,18 @@ begin
 end;
 
 procedure ResolveMovement;
+var
+  FromX, FromY, FromIsland, Tile, Destination: byte;
+
+  procedure VisitGround(Kind: byte);
+  begin
+    case Kind of
+      0: EncounterLanding;
+      9: PaperScrollVisit;
+      10: TreasureVisit;
+    end;
+  end;
+
 begin
   if Game.Campaign.Map[Game.Campaign.Island, Game.World.GenerationX, Game.World.GenerationY] >= 64 then
   begin
@@ -159,13 +171,24 @@ begin
   if Game.Runtime.RegrowthCountdown > 0 then RegrowMountain;
   if Game.Runtime.LastScan > 70 then
   begin
+    FromIsland := Game.Campaign.Island;
+    FromX := Game.Campaign.Hero.X;
+    FromY := Game.Campaign.Hero.Y;
+    Tile := Game.Campaign.Map[Game.Campaign.Island, Game.World.GenerationX, Game.World.GenerationY];
+    VisitGround(Tile);
+    if (Tile = 9) and ((Game.Campaign.Island <> FromIsland) or
+       (Game.Campaign.Hero.X <> Game.World.GenerationX) or
+       (Game.Campaign.Hero.Y <> Game.World.GenerationY)) then Exit;
+
     Game.Runtime.ActionScratch := Game.Campaign.EnemyGrace;
-    AdvanceNearbyRoamers;
+    AdvanceNearbyRoamers(FromX, FromY);
 
     if Game.Runtime.WorldMapPending <> 0 then MoveRoamer(Game.Campaign.Island, 28, Game.World.MagePosition);
     if (shortint(Game.Runtime.ActionScratch) > 0) and (Game.Campaign.EnemyGrace = 0) then
       CopyRecord(0, 5, 2880, Game.Runtime.PictureBanks[13], Game.Runtime.PictureBanks[0]);
-    case Game.Campaign.Map[Game.Campaign.Island, Game.World.GenerationX, Game.World.GenerationY] of
+    Destination := Game.Campaign.Map[Game.Campaign.Island, Game.World.GenerationX, Game.World.GenerationY];
+    case Destination of
+      0, 9, 10: if Tile = 28 then VisitGround(Destination);
       32..47: SandLanding;
       48..63: if Game.Runtime.ShipAbandonBlocked then
       begin
@@ -183,8 +206,6 @@ begin
       7: TownVisit;
       8: DwellingVisit;
       5: WanderingArmyVisit;
-      9: PaperScrollVisit;
-      10: TreasureVisit;
       11: begin
         UndergroundVisit;
         Game.Campaign.Hero.X := Game.World.GenerationX;
@@ -196,7 +217,6 @@ begin
       22: TalkingStoneVisit;
       23: RitualGuardianVisit;
       14: BoardShip;
-      0: EncounterLanding;
     end;
   end;
 

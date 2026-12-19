@@ -58,6 +58,23 @@ def cases(module):
                 yield Case(f"workshop-{stat.lower()}.{mode}.{count}", workshop_transfer)
         return
     if module == "KBVISIT":
+        for caught in (False, True):
+            def refuse(v, caught=caught):
+                g = v.fixture()
+                g.Campaign.Flags.ArmyAvailable = True
+                g.World.GenerationY = 29
+                g.Campaign.Map[0][30][29] = 5
+                if caught:
+                    g.Campaign.Hero.Y = 29
+                army = g.Campaign.WanderingArmies[0][0]
+                army.X, army.Y = 30, 29
+                v.set_game(g)
+                v.scans.append(49)
+                ready(v, v.invoke("WanderingArmyVisit"))
+                assert any(n == "Battle" for _, n, _ in v.calls) == caught
+
+            yield Case(f"army.answer-no.caught-{caught}", refuse)
+
         for island in (1, 5):
             for slot in (0, 20, None):
 

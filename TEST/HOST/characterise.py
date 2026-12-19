@@ -153,6 +153,8 @@ def arguments(vm, entry, rich):
             if name == "spell":
                 value = 7
             args.append(value)
+    if vm.target == "KBMOTION" and entry["name"] in ("AdvanceNearbyRoamers", "LocateViewportBuffer"):
+        args = [vm.game().Campaign.Hero.X, vm.game().Campaign.Hero.Y]
     if vm.target == "KBVISIT" and entry["name"] == "FindWanderingArmy":
         args = [vm.game().Campaign.Island, 30, 30]
     return args, watch

@@ -293,6 +293,84 @@ def cases(module):
 
         yield Case("loop.command-then-rejected-exit-then-confirmed-exit", loop)
 
+        for tile, visit in ((0, "EncounterLanding"), (9, "PaperScrollVisit"), (10, "TreasureVisit")):
+
+            def intercept(v, tile=tile, visit=visit):
+                g = v.fixture()
+                g.Runtime.LastScan = 72
+                g.World.GenerationY = 29
+                g.Campaign.Map[0][30][29] = tile
+                v.set_game(g)
+
+                def land(vm, args):
+                    state = vm.game()
+                    state.Campaign.Hero.Y = 29
+                    state.Campaign.Map[0][30][29] = 0
+                    vm.set_game(state)
+                    return 0
+
+                def pursue(vm, args):
+                    state = vm.game()
+                    assert state.Campaign.Hero.Y == 29, "army moved before hero"
+                    assert state.Campaign.Map[0][30][29] == 0
+                    state.Campaign.Map[0][30][29] = 5
+                    vm.set_game(state)
+                    return 0
+
+                v.responses[visit] = land
+                v.responses["AdvanceNearbyRoamers"] = pursue
+                ready(v, v.invoke("ResolveMovement"))
+                assert [n for _, n, _ in v.calls if n in (visit, "WanderingArmyVisit")] == [
+                    visit, "WanderingArmyVisit"
+                ]
+                assert v.game().Campaign.Hero.Y == 29
+
+            yield Case(f"movement.hero-before-army-{tile}", intercept)
+
+        for tile, visit in ((0, "EncounterLanding"), (9, "PaperScrollVisit"), (10, "TreasureVisit")):
+
+            def mage_moves(v, tile=tile, visit=visit):
+                g = v.fixture()
+                g.Runtime.LastScan = 72
+                g.World.GenerationY = 29
+                g.Campaign.Map[0][30][29] = 28
+                g.Runtime.WorldMapPending = 1
+                v.set_game(g)
+
+                def leave(vm, args):
+                    state = vm.game()
+                    state.Campaign.Map[0][30][29] = tile
+                    vm.set_game(state)
+                    return 0
+
+                v.responses["MoveRoamer"] = leave
+                ready(v, v.invoke("ResolveMovement"))
+                calls = [n for _, n, _ in v.calls]
+                assert calls.count(visit) == 1, ("missed step after mage left", calls)
+                assert calls.index("MoveRoamer") < calls.index(visit)
+                assert "BlackMage" not in calls
+
+            yield Case(f"movement.mage-vacates-{tile}", mage_moves)
+
+        def travel(v):
+            g = v.fixture()
+            g.Runtime.LastScan = 72
+            g.World.GenerationY = 29
+            g.Campaign.Map[0][30][29] = 9
+            v.set_game(g)
+
+            def teleport(vm, args):
+                g = vm.game()
+                g.Campaign.Island = 2
+                vm.set_game(g)
+                return 0
+
+            v.responses["PaperScrollVisit"] = teleport
+            ready(v, v.invoke("ResolveMovement"))
+            assert not any(n == "AdvanceNearbyRoamers" for _, n, _ in v.calls)
+
+        yield Case("movement.scroll-changes-island", travel)
+
         def grace(v):
             g = preset(v)
             g.Runtime.LastScan = 72

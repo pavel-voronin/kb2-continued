@@ -2611,9 +2611,17 @@
         []
       ],
       [
+        "KBADVENT",
+        "EncounterLanding",
+        []
+      ],
+      [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -2623,11 +2631,6 @@
           28,
           "<buffer>"
         ]
-      ],
-      [
-        "KBADVENT",
-        "EncounterLanding",
-        []
       ]
     ],
     "random_seed": 12345
@@ -2672,9 +2675,17 @@
         []
       ],
       [
+        "KBADVENT",
+        "EncounterLanding",
+        []
+      ],
+      [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -2684,11 +2695,6 @@
           28,
           "<buffer>"
         ]
-      ],
-      [
-        "KBADVENT",
-        "EncounterLanding",
-        []
       ]
     ],
     "random_seed": 12345
@@ -2735,7 +2741,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -2796,7 +2805,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -2857,7 +2869,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -2913,7 +2928,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -2969,7 +2987,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -3030,7 +3051,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -3091,7 +3115,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -3152,7 +3179,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -3213,7 +3243,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -3274,7 +3307,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -3333,9 +3369,17 @@
         []
       ],
       [
+        "KBSCROLL",
+        "PaperScrollVisit",
+        []
+      ],
+      [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -3345,11 +3389,6 @@
           28,
           "<buffer>"
         ]
-      ],
-      [
-        "KBSCROLL",
-        "PaperScrollVisit",
-        []
       ]
     ],
     "random_seed": 12345
@@ -3394,9 +3433,17 @@
         []
       ],
       [
+        "KBSCROLL",
+        "PaperScrollVisit",
+        []
+      ],
+      [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -3406,11 +3453,6 @@
           28,
           "<buffer>"
         ]
-      ],
-      [
-        "KBSCROLL",
-        "PaperScrollVisit",
-        []
       ]
     ],
     "random_seed": 12345
@@ -3455,9 +3497,17 @@
         []
       ],
       [
+        "KBVISIT",
+        "TreasureVisit",
+        []
+      ],
+      [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -3467,11 +3517,6 @@
           28,
           "<buffer>"
         ]
-      ],
-      [
-        "KBVISIT",
-        "TreasureVisit",
-        []
       ]
     ],
     "random_seed": 12345
@@ -3516,9 +3561,17 @@
         []
       ],
       [
+        "KBVISIT",
+        "TreasureVisit",
+        []
+      ],
+      [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -3528,11 +3581,6 @@
           28,
           "<buffer>"
         ]
-      ],
-      [
-        "KBVISIT",
-        "TreasureVisit",
-        []
       ]
     ],
     "random_seed": 12345
@@ -3579,7 +3627,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -3640,7 +3691,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -3701,7 +3755,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -3762,7 +3819,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -3823,7 +3883,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -3884,7 +3947,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -3945,7 +4011,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -4006,7 +4075,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -4067,7 +4139,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -4128,7 +4203,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -4189,7 +4267,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -4250,7 +4331,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -4311,7 +4395,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -4372,7 +4459,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -4433,7 +4523,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -4494,7 +4587,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -4555,7 +4651,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -4611,7 +4710,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -4665,7 +4767,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -4719,7 +4824,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -4773,7 +4881,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",
@@ -4827,7 +4938,10 @@
       [
         "KBMOTION",
         "AdvanceNearbyRoamers",
-        []
+        [
+          30,
+          30
+        ]
       ],
       [
         "KBADVENT",

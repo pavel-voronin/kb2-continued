@@ -7,7 +7,7 @@ procedure PaperScrollVisit;
 
 implementation
 
-uses KBAdvent, KBWorld, KBHud, KBReport, KBWizard, KBTables, KBUI, KBGfx, KBInput, Crt, KBState;
+uses KBAdvent, KBView, KBWorld, KBHud, KBReport, KBWizard, KBTables, KBUI, KBGfx, KBInput, Crt, KBState;
 
 procedure PaperScrollVisit;
 
@@ -124,9 +124,10 @@ begin
 end;
 
 begin
-  DrawDialog(8, 230, 488, 320);
   EncounterLanding;
   Game.Campaign.Map[Game.Campaign.Island, Game.World.GenerationX, Game.World.GenerationY] := 0;
+  DrawAdventureField;
+  DrawDialog(8, 230, 488, 320);
 
   if Game.Campaign.Flags.PaperChartPresent[Game.Campaign.Island] and (Game.Campaign.Island < 5) then
   begin
