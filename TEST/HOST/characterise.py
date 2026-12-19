@@ -314,7 +314,8 @@ def cases(module):
                 if vm.target == "KBINPUT" and entry["name"] == "ReadScanCode":
                     vm.queue.append((28, 13))
                 if entry["name"] == "StartupMenu":
-                    vm.scans.extend((80, 28))
+                    vm.disk["KB2.DAT"] = bytes(27729)
+                    vm.scans.append(28)
                 if entry["name"] == "TreasureVisit":
                     vm.keys.append(49)
                 if entry["name"] == "ShootUnit":

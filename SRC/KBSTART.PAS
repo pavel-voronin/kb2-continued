@@ -66,7 +66,7 @@ label
   MenuAgain, Finished;
 
 var
-  MenuChoice, I: byte;
+  FirstChoice, MenuChoice, I: byte;
   SaveFileSearch: SearchRec;
   SaveFileNames: array[0..9] of string[12];
   SaveFileCount: byte;
@@ -85,7 +85,9 @@ var
 
 begin
   ClearRectangle(464, 26, 592, 154);
-  for I := 1 to 2 do DrawText(false, 60, I * 10 + 70, MainMenu[I]);
+  if FirstChoice = 1 then DrawDisabledText(60, 70, MainMenu[0]);
+  for I := FirstChoice to 2 do
+    if I <> MenuChoice then DrawText(false, 60, I * 10 + 70, MainMenu[I]);
   DrawText(false, 2, 8, 'Выбеpите ваpиант загpузки игpы и нажмите "Enter"');
 end;
 
@@ -209,7 +211,9 @@ Finished:
 end;
 
 begin
-  MenuChoice := 0;
+  FindFirst(Game.Runtime.DataFileName, $27, SaveFileSearch);
+  if DosError = 0 then FirstChoice := 0 else FirstChoice := 1;
+  MenuChoice := FirstChoice;
   for I := 0 to 9 do SaveFileNames[I] := '';
 MenuAgain:
   DrawStartupMenu;
@@ -220,20 +224,20 @@ MenuAgain:
     DrawText(false, 60, MenuChoice * 10 + 70, MainMenu[MenuChoice]);
 
     case Game.Runtime.LastScan of
-      72: if MenuChoice > 0 then Dec(MenuChoice)
+      72: if MenuChoice > FirstChoice then Dec(MenuChoice)
       else MenuChoice := 2;
       80: if MenuChoice < 2 then Inc(MenuChoice)
-      else MenuChoice := 0;
+      else MenuChoice := FirstChoice;
     end;
   until Game.Runtime.LastScan = 28;
 
   case MenuChoice of
-    0: NewGame;
-    1: begin
+    0: begin
       ResetMenuPage;
       ReadCampaign
     end;
 
+    1: NewGame;
     2: if LoadNamedGame then goto Finished
     else goto MenuAgain;
   end;

@@ -263,7 +263,7 @@ def cases(module):
             )
         yield sample(module, "StartupMenu", "new.wrap", scans=[28, 72, 80, 28])
         for files in ({}, {"ONE.KB2": ""}, {"ONE.KB2": "", "TWO.KB2": ""}):
-            scans = [72, 28, 72, 28] if not files else [72, 28, 72, 80, 28]
+            scans = [72, 28, 72, 28, 28] if not files else [72, 28, 72, 80, 28]
             yield sample(
                 module,
                 "StartupMenu",

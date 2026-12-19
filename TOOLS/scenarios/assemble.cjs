@@ -64,7 +64,7 @@ async function capture(file,base,specFile){
   const plan=semantic.compile(layout,semantic.decode(layout,fs.readFileSync(base)),spec);
   const run=await Headless.start(game(),{baseBytes:semantic.encode(layout,plan.state.bytes)});
   trace('started');
-  run.seed(plan.seed);run.key(80);await wait(()=>run.keyboardEmpty(),'continue selected');run.key(28,13);
+  run.seed(plan.seed);run.key(28,13);
   await wait(()=>run.byte('Runtime.IdleCounter')>0&&run.byte('Campaign.Island')>0,'semantic campaign loaded');
   trace('campaign loaded');
   // Native startup has now populated artwork and caches. Reinstate requested

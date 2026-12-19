@@ -7,6 +7,8 @@ procedure SetVideoPage(Page: byte);
 
 procedure LoadScreenPicture;
 
+procedure DrawDisabledText(X: byte; Y: word; Text: string);
+
 procedure DrawText(Highlighted: boolean; X: byte; Y: word; Text: string);
 
 procedure ClearRectangle(X1, Y1, X2, Y2: word);
@@ -207,6 +209,15 @@ begin
   @GlyphDone:
     loop @DrawGlyph
   end;
+end;
+
+procedure DrawDisabledText(X: byte; Y: word; Text: string);
+begin
+  { Обнуляем плоскости RGB, оставляя маску букв в плоскости яркости EGA. }
+  PortW[$3CE] := $0000;
+  PortW[$3CE] := $0701;
+  DrawText(false, X, Y, Text);
+  PortW[$3CE] := $0001;
 end;
 
 procedure ClearRectangle(X1, Y1, X2, Y2: word);

@@ -85,6 +85,19 @@ def cases(module):
                     )
 
         yield Case(f"masked-tile.plane-{mask}", masked)
+    def disabled_text(v):
+        g = v.fixture()
+        glyph = bytes((128, 64, 32, 16, 8, 4, 2, 1))
+        g.Runtime.Font[65][:] = glyph
+        v.set_game(g)
+        ready(v, v.invoke("DrawDisabledText", 2, 3, v.string_arg("AA")))
+        for index, plane in enumerate(v.ega.planes):
+            for row, bits in enumerate(glyph):
+                offset = (3 + row) * 80 + 2
+                assert plane[offset:offset + 2] == bytes([bits if index == 3 else 0]) * 2
+        assert v.ega.gc[1] == 0
+
+    yield Case("text.disabled.dark-gray", disabled_text)
     for highlighted in (False, True):
 
         def text(v, highlighted=highlighted):

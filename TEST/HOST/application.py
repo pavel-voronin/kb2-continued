@@ -78,6 +78,29 @@ def cases(module):
         yield Case("named-save.failure-restores-filename", named_write_denied)
     elif module == "KBSTART":
 
+        def no_save(v):
+            v.set_game(v.fixture())
+            # Down selects disk. With no named files the same menu opens again.
+            v.scans.extend([80, 28, 80, 72, 72, 28, 28])
+            ready(v, v.invoke("StartupMenu"))
+            assert not any(n == "ReadCampaign" for _, n, _ in v.calls), "read missing KB2.DAT"
+            assert any(n == "GenerateWorld" for _, n, _ in v.calls)
+            assert [a[2] for _, n, a in v.calls if n == "DrawText" and a[0]][:5] == [80, 90, 90, 80, 90]
+            assert any(n == "DrawDisabledText" and a == [60, 70, "Продолжить"] for _, n, a in v.calls)
+
+        yield Case("startup.skip-missing-save", no_save)
+
+        def with_save(v):
+            v.set_game(v.fixture())
+            v.disk["KB2.DAT"] = bytes(27729)
+            v.scans.extend([72, 80, 80, 72, 28, 28])
+            ready(v, v.invoke("StartupMenu"))
+            assert any(n == "ReadCampaign" for _, n, _ in v.calls)
+            assert [a[2] for _, n, a in v.calls if n == "DrawText" and a[0]] == [70, 90, 70, 80, 70]
+            assert not any(n == "DrawDisabledText" for _, n, _ in v.calls)
+
+        yield Case("startup.continue-first", with_save)
+
         for named in (False, True):
 
             def initial_write_denied(v, named=named):

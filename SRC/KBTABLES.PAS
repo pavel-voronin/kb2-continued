@@ -302,8 +302,8 @@ const
       (0, 1, 5, 0)));
 
   MainMenu: array[0..2] of string[12] = (
+    'Продолжить',
     'Новая игpа  ',
-    'Пpежняя игpа',
     'Игpа с диска');
 
   MainMenuBoundary: byte = 0;
