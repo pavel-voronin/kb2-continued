@@ -1,6 +1,13 @@
 'use strict';
-// Both DOS versions use the same fixed-size campaign format.
 const campaignSize=27729;
+const itemHeader=[75,66,50,1]; // KB2, version 1
+const extendedSize=campaignSize+itemHeader.length+5*21;
+
+function validCampaign(bytes){
+  return bytes.length===campaignSize || (bytes.length===extendedSize &&
+    itemHeader.every((value,i)=>bytes[campaignSize+i]===value) &&
+    bytes.subarray(campaignSize+itemHeader.length).every(tile=>tile===0 || tile===9 || tile===10));
+}
 
 function campaignStore(mode,bytes){
   return new Promise((resolve,reject)=>{
@@ -25,7 +32,7 @@ class SaveFilesClient {
   static async startupFile(mode){
     try {
       const contents=await campaignStore(mode);
-      if(contents instanceof Uint8Array && contents.length===campaignSize)
+      if(contents instanceof Uint8Array && validCampaign(contents))
         return {path:'KB2.DAT',contents};
     } catch(error){console.warn('Не удалось прочитать сохранение из браузера.',error);}
   }
@@ -90,8 +97,9 @@ class SaveFilesClient {
     try {
       const file=this.input.files[0];
       if(!file || this.closed || !this.isCurrent())return;
-      if(file.size!==campaignSize)throw new Error('Неверный размер сохранения. Ожидается файл KB2 на 27 729 байт.');
+      if(file.size!==campaignSize && file.size!==extendedSize)throw new Error('Неверный размер сохранения KB2.');
       const bytes=new Uint8Array(await file.arrayBuffer());
+      if(!validCampaign(bytes))throw new Error('Неверное расширение сохранения KB2.');
       if(this.closed || !this.isCurrent())return;
       await this.ci.fsWriteFile('WEBGAME.KB2',bytes);
       if(this.closed || !this.isCurrent())return;
@@ -106,7 +114,7 @@ class SaveFilesClient {
     if(file.startsWith('/') || file.split('/').includes('..'))throw new Error('Некорректное имя сохранения.');
     const bytes=await this.ci.fsReadFile(file);
     if(!this.isCurrent())return;
-    if(bytes.length!==campaignSize)throw new Error('Игра записала сохранение неполностью. Файл не выгружен.');
+    if(!validCampaign(bytes))throw new Error('Игра записала сохранение неполностью. Файл не выгружен.');
     if(download)this.download(file,bytes);
     try {await campaignStore(this.mode,bytes);}
     catch(error){console.warn('Не удалось записать сохранение в браузер.',error);}

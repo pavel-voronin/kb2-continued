@@ -12,6 +12,11 @@ const
   LegacyDataWords = LegacyDataBytes div 2;
   LegacyPackedBytes = (LegacyFlagBytes + 7) div 8;
   LegacySaveBytes = LegacyPackedBytes + LegacyDataBytes;
+  ItemBytes = SizeOf(ArmyItems);
+  ExtendedSaveBytes = LegacySaveBytes + 4 + ItemBytes;
+  { "KB2", версия 1, затем по байту на каждый отряд. }
+  ItemSignature = $424B;
+  ItemVersion = $0132;
 
 procedure PrepareSave;
 function WriteCampaign(StripRoamers: boolean): boolean;
@@ -86,7 +91,7 @@ begin
     rep movsw
 
     cmp StripRoamers, 0
-    je @CreateFile
+    je @Items
     mov bx, di
     sub bx, LegacySaveBytes
     add bx, WizardCell
@@ -96,6 +101,25 @@ begin
     add bx, MageCell
     mov al, MageItem
     mov byte ptr es:[bx], al
+
+@Items:
+    lea si, ArmyItems
+    mov cx, ItemBytes
+@CheckItem:
+    lodsb
+    or al, al
+    jne @WriteItems
+    loop @CheckItem
+    jmp @CreateFile
+
+@WriteItems:
+    mov ax, ItemSignature
+    stosw
+    mov ax, ItemVersion
+    stosw
+    lea si, ArmyItems
+    mov cx, ItemBytes
+    rep movsb
 
 @CreateFile:
     lea dx, Game.Runtime.DataFileName
@@ -146,6 +170,7 @@ end;
 procedure ReadCampaign;
 var
   Loaded: boolean;
+  BytesRead: word;
   I: byte;
 
 begin
@@ -180,6 +205,7 @@ begin
     mov ah, 3fh
     mov cx, si
     int 21h
+    mov BytesRead, ax
     mov ah, 3eh
     int 21h
     mov si, dx
@@ -210,6 +236,34 @@ begin
     lea di, Game.Campaign.VisitedCastles
     mov cx, LegacyDataWords
     rep movsw
+    lea di, ArmyItems
+    mov cx, ItemBytes
+    xor al, al
+    rep stosb
+    cmp BytesRead, ExtendedSaveBytes
+    jne @Loaded
+    lodsw
+    cmp ax, ItemSignature
+    jne @Loaded
+    lodsw
+    cmp ax, ItemVersion
+    jne @Loaded
+    mov cx, ItemBytes
+@ValidateItem:
+    lodsb
+    or al, al
+    je @NextItem
+    cmp al, 9
+    je @NextItem
+    cmp al, 10
+    jne @Loaded
+@NextItem:
+    loop @ValidateItem
+    sub si, ItemBytes
+    lea di, ArmyItems
+    mov cx, ItemBytes
+    rep movsb
+@Loaded:
     mov ax, es
     mov ds, ax
     mov Loaded, 1

@@ -76,6 +76,24 @@ async function testBrowserSaves(){
     assert.equal(saves.get(mode),bytes);
   }
   assert.deepEqual(downloads,['KB2.DAT','HERO.KB2','KB2.DAT','KB2.DAT']);
+  for(const mode of ['continued','classic']){
+    const extended=open(mode);
+    bytes=new Uint8Array(27729+109);
+    bytes.set([75,66,50,1,9],27729);
+    bytes[bytes.length-1]=10;
+    extended.input.files=[{size:bytes.length,arrayBuffer:async()=>bytes.buffer}];
+    await extended.importFile();
+    assert.equal(extended.importing,true);
+    saved('KB2.DAT');
+    await extended.dispose();
+    assert.equal((await Client.startupFile(mode)).contents,bytes);
+    for(const offset of [-1,27729,27732,27733]){
+      const invalid=offset<0?bytes.slice(0,-1):bytes.slice();
+      if(offset>=0)invalid[offset]=255;
+      saves.set(mode,invalid);
+      assert.equal(await Client.startupFile(mode),undefined);
+    }
+  }
   saves.set('classic',new Uint8Array(1));
   assert.equal(await Client.startupFile('classic'),undefined);
   console.log('PASS: separate browser saves, imports, downloads and startup files.');

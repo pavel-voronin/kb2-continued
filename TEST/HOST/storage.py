@@ -164,6 +164,28 @@ def cases(module):
 
     yield Case("campaign-save.mage-item", mage_item)
 
+    def covered_items(v):
+        g = v.fixture()
+        for land, slot in ((0, 0), (4, 20)):
+            army = g.Campaign.WanderingArmies[land][slot]
+            army.X, army.Y = 30, 31
+            g.Campaign.Map[land][30][31] = 5
+        v.set_game(g)
+        assert ready(v, v.invoke("WriteCampaign", False)) == 1
+        base = v.disk["KB2.DAT"]
+        extension = b"KB2\x01" + bytes([9]) + bytes(103) + bytes([10])
+        v.disk["KB2.DAT"] = base + extension
+        ready(v, v.invoke("ReadCampaign"))
+        assert ready(v, v.invoke("WriteCampaign", False)) == 1
+        assert v.disk["KB2.DAT"] == base + extension, "lost covered items"
+        for tail in (b"", extension[:-1], b"BAD!" + extension[4:], b"KB2\x02" + extension[4:], extension[:-1] + b"\xff"):
+            v.disk["KB2.DAT"] = base + tail
+            ready(v, v.invoke("ReadCampaign"))
+            assert ready(v, v.invoke("WriteCampaign", False)) == 1
+            assert v.disk["KB2.DAT"] == base
+
+    yield Case("campaign-save.covered-items", covered_items)
+
     def oversized(v):
         g = v.fixture()
         p = linear(g.Runtime.PictureBanks[0])
