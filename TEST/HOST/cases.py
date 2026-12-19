@@ -459,6 +459,13 @@ def cases(module):
             yield Case(function + ".cancelled-quantity", cancelled)
     if module == "KBINPUT":
 
+        def char_code(v):
+            v.fixture()
+            assert ready(v, v.invoke("ReadCharCode", keys=[(72,), 104])) == 0
+            assert ready(v, v.invoke("ReadCharCode")) == 104
+
+        yield Case("char-code.consume-only-one-key", char_code)
+
         def pending_key(v):
             v.fixture()
             v.queue.append((72, 0))

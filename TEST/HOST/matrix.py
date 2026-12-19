@@ -1025,7 +1025,7 @@ def cases(module):
             module,
             "CastleVisit",
             "reward-reject-key-map-part-owned",
-            keys=[50, 0, 51],
+            keys=[50, (72,), 51],
             changes={"Campaign.QuestFlags.0": 0, "Campaign.WizardVisited.0": 2},
         )
         yield sample(
@@ -1479,7 +1479,7 @@ def cases(module):
             "DismissArmy",
             "unpopulated-row",
             rich=False,
-            keys=[0, 57],
+            keys=[(72,), 57],
             changes={"Campaign.Army.1.Species": 0, "Campaign.Army.1.Count": 3},
         )
         yield sample(
@@ -1494,7 +1494,7 @@ def cases(module):
             module,
             "SeaVoyage",
             "unrecognised-key-and-locked-menu",
-            keys=[0, 27],
+            keys=[(72,), 27],
             changes={"Campaign.UnlockedIslands": 1},
         )
         yield sample(
@@ -1749,7 +1749,7 @@ def cases(module):
                 module,
                 "WizardVisit",
                 f"travel-unlocks.from-{island}",
-                keys=[51, 53, 0, 50],
+                keys=[51, 53, (72,), 50],
                 changes={
                     "Campaign.Island": island,
                     "Campaign.UnlockedIslands": 1,
@@ -1758,7 +1758,7 @@ def cases(module):
                 },
             )
         yield sample(module, "WizardVisit", "travel-existing-island", keys=[51, 49])
-        yield sample(module, "WizardVisit", "hire-reject-key", keys=[49, 0, 49])
+        yield sample(module, "WizardVisit", "hire-reject-key", keys=[49, (72,), 49])
         yield sample(
             module,
             "WizardVisit",

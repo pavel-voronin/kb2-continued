@@ -7,7 +7,7 @@ procedure WizardVisit;
 
 implementation
 
-uses KBAdvent, KBWorld, KBEcon, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, Crt, KBState;
+uses KBAdvent, KBWorld, KBEcon, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBState;
 
 procedure WizardVisit;
 
@@ -59,7 +59,7 @@ begin
   DrawText(false, 2, 280, StonecuttersMenuItem);
 
   repeat
-    Game.Runtime.LastScan := Ord(ReadKey);
+    Game.Runtime.LastScan := ReadCharCode;
     case Game.Runtime.LastScan of
       49: Hire(Game.Campaign.Carpenters, 500);
       50: Hire(Game.Campaign.Woodcutters, 1000);
@@ -132,7 +132,7 @@ begin
   if Game.Campaign.UnlockedIslands > 3 then DrawText(false, 2, 288, DesertMenuItem);
 Retry:
   repeat
-    Game.Runtime.LastScan := Ord(ReadKey)
+    Game.Runtime.LastScan := ReadCharCode
   until (Game.Runtime.LastScan in [49..53]) or (Game.Runtime.LastScan = 27);
 
   if Game.Runtime.LastScan = 27 then Exit;
@@ -344,7 +344,7 @@ begin
     else DrawText(false, 2, 296, WizardNames[Offer]);
   end;
 
-  Game.Runtime.LastScan := Ord(ReadKey);
+  Game.Runtime.LastScan := ReadCharCode;
   case Game.Runtime.LastScan of
     49: HireWorkers;
     50: if Game.Campaign.WizardRelations[Game.Campaign.Island] > 0 then

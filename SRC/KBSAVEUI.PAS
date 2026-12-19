@@ -7,7 +7,7 @@ function NamedSaveFailed: boolean;
 
 implementation
 
-uses KBSave, KBUI, KBGfx, Crt, KBState;
+uses KBSave, KBUI, KBGfx, KBInput, KBState;
 
 function NamedSaveFailed: boolean;
 var
@@ -24,7 +24,7 @@ begin
 
   repeat
     repeat
-      Game.Runtime.LastScan := Ord(ReadKey)
+      Game.Runtime.LastScan := ReadCharCode
     until Game.Runtime.LastScan <> 0;
 
     if Game.Runtime.LastScan = 8 then

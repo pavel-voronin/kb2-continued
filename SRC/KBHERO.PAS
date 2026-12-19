@@ -14,7 +14,7 @@ procedure SeaVoyage;
 
 implementation
 
-uses KBAdvent, KBRandom, KBSess, KBWorld, KBReport, KBVisit, KBTables, KBUI, KBGfx, KBInput, KBFiles, Crt, KBState;
+uses KBAdvent, KBRandom, KBSess, KBWorld, KBReport, KBVisit, KBTables, KBUI, KBGfx, KBInput, KBFiles, KBState;
 
 procedure FirstSeriesEnding;
 begin
@@ -57,7 +57,7 @@ begin
   if Count > 0 then
   begin
     repeat
-      Game.Runtime.LastScan := Ord(ReadKey)
+      Game.Runtime.LastScan := ReadCharCode
     until (Game.Runtime.LastScan in [48..57]) or (Game.Runtime.LastScan = 27);
 
     if Game.Runtime.LastScan = 27 then
@@ -260,7 +260,7 @@ begin
     DrawText(false, 28,(I - 1) * 8 + 256, Game.Runtime.TextBuffer);
   end;
 
-  Game.Runtime.LastScan := Ord(ReadKey);
+  Game.Runtime.LastScan := ReadCharCode;
   HeaderPrompt(0);
 end;
 
@@ -270,7 +270,7 @@ begin
   begin
     ContractReport(Game.Campaign.Contracts[Game.Campaign.ContractIsland, Game.Campaign.ContractSlot].Island,
       Game.Campaign.Contracts[Game.Campaign.ContractIsland, Game.Campaign.ContractSlot].Slot);
-    Game.Runtime.LastScan := Ord(ReadKey);
+    Game.Runtime.LastScan := ReadCharCode;
   end
   else ShowNotice(8);
 end;
@@ -294,7 +294,7 @@ begin
   if (Game.Campaign.MapParts > 4) and (Game.Campaign.Difficulty = 3) then DrawText(false, 2, 296, '6) Мальгpимия');
 ChooseIsland:
   repeat
-    Game.Runtime.LastScan := Ord(ReadKey)
+    Game.Runtime.LastScan := ReadCharCode
   until (Game.Runtime.LastScan in [49..54]) or (Game.Runtime.LastScan = 27);
 
   if Game.Runtime.LastScan = 27 then goto Finished;

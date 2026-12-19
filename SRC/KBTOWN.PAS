@@ -9,7 +9,7 @@ procedure TownVisit;
 
 implementation
 
-uses KBAdvent, KBEcon, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBFiles, Crt, KBTypes, KBState, KBMusic;
+uses KBAdvent, KBEcon, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBFiles, KBTypes, KBState, KBMusic;
 
 procedure PlaceShip(X, Y: byte);
 begin
@@ -310,7 +310,7 @@ begin
   end;
 
   repeat
-    Game.Runtime.LastScan := Ord(ReadKey);
+    Game.Runtime.LastScan := ReadCharCode;
     Val(Chr(Game.Runtime.LastScan), Product, Game.World.GenerationCount);
 
     case Game.Runtime.LastScan of
@@ -436,7 +436,7 @@ begin
       DrawText(false, 2, 288, SiegeEngineMenuItem);
     DrawText(false, 2, 296, WorkersMenuItem);
     DrawText(false, 2, 304, GoodsMenuItem);
-    Game.Runtime.LastScan := Ord(ReadKey);
+    Game.Runtime.LastScan := ReadCharCode;
 
     case Game.Runtime.LastScan of
       72, 104: begin

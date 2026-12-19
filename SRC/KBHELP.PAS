@@ -8,7 +8,7 @@ procedure Credits;
 
 implementation
 
-uses KBAdvent, KBTables, KBUI, KBGfx, KBInput, Crt, KBState;
+uses KBAdvent, KBTables, KBUI, KBGfx, KBInput, KBState;
 
 procedure AdventureHelp;
 begin
@@ -35,7 +35,7 @@ begin
   DrawText(false, 30, 296, '( W ) вызов pаботников');
 
   if CountRitualSpells > 0 then DrawText(false, 30, 304, '( R ) пpосмотpеть заклинания');
-  Game.Runtime.LastScan := Ord(ReadKey);
+  Game.Runtime.LastScan := ReadCharCode;
   HeaderPrompt(0);
 end;
 

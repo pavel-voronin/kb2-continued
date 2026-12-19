@@ -923,6 +923,13 @@ def cases(module):
 
         yield Case("town.music-toggle", town_music)
 
+        def town_arrow(v):
+            preset(v)
+            ready(v, v.invoke("TownVisit", keys=[(72,), 27]))
+            assert not any(name == "SyncMusic" for _, name, _ in v.calls), "Up toggled music"
+
+        yield Case("town.up-does-not-toggle-music", town_arrow)
+
         def sale_while_aboard(v):
             g = preset(v)
             g.Campaign.Flags.ShipOwned = True

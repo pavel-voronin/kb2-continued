@@ -14,7 +14,7 @@ procedure RegrowMountain;
 
 implementation
 
-uses KBTown, KBAdvent, KBBattle, KBSess, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBSound, Crt, KBTypes, KBState;
+uses KBTown, KBAdvent, KBBattle, KBSess, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBSound, KBTypes, KBState;
 
 procedure TreasureVisit;
 begin
@@ -29,7 +29,7 @@ begin
     begin
       DrawText(false, 5, 272, 'Mаксимальное количество волшебств увеличивается на 1');
       Inc(Game.Campaign.ScrollCapacity);
-      Game.Runtime.LastScan := Ord(ReadKey);
+      Game.Runtime.LastScan := ReadCharCode;
     end
     else
     begin
@@ -37,7 +37,7 @@ begin
       DrawText(false, 19, 272, 'Волшебство');
       DrawText(false, 30, 272, ScrollNames[shortint(Game.Runtime.ActionScratch)]);
       Inc(Game.Campaign.Scrolls[shortint(Game.Runtime.ActionScratch)]);
-      Game.Runtime.LastScan := Ord(ReadKey);
+      Game.Runtime.LastScan := ReadCharCode;
     end;
   end
   else if Game.World.GenerationCount < 15 then
@@ -65,7 +65,7 @@ begin
     PlayCue(1);
 
     repeat
-      Game.Runtime.LastScan := Ord(ReadKey);
+      Game.Runtime.LastScan := ReadCharCode;
       case Game.Runtime.LastScan of
         49: begin
           Game.Campaign.Gold := Game.Campaign.Gold + Game.World.GenerationCount;

@@ -3,12 +3,22 @@ unit KBInput;
 
 interface
 
+function ReadCharCode: byte;
 function ReadScanCode: byte;
 function BIOSKeyPressed: boolean;
 
 implementation
 
-uses Dos;
+uses Dos, Crt;
+
+function ReadCharCode: byte;
+var
+  Code: byte;
+begin
+  Code := Ord(ReadKey);
+  ReadCharCode := Code;
+  if Code = 0 then Code := Ord(ReadKey);
+end;
 
 function ReadScanCode: byte; assembler;
 asm

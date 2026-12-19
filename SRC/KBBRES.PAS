@@ -12,7 +12,7 @@ procedure MarkPlayerUnits(var Combat: TBattleState);
 
 implementation
 
-uses KBState, KBTables, KBUI, KBArt, KBGfx, KBFiles, Crt, KBBDmg, KBBDraw, KBBMagic, KBPlayer;
+uses KBState, KBTables, KBUI, KBArt, KBGfx, KBFiles, KBInput, KBBDmg, KBBDraw, KBBMagic, KBPlayer;
 
 procedure ReserveMenu(var Combat: TBattleState);
 
@@ -141,7 +141,7 @@ begin
   HeaderPrompt(24);
 
   repeat
-    Game.Runtime.LastScan := Ord(ReadKey);
+    Game.Runtime.LastScan := ReadCharCode;
     case Game.Runtime.LastScan of
       9: begin
         ReserveState.ReserveMode := not ReserveState.ReserveMode;

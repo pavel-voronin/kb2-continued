@@ -7,7 +7,7 @@ procedure WorkersMenu(Island: byte);
 
 implementation
 
-uses KBState, KBTables, KBUI, KBView, KBGfx, Crt;
+uses KBState, KBTables, KBUI, KBView, KBGfx, KBInput, Crt;
 
 procedure WorkersMenu(Island: byte);
 var
@@ -119,7 +119,7 @@ begin
   DrawText(false, 2, 280, '4) Камнетесы:');
   Str(Game.Campaign.Stonecutters, Number);
   DrawText(false, 16, 280, Number);
-  Game.Runtime.LastScan := Ord(ReadKey);
+  Game.Runtime.LastScan := ReadCharCode;
 
   case Game.Runtime.LastScan of
     49: if Game.Campaign.Carpenters > 0 then EditTerrain(Game.Campaign.Carpenters, 32, 32, 4)

@@ -10,7 +10,7 @@ procedure BuyByteQuantity(Capacity, Price: word; var Destination: word; var Stoc
 
 implementation
 
-uses KBHud, KBUI, KBGfx, KBSound, Crt, KBState, KBRandom;
+uses KBHud, KBUI, KBGfx, KBSound, KBInput, KBState, KBRandom;
 
 function PaymentFailed(Cost: longint): boolean;
 var
@@ -49,7 +49,7 @@ begin
   DrawText(false, 45, 304, Caption);
 
   repeat
-    Game.Runtime.LastScan := Ord(ReadKey);
+    Game.Runtime.LastScan := ReadCharCode;
     case Game.Runtime.LastScan of
       8: if Digits > 0 then
       begin

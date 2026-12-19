@@ -7,7 +7,7 @@ procedure ArmyOverview;
 
 implementation
 
-uses KBTables, KBUI, KBArt, KBGfx, KBFiles, Crt, KBState;
+uses KBTables, KBUI, KBArt, KBGfx, KBFiles, KBInput, KBState;
 
 procedure ArmyOverview;
 
@@ -210,7 +210,7 @@ begin
   for I := 0 to 4 do Game.Runtime.ArrangementOriginal[I] := Game.Campaign.Army[I];
   DrawArrangement;
   repeat
-    Game.Runtime.LastScan := Ord(ReadKey);
+    Game.Runtime.LastScan := ReadCharCode;
 
     case Game.Runtime.LastScan of
       9: ToggleArrangement;
@@ -246,7 +246,7 @@ begin
 
     repeat
       HeaderPrompt(23);
-      Game.Runtime.LastScan := Ord(ReadKey);
+      Game.Runtime.LastScan := ReadCharCode;
 
       if Game.Runtime.LastScan = 9 then ArrangeArmy;
     until Game.Runtime.LastScan = 27;
@@ -256,7 +256,7 @@ begin
     ClearRectangle(8, 22, 488, 321);
     HeaderPrompt(6);
     DrawText(false, 23, 150, '‚Ž‰‘ŠŽ Ž’‘“’‘’‚“…’ !');
-    Game.Runtime.LastScan := Ord(ReadKey);
+    Game.Runtime.LastScan := ReadCharCode;
   end;
 
   HeaderPrompt(0);

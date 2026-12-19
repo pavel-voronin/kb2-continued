@@ -7,7 +7,7 @@ procedure CastleVisit;
 
 implementation
 
-uses KBAdvent, KBBattle, KBSess, KBEcon, KBHud, KBTables, KBUI, KBArt, KBGfx, KBInput, KBFiles, Crt, KBTypes, KBState;
+uses KBAdvent, KBBattle, KBSess, KBEcon, KBHud, KBTables, KBUI, KBArt, KBGfx, KBInput, KBFiles, KBTypes, KBState;
 
 procedure CastleVisit;
 var
@@ -51,7 +51,7 @@ begin
 
 ChooseReward:
     repeat
-      Game.Runtime.LastScan := Ord(ReadKey)
+      Game.Runtime.LastScan := ReadCharCode
     until Game.Runtime.LastScan in [49..52];
 
     case Game.Runtime.LastScan of
@@ -351,7 +351,7 @@ begin
   for J := 0 to 4 do OriginalArmy[J] := Game.Campaign.Army[J];
   DrawGarrison;
   repeat
-    Game.Runtime.LastScan := Ord(ReadKey);
+    Game.Runtime.LastScan := ReadCharCode;
 
     case Game.Runtime.LastScan of
       9: ToggleGarrison;
@@ -430,7 +430,7 @@ begin
         DrawText(false, 2, 264, '2) Визит к хозяину земли');
         DrawText(false, 2, 272, '3) Объявить войну хозяину земли');
         repeat
-          Game.Runtime.LastScan := Ord(ReadKey);
+          Game.Runtime.LastScan := ReadCharCode;
 
           case Game.Runtime.LastScan of
             49: if not Game.Campaign.Flags.LocalMapOwned[Game.Campaign.Island] then

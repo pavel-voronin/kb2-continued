@@ -313,6 +313,8 @@ def cases(module):
                     vm.set_game(g)
                 if vm.target == "KBINPUT" and entry["name"] == "ReadScanCode":
                     vm.queue.append((28, 13))
+                if vm.target == "KBINPUT" and entry["name"] == "ReadCharCode":
+                    vm.keys.append(72)
                 if entry["name"] == "StartupMenu":
                     vm.disk["KB2.DAT"] = bytes(27729)
                     vm.scans.append(28)

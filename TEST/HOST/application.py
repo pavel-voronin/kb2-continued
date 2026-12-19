@@ -66,6 +66,14 @@ def cases(module):
             yield Case(f"army-arrangement.full-reserve.{name}", arrange_full_reserve)
     elif module == "KBSAVEUI":
 
+        def named_save_arrows(v):
+            v.set_game(v.fixture())
+            ready(v, v.invoke("NamedSaveFailed", keys=[65, (72,), (75,), (77,), (80,), 66, 13]))
+            name = bytes(v.game().Runtime.DataFileName)
+            assert name[1:1 + name[0]] == b"AB.KB2", name
+
+        yield Case("named-save.ignore-arrows", named_save_arrows)
+
         def named_write_denied(v):
             g = v.fixture()
             original = bytes(g.Runtime.DataFileName)
@@ -144,6 +152,13 @@ def cases(module):
 
         yield Case("notice.save-failure", save_notice)
     elif module == "KBHELP":
+        def close_help(v):
+            v.set_game(v.fixture())
+            ready(v, v.invoke("AdventureHelp", keys=[(72,)]))
+            assert v.extended == 0, v.extended
+
+        yield Case("help.consume-whole-arrow", close_help)
+
         def audio_captions(v):
             g = v.fixture()
             g.Runtime.MusicDisabled = True
