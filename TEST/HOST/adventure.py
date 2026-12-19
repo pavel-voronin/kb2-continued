@@ -57,6 +57,45 @@ def cases(module):
                 mode = "transfer" if separate else "creation"
                 yield Case(f"workshop-{stat.lower()}.{mode}.{count}", workshop_transfer)
         return
+    if module == "KBWORLD":
+        def leave_mage_tile(v):
+            g = v.fixture()
+            g.Campaign.Map[4][31][29] = 28
+            v.set_game(g)
+            v.cpu.mem_write(v.addresses[6][0], bytes([9]))
+            ready(v, v.invoke("LeaveMageTile", 5, v.alloc(bytes((31, 29)))))
+            assert v.game().Campaign.Map[4][31][29] == 9
+            assert v.read(v.addresses[6][0], 1) == bytes(1)
+
+        yield Case("mage.restores-scroll-on-own-island", leave_mage_tile)
+
+        def change_island(v):
+            g = v.fixture()
+            g.World.MagePosition.X, g.World.MagePosition.Y = 31, 29
+            g.Campaign.Map[0][31][29] = 28
+            v.set_game(g)
+            v.cpu.mem_write(v.addresses[6][0], bytes([10]))
+            ready(v, v.invoke("EnterIsland", 2))
+            assert v.game().Campaign.Map[0][31][29] == 10
+            assert v.read(v.addresses[6][0], 1) == bytes(1)
+
+        yield Case("mage.leaves-treasure-on-island-change", change_island)
+        return
+    if module == "KBSESS":
+        def victory(v):
+            g = v.fixture()
+            g.Campaign.Map[0][30][29] = 5
+            army = g.Campaign.WanderingArmies[0][20]
+            army.X, army.Y = 30, 29
+            v.set_game(g)
+            v.cpu.mem_write(v.addresses[5][0] + 20, bytes([10]))
+            ready(v, v.invoke("VictoryReport", 20, 5))
+            assert v.game().Campaign.Map[0][30][29] == 10
+            assert v.read(v.addresses[5][0] + 20, 1) == bytes(1)
+            assert v.game().Campaign.Hero.Y == 30
+
+        yield Case("army.victory-reveals-treasure", victory)
+        return
     if module == "KBVISIT":
         for caught in (False, True):
             def refuse(v, caught=caught):
@@ -214,11 +253,16 @@ def cases(module):
                         return slot
 
                     v.responses["FindWanderingArmy"] = lookup
+                    if slot >= 0:
+                        item = v.addresses[5][0] + (island - 1) * 21 + slot
+                        v.cpu.mem_write(item, bytes([9]))
                     ready(v, v.invoke("CastTornado"))
+                    if slot >= 0:
+                        assert v.read(item, 1) == bytes(1)
                     assert queries == [[island, 29, 30]]
                     assert [a for _, n, a in v.calls if n == "RelocateArmy"] == (
                         [] if slot < 0 else [[island, slot]])
-                    g.Campaign.Map[island - 1][29][30] = 0
+                    g.Campaign.Map[island - 1][29][30] = 0 if slot < 0 else 9
                     g.Campaign.TornadoCharges = 0
                     assert bytes(v.game().Campaign) == bytes(g.Campaign)
 
@@ -318,6 +362,18 @@ def cases(module):
                     assert after.Map[0][30 + dx][30 + dy] == 12
 
             yield Case(f"roamer.direction-{direction}.blocked-{blocked}", roamer)
+
+    def mage_leaves(v):
+        g = v.fixture()
+        g.Campaign.Map[0][30][30] = 28
+        v.set_game(g)
+        p = v.alloc(bytes((30, 30, 255)))
+        ready(v, v.invoke("MoveRoamer", 1, 28, p))
+        assert [(n, a) for _, n, a in v.calls if n in ("LeaveMageTile", "PlaceRoamingObject")] == [
+            ("LeaveMageTile", [1, p]), ("PlaceRoamingObject", [1, 28, p])
+        ]
+
+    yield Case("roamer.mage-leaves-before-relocation", mage_leaves)
 
     def aged(v):
         g = v.fixture()

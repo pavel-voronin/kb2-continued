@@ -86,7 +86,8 @@ begin
   if Kind = 5 then
   begin
     Game.Campaign.Map[Game.Campaign.Island, Game.Campaign.WanderingArmies[Game.Campaign.Island, Slot].X,
-    Game.Campaign.WanderingArmies[Game.Campaign.Island, Slot].Y] := 0;
+    Game.Campaign.WanderingArmies[Game.Campaign.Island, Slot].Y] := ArmyItems[Game.Campaign.Island, Slot];
+    ArmyItems[Game.Campaign.Island, Slot] := 0;
     Game.Campaign.WanderingArmies[Game.Campaign.Island, Slot].X := 255;
   end;
 

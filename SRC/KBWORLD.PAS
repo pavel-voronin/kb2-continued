@@ -9,6 +9,8 @@ procedure ForgetDiscovery;
 
 procedure PlaceRoamingObject(Island, Code: byte; var P: TPosition);
 
+procedure LeaveMageTile(Island: byte; var Position: TPosition);
+
 procedure EnterIsland(Island: byte);
 
 procedure RelocateArmy(Island, Slot: byte);
@@ -33,10 +35,16 @@ begin
   Game.Campaign.Map[Island, P.X, P.Y] := Code;
 end;
 
+procedure LeaveMageTile(Island: byte; var Position: TPosition);
+begin
+  Game.Campaign.Map[Island, Position.X, Position.Y] := MageItem;
+  MageItem := 0;
+end;
+
 procedure EnterIsland(Island: byte);
 begin
   Game.Campaign.Map[Game.Campaign.Island, Game.World.WizardPosition.X, Game.World.WizardPosition.Y] := 0;
-  Game.Campaign.Map[Game.Campaign.Island, Game.World.MagePosition.X, Game.World.MagePosition.Y] := 0;
+  LeaveMageTile(Game.Campaign.Island, Game.World.MagePosition);
 
   if Island = 0 then Island := Random(5) + 1;
   if Island > 5 then Island := 5;

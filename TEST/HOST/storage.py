@@ -152,6 +152,18 @@ def cases(module):
 
         yield Case(f"codec.flags-{pattern}", codec)
 
+    def mage_item(v):
+        original = roaming_markers(v)
+        v.cpu.mem_write(v.addresses[6][0], bytes([10]))
+        assert ready(v, v.invoke("WriteCampaign", True)) == 1
+        assert len(v.disk["KB2.DAT"]) == 27729
+        assert bytes(v.game().Campaign.Map) == original
+        ready(v, v.invoke("ReadCampaign"))
+        assert v.game().Campaign.Map[4][22][23] == 10
+        assert v.read(v.addresses[6][0], 1) == bytes(1)
+
+    yield Case("campaign-save.mage-item", mage_item)
+
     def oversized(v):
         g = v.fixture()
         p = linear(g.Runtime.PictureBanks[0])

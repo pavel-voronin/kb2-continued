@@ -37,7 +37,23 @@ def cases(module):
                 29,
             )
 
-        yield Case(f"movement.overwrites-collectible-{destination}", collectible)
+            ready(v, v.invoke("AdvanceNearbyRoamers", g.Campaign.Hero.X, g.Campaign.Hero.Y))
+            assert v.game().Campaign.Map[0][29][29] == destination, "army erased item"
+
+        yield Case(f"movement.restores-collectible-{destination}", collectible)
+
+        def mage(v, destination=destination):
+            g = v.fixture()
+            g.World.MagePosition.X = g.World.MagePosition.Y = 28
+            g.Campaign.Map[0][28][28] = 28
+            g.Campaign.Map[0][29][29] = destination
+            v.set_game(g)
+            ready(v, v.invoke("AdvanceNearbyRoamers", g.Campaign.Hero.X, g.Campaign.Hero.Y))
+            assert v.game().Campaign.Map[0][29][29] == 28
+            ready(v, v.invoke("AdvanceNearbyRoamers", g.Campaign.Hero.X, g.Campaign.Hero.Y))
+            assert v.game().Campaign.Map[0][29][29] == destination, "mage erased item"
+
+        yield Case(f"movement.mage-restores-{destination}", mage)
     for grace, late_row in ((0, False), (1, True)):
 
         def scan(v, grace=grace, late_row=late_row):
@@ -199,11 +215,13 @@ def cases(module):
 
     def outside(v):
         g = setup(v, 32, 30)
+        g.Campaign.Map[0][31][30] = 9
         g = pursue(v, g, 29, 30)
         check(g, 31, 30)
         g.Campaign.Hero.X = 20
         g = pursue(v, g, 19, 30)
         check(g, 30, 30)
+        assert g.Campaign.Map[0][31][30] == 9
 
     yield Case("sight.hero-teleports", outside)
 

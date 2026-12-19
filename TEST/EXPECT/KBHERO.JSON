@@ -3312,7 +3312,7 @@
     "output": "",
     "state_delta": {
       "Campaign.TornadoCharges": 0,
-      "Campaign.Map.sha256": "4c78e438fb7d5d1b77447b6b60482215f93001c054d72a7f162e968d546e5813"
+      "Campaign.Map.sha256": "bbf3516b0d0e8a4fcba678af452c166f21eed15f9ca56791bfb75a82a9ababe3"
     },
     "calls_at_entry": [
       [
@@ -4230,6 +4230,14 @@
         [
           1,
           0
+        ]
+      ],
+      [
+        "KBWORLD",
+        "LeaveMageTile",
+        [
+          1,
+          "<buffer>"
         ]
       ],
       [

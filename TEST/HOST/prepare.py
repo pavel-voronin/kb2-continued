@@ -399,6 +399,8 @@ begin
  UMark($f132, @RandSeed);
  UMark($f133, @A);
  UMark($f134, Scratch);
+ UMark($f135, @ArmyItems);
+ UMark($f136, @MageItem);
  while true do begin
   UAwait;
   case Word(A[0]) of

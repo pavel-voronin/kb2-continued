@@ -225,13 +225,18 @@ begin
         case Game.Campaign.Map[Game.Campaign.Island, X, Y] of
           5: begin
             Slot := FindWanderingArmy(Game.Campaign.Island, X, Y);
-            Game.Campaign.Map[Game.Campaign.Island, X, Y] := 0;
-            if Slot >= 0 then RelocateArmy(Game.Campaign.Island, Slot);
+            if Slot < 0 then Game.Campaign.Map[Game.Campaign.Island, X, Y] := 0
+            else
+            begin
+              Game.Campaign.Map[Game.Campaign.Island, X, Y] := ArmyItems[Game.Campaign.Island, Slot];
+              ArmyItems[Game.Campaign.Island, Slot] := 0;
+              RelocateArmy(Game.Campaign.Island, Slot);
+            end;
           end;
 
           28: begin
             byte(Game.World.MageAge) := 0;
-            Game.Campaign.Map[Game.Campaign.Island, Game.World.MagePosition.X, Game.World.MagePosition.Y] := 0;
+            LeaveMageTile(Game.Campaign.Island, Game.World.MagePosition);
             PlaceRoamingObject(Game.Campaign.Island, 28, Game.World.MagePosition);
           end;
         end;

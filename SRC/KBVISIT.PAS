@@ -253,7 +253,11 @@ begin
       if Game.Campaign.Map[5, Game.Runtime.RegrowthPosition.X, Game.Runtime.RegrowthPosition.Y] = 5 then
       begin
         Slot := FindWanderingArmy(5, Game.Runtime.RegrowthPosition.X, Game.Runtime.RegrowthPosition.Y);
-        if Slot >= 0 then Game.Campaign.WanderingArmies[5, Slot].X := 255;
+        if Slot >= 0 then
+        begin
+          Game.Campaign.WanderingArmies[5, Slot].X := 255;
+          ArmyItems[5, Slot] := 0;
+        end;
       end;
 
       Game.Runtime.ShoreTile := 80;

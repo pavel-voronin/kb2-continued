@@ -188,7 +188,7 @@ class UnitVM(VM):
             if ax == 0xF122:
                 self.finish_assembly_edge(self.r("cs") * 16 + self.r("ip") - 12)
                 return
-            if 0xF130 <= ax <= 0xF134:
+            if 0xF130 <= ax <= 0xF136:
                 self.addresses[ax - 0xF130] = (self.r("es") * 16 + self.r("bx"), 0)
                 return
             if ax == 0xF140:

@@ -233,6 +233,8 @@ type
 var
   Game: TGameState;
   PursuitOrigin: TPosition;
+  ArmyItems: array[1..5, 0..20] of byte;
+  MageItem: byte;
   LastSeen: array[1..5, 0..20] of TPosition;
 
 implementation

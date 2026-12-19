@@ -129,11 +129,17 @@ procedure MoveRoamer(Island, Tile: byte; var Position: TPosition);
 var
   X, Y: byte;
 
+  procedure LeaveTile;
+  begin
+    if Tile = 28 then LeaveMageTile(Island, Position)
+    else Game.Campaign.Map[Island, Position.X, Position.Y] := 0;
+  end;
+
 begin
   if PRoamingActor(@Position)^.Age > Game.Campaign.Difficulty then
   begin
     PRoamingActor(@Position)^.Age := 0;
-    Game.Campaign.Map[Island, Position.X, Position.Y] := 0;
+    LeaveTile;
     PlaceRoamingObject(Island, Tile, Position);
   end
   else
@@ -172,7 +178,7 @@ begin
 
     if Game.Campaign.Map[Island, X, Y] = 0 then
     begin
-      Game.Campaign.Map[Island, Position.X, Position.Y] := 0;
+      LeaveTile;
       Game.Campaign.Map[Island, X, Y] := Tile;
       Position.X := X;
       Position.Y := Y;

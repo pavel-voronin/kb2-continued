@@ -94,7 +94,8 @@ begin
     mov bx, di
     sub bx, LegacySaveBytes
     add bx, MageCell
-    mov byte ptr es:[bx], 0
+    mov al, MageItem
+    mov byte ptr es:[bx], al
 
 @CreateFile:
     lea dx, Game.Runtime.DataFileName
@@ -218,6 +219,7 @@ begin
 
   if Loaded then
   begin
+    MageItem := 0;
     FillChar(LastSeen, SizeOf(LastSeen), 0);
     Game.Campaign.Flags.ArmyAvailable := false;
     for I := 0 to 9 do

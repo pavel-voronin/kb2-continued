@@ -188,7 +188,11 @@ begin
        (Game.Campaign.WanderingArmies[Island, Slot].Y = Y) then
     begin
       if PursuitStep(Slot, true, NX, NY) then
+      begin
+        Game.Campaign.Map[Island, X, Y] := ArmyItems[Island, Slot];
+        ArmyItems[Island, Slot] := Game.Campaign.Map[Island, NX, NY];
         ArmyDestination := Ofs(Game.Campaign.Map[Island, NX, NY]);
+      end;
       Exit;
     end;
 end;
@@ -210,7 +214,8 @@ begin
         else if (Game.Campaign.EnemyGrace = 0) and (LastSeen[Island, Slot].X <> 0) and
                 PursuitStep(Slot, false, NX, NY) then
         begin
-          Game.Campaign.Map[Island, X, Y] := 0;
+          Game.Campaign.Map[Island, X, Y] := ArmyItems[Island, Slot];
+          ArmyItems[Island, Slot] := Game.Campaign.Map[Island, NX, NY];
           Game.Campaign.Map[Island, NX, NY] := 5;
           X := NX;
           Y := NY;
@@ -393,18 +398,19 @@ asm
   mov byte ptr Game.Runtime.RoamerNextY, ah
   mov si, di
   dec si
-  cmp byte ptr [si], 5
-  je @MarkArmyDestination
+  cmp byte ptr [si], $1c
+  jne @MarkArmyDestination
   mov byte ptr Game.Runtime.WorldMapPending, 0
+  mov al, byte ptr [bx]
+  xchg al, byte ptr MageItem
+  mov byte ptr [si], al
   mov byte ptr [bx], $fe
-  mov byte ptr [si], 0
   lea bx, Game.World.MagePosition
   inc bx
   jmp @UpdateRoamerPosition
 
 @MarkArmyDestination:
   mov byte ptr [bx], $ff
-  mov byte ptr [si], 0
   mov al, byte ptr Game.Campaign.Island
   dec al
   xor ah, ah
