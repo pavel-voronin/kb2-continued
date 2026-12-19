@@ -5,6 +5,13 @@ const root=path.resolve(__dirname,'..');
 const {unzipSync}=require(path.join(root,'WEB/node_modules/fflate'));
 const readRelease=require('../WEB/prepare-page.cjs').readRelease;
 const {EpsonPrintStream,printPageSvg}=require('../WEB/print.js');
+// KB2.FNT has glyphs for printable ASCII and Russian letters except Yo.
+const historyLines=fs.readFileSync(path.join(root,'CHANGELOG.md'),'utf8').split(/\r?\n/);
+for(const [index,line] of historyLines.entries()){
+  assert.doesNotMatch(line,/['`]/,`CHANGELOG.md:${index+1}: use straight double quotes only`);
+  const invalid=line.match(/[^ -~А-Яа-я]/u);
+  if(invalid)assert.fail(`CHANGELOG.md:${index+1}: KB2.FNT cannot display U+${invalid[0].codePointAt(0).toString(16).toUpperCase()}`);
+}
 // Graphic bytes resembling ESC, BEL and FF are data, even across read chunks.
 const printer=new EpsonPrintStream(),printed=[];
 const printFixture=Uint8Array.from([7,14,0x90,0x80,13,10,27,65,8,27,75,4,0,128,7,12,27,13,10,12]);
