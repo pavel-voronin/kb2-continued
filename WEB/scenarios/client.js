@@ -170,6 +170,7 @@ window.kb2LocalScenarios=new class {
       await this.run.ci.fsWriteFile('.jsdos/scenario.sav',bytes);
       this.run.capture=true;
       await this.request('restore');
+      this.run.onRestore?.();
       await this.waitForRestoredFrame(this.run,scenario);
       this.selected=id;
       window.history.replaceState(null,'',this.link(id));

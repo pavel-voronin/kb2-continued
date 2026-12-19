@@ -12,6 +12,75 @@ for(const [index,line] of historyLines.entries()){
   const invalid=line.match(/[^ -~А-Яа-я]/u);
   if(invalid)assert.fail(`CHANGELOG.md:${index+1}: KB2.FNT cannot display U+${invalid[0].codePointAt(0).toString(16).toUpperCase()}`);
 }
+async function testBrowserSaves(){
+  const saves=new Map(),downloads=[];
+  const element=()=>({addEventListener(){},remove(){},focus(){},click(){downloads.push(this.download)}});
+  const context={
+    document:{createElement:element,body:{append(){}},querySelector:element},
+    URL,Blob,Uint8Array,setTimeout:fn=>fn(),console,
+  };
+  const Client=require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'WEB/save-files.js'),'utf8')+'\nSaveFilesClient',context);
+  context.campaignStore=async (mode,bytes)=>bytes?saves.set(mode,bytes):saves.get(mode);
+  let emit,bytes;
+  const ci={events:()=>({onMessage:fn=>emit=fn}),sendBackendEvent(){},simulateKeyPress(){},
+    fsReadFile:async()=>bytes,fsWriteFile:async()=>{}};
+  const open=mode=>new Client({ci,mode,hasSave:saves.has(mode),isCurrent:()=>true,onExit(){}});
+  const saved=name=>emit('log','[kb2-files]saved:'+name);
+  assert.equal(await Client.startupFile('continued'),undefined);
+  const quick=open('continued');
+  bytes=new Uint8Array(27729).fill(1);
+  saved('KB2.DAT'); // A new campaign does not replace an explicit save.
+  await quick.downloads;
+  assert.equal(saves.size,0);
+  quick.noteKey(83,true);
+  quick.noteKey(83,false);
+  quick.noteKey(262,true); // Right arrow before DOS closes the file.
+  quick.noteKey(257,true); // Enter can also arrive before the notification.
+  saved('KB2.DAT');
+  await quick.downloads;
+  assert.deepEqual(downloads,['KB2.DAT']);
+  assert.equal(saves.get('continued'),bytes);
+  saved('KB2.DAT'); // One key press must not authorize a second download.
+  await quick.dispose();
+  const previous=await Client.startupFile('continued');
+  assert.equal(previous?.path,'KB2.DAT');
+  assert.equal(previous.contents,bytes);
+  assert.equal(await Client.startupFile('classic'),undefined);
+  const menu=open('continued');
+  for(const key of [83,264,257,83,257])menu.noteKey(key,true);
+  bytes=new Uint8Array(27729).fill(4);
+  saved('KB2.DAT');
+  await menu.dispose();
+  assert.equal(saves.get('continued')[0],1,'S in the menu must not replace a saved campaign');
+  assert.deepEqual(downloads,['KB2.DAT']);
+  const classic=open('classic');
+  bytes=new Uint8Array(27729).fill(2);
+  saved('C:\\HERO.KB2');
+  await classic.dispose();
+  assert.equal(saves.get('classic'),bytes);
+  const load=open('continued');
+  bytes=new Uint8Array(27729).fill(3);
+  load.input.files=[{size:bytes.length,arrayBuffer:async()=>bytes.buffer}];
+  await load.importFile();
+  saved('KB2.DAT');
+  await load.dispose();
+  assert.equal((await Client.startupFile('continued')).contents,bytes);
+  assert.equal((await Client.startupFile('classic')).contents[0],2);
+  assert.deepEqual(downloads,['KB2.DAT','HERO.KB2']);
+  for(const [mode,keys] of [['continued',[264,257,256,265,257]],['classic',[322,335]]]){
+    const resumed=open(mode);
+    for(const key of [...keys,83,257])resumed.noteKey(key,true);
+    bytes=new Uint8Array(27729).fill(5);
+    saved('KB2.DAT');
+    await resumed.dispose();
+    assert.equal(saves.get(mode),bytes);
+  }
+  assert.deepEqual(downloads,['KB2.DAT','HERO.KB2','KB2.DAT','KB2.DAT']);
+  saves.set('classic',new Uint8Array(1));
+  assert.equal(await Client.startupFile('classic'),undefined);
+  console.log('PASS: separate browser saves, imports, downloads and startup files.');
+}
+testBrowserSaves().catch(error=>{console.error(error);process.exitCode=1;});
 // Graphic bytes resembling ESC, BEL and FF are data, even across read chunks.
 const printer=new EpsonPrintStream(),printed=[];
 const printFixture=Uint8Array.from([7,14,0x90,0x80,13,10,27,65,8,27,75,4,0,128,7,12,27,13,10,12]);

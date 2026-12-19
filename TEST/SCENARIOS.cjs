@@ -84,10 +84,11 @@ try {
       events.message('log','[kb2-snapshot]'+JSON.stringify({id:event.id,result:{restored:true}}));
       if(initialFrame!==frame)setTimeout(()=>events.frame(frame,null),40);
     }};
-  const run={ci,isCurrent:()=>true,isReady:()=>true,releaseKeys(){},restart:async()=>{calls.push(['restart']);client.attach(run);}};
+  const run={ci,isCurrent:()=>true,isReady:()=>true,releaseKeys(){},onRestore:()=>calls.push(['restored']),
+    restart:async()=>{calls.push(['restart']);client.attach(run);}};
   client.attach(run);await client.apply('owned');
   assert.equal(client.error,null);assert.equal(client.selected,'owned');assert.equal(run.capture,false);
-  assert.deepEqual(calls,[['restart'],['file',snapshot.snapshotFile],['event','kb2-snapshot','restore']]);
+  assert.deepEqual(calls,[['restart'],['file',snapshot.snapshotFile],['event','kb2-snapshot','restore'],['restored']]);
   assert.equal(location.href,'http://127.0.0.1:5173/?keep=yes&scenario=owned#game');
   assert.equal(new URL(client.link('red-knight')).searchParams.get('scenario'),'red-knight');
   // A shared URL loads through the same real restoration method exactly once,

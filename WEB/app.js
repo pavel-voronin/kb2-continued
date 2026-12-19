@@ -144,7 +144,10 @@ async function start(nextMode,discard=false){
     const bundle=new Uint8Array(await response.arrayBuffer());
     // The classic archive stays byte-for-byte original; supply the same printer
     // configuration as the continued game through js-dos's configuration API.
-    ci=await emulators.dosboxXWorker(mode==='classic'?[bundle,releaseData.dosboxConf]:bundle, {audioWorklet:true});
+    const files=mode==='classic'?[bundle,releaseData.dosboxConf]:[bundle];
+    const previous=await SaveFilesClient.startupFile(mode);
+    if(previous)files.push(previous);
+    ci=await emulators.dosboxXWorker(files, {audioWorklet:true});
     applySound();
     const current=ci;
     let ended=false;
@@ -162,7 +165,7 @@ async function start(nextMode,discard=false){
       programReady=true;
       if(lastFrame)paintFrame(...lastFrame);
     });
-    saveFiles=new SaveFilesClient({ci:current,isCurrent:()=>ci===current,onExit:finishRun});
+    saveFiles=new SaveFilesClient({ci:current,mode,hasSave:!!previous,isCurrent:()=>ci===current,onExit:finishRun});
     ci.sendBackendEvent({type:'wc-trigger-event',event:'startup_cycles:30000'});
     bootTimer=setTimeout(()=>{if(!ready){$('#status').textContent='Игра не запустилась. Можно повторить запуск.';$('#retry').hidden=false;$('#loading').classList.add('has-message');}},30000);
     frameWidth=ci.width()||640;frameHeight=ci.height()||350;
@@ -187,7 +190,7 @@ async function start(nextMode,discard=false){
     ci.events().onFrame((rgb,rgba)=>{lastFrame=[rgb,rgba];paintFrame(rgb,rgba);});
     ci.events().onExit(finishRun);
     window.kb2LocalScenarios?.attach({ci:current,isCurrent:()=>ci===current,isReady:()=>ready,
-      restart:()=>start('continued',true),releaseKeys});
+      restart:()=>start('continued',true),onRestore:()=>{saveFiles.playing=true;},releaseKeys});
   }catch(error){console.error(error);$('#status').textContent='Не удалось запустить игру: '+error.message;$('#retry').hidden=false;$('#loading').classList.add('has-message');}
   finally{switching=false;}
 }
