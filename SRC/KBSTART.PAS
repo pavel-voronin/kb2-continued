@@ -91,11 +91,12 @@ begin
   DrawText(false, 2, 8, 'Выбеpите ваpиант загpузки игpы и нажмите "Enter"');
 end;
 
-procedure NewGame;
+function NewGame: boolean;
 var
-  I: byte;
+  MenuChoice, I: byte;
 
 begin
+  NewGame := false;
   MenuChoice := 0;
   DrawText(false, 2, 8, 'Выбеpите уpовень сложности игpы                 ');
 
@@ -106,12 +107,14 @@ begin
     DrawText(false, 60, MenuChoice * 10 + 60, Difficulties[MenuChoice]);
 
     case Game.Runtime.LastScan of
+      1: Exit;
       72: if MenuChoice > 0 then Dec(MenuChoice)
       else MenuChoice := 3;
       80: if MenuChoice < 3 then Inc(MenuChoice)
       else MenuChoice := 0;
     end;
   until Game.Runtime.LastScan = 28;
+  NewGame := true;
   ResetMenuPage;
   DrawText(false, 2, 8, 'Подождите пожалуйста, подготавливается новая игpа.');
   PrepareCampaign(MenuChoice);
@@ -237,7 +240,7 @@ MenuAgain:
       ReadCampaign
     end;
 
-    1: NewGame;
+    1: if not NewGame then goto MenuAgain;
     2: if LoadNamedGame then goto Finished
     else goto MenuAgain;
   end;

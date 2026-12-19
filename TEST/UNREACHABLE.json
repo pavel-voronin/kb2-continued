@@ -17,7 +17,7 @@
     "KBMAGIC": "4690255aa428da1eab4489e90c1eb0fd21099d256ca6c632f7514dc3ff1d0b8c",
     "KBPLAYER": "47a9a6f8242d1f60d9eaaa4503315aba11e1ddc9fdf098bec97e0dbe2e463414",
     "KBSCROLL": "72252fa2ff7cb3ba7ac5ea008b82bec1a6935adf541bf9460707637b9d1f6936",
-    "KBSTART": "c7d9b9a412eb17bce2eac11adef1c38179779186cda158a227986aaffe297caf",
+    "KBSTART": "1def4ed22355025f411ee5f267d4f592419d90fd515962ec5e7313c1e0999ce4",
     "KBSTATE": "b7f8fadfac480aa8580863d8c096144dbb4cc5026f7f1d09b14e0f458f342699",
     "KBTABLES": "efa151754d92b4c0486aec1dd956854fbfa07a04e7790ecb885c92776424ecf0",
     "KBTOWN": "80e81c22163917dfd1d4f141818f4919217dba7601a92a3ceb2e74fa2ad6ebbf",
@@ -894,8 +894,8 @@
       "points": [
         {
           "module": "KBSTART",
-          "local_id": 211,
-          "line": 234,
+          "local_id": 218,
+          "line": 237,
           "shape": {
             "routine": "startupmenu",
             "kind": "case-unmatched",
@@ -913,9 +913,9 @@
               ";",
               "1",
               ":",
-              "newgame",
-              ";",
-              "2"
+              "if",
+              "not",
+              "newgame"
             ]
           }
         }

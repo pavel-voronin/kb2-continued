@@ -101,6 +101,27 @@ def cases(module):
 
         yield Case("startup.continue-first", with_save)
 
+        def cancel_then_continue(v):
+            v.set_game(v.fixture())
+            v.disk["KB2.DAT"] = bytes(27729)
+            v.scans.extend([80, 28, 72, 1, 72, 28])
+            ready(v, v.invoke("StartupMenu"))
+            names = [n for _, n, _ in v.calls]
+            assert not {"PrepareCampaign", "GenerateWorld", "WriteCampaign"}.intersection(names), "Esc started a new campaign"
+            assert names.count("ReadCampaign") == 1
+            assert [a[2] for _, n, a in v.calls if n == "DrawText" and a[0]] == [70, 80, 60, 90, 80, 70]
+
+        yield Case("startup.escape-then-continue", cancel_then_continue)
+
+        def cancel_then_retry(v):
+            v.set_game(v.fixture())
+            v.scans.extend([28, 80, 1, 28, 28])
+            ready(v, v.invoke("StartupMenu"))
+            assert [a for _, n, a in v.calls if n == "GenerateWorld"] == [[0]]
+            assert sum(n == "DrawDisabledText" for _, n, _ in v.calls) == 2
+
+        yield Case("startup.escape-then-retry", cancel_then_retry)
+
         for named in (False, True):
 
             def initial_write_denied(v, named=named):
