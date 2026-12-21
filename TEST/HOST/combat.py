@@ -1140,6 +1140,30 @@ def cases(module):
                     changes={"Campaign.Island": island},
                 )
     elif module == "KBBMAGIC":
+        for label, scans in (
+            ("enemy", [77, 28, 77, 28, 1]),
+            ("ally-twice", [80, 28, 28, 77, 28, 1]),
+            ("ally-cancel", [80, 28, 28, 1]),
+        ):
+            flight = trial(
+                module, "SelectSpellTarget", f"flight-occupied.{label}",
+                consume=False, scans=scans,
+                units=[("Player", 0, 23, 1, 0, 0), ("Player", 1, 0, 5, 0, 1),
+                       ("Enemy", 0, 0, 100, 1, 0)],
+                changes={"Combat.TeleportSelected": True},
+            )
+
+            def occupied(v, flight=flight, label=label):
+                result = flight.run(v)
+                combat = Battle.from_buffer_copy(bytes.fromhex(result["buffers"]["combat"]))
+                origin = (combat.TeleportX, combat.TeleportY)
+                assert origin == (0, 0), origin
+                moves = [args[-2:] for _, name, args in v.calls if name == "RelocateUnit"]
+                expected = {"enemy": [[2, 0]], "ally-twice": [[1, 1]], "ally-cancel": []}
+                assert moves == expected[label], moves
+
+            yield Case(flight.name, occupied, flight.identity)
+
         for available in (False, True):
             for cancel in (False, True):
                 flight = trial(

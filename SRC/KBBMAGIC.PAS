@@ -47,7 +47,11 @@ begin
     end
   else if Game.Runtime.BattleField[X, Y] = 0 then
     RelocateUnit(Combat.TeleportX, Combat.TeleportY, X, Y)
-  else Game.Runtime.LastScan := 48;
+  else
+  begin
+    Combat.TeleportSelected := not ConsumeScroll;
+    Game.Runtime.LastScan := 48;
+  end;
 end;
 
 procedure MultiplyUnit;
