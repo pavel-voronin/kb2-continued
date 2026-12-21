@@ -2718,13 +2718,6 @@
         ]
       ],
       [
-        "KBPLAYER",
-        "NextPlayerUnit",
-        [
-          "<buffer>"
-        ]
-      ],
-      [
         "KBBAI",
         "EnemyPhase",
         [

@@ -167,7 +167,9 @@ begin
         Combat.TeleportX := Combat.CursorX;
         Combat.TeleportY := Combat.CursorY;
         SelectSpellTarget(Combat, 7, false);
-        NextPlayerUnit(Combat);
+        Combat.CursorX := Combat.TeleportX;
+        Combat.CursorY := Combat.TeleportY;
+        Game.Runtime.CurrentBattleSlot := Combat.TargetSlot;
       end;
 
       50: if (Game.Runtime.BattleField[Combat.CursorX, Combat.CursorY] > 111) and Combat.CanMove[Combat.TargetSlot]

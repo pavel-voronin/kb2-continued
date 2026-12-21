@@ -228,6 +228,39 @@ def trial(
 
 def cases(module):
     if module == "KBBATTLE":
+        for cancel in (False, True):
+            def flight_cursor(v, cancel=cancel):
+                g = preset(v, True)
+                g.Campaign.Army[0].Species = 0
+                g.Campaign.Army[1].Species = 23
+                g.Campaign.Army[1].Count = 1
+                g.Runtime.CurrentBattleSlot = 0
+                v.set_game(g)
+                v.cpu.mem_write(v.addresses[2][0], struct.pack("<I", 16))
+                v.scans.extend([80, 33, 68])
+
+                def flight(vm, args):
+                    address = linear(args[0])
+                    b = Battle.from_buffer_copy(vm.read(address, C.sizeof(Battle)))
+                    assert (b.TeleportX, b.TeleportY) == (0, 1)
+                    if not cancel:
+                        relocate(vm, [args[0] + Battle.TeleportX.offset,
+                                      args[0] + Battle.TeleportY.offset, 3, 2])
+                    return 0
+
+                v.responses["SelectSpellTarget"] = flight
+                enemies = v.alloc(bytes([0, 100, 100, 100, 100]))
+                counts = v.alloc(struct.pack("<5H", 20, 0, 0, 0, 0))
+                ready(v, v.invoke("Battle", enemies, counts, 0))
+                calls = [name for _, name, _ in v.calls]
+                assert calls.count("SelectSpellTarget") == 1
+                assert "NextPlayerUnit" not in calls, calls
+                cells = [args[1:3] for _, name, args in v.calls if name == "AwaitCellKey"]
+                assert cells[-1] == ([0, 1] if cancel else [3, 2]), cells
+                assert v.game().Runtime.CurrentBattleSlot == 1
+
+            yield Case(f"battle.flight-cursor.cancel-{cancel}", flight_cursor)
+
         for spent, commands, expected in (
             (False, [33, 22, 68], ["flight", "magic"]),
             (True, [22, 33, 22, 18, 22, 68], ["magic", "flight", "blocked", "enemy", "magic"]),
