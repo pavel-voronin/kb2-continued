@@ -94,6 +94,27 @@ async function testBrowserSaves(){
       assert.equal(await Client.startupFile(mode),undefined);
     }
   }
+  for(const items of [false,true]){
+    const client=open('continued');
+    bytes=new Uint8Array(27729+(items?109:0)+5);
+    if(items)bytes.set([75,66,50,1,9],27729);
+    bytes.set([75,66,50,83,1],bytes.length-5);
+    client.input.files=[{size:bytes.length,arrayBuffer:async()=>bytes.buffer}];
+    await client.importFile();
+    assert.equal(client.importing,true);
+    saved('KB2.DAT');
+    await client.downloads;
+    assert.equal((await Client.startupFile('continued')).contents,bytes);
+    await client.save('SHIP.KB2',true);
+    assert.equal(downloads.at(-1),'SHIP.KB2');
+    await client.dispose();
+    for(const offset of [-5,-2,-1]){
+      const invalid=bytes.slice();
+      invalid[bytes.length+offset]=255;
+      saves.set('continued',invalid);
+      assert.equal(await Client.startupFile('continued'),undefined);
+    }
+  }
   saves.set('classic',new Uint8Array(1));
   assert.equal(await Client.startupFile('classic'),undefined);
   console.log('PASS: separate browser saves, imports, downloads and startup files.');

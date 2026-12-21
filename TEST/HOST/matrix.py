@@ -159,7 +159,7 @@ def cases(module):
                 "EncounterLanding",
                 "opposite-heading",
                 changes={
-                    "Runtime.ShipAbandonBlocked": True,
+                    "Runtime.HeroOnShip": True,
                     "Campaign.Flags.Heading": True,
                     "Campaign.ShipHeading": 0,
                 },
@@ -392,7 +392,7 @@ def cases(module):
                     f"scan-{scan}.ship-{blocked}",
                     changes={
                         "Runtime.LastScan": scan,
-                        "Runtime.ShipAbandonBlocked": blocked,
+                        "Runtime.HeroOnShip": blocked,
                     },
                 )
         for scan in (71, 72, 73, 75, 77, 79, 80, 81):
@@ -417,7 +417,7 @@ def cases(module):
                         changes={
                             "Runtime.LastScan": scan,
                             "Campaign.Flags.Heading": heading,
-                            "Runtime.ShipAbandonBlocked": ship,
+                            "Runtime.HeroOnShip": ship,
                         },
                     )
         for tile in (
@@ -448,7 +448,7 @@ def cases(module):
                     f"tile-{tile}.ship-{ship}",
                     changes={
                         "Runtime.LastScan": 72,
-                        "Runtime.ShipAbandonBlocked": ship,
+                        "Runtime.HeroOnShip": ship,
                         "Runtime.WorldMapPending": 1,
                         "Runtime.RegrowthCountdown": 1,
                         "Campaign.Map.0.30.30": tile,
@@ -468,7 +468,7 @@ def cases(module):
                     "ConfirmExit",
                     f"ship-{ship}.answers-{scans}",
                     scans=scans,
-                    changes={"Runtime.ShipAbandonBlocked": ship},
+                    changes={"Runtime.HeroOnShip": ship},
                 )
     if module == "KBSAVEUI":
         for keys in (
@@ -1209,7 +1209,7 @@ def cases(module):
             module,
             "DrawAdventureField",
             "aboard-ship",
-            changes={"Runtime.ShipAbandonBlocked": True},
+            changes={"Runtime.HeroOnShip": True},
         )
     if module == "KBSOUND":
         for cue in range(9):
@@ -1703,7 +1703,7 @@ def cases(module):
                 changes={
                     "Campaign.Map.0.9.9": 48,
                     "Campaign.Flags.ShipOwned": owned,
-                    "Runtime.ShipAbandonBlocked": blocked,
+                    "Runtime.HeroOnShip": blocked,
                 },
             )
         for capacity in (0, 27, 28, 29):

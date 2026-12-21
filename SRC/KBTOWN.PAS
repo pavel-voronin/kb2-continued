@@ -28,7 +28,7 @@ var
 begin
   Game.Campaign.Hero.X := X;
   Game.Campaign.Hero.Y := Y;
-  Game.Runtime.ShipAbandonBlocked := true;
+  Game.Runtime.HeroOnShip := true;
   AbandonShip;
   Game.Campaign.Flags.ShipOwned := true;
   OldHeading := Game.Campaign.Flags.Heading;
@@ -123,7 +123,7 @@ var
 begin
   if Game.Campaign.Flags.ShipOwned then
   begin
-    if Game.Runtime.ShipAbandonBlocked then ShowNotice(28)
+    if Game.Runtime.HeroOnShip then ShowNotice(28)
     else AbandonShip;
     Exit;
   end;

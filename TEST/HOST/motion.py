@@ -353,7 +353,7 @@ def cases(module):
 
     def sailing(v):
         g = setup(v, 28, 30)
-        g.Runtime.ShipAbandonBlocked = True
+        g.Runtime.HeroOnShip = True
         g.Campaign.Map[0][30][30] = 48
         g.Campaign.Map[0][30][31] = 63
         g.Campaign.Map[0][30][32] = 48

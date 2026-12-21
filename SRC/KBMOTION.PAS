@@ -158,7 +158,7 @@ begin
      (Game.Campaign.Map[Island, NX, NY] in [22, 32..63]) then Detour;
   { При каждом шаге корабля отряды решают независимо, продолжать ли погоню. }
   if not FreeTile(NX, NY) or
-     (Game.Runtime.ShipAbandonBlocked and
+     (Game.Runtime.HeroOnShip and
       ((Game.World.GenerationX <> PursuitOrigin.X) or
        (Game.World.GenerationY <> PursuitOrigin.Y)) and
       (Game.Campaign.Map[Island, Game.World.GenerationX, Game.World.GenerationY] in [48..63]) and

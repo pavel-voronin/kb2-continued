@@ -26,7 +26,7 @@ begin
   DrawPictureTile(11361, Game.Campaign.Map[Game.Campaign.Island, Game.Campaign.Hero.X - 2, Game.Campaign.Hero.Y]);
   DrawPictureTile(11373, Game.Campaign.Map[Game.Campaign.Island, Game.Campaign.Hero.X - 1, Game.Campaign.Hero.Y]);
 
-  if Game.Runtime.ShipAbandonBlocked then DrawTile(11385, Game.Campaign.Map[Game.Campaign.Island,
+  if Game.Runtime.HeroOnShip then DrawTile(11385, Game.Campaign.Map[Game.Campaign.Island,
     Game.Campaign.Hero.X, Game.Campaign.Hero.Y], 15)
   else DrawTile(11385, Game.Campaign.Map[Game.Campaign.Island, Game.Campaign.Hero.X, Game.Campaign.Hero.Y], 6);
   DrawPictureTile(11397, Game.Campaign.Map[Game.Campaign.Island, Game.Campaign.Hero.X + 1, Game.Campaign.Hero.Y]);

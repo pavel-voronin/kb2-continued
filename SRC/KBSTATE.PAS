@@ -42,7 +42,7 @@ type
     QuantityText: string[10];
     Unknown_0CF5: array[1..1] of byte;
     SpellTitles: array[0..7] of string[10];
-    ShipAbandonBlocked: boolean;
+    HeroOnShip: boolean;
 
     GoodsMarketAge: byte;
     GoodsMarketTown: byte;

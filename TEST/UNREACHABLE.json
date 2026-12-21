@@ -2,7 +2,7 @@
   "format": 1,
   "scope": "Недостижимые пути при указанных контрактах. Они не считаются выполненными тестами.",
   "modules": {
-    "KBADVENT": "1a25a0199ed9b1fe345d65f8a4a5a61fd769c41c728ec85dc11f0d289c34e450",
+    "KBADVENT": "9f47e3bf29975bc9e2ec7be69d2466a0aeb1fe7495622da2a1c164bfd0307600",
     "KBBAI": "f758cc8d06d6aa4d0469ff5e75ba0796ac7515da926706ae265c19803170f15d",
     "KBBATTLE": "baa3999883b1e27b56ecc86870d7a03b3859ab1402508c0caf0bb4fae008970f",
     "KBBDMG": "cf2dff2cda7bfe97073329a08d7a64aef4f7978a3b30aa9df61a9f655b551a4c",
@@ -17,10 +17,10 @@
     "KBMAGIC": "4690255aa428da1eab4489e90c1eb0fd21099d256ca6c632f7514dc3ff1d0b8c",
     "KBPLAYER": "47a9a6f8242d1f60d9eaaa4503315aba11e1ddc9fdf098bec97e0dbe2e463414",
     "KBSCROLL": "f7b81e82782388913d09434093014d77bdfbd9058e4f34aa6cc299236312e588",
-    "KBSTART": "1def4ed22355025f411ee5f267d4f592419d90fd515962ec5e7313c1e0999ce4",
-    "KBSTATE": "cff4de92da96e9ca8e7f940dc266cb0f543888d4097693ec140f3407166141e4",
+    "KBSTART": "9cb57ff108b41e6ae3c48a1f9a86cbd7fdef607af10a997cd32fc5cab697b30f",
+    "KBSTATE": "0dbf3787fafa84adbd0362e55aca5f4aed979c3f200651576706b1e62cdf8c97",
     "KBTABLES": "efa151754d92b4c0486aec1dd956854fbfa07a04e7790ecb885c92776424ecf0",
-    "KBTOWN": "a6f44012bd8438ec17eb644e9d4ff8805fe5e343f67281a87d923b2256f0b53b",
+    "KBTOWN": "3f9496dbaad0499b26b60378fa9719d36f368d46f793c5e9423df997026043a9",
     "KBTYPES": "2ee1c73d93fb50edeff9dd01985c94f9b04fe0500f1bda3a5cb1972fb512e6cb",
     "KBWIZARD": "fba7f23e9772050ad113009dd0117f81a958481b0e058eb5e9021c70f8c8a62c",
     "KBWORLD": "d3d192b3130ff17b571c8bbf85bafc016cd51021939afc15d975d3ac0e8eeb94"
@@ -894,8 +894,8 @@
       "points": [
         {
           "module": "KBSTART",
-          "local_id": 218,
-          "line": 237,
+          "local_id": 221,
+          "line": 240,
           "shape": {
             "routine": "startupmenu",
             "kind": "case-unmatched",

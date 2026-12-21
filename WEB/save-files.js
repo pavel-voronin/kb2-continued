@@ -3,7 +3,16 @@ const campaignSize=27729;
 const itemHeader=[75,66,50,1]; // KB2, version 1
 const extendedSize=campaignSize+itemHeader.length+5*21;
 
+const shipBlock=[75,66,50,83,1]; // KB2S, version 1
+const campaignSizes=[campaignSize,extendedSize,campaignSize+shipBlock.length,extendedSize+shipBlock.length];
+
 function validCampaign(bytes){
+  if(!campaignSizes.includes(bytes.length))return false;
+  if(bytes.length===campaignSize+shipBlock.length || bytes.length===extendedSize+shipBlock.length){
+    const start=bytes.length-shipBlock.length;
+    if(!shipBlock.every((value,i)=>bytes[start+i]===value))return false;
+    bytes=bytes.subarray(0,start);
+  }
   return bytes.length===campaignSize || (bytes.length===extendedSize &&
     itemHeader.every((value,i)=>bytes[campaignSize+i]===value) &&
     bytes.subarray(campaignSize+itemHeader.length).every(tile=>tile===0 || tile===9 || tile===10));
@@ -97,7 +106,7 @@ class SaveFilesClient {
     try {
       const file=this.input.files[0];
       if(!file || this.closed || !this.isCurrent())return;
-      if(file.size!==campaignSize && file.size!==extendedSize)throw new Error('Неверный размер сохранения KB2.');
+      if(!campaignSizes.includes(file.size))throw new Error('Неверный размер сохранения KB2.');
       const bytes=new Uint8Array(await file.arrayBuffer());
       if(!validCampaign(bytes))throw new Error('Неверное расширение сохранения KB2.');
       if(this.closed || !this.isCurrent())return;

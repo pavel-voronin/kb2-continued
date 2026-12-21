@@ -431,7 +431,7 @@
     "output": "",
     "state_delta": {
       "Campaign.ShipHeading": 1,
-      "Runtime.ShipAbandonBlocked": 0
+      "Runtime.HeroOnShip": 0
     },
     "calls_at_entry": [
       [

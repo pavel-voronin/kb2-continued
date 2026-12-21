@@ -106,7 +106,7 @@ def summary(vm):
         parts=g.MapParts,
         unlocked=g.UnlockedIslands,
         ship=bool(g.Flags.ShipOwned),
-        sailing=bool(s.Runtime.ShipAbandonBlocked),
+        sailing=bool(s.Runtime.HeroOnShip),
         grace=g.EnemyGrace,
         army=[[a.Species, a.Count] for a in g.Army if a.Species < 100],
         wizard=[s.World.WizardPosition.X, s.World.WizardPosition.Y],

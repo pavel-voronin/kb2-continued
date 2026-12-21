@@ -25,7 +25,7 @@ begin
   Game.Runtime.CurrentContractOffer := 1;
   Game.Runtime.GoodsMarketTown := 255;
   Game.Runtime.GoodsMarketIsland := 1;
-  Game.Runtime.ShipAbandonBlocked := false;
+  Game.Runtime.HeroOnShip := false;
   Game.Runtime.SubjectOneFileName := SubjectOne;
   Game.Runtime.SubjectTwoFileName := SubjectTwo;
   Game.Runtime.BattlePictureFileName := DesertPicture;
