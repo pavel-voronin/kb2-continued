@@ -186,6 +186,44 @@ def cases(module):
 
     yield Case("campaign-save.covered-items", covered_items)
 
+    for island in range(1, 6):
+        for items in (False, True):
+            def ship_save(v, island=island, items=items):
+                g = v.fixture()
+                g.Campaign.Island = island
+                g.Campaign.Flags.ShipOwned = True
+                g.Campaign.Flags.Heading = island % 2
+                g.Campaign.ShipHeading = (island // 2) % 2
+                g.Campaign.Map[island-1][g.Campaign.Hero.X][g.Campaign.Hero.Y] = 48 + 3 * island
+                v.set_game(g)
+                ready(v, v.invoke("PrepareSave"))
+                assert ready(v, v.invoke("WriteCampaign", False)) == 1
+                base = v.disk["KB2.DAT"]
+                if items:
+                    base += b"KB2\x01" + bytes([9]) + bytes(103) + bytes([10])
+                v.disk["KB2.DAT"] = base
+                ready(v, v.invoke("ReadCampaign"))
+                g = v.game()
+                g.Runtime.HeroOnShip = True
+                v.set_game(g)
+                ready(v, v.invoke("PrepareSave"))
+                assert ready(v, v.invoke("WriteCampaign", True)) == 1
+                saved = base + b"KB2S\x01"
+                assert v.disk["KB2.DAT"] == saved, "missing ship extension or changed campaign"
+                v.fixture()
+                v.disk["KB2.DAT"] = saved
+                ready(v, v.invoke("ReadCampaign"))
+                assert v.game().Runtime.HeroOnShip
+                assert bytes(v.game().Campaign) == bytes(g.Campaign)
+                assert ready(v, v.invoke("WriteCampaign", False)) == 1
+                assert v.disk["KB2.DAT"] == saved
+                for tail in (b"", b"KB2S", b"BAD!\x01", b"KB2X\x01", b"KB2S\x02"):
+                    v.disk["KB2.DAT"] = base + tail
+                    ready(v, v.invoke("ReadCampaign"))
+                    assert not v.game().Runtime.HeroOnShip
+
+            yield Case(f"ship.round-trip.island-{island}.items-{items}", ship_save)
+
     def oversized(v):
         g = v.fixture()
         p = linear(g.Runtime.PictureBanks[0])

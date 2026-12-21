@@ -994,7 +994,9 @@
     "phase": "ready",
     "exit_code": null,
     "output": "",
-    "state_delta": {},
+    "state_delta": {
+      "Runtime.LastScan": 28
+    },
     "buffers": {},
     "disk": {},
     "effects": [],
@@ -1002,7 +1004,27 @@
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
     "ports": [],
     "creature_delta": {},
-    "calls_at_entry": [],
+    "calls_at_entry": [
+      [
+        "KBSAVE",
+        "PrepareSave",
+        []
+      ],
+      [
+        "KBSAVE",
+        "WriteCampaign",
+        [
+          1
+        ]
+      ],
+      [
+        "KBUI",
+        "ShowNotice",
+        [
+          23
+        ]
+      ]
+    ],
     "random_seed": 12345
   },
   "DispatchCommand.matrix.scan-32.ship-False": {
@@ -5192,7 +5214,7 @@
     "exit_code": null,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 21
+      "Runtime.LastScan": 1
     },
     "buffers": {},
     "disk": {},
@@ -5207,6 +5229,13 @@
         "ShowNotice",
         [
           13
+        ]
+      ],
+      [
+        "KBUI",
+        "ShowNotice",
+        [
+          15
         ]
       ]
     ],
@@ -5234,6 +5263,18 @@
         [
           13
         ]
+      ],
+      [
+        "KBUI",
+        "ShowNotice",
+        [
+          15
+        ]
+      ],
+      [
+        "KBSAVEUI",
+        "NamedSaveFailed",
+        []
       ]
     ],
     "random_seed": 12345

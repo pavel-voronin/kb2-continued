@@ -17,7 +17,7 @@ const flags={
   army:['SiegeEngineOwned'],magic:['SpellAvailable','SpellUsed'],
   progress:['Discovery','LocalMapOwned','PaperChartPresent'],ship:['ShipOwned'],
 };
-const runtime=['WorkerRestockPhase','RegrowthPosition','RegrowthCountdown','ShoreTile','SpiritStonePosition','InstructionCounter','ShipAbandonBlocked','GoodsMarketAge','GoodsMarketTown','GoodsMarketIsland','GoodsStock','GoodsBuyPrices','GoodsSellPrices','CurrentContractOffer'];
+const runtime=['WorkerRestockPhase','RegrowthPosition','RegrowthCountdown','ShoreTile','SpiritStonePosition','InstructionCounter','HeroOnShip','GoodsMarketAge','GoodsMarketTown','GoodsMarketIsland','GoodsStock','GoodsBuyPrices','GoodsSellPrices','CurrentContractOffer'];
 const worldRuntime=['WizardPosition','WizardAge','MagePosition','MageAge','TimeStopAccumulated'];
 const tiles={grass:0,castle:2,road:4,army:5,town:7,dwelling:8,chart:9,treasure:10,underground:11,wizard:12,ship:14,ownedCastle:18,stone:22,guardian:23,mage:28,sand:32,water:48,mountain:64};
 const targets={wizard:12,mage:28,town:7,castle:2,dwelling:8,army:5,chart:9,treasure:10,underground:11,stone:22,ritualStone:22,guardian:23,ship:14};

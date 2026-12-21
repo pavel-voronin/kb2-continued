@@ -71,7 +71,15 @@ SpiritFound:
   if Game.Campaign.Flags.ShipOwned then ComposeTile(Game.Campaign.ShipBackground);
   RefreshRoamingArmyArt;
   Game.World.TimeStopAccumulated := Game.Campaign.ExtraDays;
-  Game.Campaign.Flags.Heading := true;
-  Game.Campaign.ShipHeading := 1;
+  if Game.Runtime.HeroOnShip then
+  begin
+    if not Game.Campaign.Flags.Heading then MirrorTileArt(15);
+    if Game.Campaign.ShipHeading = 0 then MirrorTileArt(6);
+  end
+  else
+  begin
+    Game.Campaign.Flags.Heading := true;
+    Game.Campaign.ShipHeading := 1;
+  end;
 end;
 end.

@@ -933,7 +933,7 @@ def cases(module):
         def sale_while_aboard(v):
             g = preset(v)
             g.Campaign.Flags.ShipOwned = True
-            g.Runtime.ShipAbandonBlocked = True
+            g.Runtime.HeroOnShip = True
             v.set_game(g)
 
             ready(v, v.invoke("TownVisit", keys=[50, 27]))
@@ -942,7 +942,7 @@ def cases(module):
             assert notices == [[28]], notices
             assert all(name != "AbandonShip" for _, name, _ in v.calls)
             after = v.game()
-            assert after.Campaign.Flags.ShipOwned and after.Runtime.ShipAbandonBlocked
+            assert after.Campaign.Flags.ShipOwned and after.Runtime.HeroOnShip
             assert after.Campaign.Gold == g.Campaign.Gold
 
         yield Case("town-ship-sale.while-aboard", sale_while_aboard)
@@ -992,7 +992,7 @@ def cases(module):
                 assert (after.Hero.X, after.Hero.Y) == expected_position, (
                     (after.Hero.X, after.Hero.Y), expected_position
                 )
-                assert bool(state.Runtime.ShipAbandonBlocked) == bought
+                assert bool(state.Runtime.HeroOnShip) == bought
                 assert bool(after.Flags.ShipOwned) == bought
                 assert after.Gold == gold - (500 if bought else 0)
                 assert bytes(after.Map) == bytes(c.Map)

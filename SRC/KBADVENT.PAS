@@ -188,9 +188,9 @@ end;
 
 procedure EncounterLanding;
 begin
-  if Game.Runtime.ShipAbandonBlocked then
+  if Game.Runtime.HeroOnShip then
   begin
-    Game.Runtime.ShipAbandonBlocked := false;
+    Game.Runtime.HeroOnShip := false;
     PlaceShip(Game.Campaign.Hero.X, Game.Campaign.Hero.Y);
 
     if Game.Campaign.Flags.Heading xor boolean(Game.Campaign.ShipHeading) then MirrorTileArt(6);

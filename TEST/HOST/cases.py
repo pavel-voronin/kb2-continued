@@ -971,14 +971,14 @@ def cases(module):
 
             def landing(v, sailing=sailing):
                 g = v.fixture()
-                g.Runtime.ShipAbandonBlocked = sailing
+                g.Runtime.HeroOnShip = sailing
                 g.World.GenerationX = 20
                 g.World.GenerationY = 21
                 v.set_game(g)
                 ready(v, v.invoke("EncounterLanding"))
                 a = v.game()
                 assert (a.Campaign.Hero.X, a.Campaign.Hero.Y) == (20, 21)
-                assert not a.Runtime.ShipAbandonBlocked
+                assert not a.Runtime.HeroOnShip
                 assert any(name == "PlaceShip" for _, name, _ in v.calls) == sailing
 
             yield Case(f"landing.{sailing}", landing)

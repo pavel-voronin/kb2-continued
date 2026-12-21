@@ -206,8 +206,11 @@ begin
   ResetMenuPage;
   Game.Runtime.DataFileName := SaveFileNames[MenuChoice] + '.KB2';
   ReadCampaign;
-  Game.Campaign.Flags.Heading := true;
-  Game.Campaign.ShipHeading := 1;
+  if not Game.Runtime.HeroOnShip then
+  begin
+    Game.Campaign.Flags.Heading := true;
+    Game.Campaign.ShipHeading := 1;
+  end;
   Game.Runtime.DataFileName := 'KB2.DAT';
   if not WriteCampaign(false) then ShowNotice(25);
 Finished:

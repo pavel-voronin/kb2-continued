@@ -74,7 +74,7 @@ async function capture(file,base,specFile){
   for(const [name,tile]of [['Wizard',12],['Mage',28]]){const position=[...run.field('World.'+name+'Position')];if(run.map(...position)!==0)throw Error('Generated roamer collides with requested terrain');run.setMap(...position,tile);}
   run.set('Runtime.ActionScratch',plan.state.get('MagicPower'));
   for(const [field,bytes]of Object.entries(plan.live))run.field(field).set(bytes);
-  const aboard=run.byte('Runtime.ShipAbandonBlocked');
+  const aboard=run.byte('Runtime.HeroOnShip');
   if(!plan.state.get('Flags.Heading'))require('./art.cjs').mirrorTile(run,aboard?15:6);
   if(!plan.state.get('ShipHeading'))require('./art.cjs').mirrorTile(run,aboard?6:15);
   const encounter=locate(run,plan);

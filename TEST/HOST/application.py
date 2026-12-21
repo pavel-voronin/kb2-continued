@@ -84,7 +84,41 @@ def cases(module):
             assert [a for _, n, a in v.calls if n == "ShowNotice"] == [[25]]
 
         yield Case("named-save.failure-restores-filename", named_write_denied)
+    elif module == "KBLOAD":
+        for heading in (False, True):
+            for other in (0, 1):
+                def ship_art(v, heading=heading, other=other):
+                    g = preset(v)
+                    g.Runtime.HeroOnShip = True
+                    g.Campaign.Flags.ShipOwned = True
+                    g.Campaign.Flags.Heading = heading
+                    g.Campaign.ShipHeading = other
+                    v.set_game(g)
+                    ready(v, v.invoke("PrepareLoadedCampaign"))
+                    a = v.game()
+                    assert a.Runtime.HeroOnShip and a.Campaign.Flags.Heading == heading
+                    assert a.Campaign.ShipHeading == other
+                    assert [args for _, n, args in v.calls if n == "MirrorTileArt"] == (
+                        ([] if heading else [[15]]) + ([] if other else [[6]])
+                    )
+
+                yield Case(f"ship.load-art.{heading}.{other}", ship_art)
+
     elif module == "KBSTART":
+
+        def named_ship(v):
+            g = v.fixture()
+            g.Runtime.HeroOnShip = True
+            g.Campaign.Flags.ShipOwned = True
+            v.set_game(g)
+            v.disk["ONE.KB2"] = b""
+            v.scans.extend([72, 28, 28])
+            ready(v, v.invoke("StartupMenu"))
+            assert [a for _, n, a in v.calls if n == "WriteCampaign"] == [[0]]
+            assert v.game().Runtime.HeroOnShip
+            assert not v.game().Campaign.Flags.Heading and not v.game().Campaign.ShipHeading
+
+        yield Case("startup.named-ship", named_ship)
 
         def no_save(v):
             v.set_game(v.fixture())
@@ -225,7 +259,7 @@ def cases(module):
             def sea_voyage(v, tile=tile, aboard=aboard, allowed=allowed):
                 g = v.fixture()
                 g.Runtime.LastScan = 49
-                g.Runtime.ShipAbandonBlocked = aboard
+                g.Runtime.HeroOnShip = aboard
                 g.Campaign.Map[0][g.Campaign.Hero.X][g.Campaign.Hero.Y] = tile
                 v.set_game(g)
                 ready(v, v.invoke("DispatchCommand"))
@@ -233,6 +267,19 @@ def cases(module):
                 assert opened == allowed, (opened, allowed)
 
             yield Case(f"sea-voyage.tile-{tile}.aboard-{aboard}", sea_voyage)
+
+        def ship_saves(v):
+            g = v.fixture()
+            g.Runtime.LastScan = 31
+            g.Runtime.HeroOnShip = True
+            g.Campaign.Flags.ShipOwned = True
+            v.set_game(g)
+            v.responses["WriteCampaign"] = 1
+            ready(v, v.invoke("DispatchCommand"))
+            assert [a for _, n, a in v.calls if n == "ShowNotice"] == [[23]]
+            assert [a for _, n, a in v.calls if n == "WriteCampaign"] == [[1]]
+
+        yield Case("ship.quick-save", ship_saves)
 
         def quick_write_denied(v):
             g = v.fixture()
@@ -244,21 +291,25 @@ def cases(module):
 
         yield Case("quick-save.failure-notice", quick_write_denied)
 
-        def failed_save_blocks_exit(v):
-            v.set_game(v.fixture())
-            answers = iter((21, 21))
+        for aboard in (False, True):
+            def failed_save_blocks_exit(v, aboard=aboard):
+                g = v.fixture()
+                g.Runtime.HeroOnShip = aboard
+                g.Campaign.Flags.ShipOwned = aboard
+                v.set_game(g)
+                answers = iter((21, 21))
 
-            def notice(vm, args):
-                g = vm.game()
-                g.Runtime.LastScan = next(answers)
-                vm.set_game(g)
-                return 0
+                def notice(vm, args):
+                    g = vm.game()
+                    g.Runtime.LastScan = next(answers)
+                    vm.set_game(g)
+                    return 0
 
-            v.responses.update(ShowNotice=notice, NamedSaveFailed=1)
-            assert ready(v, v.invoke("ConfirmExit")) == 0
-            assert sum(n == "NamedSaveFailed" for _, n, _ in v.calls) == 1
+                v.responses.update(ShowNotice=notice, NamedSaveFailed=1)
+                assert ready(v, v.invoke("ConfirmExit")) == 0
+                assert sum(n == "NamedSaveFailed" for _, n, _ in v.calls) == 1
 
-        yield Case("exit.failed-named-save-stays-in-game", failed_save_blocks_exit)
+            yield Case(f"exit.failed-named-save-stays-in-game.aboard-{aboard}", failed_save_blocks_exit)
 
         def loop(v):
             preset(v)

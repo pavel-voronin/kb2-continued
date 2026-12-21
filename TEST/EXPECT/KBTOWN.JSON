@@ -1480,7 +1480,7 @@
         0,
         0
       ],
-      "Runtime.ShipAbandonBlocked": 1,
+      "Runtime.HeroOnShip": 1,
       "Campaign.ShipBackground": 48,
       "Campaign.Hero.Y": 9,
       "Campaign.Hero.X": 9
@@ -5681,7 +5681,7 @@
         0,
         0
       ],
-      "Runtime.ShipAbandonBlocked": 1,
+      "Runtime.HeroOnShip": 1,
       "Campaign.ShipBackground": 48,
       "Campaign.Hero.Y": 9,
       "Campaign.Hero.X": 9
@@ -6213,7 +6213,7 @@
         0,
         0
       ],
-      "Runtime.ShipAbandonBlocked": 1,
+      "Runtime.HeroOnShip": 1,
       "Campaign.ShipBackground": 48,
       "Campaign.Hero.Y": 9,
       "Campaign.Hero.X": 9
@@ -6745,7 +6745,7 @@
         0,
         0
       ],
-      "Runtime.ShipAbandonBlocked": 1,
+      "Runtime.HeroOnShip": 1,
       "Campaign.ShipBackground": 48,
       "Campaign.Hero.Y": 9,
       "Campaign.Hero.X": 9
@@ -7277,7 +7277,7 @@
         0,
         0
       ],
-      "Runtime.ShipAbandonBlocked": 1,
+      "Runtime.HeroOnShip": 1,
       "Campaign.ShipBackground": 48,
       "Campaign.Hero.Y": 9,
       "Campaign.Hero.X": 9
@@ -33908,7 +33908,7 @@
         }
       ],
       "Campaign.Flags.ShipOwned": 1,
-      "Runtime.ShipAbandonBlocked": 1,
+      "Runtime.HeroOnShip": 1,
       "Campaign.ShipBackground": 48,
       "Campaign.Hero.Y": 9,
       "Campaign.Hero.X": 9
@@ -44842,7 +44842,7 @@
         0
       ],
       "Runtime.LastScan": 48,
-      "Runtime.ShipAbandonBlocked": 1,
+      "Runtime.HeroOnShip": 1,
       "Campaign.ShipBackground": 48,
       "Campaign.Hero.Y": 9,
       "Campaign.Hero.X": 9
@@ -47973,7 +47973,7 @@
         0
       ],
       "Runtime.LastScan": 48,
-      "Runtime.ShipAbandonBlocked": 1,
+      "Runtime.HeroOnShip": 1,
       "Campaign.Hero.Y": 7,
       "Campaign.Hero.X": 7
     },
@@ -48505,7 +48505,7 @@
         0
       ],
       "Runtime.LastScan": 48,
-      "Runtime.ShipAbandonBlocked": 1,
+      "Runtime.HeroOnShip": 1,
       "Campaign.Hero.Y": 7,
       "Campaign.Hero.X": 7
     },
@@ -54121,7 +54121,7 @@
       "Campaign.Flags.ShipOwned": 1,
       "Campaign.Hero.Y": 1,
       "Campaign.Hero.X": 1,
-      "Runtime.ShipAbandonBlocked": 1
+      "Runtime.HeroOnShip": 1
     },
     "calls_at_entry": [
       [
@@ -54148,7 +54148,7 @@
       "Campaign.Flags.ShipOwned": 1,
       "Campaign.Hero.Y": 1,
       "Campaign.Hero.X": 1,
-      "Runtime.ShipAbandonBlocked": 1
+      "Runtime.HeroOnShip": 1
     },
     "calls_at_entry": [
       [

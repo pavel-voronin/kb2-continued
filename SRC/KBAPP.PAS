@@ -90,13 +90,12 @@ begin
 
     19: RitualSpellReport;
     20: CastTornado;
-    22: if not Game.Runtime.ShipAbandonBlocked then AdventureMagic;
+    22: if not Game.Runtime.HeroOnShip then AdventureMagic;
     23: CurrentContract;
     24: AdventureHelp;
     25: ShowNotice(20);
     30: ArmyOverview;
-    31: if not Game.Runtime.ShipAbandonBlocked then
-    begin
+    31: begin
       PrepareSave;
       if WriteCampaign(true) then ShowNotice(23)
       else ShowNotice(25)
@@ -112,7 +111,7 @@ begin
     46: SearchRitualSpell;
     47: HeroStatus;
     48: CargoReport;
-    49: if Game.Runtime.ShipAbandonBlocked and
+    49: if Game.Runtime.HeroOnShip and
       (Game.Campaign.Map[Game.Campaign.Island, Game.Campaign.Hero.X, Game.Campaign.Hero.Y] in [48..63]) then
       SeaVoyage;
     50: MapVisit(Game.Campaign.Island);
@@ -125,13 +124,13 @@ procedure UpdateHeroFacing;
 begin
   if (Game.Runtime.LastScan in [71, 75, 79]) and not Game.Campaign.Flags.Heading then
   begin
-    if Game.Runtime.ShipAbandonBlocked then MirrorTileArt(15)
+    if Game.Runtime.HeroOnShip then MirrorTileArt(15)
     else MirrorTileArt(6);
     Game.Campaign.Flags.Heading := true;
   end
   else if (Game.Runtime.LastScan in [73, 77, 81]) and Game.Campaign.Flags.Heading then
   begin
-    if Game.Runtime.ShipAbandonBlocked then MirrorTileArt(15)
+    if Game.Runtime.HeroOnShip then MirrorTileArt(15)
     else MirrorTileArt(6);
     Game.Campaign.Flags.Heading := false;
   end;
@@ -190,7 +189,7 @@ begin
     case Destination of
       0, 9, 10: if Tile = 28 then VisitGround(Destination);
       32..47: SandLanding;
-      48..63: if Game.Runtime.ShipAbandonBlocked then
+      48..63: if Game.Runtime.HeroOnShip then
       begin
         Game.Campaign.Hero.X := Game.World.GenerationX;
         Game.Campaign.Hero.Y := Game.World.GenerationY
@@ -244,13 +243,10 @@ begin
   ShowNotice(13);
   if Game.Runtime.LastScan <> 21 then Exit;
 
-  if not Game.Runtime.ShipAbandonBlocked then
-  begin
-    ShowNotice(15);
+  ShowNotice(15);
 
-    if Game.Runtime.LastScan = 21 then
-      if NamedSaveFailed then Exit;
-  end;
+  if Game.Runtime.LastScan = 21 then
+    if NamedSaveFailed then Exit;
 
   ConfirmExit := true;
 end;

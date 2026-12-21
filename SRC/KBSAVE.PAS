@@ -17,6 +17,10 @@ const
   { "KB2", версия 1, затем по байту на каждый отряд. }
   ItemSignature = $424B;
   ItemVersion = $0132;
+  { "KB2S", version 1: the hero is on the ship. }
+  ShipSignature = $5332;
+  ShipVersion = 1;
+  ShipBytes = 5;
 
 procedure PrepareSave;
 function WriteCampaign(StripRoamers: boolean): boolean;
@@ -110,7 +114,7 @@ begin
     or al, al
     jne @WriteItems
     loop @CheckItem
-    jmp @CreateFile
+    jmp @Ship
 
 @WriteItems:
     mov ax, ItemSignature
@@ -120,6 +124,16 @@ begin
     lea si, ArmyItems
     mov cx, ItemBytes
     rep movsb
+
+@Ship:
+    cmp Game.Runtime.HeroOnShip, 0
+    je @CreateFile
+    mov ax, ItemSignature
+    stosw
+    mov ax, ShipSignature
+    stosw
+    mov al, ShipVersion
+    stosb
 
 @CreateFile:
     lea dx, Game.Runtime.DataFileName
@@ -169,12 +183,13 @@ end;
 
 procedure ReadCampaign;
 var
-  Loaded: boolean;
+  Loaded, Aboard: boolean;
   BytesRead: word;
   I: byte;
 
 begin
   Loaded := false;
+  Aboard := false;
   asm
     mov ax, ds
     mov es, ax
@@ -240,8 +255,13 @@ begin
     mov cx, ItemBytes
     xor al, al
     rep stosb
+    cmp BytesRead, LegacySaveBytes + ShipBytes
+    je @ReadShip
+    cmp BytesRead, ExtendedSaveBytes + ShipBytes
+    je @ReadItems
     cmp BytesRead, ExtendedSaveBytes
     jne @Loaded
+@ReadItems:
     lodsw
     cmp ax, ItemSignature
     jne @Loaded
@@ -263,6 +283,19 @@ begin
     lea di, ArmyItems
     mov cx, ItemBytes
     rep movsb
+    cmp BytesRead, ExtendedSaveBytes
+    je @Loaded
+@ReadShip:
+    lodsw
+    cmp ax, ItemSignature
+    jne @Loaded
+    lodsw
+    cmp ax, ShipSignature
+    jne @Loaded
+    lodsb
+    cmp al, ShipVersion
+    jne @Loaded
+    mov Aboard, 1
 @Loaded:
     mov ax, es
     mov ds, ax
@@ -273,6 +306,7 @@ begin
 
   if Loaded then
   begin
+    Game.Runtime.HeroOnShip := Aboard and Game.Campaign.Flags.ShipOwned;
     MageItem := 0;
     FillChar(LastSeen, SizeOf(LastSeen), 0);
     Game.Campaign.Flags.ArmyAvailable := false;
