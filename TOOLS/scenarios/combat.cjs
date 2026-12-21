@@ -8,11 +8,15 @@ function bind(run){
   const schema=run.layout.battle,player=schema.fields.Player,unit=player.item,signature=Buffer.alloc(5);
   signature[0]=run.field('Campaign.Army')[0];
   const heap=Buffer.from(run.mod.HEAPU8.buffer),start=run.ram,end=start+0xa0000,found=[];
+  const players=run.field('Runtime.BattleField').filter(n=>n>=112&&n<=124);
   let at=start-1;
   while((at=heap.indexOf(signature.subarray(0,1),at+1))>=0&&at<end){
     const base=at-player.offset;if(base<start||base+schema.size>end)continue;
     const state=new State({...run.layout,campaign:schema},heap.subarray(base,base+schema.size));
-    if(state.get('PlayerCount')!==run.field('Runtime.BattleField').filter(n=>n>=112&&n<=124).length||state.get('EnemyCount')<1||state.get('EnemyCount')>5||state.get('CursorX')>5||state.get('CursorY')>4)continue;
+    if(state.get('EnemyCount')<1||state.get('EnemyCount')>5||state.get('CursorX')>5||state.get('CursorY')>4)continue;
+    // CheckLeadership excludes uncontrolled stacks from PlayerCount.
+    const count=state.get('PlayerCount');
+    if(count!==players.length&&count!==players.filter(n=>!state.get('Uncontrolled.'+Math.floor((n-112)/3))).length)continue;
     let valid=true;for(let i=0;i<10;i++){const army=run.field('Campaign.Army'),species=army[i*3],count=army.readUInt16LE(i*3+1);if(state.get('Player.'+i+'.Species')!==species||(species<30&&(state.get('Player.'+i+'.Count')>count||state.get('Player.'+i+'.Count')===0||state.get('Player.'+i+'.HitPoints')<1))){valid=false;break;}}
     if(valid)found.push({base,state});
   }

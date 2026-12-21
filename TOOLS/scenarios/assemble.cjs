@@ -109,7 +109,14 @@ async function capture(file,base,specFile){
     if(plan.view.offer)assert.equal(run.currentSeed(),require('./random.cjs').wizard(plan.seed).seed,'Wizard must show the requested offer');
     if(plan.view.kind==='battle'){
       if(encounterArmy)for(const {offset,bytes}of encounterArmy)run.field('Campaign').set(bytes,offset);
-      await press(run,21,121);await wait(()=>run.field('Runtime.BattleField').some(n=>n>=112&&n<=124)&&run.field('Runtime.BattleField').some(n=>n>=32&&n<=44),'native battle initialized');await sleep(100);
+      await press(run,21,121);
+      // EnemyPhase can still change the selected unit after both armies appear.
+      // An uncontrolled unit can leave the cursor on an empty cell.
+      await wait(()=>{
+        const grid=run.field('Runtime.BattleField');
+        return grid.some(n=>n>=32&&n<=44)&&grid.some(n=>n>=112&&n<=124)&&
+          grid.some((_,i)=>frame.blackBattleCursor(run.rgb,{x:Math.floor(i/5),y:i%5}));
+      },'player battle cursor');
       trace('battle initialized');
       if(spec.battle&&Object.keys(spec.battle).some(k=>k!=='enemies'))await require('./combat.cjs').configure(run,spec.battle,press);
     }

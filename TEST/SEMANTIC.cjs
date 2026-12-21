@@ -47,6 +47,25 @@ for(const [patch,pattern]of [
 const battle=compile({army:{active:[{species:'ЭЛЬФЫ',count:40}]},view:{kind:'battle',target:'army',slot:0},battle:{enemies:[{species:'СКЕЛЕТЫ',count:15},{species:'ЗОМБИ',count:10}],player:{0:{shots:1,hitPoints:300,initialCount:40}},poison:{0:2}}});
 assert.equal(battle.state.get('WanderingArmies.1.0.Species.0'),3);assert.equal(battle.state.get('WanderingArmies.1.0.Counts.1'),10);
 console.log('PASS semantic fields, packing, all domains, names, derived state and rejection checks');
+async function checkBattleRepaint(run,file){
+  const {wait}=require('../TOOLS/scenarios/headless.cjs');
+  await run.load(fs.readFileSync(file));
+  const cursor=x=>wait(()=>frame.blackBattleCursor(run.rgb,{x,y:0}),'cursor at '+x+',0');
+  await cursor(0);
+  assert.equal(run.field('Runtime.BattleField')[3*5],32);
+  // Compare the enemy cell with its native redraw after the cursor leaves it.
+  function enemyTile(){
+    const rows=[];
+    for(let y=22;y<82;y++){
+      const start=(y*run.width+8+3*96)*3;
+      rows.push(run.rgb.subarray(start,start+96*3));
+    }
+    return Buffer.concat(rows);
+  }
+  const initial=enemyTile();
+  for(let x=1;x<=4;x++){run.key(77);await cursor(x);}
+  assert.ok(initial.equals(enemyTile()),'Enemy tile differs before and after cursor redraw');
+}
 async function testNative(){
   const ix=process.argv.indexOf('--base'),nativeBase=process.argv[ix+1];if(ix<0||!nativeBase)throw Error('Native checks need --base <cached campaign>');
   const campaign=new S.State(layout,S.decode(layout,fs.readFileSync(nativeBase)));
@@ -60,6 +79,13 @@ async function testNative(){
   const worldExit=grass(campaign.get('Island'),heroX,heroY<64?heroY+1:heroY-1);
   const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'kb2-semantic-'));
   const cases=[
+    {id:'empty-cursor',title:'Курсор на пустой клетке после ухода драконов',seed:36,
+      hero:{leadership:100},army:{active:[{species:'ДРАКОНЫ',count:5}],reserve:[]},
+      world:{map:{1:{6:{19:'guardian'}}}},view:{kind:'battle',target:'guardian'},
+      battle:{enemies:[{species:'ВИТЯЗИ',count:100}]}},
+    {id:'repaint',title:'Витязи в верхнем ряду',seed:36,hero:{leadership:10000},army:{active:[{species:'ДРАКОНЫ',count:1},{species:'ВИТЯЗИ',count:5}],reserve:[]},
+      world:{map:{1:{6:{19:'guardian'}}}},view:{kind:'battle',target:'guardian'},
+      battle:{enemies:[{species:'ВИТЯЗИ',count:100}],enemy:{0:{position:{x:3,y:0}}},terrain:{'3,0':'clear'},cursor:{x:0,y:0}}},
     {id:'world',title:'Составное состояние',hero:{leadership:100000},economy:{gold:123456,cargo:{'ЖЕМЧУГ':5},carpenters:4},army:{active:[{species:'ЭЛЬФЫ',count:40}],reserve:[{species:'ДРАКОНЫ',count:1}],siegeEngineOwned:true},magic:{magicPower:12,scrolls:{'МОРОЗ':2},spellAvailable:{$all:true}},progress:{localMapOwned:{1:true},relics:{2:{owned:true}}},calendar:{weeks:12,days:1,extraDays:8},ship:{shipOwned:true},world:worldExit,view:{kind:'world'}},
     {id:'town',title:'Рынок города',economy:{gold:9000},runtime:{goodsStock:{$all:1},goodsBuyPrices:{$all:100},goodsSellPrices:{$all:90}},view:{kind:'dialog',target:'town',slot:1,section:'goods'}},
     {id:'castle',title:'Карта замка куплена',economy:{gold:9000},progress:{localMapOwned:{1:true}},world:castleApproach(1),view:{kind:'dialog',target:'castle',slot:1}},
@@ -93,7 +119,18 @@ async function testNative(){
       const failure=results.find(result=>result.status==='rejected');
       if(failure)throw failure.reason;
     }
+    if(selected.includes('repaint')||selected.includes('empty-cursor')){
+      const {Headless,wait}=require('../TOOLS/scenarios/headless.cjs');
+      const run=await Headless.start(require('../TOOLS/scenarios/assemble.cjs').game());
+      if(selected.includes('repaint'))await checkBattleRepaint(run,path.join(temporary,'repaint.sav'));
+      if(selected.includes('empty-cursor')){
+        await run.load(fs.readFileSync(path.join(temporary,'empty-cursor.sav')));
+        await wait(()=>frame.blackBattleCursor(run.rgb,{x:0,y:0}),'cursor on the vacated cell');
+        assert.equal(run.field('Runtime.BattleField')[0],0);
+        assert.equal(require('../TOOLS/scenarios/combat.cjs').bind(run).state.get('Uncontrolled.0'),1);
+      }
+    }
     console.log('PASS native multi-domain world, town market, castle and configured combat');
   }finally{assert.ok(path.resolve(temporary).startsWith(path.resolve(os.tmpdir())+path.sep));fs.rmSync(temporary,{recursive:true,force:true});}
 }
-if(process.argv.includes('--native'))testNative().catch(error=>{console.error(error.message);process.exitCode=1;});
+if(process.argv.includes('--native'))testNative().then(()=>process.exit(0)).catch(error=>{console.error(error.message);process.exit(1);});
