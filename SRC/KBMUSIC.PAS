@@ -49,7 +49,9 @@ var
   { OPL2 can lend a battle voice or pause the score for a larger effect. }
   Borrowed: byte;
   Paused: boolean;
-  MusicRegs: array[0..255] of byte;
+  MapCursor: word;
+  MapWait, MapFraction: longint;
+  MusicRegs, MapRegs: array[0..255] of byte;
   Track: PTrack;
   InBattle, InTown, Playing: boolean;
   Selected: TTheme;
@@ -227,10 +229,10 @@ begin
   if Card = OPL3 then
   begin
     if Reg in [$C0..$C8] then Value := Value or $30;
-  end
-  else
+  end;
+  MusicRegs[Reg] := Value;
+  if Card = OPL2 then
   begin
-    MusicRegs[Reg] := Value;
     if Borrowed <> NoVoice then
     begin
       if (Reg >= $A0) and (Reg < $D0) then
@@ -303,6 +305,13 @@ begin
   SetTimer(0);
   asm sti end;
   SetIntVec(TimerVector, OldTimer);
+  if (Selected = MapTheme) and (InTown or InBattle) then
+  begin
+    MapCursor := Cursor;
+    MapWait := SamplesToEvent;
+    MapFraction := Fraction;
+    MapRegs := MusicRegs;
+  end;
   { Silence release tails when leaving the continent or switching sound off. }
   for Channel := 0 to 8 do
   begin
@@ -320,18 +329,49 @@ begin
   StopMusic;
 end;
 
-procedure StartMusic(EnteringBattle: boolean);
+procedure RestoreVoice(Channel: byte);
+const
+  Groups: array[1..5] of byte = ($20, $40, $60, $80, $E0);
+var
+  I, Reg: byte;
 begin
-  FillChar(MusicRegs, SizeOf(MusicRegs), 0);
+  for I := 1 to 5 do
+  begin
+    Reg := Groups[I]+OperatorOffset[Channel];
+    WriteOPL(Reg, MusicRegs[Reg]);
+    WriteOPL(Reg+3, MusicRegs[Reg+3]);
+  end;
+  WriteOPL($C0+Channel, MusicRegs[$C0+Channel]);
+  WriteOPL($A0+Channel, MusicRegs[$A0+Channel]);
+  WriteOPL($B0+Channel, MusicRegs[$B0+Channel]);
+end;
+
+procedure StartMusic(EnteringBattle: boolean);
+var
+  Channel: byte;
+begin
   GetIntVec(TimerVector, OldTimer);
   SetIntVec(TimerVector, @MusicTimer);
-  { H restarts the loop without replaying the entry. }
-  if EnteringBattle then Cursor := TrackStart
-  else Cursor := LoopStart;
   BIOSTicks := 0;
-  SamplesToEvent := 0;
-  Fraction := 0;
-  PlayEvents;
+  if (Selected = MapTheme) and (MapCursor <> 0) then
+  begin
+    Cursor := MapCursor;
+    MapCursor := 0;
+    SamplesToEvent := MapWait;
+    Fraction := MapFraction;
+    MusicRegs := MapRegs;
+    for Channel := 0 to FirstFree-1 do RestoreVoice(Channel);
+  end
+  else
+  begin
+    FillChar(MusicRegs, SizeOf(MusicRegs), 0);
+    { H restarts the loop without replaying the entry. }
+    if EnteringBattle then Cursor := TrackStart
+    else Cursor := LoopStart;
+    SamplesToEvent := 0;
+    Fraction := 0;
+    PlayEvents;
+  end;
   asm cli end;
   SetTimer(TimerDivisor);
   Playing := true;
@@ -348,6 +388,7 @@ begin
     else if InTown then Wanted := TownTheme
     else if Game.Campaign.Island = 1 then Wanted := MapTheme;
 
+  if Wanted = Silent then MapCursor := 0;
   if Wanted = Selected then Exit;
   StopMusic;
   Selected := Wanted;
@@ -487,23 +528,6 @@ const
 procedure EffectWrite(Reg, Value: byte);
 begin
   WritePort(EffectPort, Reg, Value);
-end;
-
-procedure RestoreVoice(Channel: byte);
-const
-  Groups: array[1..5] of byte = ($20, $40, $60, $80, $E0);
-var
-  I, Reg: byte;
-begin
-  for I := 1 to 5 do
-  begin
-    Reg := Groups[I]+OperatorOffset[Channel];
-    WriteOPL(Reg, MusicRegs[Reg]);
-    WriteOPL(Reg+3, MusicRegs[Reg+3]);
-  end;
-  WriteOPL($C0+Channel, MusicRegs[$C0+Channel]);
-  WriteOPL($A0+Channel, MusicRegs[$A0+Channel]);
-  WriteOPL($B0+Channel, MusicRegs[$B0+Channel]);
 end;
 
 procedure RestTone;
@@ -724,6 +748,7 @@ begin
   Voices := 0;
   FirstVoice := 0;
   Track := nil;
+  MapCursor := 0;
   Selected := Silent;
   InBattle := false;
   InTown := false;

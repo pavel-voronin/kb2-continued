@@ -262,8 +262,38 @@ def music_cases():
 
         try:
             ready(v, v.invoke("SyncMusic"))
-            intro = writes()[12:]
-            assert intro
+            timer = v.read(irq0, 4)
+
+            def advance(count):
+                v.ega.port_log.clear()
+                call_music_handler(v, timer, count)
+                return writes()
+
+            # Compare both returns with the same uninterrupted map performance.
+            registers = {}
+            def map_state(data):
+                registers.update(zip(data[::2], data[1::2]))
+                return {r: value for r, value in registers.items()
+                        if 0x20 <= r and not 0xB5 <= r <= 0xBD}
+
+            before_battle = map_state(writes()[12:] + advance(1234))
+            middle = advance(765)
+            before_town = map_state(middle)
+            after = advance(890)
+            assert middle and after
+            g.Runtime.MusicDisabled = True
+            v.set_game(g)
+            ready(v, v.invoke("SyncMusic"))
+            g.Runtime.MusicDisabled = False
+            v.set_game(g)
+            ready(v, v.invoke("SyncMusic"))
+            advance(1234)
+
+            def check_return(expected):
+                data = writes()[9 * 6:]
+                restored = dict(zip(data[::2], data[1::2]))
+                assert all(restored.get(r) == value for r, value in expected.items()), "map voice state"
+
             v.ega.port_log.clear()
             ready(v, v.invoke("SetBattleMusic", 1))
             timer = v.read(irq0, 4)
@@ -300,12 +330,13 @@ def music_cases():
             assert writes() == loop_start
             v.ega.port_log.clear()
             ready(v, v.invoke("SetBattleMusic", 0))
-            assert writes()[9 * 6:] == intro
+            check_return(before_battle)
             # A battle can end before the entry finishes.
             ready(v, v.invoke("SetBattleMusic", 1))
             v.ega.port_log.clear()
             ready(v, v.invoke("SetBattleMusic", 0))
-            assert writes()[9 * 6:] == intro
+            check_return(before_battle)
+            assert advance(765) == middle
             v.ega.port_log.clear()
             ready(v, v.invoke("SetTownMusic", 1))
             assert writes()[9 * 6:] == opening(town)
@@ -317,7 +348,8 @@ def music_cases():
             assert writes() == opening(town)
             v.ega.port_log.clear()
             ready(v, v.invoke("SetTownMusic", 0))
-            assert writes()[9 * 6:] == intro
+            check_return(before_town)
+            assert advance(890) == after
             for island in range(2, 6):
                 g.Campaign.Island = island
                 v.set_game(g)
