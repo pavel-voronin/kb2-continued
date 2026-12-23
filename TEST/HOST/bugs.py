@@ -7,6 +7,93 @@ from runtime import INDEX, Battle, linear
 
 
 def cases(module):
+    if module == "KBUI":
+        def workshop_header(v):
+            g = v.fixture()
+            g.Runtime.PicturePage = 32768
+            v.set_game(g)
+            ready(v, v.invoke("HeaderPrompt", 27))
+            for _, name, args in v.calls:
+                if name == "DrawText":
+                    assert args[1] + len(args[3]) <= 48, args
+                elif name == "ClearRectangle":
+                    assert args[2] <= 48 * 8, args
+
+        yield Case("workshop.header-keeps-power", workshop_header)
+
+        def gray(v):
+            v.fixture()
+            ready(v, v.invoke("DialogBegin", 9))
+            ready(v, v.invoke("MenuItem", 2, False, v.string_arg("TEST")))
+            assert v.calls[-1][1:] == ("DrawDisabledText", [2, 265, "TEST"]), v.calls[-1]
+
+            before = len(v.calls)
+            ready(v, v.invoke("MenuItem", 8, False, v.string_arg("HIDDEN")))
+            assert len(v.calls) == before
+
+        yield Case("menu.disabled-gray", gray)
+
+        def original_question(v):
+            v.fixture()
+            v.scans.append(28)
+            ready(v, v.invoke("ShowNotice", 13))
+            text = "Вы хотите уйти в ДОС !? (Y-да/N-нет)"
+            draws = [a for _, n, a in v.calls if n == "DrawText"]
+            assert draws == [[0, 2 + (71 - len(text)) // 2, 273, text]], draws
+            assert v.game().Runtime.LastScan == 21
+
+        yield Case("menu.original-yes-no", original_question)
+
+    if module == "KBTOWN":
+        def clear_amount(v):
+            preset(v, True)
+            ready(v, v.invoke("TownVisit", keys=[55, 9, 49, 27, 27]))
+            blanks = [a for _, n, a in v.calls if n == "DrawText" and a[1] == 45 and not a[3].strip()]
+            assert blanks and len(blanks[-1][3]) >= 52 + 6 - 43, blanks
+
+        yield Case("market.clear-six-digits", clear_amount)
+
+        def modes(v):
+            preset(v, True)
+            ready(v, v.invoke("TownVisit", keys=[55, (80,), (77,), (77,), (75,), (75,), 27, 27]))
+            modes = [a[0] for _, n, a in v.calls if n == "DrawText" and a[1] == 20 and a[3].startswith("Купить(")]
+            assert modes == [1, 0, 1], modes
+
+        yield Case("market.horizontal", modes)
+
+    if module == "KBWIZARD":
+        def pages(v):
+            g = preset(v, True)
+            g.Campaign.Flags.InstructionsShown = False
+            for i in range(8):
+                g.Campaign.Flags.SpellAvailable[i] = i in (1, 5, 7)
+                g.Campaign.Flags.SpellUsed[i] = False
+            v.set_game(g)
+            v.responses["CountRitualSpells"] = 3
+            v.scans.extend([57, 28, 77, 75, 1])
+            ready(v, v.invoke("WizardVisit", keys=[52]))
+            used = [i for i in range(8) if v.game().Campaign.Flags.SpellUsed[i]]
+            assert used == [1, 5], used
+            hints = [a[3] for _, n, a in v.calls if n == "DrawText" and a[2] == 305 and ("Влево" in a[3] or "Вправо" in a[3])]
+            assert hints == ["Вправо - вперед"] + ["Влево - назад     Вправо - вперед"] * 3, hints
+            assert not v.scans
+
+        yield Case("book.page-turns", pages)
+
+        def limits(v):
+            g = preset(v, True)
+            g.Campaign.Flags.InstructionsShown = True
+            for i in range(8):
+                g.Campaign.Flags.SpellAvailable[i] = i == 7
+            v.set_game(g)
+            v.responses["CountRitualSpells"] = 1
+            v.scans.extend([72, 75, 80, 77, 28, 1])
+            ready(v, v.invoke("WizardVisit", keys=[52]))
+            assert list(v.scans) == [1]
+            assert sum(n == "DrawDialog" for _, n, _ in v.calls) == 6
+
+        yield Case("book.first-and-last", limits)
+
     if module == "KBEVENTS":
 
         for name, spells, expected_prompts in (

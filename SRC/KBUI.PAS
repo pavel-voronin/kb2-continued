@@ -14,6 +14,10 @@ const
   MenuScan = 4;
   MenuOnce = 8;
 
+procedure ArmyItem(Peer: boolean; Number, Row: byte; const Text: string);
+function ArmyChoice(Peer: boolean; Row: byte): byte;
+procedure Ask(Row: byte; const Question: string);
+
 procedure DialogBegin(Rows: byte);
 procedure DialogClose;
 procedure DialogText(Selected: boolean; Column, Row: byte; const Text: string);
@@ -62,9 +66,20 @@ const
   DialogY: word = 241;
   MenuDisabled: word = 0;
   MenuLast: byte = 0;
+  MenuQuestion = 16;
+  MenuLeft = 32;
+  MenuRight = 64;
+  MenuColumns = MenuLeft + MenuRight;
+  MenuRow: byte = 1;
+  ArmyMask: array[boolean] of byte = (0, 0);
+
 
   PanelGold: longint = 0;
   PanelParts: byte = 0;
+
+var
+  RowEnd: array[0..33] of byte;
+  AnswerColumn: array[1..2] of byte;
 
 procedure DialogClose;
 var
@@ -129,6 +144,9 @@ begin
   DialogRows := Rows;
   MenuDisabled := 0;
   MenuLast := 0;
+  FillChar(RowEnd, SizeOf(RowEnd), 0);
+  FillChar(ArmyMask, SizeOf(ArmyMask), 0);
+  MenuRow := 1;
   Bottom := 341;
   Padding := 15;
   if Page = BattlePage then DialogWidth := 78
@@ -161,6 +179,8 @@ begin
     if Length(Text) < Width then Column := (Width - Length(Text)) shr 1
     else Column := 0;
   if (Row >= DialogRows) or (Column >= Width) or (Length(Text) = 0) then Exit;
+  if Length(Text) > Width - Column then RowEnd[Row] := Width
+  else if Column + Length(Text) > RowEnd[Row] then RowEnd[Row] := Column + Length(Text);
   Page := Game.Runtime.PicturePage;
   Game.Runtime.PicturePage := Page and BackPage;
   if Length(Text) > Width - Column then
@@ -211,25 +231,87 @@ begin
 end;
 
 procedure MenuItem(Number: byte; Enabled: boolean; const Text: string);
+var
+  Page: word;
 begin
   while MenuLast < Number do
   begin
     Inc(MenuLast);
     MenuDisabled := MenuDisabled or (1 shl MenuLast);
   end;
-  if Enabled then MenuDisabled := MenuDisabled and not (1 shl Number)
-  else MenuDisabled := MenuDisabled or (1 shl Number);
-  DialogText(false, 0, Number + 1, Text);
+  if Enabled then
+  begin
+    MenuDisabled := MenuDisabled and not (1 shl Number);
+    DialogText(false, 0, Number + 1, Text);
+  end
+  else
+  begin
+    MenuDisabled := MenuDisabled or (1 shl Number);
+    if (Number + 1 >= DialogRows) or (Text = '') then Exit;
+    Page := Game.Runtime.PicturePage;
+    Game.Runtime.PicturePage := Page and BackPage;
+    DrawDisabledText(2, DialogY + (Number + 1) * 8, Copy(Text, 1, DialogWidth - 2));
+    Game.Runtime.PicturePage := Page;
+  end;
 end;
 
-{ Step zero wraps a vertical list. A grid stops at its last occupied cell. }
+procedure ArmyItem(Peer: boolean; Number, Row: byte; const Text: string);
+begin
+  ArmyMask[Peer] := ArmyMask[Peer] or (1 shl Number);
+  DialogText(false, 1 + Ord(Peer) * 39, Row, Text);
+end;
+
+{ XOR each plane with its latch. Repeating this restores the original
+  glyphs, including numbers and prices drawn in separate calls. }
+procedure Highlight(Column, Row, Width: byte);
+var
+  Address: word;
+begin
+  if (Width = 0) or (Row >= DialogRows) or (Column >= DialogWidth - 2) then Exit;
+  if Width > DialogWidth - 2 - Column then Width := DialogWidth - 2 - Column;
+  Address := (Game.Runtime.PicturePage and BackPage) + (DialogY + Row * 8) * 80 + Column + 2;
+  asm
+    mov ax, $a000
+    mov es, ax
+    mov di, Address
+    mov dx, $3c4
+    mov ax, $0f02
+    out dx, ax
+    mov dx, $3ce
+    mov ax, $1803
+    out dx, ax
+    mov ah, 8
+    xor ch, ch
+  @Line:
+    push di
+    mov cl, Width
+  @Cell:
+    mov al, es:[di]
+    mov byte ptr es:[di], $ff
+    inc di
+    loop @Cell
+    pop di
+    add di, 80
+    dec ah
+    jnz @Line
+    mov ax, 3
+    out dx, ax
+  end;
+end;
+
+{ A zero step wraps a list. In a grid clamp to the last row of a
+  short column. The next move always starts at the actual selection. }
 procedure MenuMove(var Cursor: byte; First, Last, Step: byte);
 begin
   case Game.Runtime.LastScan of
     72: if Cursor > First then Dec(Cursor) else if Step = 0 then Cursor := Last;
     80: if Cursor < Last then Inc(Cursor) else if Step = 0 then Cursor := First;
     75: if Cursor >= First + Step then Dec(Cursor, Step);
-    77: if Cursor + Step <= Last then Inc(Cursor, Step);
+    77: if (Step > 0) and (Cursor div Step < Last div Step) then
+    begin
+      Inc(Cursor, Step);
+      if Cursor > Last then Cursor := Last;
+    end;
   end;
 end;
 
@@ -239,9 +321,9 @@ var
 begin
   Column := Cursor div DialogRows * Width;
   Row := Cursor mod DialogRows;
-  DialogText(true, Column, Row, Text);
+  Highlight(Column, Row, Length(Text));
   Game.Runtime.LastScan := ReadScanCode;
-  DialogText(false, Column, Row, Text);
+  Highlight(Column, Row, Length(Text));
   MenuMove(Cursor, 0, Last, DialogRows);
 end;
 
@@ -254,22 +336,41 @@ begin
   MenuMove(Cursor, First, Last, 0);
 end;
 
-{ Keep LastScan in the caller's original keyboard convention. }
 function MenuSelect(First, Last, Row, Options: byte): byte;
 var
-  Key, Cursor, Previous: byte;
+  Key, Cursor, Previous, Step, Width, I: byte;
+  Disabled: word;
 
-  procedure Mark(Selected: boolean; const MarkText: string);
+  procedure Mark(Item: byte);
   begin
-    if First = 0 then
-      DialogText(Selected, 18 + (Cursor div 5) * 20, Row + Cursor mod 5, MarkText)
-    else DialogText(Selected, DialogWidth - 3, Row + Cursor - First, MarkText);
+    if Options and MenuQuestion <> 0 then
+      Highlight(AnswerColumn[Item], Row, Item + 3)
+    else if Options and MenuColumns <> 0 then
+      Highlight(1 + 39 * Ord(Options and MenuRight <> 0), Row + Item - 1, 19)
+    else if First = 0 then
+      Highlight(1 + (Item div 5) * 20, Row + Item mod 5, 19)
+    else Highlight(0, Row + Item - First, Width);
   end;
 
 begin
   if (Last = 0) and (First = 1) then Last := MenuLast;
+  Disabled := MenuDisabled;
   Cursor := First;
-  while (Cursor < Last) and (MenuDisabled and (1 shl Cursor) <> 0) do Inc(Cursor);
+  Step := 0;
+  Width := 0;
+  if Options and MenuTab <> 0 then Cursor := MenuRow;
+  if Options and MenuColumns <> 0 then
+  begin
+    Disabled := not ArmyMask[Options and MenuRight <> 0];
+    while (Cursor > First) and (Disabled and (1 shl Cursor) <> 0) do Dec(Cursor);
+  end
+  else if Options and MenuQuestion <> 0 then Cursor := 1
+  else if (First <> 0) and (Last >= First) then
+    for I := Row to Row + Last - First do
+      if (I < DialogRows) and (RowEnd[I] > Width) then Width := RowEnd[I];
+  while (Cursor < Last) and (Disabled and (1 shl Cursor) <> 0) do Inc(Cursor);
+  if Disabled and (1 shl Cursor) <> 0 then Cursor := 255;
+  if Cursor <> 255 then Mark(Cursor);
   repeat
     if Options and MenuScan <> 0 then Key := ReadScanCode
     else
@@ -282,42 +383,85 @@ begin
       else if Key = 13 then Key := 28
       else if Options and MenuOnce <> 0 then
       begin
+        if Cursor <> 255 then Mark(Cursor);
         MenuSelect := Key;
         Exit
       end
       else Key := 0;
     end;
+    if Options and MenuQuestion <> 0 then
+      case Key of
+        75: if Cursor = 2 then Key := 72;
+        77: if Cursor = 1 then Key := 80;
+        15: Key := 80;
+        21: Key := 2;
+        49: Key := 3;
+        2, 3: Key := 0;
+      end;
+    { In a mode switch the arrows select a side, Tab toggles it. }
+    if (Options and (MenuTab + MenuColumns) = MenuTab) and (Key in [75, 77]) then Break;
+    if ((Key = 75) and (Options and MenuRight <> 0)) or
+       ((Key = 77) and (Options and MenuLeft <> 0)) then Key := 15;
     Game.Runtime.LastScan := Key;
-    if Key in [72, 80] then
+    if (Cursor <> 255) and (Key in [72, 80, 75, 77]) then
     begin
-      Mark(false, ' ');
+      if First = 0 then Step := Ord(Key in [75, 77]) * 5;
       Previous := Cursor;
       repeat
-        MenuMove(Cursor, First, Last, 0)
-      until (Cursor = Previous) or (MenuDisabled and (1 shl Cursor) = 0);
-      Mark(true, '<');
+        MenuMove(Cursor, First, Last, Step)
+      until (Cursor = Previous) or (Disabled and (1 shl Cursor) = 0);
+      if Cursor <> Previous then
+      begin
+        Mark(Previous);
+        Mark(Cursor);
+      end;
     end;
     if (Key = 1) and (Options and MenuCancel <> 0) then
     begin
-      if Options and MenuScan <> 0 then MenuSelect := 1 else MenuSelect := 27;
-      Exit
+      if Options and MenuScan = 0 then Key := 27;
+      Break;
     end;
     if (Key = 11) and (First = 0) then Key := 1;
-    if Key = 28 then Key := Cursor + 1;
-    if (Key in [2..10]) and (MenuDisabled and (1 shl (Key - 1)) <> 0) then
+    if (Key = 28) and (Cursor <> 255) then Key := Cursor + 1;
+    if (Key in [2..10]) and (Disabled and (1 shl (Key - 1)) <> 0) then
     begin
-      if Options and MenuOnce <> 0 then
-      begin
-        MenuSelect := 0;
-        Exit
-      end;
       Key := 0;
+      if Options and MenuOnce <> 0 then Break;
     end;
   until (Key in [First + 1..Last + 1]) or
     ((Key = 15) and (Options and MenuTab <> 0));
+  if Cursor <> 255 then Mark(Cursor);
+  if (Options and MenuTab <> 0) and (Cursor <> 255) then MenuRow := Cursor;
   if Options and MenuScan <> 0 then MenuSelect := Key
+  else if Key in [27, 75, 77] then MenuSelect := Key
   else if Key = 15 then MenuSelect := 9
+  else if Key = 0 then MenuSelect := 0
   else MenuSelect := Key + 47;
+end;
+
+function ArmyChoice(Peer: boolean; Row: byte): byte;
+begin
+  if (ArmyMask[Peer] = 0) and (ArmyMask[not Peer] <> 0) then ArmyChoice := 9
+  else
+    repeat
+      Game.Runtime.LastScan := MenuSelect(1, 6, Row, MenuCancel + MenuTab + MenuLeft shl Ord(Peer));
+      ArmyChoice := Game.Runtime.LastScan;
+    until (Game.Runtime.LastScan <> 9) or (ArmyMask[not Peer] <> 0);
+end;
+
+procedure Ask(Row: byte; const Question: string);
+var
+  Left: byte;
+begin
+  if Row = DialogFooter then Row := DialogRows - 1
+  else if Row = DialogMiddle then Row := DialogRows shr 1;
+  DialogText(false, DialogCenter, Row, Question);
+  Left := (DialogWidth - 2 - Length(Question)) shr 1;
+  AnswerColumn[1] := Left + Pos('Y-', Question) - 1;
+  AnswerColumn[2] := Left + Pos('N-', Question) - 1;
+  if MenuSelect(1, 2, Row, MenuQuestion + MenuScan + MenuCancel) = 2 then
+    Game.Runtime.LastScan := 21
+  else Game.Runtime.LastScan := 49;
 end;
 
 procedure DrawTime;
@@ -341,6 +485,12 @@ end;
 
 procedure HeaderPrompt(Prompt: byte);
 begin
+  if Prompt = 27 then
+  begin
+    { The workshop owns 46 characters before the power display. }
+    DrawText(false, 2, 8, 'Для пеpеноса сначала выбеpите тела.           ');
+    Exit;
+  end;
   if Game.Runtime.PicturePage = FieldPage then ClearRectangle(16, 8, 544, 15)
   else ClearRectangle(16, 8, 560, 15);
   case Prompt of
@@ -350,14 +500,13 @@ begin
     end;
 
     1: DrawText(false, 2, 8, 'Укажите напpавление pабот куpсоpной клавишей');
-    2: DrawText(false, 2, 8, 'Клавиши "1".."7" активны     Esc-выход');
+    2, 9, 29: DrawText(false, 2, 8, 'Стрелки-выбор   Enter или цифра   Esc-выход');
     3: DrawText(false, 2, 8, 'Tab-купля/пpодажа  "1".."7"-выбоp товаpа  Esc-выход');
     4: DrawText(false, 2, 8, 'Space-откpыть/закpыть каpту   F5-Печать   Esc-выход');
     5: DrawText(false, 2, 8, 'Esc-выход, если все понятно');
     6: DrawText(false, 2, 8, 'Нажмите любую клавишу для выхода');
     7: DrawText(false, 2, 8, 'Введите количество   Esc-выход');
     8: DrawText(false, 2, 8, 'Таких pаботников нет.');
-    9: DrawText(false, 2, 8, 'Клавиши "1".."8" активны     Esc-выход');
     10: DrawText(false, 2, 8, 'Вы не можете больше создавать воинов.');
     11: DrawText(false, 2, 8, 'Вы не владеете заклинаниями.');
     12: DrawText(false, 2, 8, 'Выбеpите замок и нажмите "Enter"   Esc-выход');
@@ -371,12 +520,11 @@ begin
     20: DrawText(false, 2, 8, 'Выбеpите воинов аpмии пpотивника и нажмите "Enter"');
     22: DrawText(false, 2, 8, 'Воины заболели.');
     23: DrawText(false, 2, 8, 'Tab-pезеpв   Esc-выход');
-    24: DrawText(false, 2, 8, 'Tab-pасчет/pезеpв   1..6-выбоp воинов   Esc-выход');
+    24: DrawText(false, 2, 8, 'Tab-колонка   Стрелки-выбор   Enter или цифра   Esc-выход');
     25: DrawText(false, 2, 8, 'O-список активных клавиш    F10-бежать с поля боя');
     26: DrawText(false, 2, 8, 'У Вас нет воинов.');
-    27: DrawText(false, 2, 8, 'Некуда пеpеносить! Вы должны сначала выбpать тела.');
+    31: DrawText(false, 2, 8, 'Enter-вперед   Стрелки-листать   Esc-выход');
     28: DrawText(false, 2, 8, 'Воинам холодно.');
-    29: DrawText(false, 2, 8, 'Указанные цифpовые клавиши активны     Esc-выход');
     30: DrawText(false, 2, 8, 'У Вас нет заклинаний для мастерской.');
   end;
 end;
@@ -398,9 +546,9 @@ begin
     10: DialogMessage('В боевом pасчете свободных мест нет.');
     11: DialogMessage('В pезеpве свободных мест нет.');
     12: DialogMessage('Так нет же такого войска..?');
-    13: DialogMessage('Вы хотите уйти в ДОС !? (Y-да/N-нет)');
+    13: Ask(DialogMiddle, 'Вы хотите уйти в ДОС !? (Y-да/N-нет)');
     14: DialogMessage('Контpактов нет !');
-    15: DialogMessage('Записать игpу под уникальным именем? (Y-да/N-нет)');
+    15: Ask(DialogMiddle, 'Записать игpу под уникальным именем? (Y-да/N-нет)');
     16: DialogMessage('Вы не знаете ни одного заклинания.');
     17: DialogMessage('О заклинаниях можно узнать на самом сложном уpовне');
     18: DialogMessage('Вы нашли один из pитуальных пpедметов.');
@@ -416,7 +564,7 @@ begin
     28: DialogMessage('Придется сначала сойти с корабля');
   end;
 
-  Game.Runtime.LastScan := ReadScanCode;
+  if not (Notice in [13, 15]) then Game.Runtime.LastScan := ReadScanCode;
 end;
 
 procedure DrawArmyCaption(SelectPeer: boolean; Row: word; const PeerCaption: string);

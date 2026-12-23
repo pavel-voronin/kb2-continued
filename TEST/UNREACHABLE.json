@@ -8,10 +8,10 @@
     "KBBDMG": "cf2dff2cda7bfe97073329a08d7a64aef4f7978a3b30aa9df61a9f655b551a4c",
     "KBBDRAW": "003a599ea9d1d2dc3a7e189ba2364ad3339066d08bfaaec929d8a6e71e017e7d",
     "KBBMAGIC": "c8a381448d5cef6860404cc03e8132a4cc4a097a55ca386dd86cb9cc5463d879",
-    "KBBRES": "9af28ca1a09ee6dee17d0d0b49f6437476b029fd792a83622d50c875c704e53d",
+    "KBBRES": "9c133e47fc5241754a5d8bfe0ea6b9e4b30519932fd4af792e2c9d5629cf993b",
     "KBBTYPE": "a1f683ea51f8f8f7ab4ad6f5f46085c2014391b4bb0c566b368444353ed40030",
     "KBCAL": "a687dffea6516934d75d20372d560f6a630f0340e1928d8c0209c3fc522b003a",
-    "KBCASTLE": "e3fd35f07e5b9a29d08ab71124e82265cdd608999eed55fe95697fa55b3ed464",
+    "KBCASTLE": "9a3274f1684d5507b22cc4d29c07a90e788ca6deaab50fd7bbf40ad727a937e1",
     "KBEVENTS": "ef3aa1b2fc41107289695f1fbc95fb00e4011f168c2985f7ced7775c234b80d2",
     "KBGEN": "087edf69ac0b2c397ad85cb78b2a2959cc9e0f4e897bef3504742988dd019952",
     "KBMAGIC": "d24d28f894b0dde0d273241a45966641a52500bc8d80dd5b75f1b2c0b35bc327",
@@ -20,9 +20,9 @@
     "KBSTART": "55ac9b9afa56dc519bd24a8121bd69b91d42e2f4d931e1a5cba85403713c1e0b",
     "KBSTATE": "0dbf3787fafa84adbd0362e55aca5f4aed979c3f200651576706b1e62cdf8c97",
     "KBTABLES": "efa151754d92b4c0486aec1dd956854fbfa07a04e7790ecb885c92776424ecf0",
-    "KBTOWN": "8786e1198772fe550c7b14a3fdc2db54dfb94317d5e9d001f930ccc6f6fb9034",
+    "KBTOWN": "d2b5933c3f36d56b6425e1411b3ba744eeae936df20b7678c279b7a30fa1294f",
     "KBTYPES": "2ee1c73d93fb50edeff9dd01985c94f9b04fe0500f1bda3a5cb1972fb512e6cb",
-    "KBWIZARD": "b7e72055d9886a61b9939da86ed9d180f979614aba5cb9ab6bb831d1d32c9f26",
+    "KBWIZARD": "025aa5ad6fb451a290fdad6e55a964a3fe7a044cbe31f0ec1c0371927843ba90",
     "KBWORLD": "d3d192b3130ff17b571c8bbf85bafc016cd51021939afc15d975d3ac0e8eeb94"
   },
   "compiler": {
@@ -326,7 +326,7 @@
         },
         {
           "module": "KBTOWN",
-          "local_id": 261,
+          "local_id": 271,
           "line": 352,
           "shape": {
             "routine": "townvisit.offercontract",
@@ -932,8 +932,8 @@
       "points": [
         {
           "module": "KBWIZARD",
-          "local_id": 337,
-          "line": 373,
+          "local_id": 366,
+          "line": 360,
           "shape": {
             "routine": "wizardvisit",
             "kind": "case-unmatched",

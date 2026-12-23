@@ -143,9 +143,10 @@ class UnitVM(VM):
         if entry and entry[0] == "KBINPUT" and entry[1]["name"] == "ReadCharCode":
             # Let the original routine consume the bytes supplied by ReadKey.
             return
-        if entry and entry[0] == "KBUI" and entry[1]["name"] in (
+        if entry and entry[0] == "KBUI" and entry[1]["name"] not in self.responses and entry[1]["name"] in (
             "DialogBegin", "DialogText", "DialogTitle", "DialogMessage", "DialogValue",
-            "DialogInput", "MenuItem", "MenuMove", "MenuSelect", "MenuBrowse", "PictureChoice"
+            "DialogInput", "MenuItem", "MenuMove", "MenuSelect", "MenuBrowse", "PictureChoice",
+            "ArmyItem", "ArmyChoice", "Ask"
         ):
             # Execute layout and navigation with the caller's page and keyboard.
             return

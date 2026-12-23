@@ -40,7 +40,7 @@ begin
       Str(ReserveState.Count, ReserveState.Text);
       ReserveState.Text := ReserveState.Text + ListSuffix +
         CreatureDefinitions[Combat.Player[ReserveState.ActiveSlots[ReserveState.Count]].Species].Name;
-      DialogText(false, 1, ReserveState.Count + 1, ReserveState.Text);
+      ArmyItem(false, ReserveState.Count, ReserveState.Count + 1, ReserveState.Text);
       Str(Combat.Player[ReserveState.ActiveSlots[ReserveState.Count]].Count, Game.Runtime.TextBuffer);
       DialogText(false, 14, ReserveState.Count + 1, Game.Runtime.TextBuffer);
     end;
@@ -53,7 +53,7 @@ begin
       ReserveState.ReserveSlots[ReserveState.Count] := I;
       Str(ReserveState.Count, ReserveState.Text);
       ReserveState.Text := ReserveState.Text + ListSuffix + CreatureDefinitions[Combat.Player[I].Species].Name;
-      DialogText(false, 40, ReserveState.Count + 1, ReserveState.Text);
+      ArmyItem(true, ReserveState.Count, ReserveState.Count + 1, ReserveState.Text);
       Str(Combat.Player[I].Count, Game.Runtime.TextBuffer);
       DialogText(false, 53, ReserveState.Count + 1, Game.Runtime.TextBuffer);
     end;
@@ -139,7 +139,7 @@ begin
   HeaderPrompt(24);
 
   repeat
-    Game.Runtime.LastScan := MenuSelect(1, 5, 2, MenuCancel + MenuTab);
+    Game.Runtime.LastScan := ArmyChoice(ReserveState.ReserveMode, 2);
     case Game.Runtime.LastScan of
       9: begin
         ReserveState.ReserveMode := not ReserveState.ReserveMode;

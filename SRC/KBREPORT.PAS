@@ -86,8 +86,7 @@ begin
       if Quantity = 0 then Quantity := 10;
       Caption := CreatureDefinitions[Rows].Name + JoinOfferSuffix;
       DialogText(false, 0, 2, Caption);
-      DialogText(false, DialogCenter, DialogFooter, AcceptTroopsPrompt);
-      Game.Runtime.LastScan := ReadScanCode;
+      Ask(DialogFooter, AcceptTroopsPrompt);
       Game.Campaign.Map[Game.Campaign.Island, Game.World.GenerationX, Game.World.GenerationY] := 0;
 
       if Game.Runtime.LastScan = 21 then

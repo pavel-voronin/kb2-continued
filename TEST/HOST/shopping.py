@@ -190,7 +190,7 @@ def cases(module):
                 assert v.game().Campaign.Gold == gold - (100000 if paid else 0)
                 assert v.game().Campaign.DamageBonus == (min(65535, bonus + 1000) if paid else bonus)
                 assert payments == ([100000] if bonus < 65535 else [])
-                assert any(n == "DrawText" and a[3] ==
+                assert any(n == "DrawDisabledText" and a[2] ==
                            "*) Усиление воинов достигло максимума"
                            for _, n, a in v.calls) == (bonus == 65535)
                 assert any(n == "DrawText" and a[3] == "6) Усилить воинов($100000)"
@@ -241,7 +241,7 @@ def cases(module):
                 assert after.TornadoCharges == charges + int(paid)
                 assert after.WizardRelations[0] == affinity + 1
                 assert payments == ([10000] if allowed else [])
-                assert any(n == "DrawText" and a[3] ==
+                assert any(n == "DrawDisabledText" and a[2] ==
                            "*) Запас смерчей достиг максимума"
                            for _, n, a in v.calls) == (charges == 255 and affinity > 3)
                 assert any(n == "DrawText" and a[3] == "5) Дать СМЕРЧ.($10000)"
@@ -278,7 +278,7 @@ def cases(module):
                 assert after.MagicPower == power + int(paid)
                 assert after.WizardRelations[0] == 2
                 assert charges == ([5000] if power < 255 else [])
-                assert any(n == "DrawText" and a[3] ==
+                assert any(n == "DrawDisabledText" and a[2] ==
                            "*) Волшебная сила достигла максимума"
                            for _, n, a in v.calls) == (power == 255)
                 assert any(n == "RefreshMagic" for _, n, _ in v.calls) == paid
@@ -360,7 +360,7 @@ def cases(module):
                             expected[island - 1][0] = (species[0], capacities[0] + 50)
                     assert [[(d.Species, d.Count) for d in land]
                             for land in v.game().Campaign.Dwellings] == expected
-                    assert any(n == "DrawText" and a[3] ==
+                    assert any(n == "DrawDisabledText" and a[2] ==
                                "*) Воинов во всех жилищах достаточно"
                                for _, n, a in v.calls) == (not needed)
 
@@ -419,7 +419,7 @@ def cases(module):
                         expected[island - 1] = capacities
                     assert [[list(t.Workers) for t in towns]
                             for towns in v.game().Campaign.Towns] == expected
-                    assert any(n == "DrawText" and a[3] ==
+                    assert any(n == "DrawDisabledText" and a[2] ==
                                "*) Работников во всех городах достаточно"
                                for _, n, a in v.calls) == (missing is None)
 
@@ -465,7 +465,7 @@ def cases(module):
                     assert after.Gold == 1000000 - (0 if owned else price)
                     assert after.MagicPower == power
                     assert not any(n == "TransmuteDwellings" for _, n, _ in v.calls)
-                    assert not any(n == "DrawText" and a[3] ==
+                    assert not any(n == "DrawDisabledText" and a[2] ==
                                    "*) Для изменения воинов нужна волшебная сила 2"
                                    for _, n, a in v.calls)
                     if offer == 1:
@@ -524,7 +524,7 @@ def cases(module):
                 assert operations == (["payment", "transmute"] if paid else
                                       ["payment"] if power >= 2 else [])
                 assert bytes(v.game().Campaign.Dwellings) == before
-                assert any(n == "DrawText" and a[3] ==
+                assert any(n == "DrawDisabledText" and a[2] ==
                            "*) Для изменения воинов нужна волшебная сила 2"
                            for _, n, a in v.calls) == (power < 2)
 
@@ -686,7 +686,7 @@ def cases(module):
                         assert after.WizardVisited[slot] & 1
                         assert after.MapParts == g.Campaign.MapParts + int(bought)
                         if expected_owned:
-                            assert any(n == "DrawText" and a[3] ==
+                            assert any(n == "DrawDisabledText" and a[2] ==
                                        "*) Часть древней карты уже получена"
                                        for _, n, a in v.calls)
                     else:
@@ -1046,9 +1046,12 @@ def cases(module):
                     for _, name, args in calls:
                         if name == "DrawDialog" and list(args) == [8, 232, 592, 321]:
                             cleared = True
-                        if name == "DrawText" and list(args[:3]) == [0, 2, 289]:
+                        if (name == "DrawText" and list(args[:3]) == [0, 2, 289]) or (
+                            name == "DrawDisabledText" and list(args[:2]) == [2, 289]
+                        ):
                             assert cleared, "Menu must be cleared before drawing the row"
-                            rows.append(args[3])
+                            assert (name == "DrawDisabledText") == args[-1].startswith("*)")
+                            rows.append(args[-1])
                             cleared = False
                     return rows
 

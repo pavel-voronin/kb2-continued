@@ -2,28 +2,27 @@
   "ArmyOverview.empty": {
     "result": 0,
     "phase": "ready",
-    "state_delta": {
-      "Runtime.LastScan": 27,
-      "Runtime.ArrangementReserve": 1
-    },
-    "buffers": {},
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "effects": [],
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
+    "state_delta": {
+      "Runtime.ArrangementReserve": 1,
+      "Runtime.LastScan": 27
+    },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -51,13 +50,22 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "ArmyOverview.army": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
-      "Runtime.LastScan": 27,
+      "Runtime.AuthorityChange": 272,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -86,27 +94,23 @@
         0,
         0
       ],
-      "Runtime.AuthorityChange": 272,
-      "Runtime.ArrangementReserve": 1
+      "Runtime.ArrangementReserve": 1,
+      "Runtime.LastScan": 27
     },
-    "buffers": {},
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "effects": [],
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -484,15 +488,22 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "ArmyOverview.matrix.keys-49-27": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
-      "Runtime.LastScan": 27,
       "Runtime.AuthorityChange": 272,
-      "Runtime.ArrangementReserve": 1,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -520,26 +531,24 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ArrangementReserve": 1,
+      "Runtime.LastScan": 27
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -924,15 +933,22 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "ArmyOverview.matrix.keys-50-27": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
-      "Runtime.LastScan": 27,
       "Runtime.AuthorityChange": 272,
-      "Runtime.ArrangementReserve": 1,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -960,26 +976,24 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ArrangementReserve": 1,
+      "Runtime.LastScan": 27
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -1364,15 +1378,22 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "ArmyOverview.matrix.keys-51-27": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
-      "Runtime.LastScan": 27,
       "Runtime.AuthorityChange": 272,
-      "Runtime.ArrangementReserve": 1,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -1400,26 +1421,24 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ArrangementReserve": 1,
+      "Runtime.LastScan": 27
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -1804,15 +1823,22 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "ArmyOverview.matrix.keys-52-27": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
-      "Runtime.LastScan": 27,
       "Runtime.AuthorityChange": 272,
-      "Runtime.ArrangementReserve": 1,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -1840,26 +1866,24 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ArrangementReserve": 1,
+      "Runtime.LastScan": 27
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -2244,15 +2268,22 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "ArmyOverview.matrix.keys-53-27": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
-      "Runtime.LastScan": 27,
       "Runtime.AuthorityChange": 272,
-      "Runtime.ArrangementReserve": 1,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -2280,26 +2311,24 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ArrangementReserve": 1,
+      "Runtime.LastScan": 27
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -2684,7 +2713,13 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "ArmyOverview.matrix.keys-9-27": {
     "result": 0,
@@ -2693,8 +2728,28 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.ArrangementOverflow.Count": 25700,
-      "Runtime.ArrangementOverflow.Species": 100,
+      "Runtime.ArrangementOriginal": [
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        }
+      ],
       "Runtime.ArrangementText": [
         9,
         53,
@@ -2758,37 +2813,9 @@
         0,
         0
       ],
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
       "Runtime.AuthorityChange": 272,
-      "Runtime.ActiveArmyRows": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "Runtime.LastScan": 27,
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -2816,17 +2843,30 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ActiveArmyRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "Runtime.LastScan": 27
     },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -3333,13 +3373,36 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
+      [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -3728,10 +3791,11 @@
   "ArmyOverview.matrix.keys-48-27": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
-      "Runtime.LastScan": 27,
       "Runtime.AuthorityChange": 272,
-      "Runtime.ArrangementReserve": 1,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -3759,26 +3823,24 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ArrangementReserve": 1,
+      "Runtime.LastScan": 27
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -4163,15 +4225,22 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "ArmyOverview.matrix.keys-13-27": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
-      "Runtime.LastScan": 27,
       "Runtime.AuthorityChange": 272,
-      "Runtime.ArrangementReserve": 1,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -4199,26 +4268,24 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ArrangementReserve": 1,
+      "Runtime.LastScan": 27
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -4603,7 +4670,13 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "ArmyOverview.matrix.arrange-(9, 49, 27, 27).reserve-False": {
     "result": 0,
@@ -4612,9 +4685,9 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Campaign.Army": [
+      "Runtime.ArrangementOriginal": [
         {
-          "Species": 100,
+          "Species": 20,
           "Count": 3
         },
         {
@@ -4632,38 +4705,9 @@
         {
           "Species": 22,
           "Count": 3
-        },
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
         }
       ],
-      "Runtime.ArrangementOverflow.Count": 25700,
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ReserveArmyRows": [
-        5,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.ArrangementReserve": 1,
+      "Runtime.ArrangementCount": 1,
       "Runtime.ArrangementText": [
         11,
         49,
@@ -4727,38 +4771,9 @@
         0,
         0
       ],
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
-      "Runtime.ArrangementCount": 1,
       "Runtime.AuthorityChange": 212,
-      "Runtime.ActiveArmyRows": [
-        1,
-        2,
-        3,
-        4,
-        4
-      ],
-      "Runtime.LastScan": 27,
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -4786,17 +4801,80 @@
         0,
         0,
         0
+      ],
+      "Runtime.ArrangementReserve": 1,
+      "Runtime.ActiveArmyRows": [
+        1,
+        2,
+        3,
+        4,
+        4
+      ],
+      "Runtime.ReserveArmyRows": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Runtime.LastScan": 27,
+      "Campaign.Army": [
+        {
+          "Species": 100,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        },
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        }
       ]
     },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -5304,6 +5382,24 @@
       ],
       [
         "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
         "DrawDialog",
         [
           8,
@@ -5432,13 +5528,36 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
+      [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -5761,20 +5880,41 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.ArrangementOverflow.Count": 25700,
-      "Runtime.ArrangementOverflow.Species": 100,
+      "Runtime.ArrangementOriginal": [
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        }
+      ],
+      "Runtime.ArrangementCount": 1,
       "Runtime.ArrangementText": [
-        9,
-        53,
+        11,
+        49,
         41,
         32,
-        132,
+        138,
         133,
-        140,
-        142,
         141,
-        155,
-        155,
+        146,
+        128,
+        130,
+        144,
         155,
         0,
         0,
@@ -5826,37 +5966,9 @@
         0,
         0
       ],
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
-      "Runtime.AuthorityChange": 272,
-      "Runtime.ActiveArmyRows": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "Runtime.LastScan": 27,
+      "Runtime.AuthorityChange": 212,
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -5884,1074 +5996,30 @@
         0,
         0,
         0
-      ]
-    },
-    "calls_at_entry": [
-      [
-        "KBGFX",
-        "ClearRectangle",
-        [
-          8,
-          22,
-          488,
-          321
-        ]
       ],
-      [
-        "KBGFX",
-        "DrawTile",
-        [
-          1761,
-          0,
-          112
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          104,
-          81,
-          487,
-          81,
-          15
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          15,
-          32,
-          "\u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          25,
-          32,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          48,
-          "\u0423\u0434\u0430p  :600"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          56,
-          "\u0417\u0430\u0449\u0438\u0442\u0430:1200"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          15,
-          72,
-          "\u041a\u043e\u043d\u0442p\u043e\u043b\u0438p\u0443\u044e\u0442\u0441\u044f"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawTile",
-        [
-          6561,
-          0,
-          115
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          104,
-          141,
-          487,
-          141,
-          15
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          15,
-          92,
-          "\u0414\u0420\u0410\u041a\u041e\u041d\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          25,
-          92,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          108,
-          "\u0423\u0434\u0430p  :750"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          116,
-          "\u0417\u0430\u0449\u0438\u0442\u0430:3000"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          1,
-          15,
-          132,
-          "\u0412\u044b\u0448\u043b\u0438 \u0438\u0437 \u043f\u043e\u0434 \u043a\u043e\u043d\u0442p\u043e\u043b\u044f"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawTile",
-        [
-          11361,
-          0,
-          118
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          104,
-          201,
-          487,
-          201,
-          15
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          15,
-          152,
-          "\u0412\u0410\u041c\u041f\u0418\u0420\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          25,
-          152,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          168,
-          "\u0423\u0434\u0430p  :120"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          176,
-          "\u0417\u0430\u0449\u0438\u0442\u0430:330"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          15,
-          192,
-          "\u041a\u043e\u043d\u0442p\u043e\u043b\u0438p\u0443\u044e\u0442\u0441\u044f"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawTile",
-        [
-          16161,
-          0,
-          121
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          104,
-          261,
-          487,
-          261,
-          15
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          15,
-          212,
-          "\u0413\u0418\u0413\u0410\u041d\u0422\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          25,
-          212,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          228,
-          "\u0423\u0434\u0430p  :135"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          236,
-          "\u0417\u0430\u0449\u0438\u0442\u0430:360"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          15,
-          252,
-          "\u041a\u043e\u043d\u0442p\u043e\u043b\u0438p\u0443\u044e\u0442\u0441\u044f"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawTile",
-        [
-          20961,
-          0,
-          124
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          104,
-          321,
-          487,
-          321,
-          15
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          15,
-          272,
-          "\u0414\u0415\u041c\u041e\u041d\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          25,
-          272,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          288,
-          "\u0423\u0434\u0430p  :600"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          296,
-          "\u0417\u0430\u0449\u0438\u0442\u0430:1500"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          15,
-          312,
-          "\u041a\u043e\u043d\u0442p\u043e\u043b\u0438p\u0443\u044e\u0442\u0441\u044f"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          1,
-          30,
-          24,
-          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0410\u0421\u0427\u0415\u0422"
-        ]
-      ],
-      [
-        "KBUI",
-        "HeaderPrompt",
-        [
-          23
-        ]
-      ],
-      [
-        "KBUI",
-        "HeaderPrompt",
-        [
-          24
-        ]
-      ],
-      [
-        "KBUI",
-        "DrawDialog",
-        [
-          8,
-          232,
-          592,
-          321
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          24,
-          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0410\u0421\u0427\u0415\u0422"
-        ]
-      ],
-      [
-        "KBUI",
-        "DrawArmyCaption",
-        [
-          0,
-          0,
-          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          257,
-          "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          257,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          265,
-          "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          265,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          273,
-          "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          273,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          281,
-          "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          281,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          289,
-          "5) \u0414\u0415\u041c\u041e\u041d\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          289,
-          "3"
-        ]
-      ],
-      [
-        "KBUI",
-        "DrawArmyCaption",
-        [
-          257,
-          0,
-          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
-        ]
-      ],
-      [
-        "KBUI",
-        "ShowNotice",
-        [
-          10
-        ]
-      ],
-      [
-        "KBUI",
-        "DrawDialog",
-        [
-          8,
-          232,
-          592,
-          321
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          24,
-          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0410\u0421\u0427\u0415\u0422"
-        ]
-      ],
-      [
-        "KBUI",
-        "DrawArmyCaption",
-        [
-          0,
-          0,
-          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          257,
-          "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          257,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          265,
-          "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          265,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          273,
-          "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          273,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          281,
-          "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          281,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          289,
-          "5) \u0414\u0415\u041c\u041e\u041d\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          289,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "ClearRectangle",
-        [
-          8,
-          22,
-          488,
-          321
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawTile",
-        [
-          1761,
-          0,
-          112
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          104,
-          81,
-          487,
-          81,
-          15
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          15,
-          32,
-          "\u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          25,
-          32,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          48,
-          "\u0423\u0434\u0430p  :600"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          56,
-          "\u0417\u0430\u0449\u0438\u0442\u0430:1200"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          15,
-          72,
-          "\u041a\u043e\u043d\u0442p\u043e\u043b\u0438p\u0443\u044e\u0442\u0441\u044f"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawTile",
-        [
-          6561,
-          0,
-          115
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          104,
-          141,
-          487,
-          141,
-          15
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          15,
-          92,
-          "\u0414\u0420\u0410\u041a\u041e\u041d\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          25,
-          92,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          108,
-          "\u0423\u0434\u0430p  :750"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          116,
-          "\u0417\u0430\u0449\u0438\u0442\u0430:3000"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          1,
-          15,
-          132,
-          "\u0412\u044b\u0448\u043b\u0438 \u0438\u0437 \u043f\u043e\u0434 \u043a\u043e\u043d\u0442p\u043e\u043b\u044f"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawTile",
-        [
-          11361,
-          0,
-          118
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          104,
-          201,
-          487,
-          201,
-          15
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          15,
-          152,
-          "\u0412\u0410\u041c\u041f\u0418\u0420\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          25,
-          152,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          168,
-          "\u0423\u0434\u0430p  :120"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          176,
-          "\u0417\u0430\u0449\u0438\u0442\u0430:330"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          15,
-          192,
-          "\u041a\u043e\u043d\u0442p\u043e\u043b\u0438p\u0443\u044e\u0442\u0441\u044f"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawTile",
-        [
-          16161,
-          0,
-          121
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          104,
-          261,
-          487,
-          261,
-          15
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          15,
-          212,
-          "\u0413\u0418\u0413\u0410\u041d\u0422\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          25,
-          212,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          228,
-          "\u0423\u0434\u0430p  :135"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          236,
-          "\u0417\u0430\u0449\u0438\u0442\u0430:360"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          15,
-          252,
-          "\u041a\u043e\u043d\u0442p\u043e\u043b\u0438p\u0443\u044e\u0442\u0441\u044f"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawTile",
-        [
-          20961,
-          0,
-          124
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          104,
-          321,
-          487,
-          321,
-          15
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          15,
-          272,
-          "\u0414\u0415\u041c\u041e\u041d\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          25,
-          272,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          288,
-          "\u0423\u0434\u0430p  :600"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          296,
-          "\u0417\u0430\u0449\u0438\u0442\u0430:1500"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          15,
-          312,
-          "\u041a\u043e\u043d\u0442p\u043e\u043b\u0438p\u0443\u044e\u0442\u0441\u044f"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          1,
-          30,
-          24,
-          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0410\u0421\u0427\u0415\u0422"
-        ]
-      ],
-      [
-        "KBUI",
-        "HeaderPrompt",
-        [
-          23
-        ]
-      ],
-      [
-        "KBUI",
-        "HeaderPrompt",
-        [
-          0
-        ]
-      ]
-    ],
-    "creature_delta": {},
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": []
-  },
-  "ArmyOverview.matrix.arrange-(9, 49, 9, 49, 27, 27).reserve-False": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "random_seed": 12345,
-    "output": "",
-    "state_delta": {
+      "Runtime.ArrangementReserve": 1,
+      "Runtime.ActiveArmyRows": [
+        1,
+        2,
+        3,
+        4,
+        4
+      ],
+      "Runtime.ReserveArmyRows": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Runtime.LastScan": 27,
       "Campaign.Army": [
         {
           "Species": 100,
           "Count": 3
         },
         {
-          "Species": 100,
+          "Species": 23,
           "Count": 3
         },
         {
@@ -6971,8 +6039,8 @@
           "Count": 3
         },
         {
-          "Species": 23,
-          "Count": 3
+          "Species": 100,
+          "Count": 0
         },
         {
           "Species": 100,
@@ -6986,150 +6054,22 @@
           "Species": 100,
           "Count": 0
         }
-      ],
-      "Runtime.ArrangementOverflow.Count": 25700,
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ReserveArmyRows": [
-        5,
-        6,
-        0,
-        0,
-        0
-      ],
-      "Runtime.ArrangementReserve": 1,
-      "Runtime.ArrangementText": [
-        10,
-        50,
-        41,
-        32,
-        132,
-        144,
-        128,
-        138,
-        142,
-        141,
-        155,
-        155,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
-      "Runtime.ArrangementCount": 2,
-      "Runtime.AuthorityChange": 152,
-      "Runtime.ActiveArmyRows": [
-        2,
-        3,
-        4,
-        4,
-        4
-      ],
-      "Runtime.LastScan": 27,
-      "Runtime.TextBuffer": [
-        11,
-        135,
-        160,
-        233,
-        168,
-        226,
-        160,
-        58,
-        49,
-        53,
-        48,
-        48,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
       ]
     },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -7633,6 +6573,42 @@
           16,
           289,
           "3"
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
         ]
       ],
       [
@@ -7766,11 +6742,1242 @@
       ],
       [
         "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          22,
+          520,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawTile",
+        [
+          1761,
+          0,
+          115
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawLine",
+        [
+          104,
+          81,
+          487,
+          81,
+          15
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          15,
+          32,
+          "\u0414\u0420\u0410\u041a\u041e\u041d\u042b"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          25,
+          32,
+          "3"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          48,
+          "\u0423\u0434\u0430p  :750"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          56,
+          "\u0417\u0430\u0449\u0438\u0442\u0430:3000"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          1,
+          15,
+          72,
+          "\u0412\u044b\u0448\u043b\u0438 \u0438\u0437 \u043f\u043e\u0434 \u043a\u043e\u043d\u0442p\u043e\u043b\u044f"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawTile",
+        [
+          6561,
+          0,
+          118
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawLine",
+        [
+          104,
+          141,
+          487,
+          141,
+          15
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          15,
+          92,
+          "\u0412\u0410\u041c\u041f\u0418\u0420\u042b"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          25,
+          92,
+          "3"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          108,
+          "\u0423\u0434\u0430p  :120"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          116,
+          "\u0417\u0430\u0449\u0438\u0442\u0430:330"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          15,
+          132,
+          "\u041a\u043e\u043d\u0442p\u043e\u043b\u0438p\u0443\u044e\u0442\u0441\u044f"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawTile",
+        [
+          11361,
+          0,
+          121
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawLine",
+        [
+          104,
+          201,
+          487,
+          201,
+          15
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          15,
+          152,
+          "\u0413\u0418\u0413\u0410\u041d\u0422\u042b"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          25,
+          152,
+          "3"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          168,
+          "\u0423\u0434\u0430p  :135"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          176,
+          "\u0417\u0430\u0449\u0438\u0442\u0430:360"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          15,
+          192,
+          "\u041a\u043e\u043d\u0442p\u043e\u043b\u0438p\u0443\u044e\u0442\u0441\u044f"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawTile",
+        [
+          16161,
+          0,
+          124
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawLine",
+        [
+          104,
+          261,
+          487,
+          261,
+          15
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          15,
+          212,
+          "\u0414\u0415\u041c\u041e\u041d\u042b"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          25,
+          212,
+          "3"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          228,
+          "\u0423\u0434\u0430p  :600"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          236,
+          "\u0417\u0430\u0449\u0438\u0442\u0430:1500"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          15,
+          252,
+          "\u041a\u043e\u043d\u0442p\u043e\u043b\u0438p\u0443\u044e\u0442\u0441\u044f"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          1,
+          30,
+          24,
+          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0410\u0421\u0427\u0415\u0422"
+        ]
+      ],
+      [
+        "KBUI",
+        "HeaderPrompt",
+        [
+          23
+        ]
+      ],
+      [
+        "KBUI",
+        "HeaderPrompt",
+        [
+          0
+        ]
+      ]
+    ],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "ArmyOverview.matrix.arrange-(9, 49, 9, 49, 27, 27).reserve-False": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.ArrangementOriginal": [
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        }
+      ],
+      "Runtime.ArrangementCount": 2,
+      "Runtime.ArrangementText": [
+        10,
+        50,
+        41,
+        32,
+        132,
+        144,
+        128,
+        138,
+        142,
+        141,
+        155,
+        155,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Runtime.AuthorityChange": 152,
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
+      "Runtime.TextBuffer": [
+        11,
+        135,
+        160,
+        233,
+        168,
+        226,
+        160,
+        58,
+        49,
+        53,
+        48,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Runtime.ArrangementReserve": 1,
+      "Runtime.ActiveArmyRows": [
+        2,
+        3,
+        4,
+        4,
+        4
+      ],
+      "Runtime.ReserveArmyRows": [
+        5,
+        6,
+        0,
+        0,
+        0
+      ],
+      "Runtime.LastScan": 27,
+      "Campaign.Army": [
+        {
+          "Species": 100,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        },
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        }
+      ]
+    },
+    "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          22,
+          520,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawTile",
+        [
+          1761,
+          0,
+          112
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawLine",
+        [
+          104,
+          81,
+          487,
+          81,
+          15
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          15,
+          32,
+          "\u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          25,
+          32,
+          "3"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          48,
+          "\u0423\u0434\u0430p  :600"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          56,
+          "\u0417\u0430\u0449\u0438\u0442\u0430:1200"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          15,
+          72,
+          "\u041a\u043e\u043d\u0442p\u043e\u043b\u0438p\u0443\u044e\u0442\u0441\u044f"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawTile",
+        [
+          6561,
+          0,
+          115
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawLine",
+        [
+          104,
+          141,
+          487,
+          141,
+          15
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          15,
+          92,
+          "\u0414\u0420\u0410\u041a\u041e\u041d\u042b"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          25,
+          92,
+          "3"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          108,
+          "\u0423\u0434\u0430p  :750"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          116,
+          "\u0417\u0430\u0449\u0438\u0442\u0430:3000"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          1,
+          15,
+          132,
+          "\u0412\u044b\u0448\u043b\u0438 \u0438\u0437 \u043f\u043e\u0434 \u043a\u043e\u043d\u0442p\u043e\u043b\u044f"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawTile",
+        [
+          11361,
+          0,
+          118
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawLine",
+        [
+          104,
+          201,
+          487,
+          201,
+          15
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          15,
+          152,
+          "\u0412\u0410\u041c\u041f\u0418\u0420\u042b"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          25,
+          152,
+          "3"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          168,
+          "\u0423\u0434\u0430p  :120"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          176,
+          "\u0417\u0430\u0449\u0438\u0442\u0430:330"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          15,
+          192,
+          "\u041a\u043e\u043d\u0442p\u043e\u043b\u0438p\u0443\u044e\u0442\u0441\u044f"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawTile",
+        [
+          16161,
+          0,
+          121
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawLine",
+        [
+          104,
+          261,
+          487,
+          261,
+          15
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          15,
+          212,
+          "\u0413\u0418\u0413\u0410\u041d\u0422\u042b"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          25,
+          212,
+          "3"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          228,
+          "\u0423\u0434\u0430p  :135"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          236,
+          "\u0417\u0430\u0449\u0438\u0442\u0430:360"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          15,
+          252,
+          "\u041a\u043e\u043d\u0442p\u043e\u043b\u0438p\u0443\u044e\u0442\u0441\u044f"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawTile",
+        [
+          20961,
+          0,
+          124
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawLine",
+        [
+          104,
+          321,
+          487,
+          321,
+          15
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          15,
+          272,
+          "\u0414\u0415\u041c\u041e\u041d\u042b"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          25,
+          272,
+          "3"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          288,
+          "\u0423\u0434\u0430p  :600"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          296,
+          "\u0417\u0430\u0449\u0438\u0442\u0430:1500"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          15,
+          312,
+          "\u041a\u043e\u043d\u0442p\u043e\u043b\u0438p\u0443\u044e\u0442\u0441\u044f"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          1,
+          30,
+          24,
+          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0410\u0421\u0427\u0415\u0422"
+        ]
+      ],
+      [
+        "KBUI",
+        "HeaderPrompt",
+        [
+          23
+        ]
+      ],
+      [
+        "KBUI",
+        "HeaderPrompt",
+        [
+          24
+        ]
+      ],
+      [
+        "KBUI",
+        "DrawDialog",
+        [
+          8,
+          232,
+          592,
+          321
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          24,
+          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0410\u0421\u0427\u0415\u0422"
+        ]
+      ],
+      [
+        "KBUI",
         "DrawArmyCaption",
         [
-          256,
+          0,
           0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          3,
+          257,
+          "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          16,
+          257,
+          "3"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          3,
+          265,
+          "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          16,
+          265,
+          "3"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          3,
+          273,
+          "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          16,
+          273,
+          "3"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          3,
+          281,
+          "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          16,
+          281,
+          "3"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          3,
+          289,
+          "5) \u0414\u0415\u041c\u041e\u041d\u042b"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          16,
+          289,
+          "3"
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "DrawDialog",
+        [
+          8,
+          232,
+          592,
+          321
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          24,
+          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0410\u0421\u0427\u0415\u0422"
+        ]
+      ],
+      [
+        "KBUI",
+        "DrawArmyCaption",
+        [
+          1,
+          0,
+          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          3,
+          257,
+          "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          16,
+          257,
+          "3"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          3,
+          265,
+          "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          16,
+          265,
+          "3"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          3,
+          273,
+          "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          16,
+          273,
+          "3"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          3,
+          281,
+          "4) \u0414\u0415\u041c\u041e\u041d\u042b"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          16,
+          281,
+          "3"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          42,
+          257,
+          "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          55,
+          257,
+          "3"
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "DrawArmyCaption",
+        [
+          0,
+          0,
+          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
         ]
       ],
       [
@@ -7903,13 +8110,36 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
+      [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -8162,9 +8392,9 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Campaign.Army": [
+      "Runtime.ArrangementOriginal": [
         {
-          "Species": 100,
+          "Species": 20,
           "Count": 3
         },
         {
@@ -8182,50 +8412,20 @@
         {
           "Species": 22,
           "Count": 3
-        },
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
         }
       ],
-      "Runtime.ArrangementOverflow.Count": 25700,
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ReserveArmyRows": [
-        5,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.ArrangementReserve": 1,
       "Runtime.ArrangementText": [
-        11,
-        49,
+        9,
+        53,
         41,
         32,
-        138,
+        132,
         133,
+        140,
+        142,
         141,
-        146,
-        128,
-        130,
-        144,
+        155,
+        155,
         155,
         0,
         0,
@@ -8277,38 +8477,9 @@
         0,
         0
       ],
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
-      "Runtime.ArrangementCount": 1,
-      "Runtime.AuthorityChange": 212,
-      "Runtime.ActiveArmyRows": [
-        1,
-        2,
-        3,
-        4,
-        4
-      ],
-      "Runtime.LastScan": 27,
+      "Runtime.AuthorityChange": 272,
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -8336,17 +8507,30 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ActiveArmyRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "Runtime.LastScan": 27
     },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -8854,132 +9038,26 @@
       ],
       [
         "KBUI",
-        "DrawDialog",
+        "Highlight",
         [
-          8,
-          232,
-          592,
-          321
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          24,
-          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0410\u0421\u0427\u0415\u0422"
+          1,
+          2,
+          19
         ]
       ],
       [
         "KBUI",
-        "DrawArmyCaption",
+        "Highlight",
         [
           1,
-          0,
-          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
+          2,
+          19
         ]
       ],
       [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          257,
-          "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          257,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          265,
-          "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          265,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          273,
-          "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          273,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          281,
-          "4) \u0414\u0415\u041c\u041e\u041d\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          281,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          42,
-          257,
-          "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          55,
-          257,
-          "3"
-        ]
+        "KBUI",
+        "DialogClose",
+        []
       ],
       [
         "KBGFX",
@@ -8987,8 +9065,8 @@
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -8997,7 +9075,7 @@
         [
           1761,
           0,
-          115
+          112
         ]
       ],
       [
@@ -9018,7 +9096,7 @@
           0,
           15,
           32,
-          "\u0414\u0420\u0410\u041a\u041e\u041d\u042b"
+          "\u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
       [
@@ -9038,7 +9116,7 @@
           0,
           30,
           48,
-          "\u0423\u0434\u0430p  :750"
+          "\u0423\u0434\u0430p  :600"
         ]
       ],
       [
@@ -9048,17 +9126,17 @@
           0,
           30,
           56,
-          "\u0417\u0430\u0449\u0438\u0442\u0430:3000"
+          "\u0417\u0430\u0449\u0438\u0442\u0430:1200"
         ]
       ],
       [
         "KBGFX",
         "DrawText",
         [
-          1,
+          0,
           15,
           72,
-          "\u0412\u044b\u0448\u043b\u0438 \u0438\u0437 \u043f\u043e\u0434 \u043a\u043e\u043d\u0442p\u043e\u043b\u044f"
+          "\u041a\u043e\u043d\u0442p\u043e\u043b\u0438p\u0443\u044e\u0442\u0441\u044f"
         ]
       ],
       [
@@ -9067,7 +9145,7 @@
         [
           6561,
           0,
-          118
+          115
         ]
       ],
       [
@@ -9088,7 +9166,7 @@
           0,
           15,
           92,
-          "\u0412\u0410\u041c\u041f\u0418\u0420\u042b"
+          "\u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
       [
@@ -9108,7 +9186,7 @@
           0,
           30,
           108,
-          "\u0423\u0434\u0430p  :120"
+          "\u0423\u0434\u0430p  :750"
         ]
       ],
       [
@@ -9118,17 +9196,17 @@
           0,
           30,
           116,
-          "\u0417\u0430\u0449\u0438\u0442\u0430:330"
+          "\u0417\u0430\u0449\u0438\u0442\u0430:3000"
         ]
       ],
       [
         "KBGFX",
         "DrawText",
         [
-          0,
+          1,
           15,
           132,
-          "\u041a\u043e\u043d\u0442p\u043e\u043b\u0438p\u0443\u044e\u0442\u0441\u044f"
+          "\u0412\u044b\u0448\u043b\u0438 \u0438\u0437 \u043f\u043e\u0434 \u043a\u043e\u043d\u0442p\u043e\u043b\u044f"
         ]
       ],
       [
@@ -9137,7 +9215,7 @@
         [
           11361,
           0,
-          121
+          118
         ]
       ],
       [
@@ -9158,7 +9236,7 @@
           0,
           15,
           152,
-          "\u0413\u0418\u0413\u0410\u041d\u0422\u042b"
+          "\u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
       [
@@ -9178,7 +9256,7 @@
           0,
           30,
           168,
-          "\u0423\u0434\u0430p  :135"
+          "\u0423\u0434\u0430p  :120"
         ]
       ],
       [
@@ -9188,7 +9266,7 @@
           0,
           30,
           176,
-          "\u0417\u0430\u0449\u0438\u0442\u0430:360"
+          "\u0417\u0430\u0449\u0438\u0442\u0430:330"
         ]
       ],
       [
@@ -9207,7 +9285,7 @@
         [
           16161,
           0,
-          124
+          121
         ]
       ],
       [
@@ -9228,7 +9306,7 @@
           0,
           15,
           212,
-          "\u0414\u0415\u041c\u041e\u041d\u042b"
+          "\u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
       [
@@ -9248,7 +9326,7 @@
           0,
           30,
           228,
-          "\u0423\u0434\u0430p  :600"
+          "\u0423\u0434\u0430p  :135"
         ]
       ],
       [
@@ -9258,7 +9336,7 @@
           0,
           30,
           236,
-          "\u0417\u0430\u0449\u0438\u0442\u0430:1500"
+          "\u0417\u0430\u0449\u0438\u0442\u0430:360"
         ]
       ],
       [
@@ -9268,6 +9346,76 @@
           0,
           15,
           252,
+          "\u041a\u043e\u043d\u0442p\u043e\u043b\u0438p\u0443\u044e\u0442\u0441\u044f"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawTile",
+        [
+          20961,
+          0,
+          124
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawLine",
+        [
+          104,
+          321,
+          487,
+          321,
+          15
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          15,
+          272,
+          "\u0414\u0415\u041c\u041e\u041d\u042b"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          25,
+          272,
+          "3"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          288,
+          "\u0423\u0434\u0430p  :600"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          30,
+          296,
+          "\u0417\u0430\u0449\u0438\u0442\u0430:1500"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          15,
+          312,
           "\u041a\u043e\u043d\u0442p\u043e\u043b\u0438p\u0443\u044e\u0442\u0441\u044f"
         ]
       ],
@@ -9311,16 +9459,29 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.ArrangementOverflow.Count": 3,
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ReserveArmyRows": [
-        5,
-        6,
-        7,
-        8,
-        9
+      "Runtime.ArrangementOriginal": [
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        }
       ],
-      "Runtime.ArrangementReserve": 1,
+      "Runtime.ArrangementCount": 5,
       "Runtime.ArrangementText": [
         11,
         54,
@@ -9384,38 +9545,9 @@
         0,
         0
       ],
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
-      "Runtime.ArrangementCount": 5,
       "Runtime.AuthorityChange": 272,
-      "Runtime.ActiveArmyRows": [
-        1,
-        2,
-        3,
-        4,
-        4
-      ],
-      "Runtime.LastScan": 27,
+      "Runtime.ArrangementOverflow.Count": 3,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -9443,17 +9575,38 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ArrangementReserve": 1,
+      "Runtime.ActiveArmyRows": [
+        1,
+        2,
+        3,
+        4,
+        4
+      ],
+      "Runtime.ReserveArmyRows": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "Runtime.LastScan": 27
     },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -10057,6 +10210,24 @@
           55,
           289,
           "0"
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
         ]
       ],
       [
@@ -10289,13 +10460,36 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
+      [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -10688,15 +10882,29 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.ArrangementOverflow.Count": 25700,
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ReserveArmyRows": [
-        5,
-        6,
-        7,
-        8,
-        9
+      "Runtime.ArrangementOriginal": [
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        }
       ],
+      "Runtime.ArrangementCount": 5,
       "Runtime.ArrangementText": [
         10,
         53,
@@ -10760,38 +10968,9 @@
         0,
         0
       ],
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
-      "Runtime.ArrangementCount": 5,
       "Runtime.AuthorityChange": 272,
-      "Runtime.ActiveArmyRows": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "Runtime.LastScan": 27,
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -10819,17 +10998,37 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ActiveArmyRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "Runtime.ReserveArmyRows": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "Runtime.LastScan": 27
     },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -11437,11 +11636,47 @@
       ],
       [
         "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
         "DrawArmyCaption",
         [
-          257,
+          1,
           0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
         ]
       ],
       [
@@ -11681,13 +11916,36 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
+      [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -12080,16 +12338,29 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.ArrangementOverflow.Count": 3,
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ReserveArmyRows": [
-        5,
-        6,
-        7,
-        8,
-        9
+      "Runtime.ArrangementOriginal": [
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        }
       ],
-      "Runtime.ArrangementReserve": 1,
+      "Runtime.ArrangementCount": 5,
       "Runtime.ArrangementText": [
         11,
         54,
@@ -12153,38 +12424,9 @@
         0,
         0
       ],
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
-      "Runtime.ArrangementCount": 5,
       "Runtime.AuthorityChange": 272,
-      "Runtime.ActiveArmyRows": [
-        1,
-        2,
-        3,
-        4,
-        4
-      ],
-      "Runtime.LastScan": 27,
+      "Runtime.ArrangementOverflow.Count": 3,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -12212,17 +12454,38 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ArrangementReserve": 1,
+      "Runtime.ActiveArmyRows": [
+        1,
+        2,
+        3,
+        4,
+        4
+      ],
+      "Runtime.ReserveArmyRows": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "Runtime.LastScan": 27
     },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -12830,6 +13093,24 @@
       ],
       [
         "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
         "DrawDialog",
         [
           8,
@@ -13059,11 +13340,47 @@
       ],
       [
         "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
         "DrawArmyCaption",
         [
-          256,
+          0,
           0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
         ]
       ],
       [
@@ -13303,13 +13620,36 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
+      [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -13702,28 +14042,41 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.ArrangementOverflow.Count": 3,
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ReserveArmyRows": [
-        5,
-        6,
-        7,
-        8,
-        9
+      "Runtime.ArrangementOriginal": [
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        }
       ],
-      "Runtime.ArrangementReserve": 1,
+      "Runtime.ArrangementCount": 5,
       "Runtime.ArrangementText": [
-        11,
-        54,
+        10,
+        53,
         41,
         32,
         138,
-        133,
-        141,
-        146,
         128,
-        130,
         144,
+        139,
+        136,
+        138,
+        136,
         155,
         0,
         0,
@@ -13775,38 +14128,9 @@
         0,
         0
       ],
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
-      "Runtime.ArrangementCount": 5,
       "Runtime.AuthorityChange": 272,
-      "Runtime.ActiveArmyRows": [
-        1,
-        2,
-        3,
-        4,
-        4
-      ],
-      "Runtime.LastScan": 27,
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -13834,17 +14158,37 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ActiveArmyRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "Runtime.ReserveArmyRows": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "Runtime.LastScan": 27
     },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -14452,232 +14796,26 @@
       ],
       [
         "KBUI",
-        "DrawDialog",
+        "Highlight",
         [
-          8,
-          232,
-          592,
-          321
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          24,
-          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0410\u0421\u0427\u0415\u0422"
+          1,
+          2,
+          19
         ]
       ],
       [
         "KBUI",
-        "DrawArmyCaption",
+        "Highlight",
         [
           1,
-          0,
-          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
+          2,
+          19
         ]
       ],
       [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          257,
-          "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          257,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          265,
-          "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          265,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          273,
-          "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          273,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          281,
-          "4) \u0414\u0415\u041c\u041e\u041d\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          281,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          42,
-          257,
-          "1) \u042d\u041b\u042c\u0424\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          55,
-          257,
-          "0"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          42,
-          265,
-          "2) \u0412\u0418\u0422\u042f\u0417\u0418"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          55,
-          265,
-          "0"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          42,
-          273,
-          "3) \u0417\u041e\u041c\u0411\u0418"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          55,
-          273,
-          "0"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          42,
-          281,
-          "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          55,
-          281,
-          "0"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          42,
-          289,
-          "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          55,
-          289,
-          "0"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          42,
-          297,
-          "6) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          55,
-          297,
-          "3"
-        ]
+        "KBUI",
+        "DialogClose",
+        []
       ],
       [
         "KBGFX",
@@ -14685,8 +14823,8 @@
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -15076,8 +15214,10 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Runtime.AuthorityChange": 272,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -15107,25 +15247,22 @@
         0
       ],
       "Runtime.ArrangementReserve": 1,
-      "Runtime.AuthorityChange": 272,
       "Runtime.LastScan": 27
     },
-    "creature_delta": {},
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -15503,7 +15640,13 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "ArmyOverview.matrix.reserve-back-transfer.(9, 49, 49, 27, 27).filled-False": {
     "result": 0,
@@ -15512,7 +15655,7 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Campaign.Army": [
+      "Runtime.ArrangementOriginal": [
         {
           "Species": 20,
           "Count": 3
@@ -15532,36 +15675,7 @@
         {
           "Species": 22,
           "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
         }
-      ],
-      "Runtime.ArrangementOverflow.Count": 25700,
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ReserveArmyRows": [
-        5,
-        0,
-        0,
-        0,
-        0
       ],
       "Runtime.ArrangementText": [
         9,
@@ -15626,37 +15740,9 @@
         0,
         0
       ],
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
       "Runtime.AuthorityChange": 272,
-      "Runtime.ActiveArmyRows": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "Runtime.LastScan": 27,
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -15684,17 +15770,79 @@
         0,
         0,
         0
+      ],
+      "Runtime.ActiveArmyRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "Runtime.ReserveArmyRows": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Runtime.LastScan": 27,
+      "Campaign.Army": [
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        }
       ]
     },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -16202,6 +16350,24 @@
       ],
       [
         "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
         "DrawDialog",
         [
           8,
@@ -16327,6 +16493,24 @@
           55,
           257,
           "3"
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
         ]
       ],
       [
@@ -16459,13 +16643,36 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
+      [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -16858,8 +17065,28 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.ArrangementOverflow.Count": 25700,
-      "Runtime.ArrangementOverflow.Species": 100,
+      "Runtime.ArrangementOriginal": [
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        }
+      ],
       "Runtime.ArrangementText": [
         9,
         53,
@@ -16923,37 +17150,9 @@
         0,
         0
       ],
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
       "Runtime.AuthorityChange": 272,
-      "Runtime.ActiveArmyRows": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "Runtime.LastScan": 27,
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -16981,17 +17180,30 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ActiveArmyRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "Runtime.LastScan": 27
     },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -17499,148 +17711,44 @@
       ],
       [
         "KBUI",
-        "DrawArmyCaption",
+        "Highlight",
         [
-          257,
-          0,
-          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
+          1,
+          2,
+          19
         ]
       ],
       [
         "KBUI",
-        "ShowNotice",
+        "Highlight",
         [
-          12
+          1,
+          2,
+          19
         ]
       ],
       [
         "KBUI",
-        "DrawDialog",
+        "Highlight",
         [
-          8,
-          232,
-          592,
-          321
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          24,
-          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0410\u0421\u0427\u0415\u0422"
+          1,
+          2,
+          19
         ]
       ],
       [
         "KBUI",
-        "DrawArmyCaption",
+        "Highlight",
         [
-          0,
-          0,
-          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
+          1,
+          2,
+          19
         ]
       ],
       [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          257,
-          "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          257,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          265,
-          "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          265,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          273,
-          "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          273,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          281,
-          "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          281,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          289,
-          "5) \u0414\u0415\u041c\u041e\u041d\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          289,
-          "3"
-        ]
+        "KBUI",
+        "DialogClose",
+        []
       ],
       [
         "KBGFX",
@@ -17648,8 +17756,8 @@
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -18042,9 +18150,9 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Campaign.Army": [
+      "Runtime.ArrangementOriginal": [
         {
-          "Species": 100,
+          "Species": 20,
           "Count": 3
         },
         {
@@ -18062,38 +18170,9 @@
         {
           "Species": 22,
           "Count": 3
-        },
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
         }
       ],
-      "Runtime.ArrangementOverflow.Count": 25700,
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ReserveArmyRows": [
-        5,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.ArrangementReserve": 1,
+      "Runtime.ArrangementCount": 1,
       "Runtime.ArrangementText": [
         11,
         49,
@@ -18157,38 +18236,9 @@
         0,
         0
       ],
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
-      "Runtime.ArrangementCount": 1,
       "Runtime.AuthorityChange": 212,
-      "Runtime.ActiveArmyRows": [
-        1,
-        2,
-        3,
-        4,
-        4
-      ],
-      "Runtime.LastScan": 27,
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -18216,17 +18266,79 @@
         0,
         0,
         0
+      ],
+      "Runtime.ActiveArmyRows": [
+        1,
+        2,
+        3,
+        4,
+        4
+      ],
+      "Runtime.ReserveArmyRows": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Runtime.LastScan": 27,
+      "Campaign.Army": [
+        {
+          "Species": 100,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        },
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        }
       ]
     },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -18734,6 +18846,24 @@
       ],
       [
         "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
         "DrawDialog",
         [
           8,
@@ -18863,148 +18993,53 @@
       ],
       [
         "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
         "DrawArmyCaption",
         [
-          256,
+          0,
           0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
       [
         "KBUI",
-        "ShowNotice",
-        [
-          12
-        ]
-      ],
-      [
-        "KBUI",
-        "DrawDialog",
-        [
-          8,
-          232,
-          592,
-          321
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          24,
-          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0410\u0421\u0427\u0415\u0422"
-        ]
-      ],
-      [
-        "KBUI",
-        "DrawArmyCaption",
+        "Highlight",
         [
           1,
-          0,
-          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
+          2,
+          19
         ]
       ],
       [
-        "KBGFX",
-        "DrawText",
+        "KBUI",
+        "Highlight",
         [
-          0,
-          3,
-          257,
-          "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
+          1,
+          2,
+          19
         ]
       ],
       [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          257,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          265,
-          "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          265,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          273,
-          "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          273,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          281,
-          "4) \u0414\u0415\u041c\u041e\u041d\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          281,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          42,
-          257,
-          "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          55,
-          257,
-          "3"
-        ]
+        "KBUI",
+        "DialogClose",
+        []
       ],
       [
         "KBGFX",
@@ -19012,8 +19047,8 @@
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -19336,9 +19371,9 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Campaign.Army": [
+      "Runtime.ArrangementOriginal": [
         {
-          "Species": 100,
+          "Species": 20,
           "Count": 3
         },
         {
@@ -19356,38 +19391,9 @@
         {
           "Species": 22,
           "Count": 3
-        },
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
         }
       ],
-      "Runtime.ArrangementOverflow.Count": 25700,
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ReserveArmyRows": [
-        5,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.ArrangementReserve": 1,
+      "Runtime.ArrangementCount": 1,
       "Runtime.ArrangementText": [
         11,
         49,
@@ -19451,38 +19457,9 @@
         0,
         0
       ],
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
-      "Runtime.ArrangementCount": 1,
       "Runtime.AuthorityChange": 212,
-      "Runtime.ActiveArmyRows": [
-        1,
-        2,
-        3,
-        4,
-        4
-      ],
-      "Runtime.LastScan": 27,
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -19510,17 +19487,80 @@
         0,
         0,
         0
+      ],
+      "Runtime.ArrangementReserve": 1,
+      "Runtime.ActiveArmyRows": [
+        1,
+        2,
+        3,
+        4,
+        4
+      ],
+      "Runtime.ReserveArmyRows": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Runtime.LastScan": 27,
+      "Campaign.Army": [
+        {
+          "Species": 100,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        },
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        }
       ]
     },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -20028,6 +20068,24 @@
       ],
       [
         "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
         "DrawDialog",
         [
           8,
@@ -20153,6 +20211,24 @@
           55,
           257,
           "3"
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
         ]
       ],
       [
@@ -20286,6 +20362,24 @@
       ],
       [
         "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
         "DrawDialog",
         [
           8,
@@ -20414,13 +20508,36 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
+      [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -20743,10 +20860,10 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Campaign.Army": [
+      "Runtime.ArrangementOriginal": [
         {
-          "Species": 5,
-          "Count": 0
+          "Species": 20,
+          "Count": 3
         },
         {
           "Species": 23,
@@ -20763,37 +20880,9 @@
         {
           "Species": 22,
           "Count": 3
-        },
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 6,
-          "Count": 0
-        },
-        {
-          "Species": 7,
-          "Count": 0
-        },
-        {
-          "Species": 8,
-          "Count": 0
-        },
-        {
-          "Species": 9,
-          "Count": 0
         }
       ],
-      "Runtime.ArrangementOverflow.Count": 3,
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ReserveArmyRows": [
-        5,
-        6,
-        7,
-        8,
-        9
-      ],
+      "Runtime.ArrangementCount": 5,
       "Runtime.ArrangementText": [
         10,
         53,
@@ -20857,38 +20946,9 @@
         0,
         0
       ],
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
-      "Runtime.ArrangementCount": 5,
       "Runtime.AuthorityChange": 272,
-      "Runtime.ActiveArmyRows": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "Runtime.LastScan": 27,
+      "Runtime.ArrangementOverflow.Count": 3,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -20916,17 +20976,79 @@
         0,
         0,
         0
+      ],
+      "Runtime.ActiveArmyRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "Runtime.ReserveArmyRows": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "Runtime.LastScan": 27,
+      "Campaign.Army": [
+        {
+          "Species": 5,
+          "Count": 0
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        },
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 6,
+          "Count": 0
+        },
+        {
+          "Species": 7,
+          "Count": 0
+        },
+        {
+          "Species": 8,
+          "Count": 0
+        },
+        {
+          "Species": 9,
+          "Count": 0
+        }
       ]
     },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -21534,6 +21656,24 @@
       ],
       [
         "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
         "DrawDialog",
         [
           8,
@@ -21759,6 +21899,24 @@
           55,
           297,
           "3"
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
         ]
       ],
       [
@@ -21991,6 +22149,24 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
         "KBART",
         "LoadCreatureArt",
         [
@@ -22009,13 +22185,18 @@
         ]
       ],
       [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
+      [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -22408,15 +22589,29 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.ArrangementOverflow.Count": 25700,
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ReserveArmyRows": [
-        5,
-        6,
-        7,
-        8,
-        9
+      "Runtime.ArrangementOriginal": [
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        }
       ],
+      "Runtime.ArrangementCount": 5,
       "Runtime.ArrangementText": [
         10,
         53,
@@ -22480,38 +22675,9 @@
         0,
         0
       ],
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
-      "Runtime.ArrangementCount": 5,
       "Runtime.AuthorityChange": 272,
-      "Runtime.ActiveArmyRows": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "Runtime.LastScan": 27,
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -22539,17 +22705,38 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ArrangementReserve": 1,
+      "Runtime.ActiveArmyRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "Runtime.ReserveArmyRows": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "Runtime.LastScan": 27
     },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -23157,248 +23344,53 @@
       ],
       [
         "KBUI",
-        "DrawArmyCaption",
+        "Highlight",
         [
-          257,
-          0,
-          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
+          1,
+          2,
+          19
         ]
       ],
       [
         "KBUI",
-        "ShowNotice",
+        "Highlight",
         [
-          12
-        ]
-      ],
-      [
-        "KBUI",
-        "DrawDialog",
-        [
-          8,
-          232,
-          592,
-          321
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          24,
-          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0410\u0421\u0427\u0415\u0422"
+          1,
+          2,
+          19
         ]
       ],
       [
         "KBUI",
         "DrawArmyCaption",
         [
-          0,
+          1,
           0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
       [
-        "KBGFX",
-        "DrawText",
+        "KBUI",
+        "Highlight",
         [
-          0,
-          3,
-          257,
-          "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
+          40,
+          2,
+          19
         ]
       ],
       [
-        "KBGFX",
-        "DrawText",
+        "KBUI",
+        "Highlight",
         [
-          0,
-          16,
-          257,
-          "3"
+          40,
+          2,
+          19
         ]
       ],
       [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          265,
-          "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          265,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          273,
-          "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          273,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          281,
-          "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          281,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          289,
-          "5) \u0414\u0415\u041c\u041e\u041d\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          289,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          42,
-          257,
-          "1) \u042d\u041b\u042c\u0424\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          55,
-          257,
-          "0"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          42,
-          265,
-          "2) \u0412\u0418\u0422\u042f\u0417\u0418"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          55,
-          265,
-          "0"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          42,
-          273,
-          "3) \u0417\u041e\u041c\u0411\u0418"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          55,
-          273,
-          "0"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          42,
-          281,
-          "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          55,
-          281,
-          "0"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          42,
-          289,
-          "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          55,
-          289,
-          "0"
-        ]
+        "KBUI",
+        "DialogClose",
+        []
       ],
       [
         "KBGFX",
@@ -23406,8 +23398,8 @@
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -23800,16 +23792,29 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.ArrangementOverflow.Count": 3,
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ReserveArmyRows": [
-        5,
-        6,
-        7,
-        8,
-        9
+      "Runtime.ArrangementOriginal": [
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        }
       ],
-      "Runtime.ArrangementReserve": 1,
+      "Runtime.ArrangementCount": 5,
       "Runtime.ArrangementText": [
         11,
         54,
@@ -23873,38 +23878,9 @@
         0,
         0
       ],
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
-      "Runtime.ArrangementCount": 5,
       "Runtime.AuthorityChange": 272,
-      "Runtime.ActiveArmyRows": [
-        1,
-        2,
-        3,
-        4,
-        4
-      ],
-      "Runtime.LastScan": 27,
+      "Runtime.ArrangementOverflow.Count": 3,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -23932,17 +23908,37 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ActiveArmyRows": [
+        1,
+        2,
+        3,
+        4,
+        4
+      ],
+      "Runtime.ReserveArmyRows": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "Runtime.LastScan": 27
     },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -24550,6 +24546,24 @@
       ],
       [
         "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
         "DrawDialog",
         [
           8,
@@ -24779,248 +24793,53 @@
       ],
       [
         "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
         "DrawArmyCaption",
         [
-          256,
+          0,
           0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
       [
         "KBUI",
-        "ShowNotice",
-        [
-          12
-        ]
-      ],
-      [
-        "KBUI",
-        "DrawDialog",
-        [
-          8,
-          232,
-          592,
-          321
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          24,
-          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0410\u0421\u0427\u0415\u0422"
-        ]
-      ],
-      [
-        "KBUI",
-        "DrawArmyCaption",
+        "Highlight",
         [
           1,
-          0,
-          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
+          2,
+          19
         ]
       ],
       [
-        "KBGFX",
-        "DrawText",
+        "KBUI",
+        "Highlight",
         [
-          0,
-          3,
-          257,
-          "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
+          1,
+          2,
+          19
         ]
       ],
       [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          257,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          265,
-          "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          265,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          273,
-          "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          273,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          281,
-          "4) \u0414\u0415\u041c\u041e\u041d\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          16,
-          281,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          42,
-          257,
-          "1) \u042d\u041b\u042c\u0424\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          55,
-          257,
-          "0"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          42,
-          265,
-          "2) \u0412\u0418\u0422\u042f\u0417\u0418"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          55,
-          265,
-          "0"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          42,
-          273,
-          "3) \u0417\u041e\u041c\u0411\u0418"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          55,
-          273,
-          "0"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          42,
-          281,
-          "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          55,
-          281,
-          "0"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          42,
-          289,
-          "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          55,
-          289,
-          "0"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          42,
-          297,
-          "6) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          55,
-          297,
-          "3"
-        ]
+        "KBUI",
+        "DialogClose",
+        []
       ],
       [
         "KBGFX",
@@ -25028,8 +24847,8 @@
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -25422,10 +25241,10 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Campaign.Army": [
+      "Runtime.ArrangementOriginal": [
         {
-          "Species": 5,
-          "Count": 0
+          "Species": 20,
+          "Count": 3
         },
         {
           "Species": 23,
@@ -25442,37 +25261,9 @@
         {
           "Species": 22,
           "Count": 3
-        },
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 6,
-          "Count": 0
-        },
-        {
-          "Species": 7,
-          "Count": 0
-        },
-        {
-          "Species": 8,
-          "Count": 0
-        },
-        {
-          "Species": 9,
-          "Count": 0
         }
       ],
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ReserveArmyRows": [
-        5,
-        6,
-        7,
-        8,
-        9
-      ],
-      "Runtime.ArrangementReserve": 1,
+      "Runtime.ArrangementCount": 5,
       "Runtime.ArrangementText": [
         8,
         54,
@@ -25536,38 +25327,8 @@
         0,
         0
       ],
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
-      "Runtime.ArrangementCount": 5,
       "Runtime.AuthorityChange": 272,
-      "Runtime.ActiveArmyRows": [
-        1,
-        2,
-        3,
-        4,
-        4
-      ],
-      "Runtime.LastScan": 27,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -25595,17 +25356,80 @@
         0,
         0,
         0
+      ],
+      "Runtime.ArrangementReserve": 1,
+      "Runtime.ActiveArmyRows": [
+        1,
+        2,
+        3,
+        4,
+        4
+      ],
+      "Runtime.ReserveArmyRows": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "Runtime.LastScan": 27,
+      "Campaign.Army": [
+        {
+          "Species": 5,
+          "Count": 0
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        },
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 6,
+          "Count": 0
+        },
+        {
+          "Species": 7,
+          "Count": 0
+        },
+        {
+          "Species": 8,
+          "Count": 0
+        },
+        {
+          "Species": 9,
+          "Count": 0
+        }
       ]
     },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -26213,6 +26037,24 @@
       ],
       [
         "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
         "DrawDialog",
         [
           8,
@@ -26438,6 +26280,24 @@
           55,
           297,
           "3"
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
         ]
       ],
       [
@@ -26671,6 +26531,24 @@
       ],
       [
         "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
         "DrawDialog",
         [
           8,
@@ -26899,6 +26777,24 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
         "KBART",
         "LoadCreatureArt",
         [
@@ -26917,13 +26813,18 @@
         ]
       ],
       [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
+      [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -27313,8 +27214,10 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Runtime.AuthorityChange": 272,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -27343,19 +27246,23 @@
         0,
         0
       ],
-      "Runtime.AuthorityChange": 272,
-      "Runtime.LastScan": 27,
-      "Runtime.ArrangementReserve": 1
+      "Runtime.ArrangementReserve": 1,
+      "Runtime.LastScan": 27
     },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -27739,8 +27646,7 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "ArmyOverview.matrix.select-filled-overflow-row": {
     "result": 0,
@@ -27749,15 +27655,29 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.ArrangementOverflow.Count": 3,
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ReserveArmyRows": [
-        5,
-        6,
-        7,
-        8,
-        9
+      "Runtime.ArrangementOriginal": [
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        }
       ],
+      "Runtime.ArrangementCount": 5,
       "Runtime.ArrangementText": [
         10,
         53,
@@ -27821,38 +27741,9 @@
         0,
         0
       ],
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
-      "Runtime.ArrangementCount": 5,
       "Runtime.AuthorityChange": 272,
-      "Runtime.ActiveArmyRows": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "Runtime.LastScan": 27,
+      "Runtime.ArrangementOverflow.Count": 3,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -27880,17 +27771,37 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.ActiveArmyRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "Runtime.ReserveArmyRows": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "Runtime.LastScan": 27
     },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -28498,6 +28409,24 @@
       ],
       [
         "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
         "DrawDialog",
         [
           8,
@@ -28723,6 +28652,24 @@
           55,
           297,
           "3"
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
         ]
       ],
       [
@@ -28955,13 +28902,36 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
+      [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -29354,8 +29324,29 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.ArrangementOverflow.Count": 25700,
-      "Runtime.ArrangementOverflow.Species": 100,
+      "Runtime.ArrangementOriginal": [
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 0,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        }
+      ],
+      "Runtime.ArrangementCount": 1,
       "Runtime.ArrangementText": [
         12,
         49,
@@ -29419,40 +29410,11 @@
         0,
         0
       ],
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 0,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        }
-      ],
-      "Runtime.AuthorityChange": 32,
-      "Runtime.ActiveArmyRows": [
-        1,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.LastScan": 27,
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.TextBuffer": [
-        8,
-        135,
+        1,
+        51,
         160,
         233,
         168,
@@ -29477,17 +29439,80 @@
         0,
         0,
         0
+      ],
+      "Runtime.ArrangementReserve": 1,
+      "Runtime.ActiveArmyRows": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Runtime.ReserveArmyRows": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Runtime.LastScan": 27,
+      "Campaign.Army": [
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 0,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        }
       ]
     },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
         [
           8,
           22,
-          488,
-          321
+          520,
+          341
         ]
       ],
       [
@@ -29635,18 +29660,38 @@
       ],
       [
         "KBUI",
-        "DrawArmyCaption",
+        "Highlight",
         [
-          257,
-          0,
-          "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
+          1,
+          2,
+          19
         ]
       ],
       [
         "KBUI",
-        "ShowNotice",
+        "Highlight",
         [
-          12
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          1,
+          2,
+          19
         ]
       ],
       [
@@ -29673,7 +29718,7 @@
         "KBUI",
         "DrawArmyCaption",
         [
-          0,
+          1,
           0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
@@ -29683,7 +29728,7 @@
         "DrawText",
         [
           0,
-          3,
+          42,
           257,
           "1) \u041a\u0420\u0415\u0421\u0422\u042c\u042f\u041d\u0415"
         ]
@@ -29693,10 +29738,33 @@
         "DrawText",
         [
           0,
-          16,
+          55,
           257,
           "3"
         ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          40,
+          2,
+          19
+        ]
+      ],
+      [
+        "KBUI",
+        "DialogClose",
+        []
       ],
       [
         "KBGFX",
@@ -29704,78 +29772,8 @@
         [
           8,
           22,
-          488,
-          321
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawTile",
-        [
-          1761,
-          0,
-          115
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          104,
-          81,
-          487,
-          81,
-          15
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          15,
-          32,
-          "\u041a\u0420\u0415\u0421\u0422\u042c\u042f\u041d\u0415"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          25,
-          32,
-          "3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          48,
-          "\u0423\u0434\u0430p  :3"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          30,
-          56,
-          "\u0417\u0430\u0449\u0438\u0442\u0430:6"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          15,
-          72,
-          "\u041a\u043e\u043d\u0442p\u043e\u043b\u0438p\u0443\u044e\u0442\u0441\u044f"
+          520,
+          341
         ]
       ],
       [

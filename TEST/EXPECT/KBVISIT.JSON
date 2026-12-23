@@ -70,7 +70,7 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 1
+      "Runtime.LastScan": 49
     },
     "calls_at_entry": [
       [
@@ -93,9 +93,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ]
     ],
     "creature_delta": {},
@@ -113,7 +131,7 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 1
+      "Runtime.LastScan": 49
     },
     "calls_at_entry": [
       [
@@ -136,9 +154,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ]
     ],
     "creature_delta": {},
@@ -254,7 +290,7 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 1
+      "Runtime.LastScan": 49
     },
     "calls_at_entry": [
       [
@@ -277,9 +313,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ]
     ],
     "creature_delta": {},
@@ -297,7 +351,7 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 1
+      "Runtime.LastScan": 49
     },
     "calls_at_entry": [
       [
@@ -320,9 +374,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ]
     ],
     "creature_delta": {},
@@ -489,6 +561,24 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          0,
+          2,
+          47
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          0,
+          2,
+          47
+        ]
+      ],
+      [
         "KBHUD",
         "RefreshGold",
         []
@@ -619,6 +709,24 @@
         "PlayCue",
         [
           1
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          0,
+          2,
+          47
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          0,
+          2,
+          47
         ]
       ],
       [
@@ -1639,6 +1747,24 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          0,
+          2,
+          47
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          0,
+          2,
+          47
+        ]
+      ],
+      [
         "KBHUD",
         "RefreshGold",
         []
@@ -1770,6 +1896,24 @@
         [
           1
         ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          0,
+          2,
+          47
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          0,
+          2,
+          47
+        ]
       ]
     ],
     "creature_delta": {},
@@ -1897,6 +2041,24 @@
         "PlayCue",
         [
           1
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          0,
+          2,
+          47
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          0,
+          2,
+          47
         ]
       ],
       [
@@ -2031,6 +2193,24 @@
         [
           1
         ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          0,
+          2,
+          47
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          0,
+          2,
+          47
+        ]
       ]
     ],
     "creature_delta": {},
@@ -2158,6 +2338,24 @@
         "PlayCue",
         [
           1
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          0,
+          2,
+          48
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          0,
+          2,
+          48
         ]
       ],
       [
@@ -2291,6 +2489,24 @@
         "PlayCue",
         [
           1
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          0,
+          2,
+          48
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          0,
+          2,
+          48
         ]
       ]
     ],
@@ -2455,9 +2671,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ],
       [
         "KBSESS",
@@ -2480,8 +2714,8 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 21,
-      "Campaign.HiddenSpellIsland": 100
+      "Campaign.HiddenSpellIsland": 100,
+      "Runtime.LastScan": 21
     },
     "calls_at_entry": [
       [
@@ -2504,9 +2738,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ]
     ],
     "creature_delta": {},
@@ -2547,9 +2799,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ]
     ],
     "creature_delta": {},
@@ -2590,9 +2860,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ]
     ],
     "creature_delta": {},
@@ -2610,8 +2898,8 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.BattleResult": 1,
-      "Runtime.LastScan": 21
+      "Runtime.LastScan": 21,
+      "Runtime.BattleResult": 1
     },
     "calls_at_entry": [
       [
@@ -2634,9 +2922,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ],
       [
         "KBBATTLE",
@@ -2676,9 +2982,9 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.BattleResult": 1,
+      "Campaign.HiddenSpellIsland": 100,
       "Runtime.LastScan": 1,
-      "Campaign.HiddenSpellIsland": 100
+      "Runtime.BattleResult": 1
     },
     "calls_at_entry": [
       [
@@ -2701,9 +3007,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ],
       [
         "KBBATTLE",
@@ -2788,9 +3112,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ]
     ],
     "creature_delta": {},
@@ -2831,9 +3173,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ]
     ],
     "creature_delta": {},
@@ -3062,9 +3422,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ]
     ],
     "creature_delta": {},
@@ -3105,9 +3483,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ]
     ],
     "creature_delta": {},
@@ -3168,9 +3564,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ]
     ],
     "creature_delta": {},
@@ -3211,9 +3625,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ]
     ],
     "creature_delta": {},
@@ -3274,9 +3706,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ]
     ],
     "creature_delta": {},
@@ -3317,9 +3767,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ]
     ],
     "creature_delta": {},
@@ -3380,9 +3848,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ]
     ],
     "creature_delta": {},
@@ -3423,9 +3909,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ]
     ],
     "creature_delta": {},
@@ -3486,9 +3990,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ]
     ],
     "creature_delta": {},
@@ -3529,9 +4051,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ]
     ],
     "creature_delta": {},
@@ -3633,9 +4173,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ],
       [
         "KBBATTLE",
@@ -3738,8 +4296,8 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 21,
-      "Campaign.HiddenSpellIsland": 100
+      "Campaign.HiddenSpellIsland": 100,
+      "Runtime.LastScan": 21
     },
     "calls_at_entry": [
       [
@@ -3762,9 +4320,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ],
       [
         "KBBATTLE",
@@ -3796,9 +4372,9 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.BattleResult": 1,
+      "Campaign.HiddenSpellIsland": 100,
       "Runtime.LastScan": 1,
-      "Campaign.HiddenSpellIsland": 100
+      "Runtime.BattleResult": 1
     },
     "calls_at_entry": [
       [
@@ -3821,9 +4397,27 @@
         ]
       ],
       [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
+      ],
+      [
         "KBINPUT",
         "ReadScanCode",
         []
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          36,
+          8,
+          4
+        ]
       ],
       [
         "KBBATTLE",
@@ -4065,6 +4659,24 @@
         "PlayCue",
         [
           1
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          0,
+          2,
+          47
+        ]
+      ],
+      [
+        "KBUI",
+        "Highlight",
+        [
+          0,
+          2,
+          47
         ]
       ],
       [

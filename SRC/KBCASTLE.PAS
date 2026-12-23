@@ -200,7 +200,7 @@ begin
       ActiveRows[I] := J;
       Str(I, Game.Runtime.TextBuffer);
       Text := Game.Runtime.TextBuffer + ') ' + CreatureDefinitions[Game.Campaign.Army[J].Species].Name;
-      DialogText(false, 1, I + 3, Text);
+      ArmyItem(false, I, I + 3, Text);
       Str(Game.Campaign.Army[J].Count, Game.Runtime.TextBuffer);
       DialogText(false, 14, I + 3, Game.Runtime.TextBuffer);
     end;
@@ -214,7 +214,7 @@ begin
       Str(I, Game.Runtime.TextBuffer);
       Text := Game.Runtime.TextBuffer + ') ' + CreatureDefinitions[Game.Campaign.Castles[Game.Campaign.Island,
     Slot].Species[J]].Name;
-      DialogText(false, 40, I + 3, Text);
+      ArmyItem(true, I, I + 3, Text);
       Str(Game.Campaign.Castles[Game.Campaign.Island, Slot].Counts[J], Game.Runtime.TextBuffer);
       DialogText(false, 53, I + 3, Game.Runtime.TextBuffer);
     end;
@@ -222,7 +222,7 @@ begin
   if Overflow.Species < 100 then
   begin
     Text := '6) ' + CreatureDefinitions[Overflow.Species].Name;
-    DialogText(false, 40, 9, Text);
+    ArmyItem(true, 6, 9, Text);
     Str(Overflow.Count, Game.Runtime.TextBuffer);
     DialogText(false, 53, 9, Game.Runtime.TextBuffer);
   end;
@@ -348,7 +348,7 @@ begin
   for J := 0 to 4 do OriginalArmy[J] := Game.Campaign.Army[J];
   DrawGarrison;
   repeat
-    Game.Runtime.LastScan := MenuSelect(1, 6, 4, MenuCancel + MenuTab);
+    Game.Runtime.LastScan := ArmyChoice(ReserveSelected, 4);
 
     case Game.Runtime.LastScan of
       9: ToggleGarrison;
@@ -457,8 +457,7 @@ begin
           5: DialogText(false, DialogCenter, 3, 'Чужеземец, что ты забыл в моем замке ?');
         end;
 
-        DialogText(false, DialogCenter, DialogFooter, 'Обидеться? (Y-да/N-нет)');
-        Game.Runtime.LastScan := ReadScanCode;
+        Ask(DialogFooter, 'Обидеться? (Y-да/N-нет)');
         if Game.Runtime.LastScan = 21 then
           if Game.Campaign.Flags.SiegeEngineOwned then
             if not Game.Campaign.Flags.ArmyAvailable then GameOver

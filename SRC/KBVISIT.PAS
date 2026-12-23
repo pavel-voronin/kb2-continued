@@ -157,9 +157,11 @@ begin
 
   ForcedBattle := Game.Campaign.Map[Game.Campaign.Island, Game.Campaign.Hero.X, Game.Campaign.Hero.Y] = 5;
   if ForcedBattle then
-    DialogText(false, DialogCenter, DialogFooter, 'Попался! Готовься к бою ( Нажмите любую клавишу )')
-  else DialogText(false, DialogCenter, DialogFooter, 'Дpаться будешь ( Y-да / N-нет ) ?');
-  Game.Runtime.LastScan := ReadScanCode;
+  begin
+    DialogText(false, DialogCenter, DialogFooter, 'Попался! Готовься к бою ( Нажмите любую клавишу )');
+    Game.Runtime.LastScan := ReadScanCode;
+  end
+  else Ask(DialogFooter, 'Дpаться будешь ( Y-да / N-нет ) ?');
   if not ForcedBattle and (Game.Runtime.LastScan <> 21) then Exit;
 
   if not Game.Campaign.Flags.ArmyAvailable then
@@ -198,8 +200,7 @@ var
 
 begin
   if ArmyReport(TReportSpecies(Game.Campaign.GuardianSpecies), TReportCounts(Game.Campaign.GuardianCounts), ' ') then;
-  DialogText(false, DialogCenter, DialogFooter, 'Дpаться будешь ( Y-да / N-нет ) ?');
-  Game.Runtime.LastScan := ReadScanCode;
+  Ask(DialogFooter, 'Дpаться будешь ( Y-да / N-нет ) ?');
 
   if Game.Runtime.LastScan = 21 then
     if Game.Campaign.Flags.ArmyAvailable then

@@ -11,6 +11,17 @@ uses KBTables, KBUI, KBArt, KBGfx, KBFiles, KBInput, KBState;
 
 procedure ArmyOverview;
 
+procedure ClearOverview;
+var
+  Page: word;
+begin
+  Page := Game.Runtime.PicturePage;
+  DialogClose;
+  Game.Runtime.PicturePage := 0;
+  ClearRectangle(8, 22, 520, 341);
+  Game.Runtime.PicturePage := Page;
+end;
+
 procedure DrawOverview;
 var
   I, Row: byte;
@@ -18,7 +29,7 @@ var
 
 begin
   Row := 0;
-  ClearRectangle(8, 22, 488, 321);
+  ClearOverview;
 
   for I := 0 to 4 do
     if Game.Campaign.Army[I].Species < 100 then
@@ -83,7 +94,7 @@ begin
       Str(Game.Runtime.ArrangementCount, Game.Runtime.TextBuffer);
       Game.Runtime.ArrangementText := Game.Runtime.TextBuffer + ') ' +
     CreatureDefinitions[Game.Campaign.Army[I].Species].Name;
-      DialogText(false, 1, Game.Runtime.ArrangementCount + 1, Game.Runtime.ArrangementText);
+      ArmyItem(false, Game.Runtime.ArrangementCount, Game.Runtime.ArrangementCount + 1, Game.Runtime.ArrangementText);
       Str(Game.Campaign.Army[I].Count, Game.Runtime.TextBuffer);
       DialogText(false, 14, Game.Runtime.ArrangementCount + 1, Game.Runtime.TextBuffer);
     end;
@@ -97,7 +108,7 @@ begin
       Str(Game.Runtime.ArrangementCount, Game.Runtime.TextBuffer);
       Game.Runtime.ArrangementText := Game.Runtime.TextBuffer + ') ' +
     CreatureDefinitions[Game.Campaign.Army[I].Species].Name;
-      DialogText(false, 40, Game.Runtime.ArrangementCount + 1, Game.Runtime.ArrangementText);
+      ArmyItem(true, Game.Runtime.ArrangementCount, Game.Runtime.ArrangementCount + 1, Game.Runtime.ArrangementText);
       Str(Game.Campaign.Army[I].Count, Game.Runtime.TextBuffer);
       DialogText(false, 53, Game.Runtime.ArrangementCount + 1, Game.Runtime.TextBuffer);
     end;
@@ -105,7 +116,7 @@ begin
   if Game.Runtime.ArrangementOverflow.Species < 100 then
   begin
     Game.Runtime.ArrangementText := '6) ' + CreatureDefinitions[Game.Runtime.ArrangementOverflow.Species].Name;
-    DialogText(false, 40, 7, Game.Runtime.ArrangementText);
+    ArmyItem(true, 6, 7, Game.Runtime.ArrangementText);
     Str(Game.Runtime.ArrangementOverflow.Count, Game.Runtime.TextBuffer);
     DialogText(false, 53, 7, Game.Runtime.TextBuffer);
   end;
@@ -208,7 +219,7 @@ begin
   for I := 0 to 4 do Game.Runtime.ArrangementOriginal[I] := Game.Campaign.Army[I];
   DrawArrangement;
   repeat
-    Game.Runtime.LastScan := MenuSelect(1, 6, 2, MenuCancel + MenuTab);
+    Game.Runtime.LastScan := ArmyChoice(Game.Runtime.ArrangementReserve, 2);
 
     case Game.Runtime.LastScan of
       9: ToggleArrangement;
@@ -251,7 +262,7 @@ begin
   end
   else
   begin
-    ClearRectangle(8, 22, 488, 321);
+    ClearOverview;
     HeaderPrompt(6);
     DrawText(false, 23, 150, '‚Ž‰‘ŠŽ Ž’‘“’‘’‚“…’ !');
     Game.Runtime.LastScan := ReadCharCode;

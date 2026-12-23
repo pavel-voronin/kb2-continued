@@ -899,7 +899,7 @@
           0,
           2,
           8,
-          "\u041a\u043b\u0430\u0432\u0438\u0448\u0438 \"1\"..\"7\" \u0430\u043a\u0442\u0438\u0432\u043d\u044b     Esc-\u0432\u044b\u0445\u043e\u0434"
+          "\u0421\u0442\u0440\u0435\u043b\u043a\u0438-\u0432\u044b\u0431\u043e\u0440   Enter \u0438\u043b\u0438 \u0446\u0438\u0444\u0440\u0430   Esc-\u0432\u044b\u0445\u043e\u0434"
         ]
       ]
     ],
@@ -1158,7 +1158,7 @@
           0,
           2,
           8,
-          "\u041a\u043b\u0430\u0432\u0438\u0448\u0438 \"1\"..\"8\" \u0430\u043a\u0442\u0438\u0432\u043d\u044b     Esc-\u0432\u044b\u0445\u043e\u0434"
+          "\u0421\u0442\u0440\u0435\u043b\u043a\u0438-\u0432\u044b\u0431\u043e\u0440   Enter \u0438\u043b\u0438 \u0446\u0438\u0444\u0440\u0430   Esc-\u0432\u044b\u0445\u043e\u0434"
         ]
       ]
     ],
@@ -1703,7 +1703,7 @@
           0,
           2,
           8,
-          "Tab-p\u0430\u0441\u0447\u0435\u0442/p\u0435\u0437\u0435p\u0432   1..6-\u0432\u044b\u0431\u043ep \u0432\u043e\u0438\u043d\u043e\u0432   Esc-\u0432\u044b\u0445\u043e\u0434"
+          "Tab-\u043a\u043e\u043b\u043e\u043d\u043a\u0430   \u0421\u0442\u0440\u0435\u043b\u043a\u0438-\u0432\u044b\u0431\u043e\u0440   Enter \u0438\u043b\u0438 \u0446\u0438\u0444\u0440\u0430   Esc-\u0432\u044b\u0445\u043e\u0434"
         ]
       ]
     ],
@@ -1799,22 +1799,12 @@
     "calls_at_entry": [
       [
         "KBGFX",
-        "ClearRectangle",
-        [
-          16,
-          8,
-          560,
-          15
-        ]
-      ],
-      [
-        "KBGFX",
         "DrawText",
         [
           0,
           2,
           8,
-          "\u041d\u0435\u043a\u0443\u0434\u0430 \u043f\u0435p\u0435\u043d\u043e\u0441\u0438\u0442\u044c! \u0412\u044b \u0434\u043e\u043b\u0436\u043d\u044b \u0441\u043d\u0430\u0447\u0430\u043b\u0430 \u0432\u044b\u0431p\u0430\u0442\u044c \u0442\u0435\u043b\u0430."
+          "\u0414\u043b\u044f \u043f\u0435p\u0435\u043d\u043e\u0441\u0430 \u0441\u043d\u0430\u0447\u0430\u043b\u0430 \u0432\u044b\u0431\u0435p\u0438\u0442\u0435 \u0442\u0435\u043b\u0430.           "
         ]
       ]
     ],
@@ -1888,7 +1878,7 @@
           0,
           2,
           8,
-          "\u0423\u043a\u0430\u0437\u0430\u043d\u043d\u044b\u0435 \u0446\u0438\u0444p\u043e\u0432\u044b\u0435 \u043a\u043b\u0430\u0432\u0438\u0448\u0438 \u0430\u043a\u0442\u0438\u0432\u043d\u044b     Esc-\u0432\u044b\u0445\u043e\u0434"
+          "\u0421\u0442\u0440\u0435\u043b\u043a\u0438-\u0432\u044b\u0431\u043e\u0440   Enter \u0438\u043b\u0438 \u0446\u0438\u0444\u0440\u0430   Esc-\u0432\u044b\u0445\u043e\u0434"
         ]
       ]
     ],
@@ -1953,6 +1943,16 @@
           8,
           560,
           15
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          2,
+          8,
+          "Enter-\u0432\u043f\u0435\u0440\u0435\u0434   \u0421\u0442\u0440\u0435\u043b\u043a\u0438-\u043b\u0438\u0441\u0442\u0430\u0442\u044c   Esc-\u0432\u044b\u0445\u043e\u0434"
         ]
       ]
     ],
@@ -3812,7 +3812,7 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 28
+      "Runtime.LastScan": 21
     },
     "calls_at_entry": [
       [
@@ -3945,7 +3945,38 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": []
+    "ports": [
+      [
+        964,
+        2,
+        3842
+      ],
+      [
+        974,
+        2,
+        6147
+      ],
+      [
+        974,
+        2,
+        3
+      ],
+      [
+        964,
+        2,
+        3842
+      ],
+      [
+        974,
+        2,
+        6147
+      ],
+      [
+        974,
+        2,
+        3
+      ]
+    ]
   },
   "ShowNotice.matrix.14": {
     "result": 0,
@@ -4096,7 +4127,7 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 28
+      "Runtime.LastScan": 21
     },
     "calls_at_entry": [
       [
@@ -4229,7 +4260,38 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": []
+    "ports": [
+      [
+        964,
+        2,
+        3842
+      ],
+      [
+        974,
+        2,
+        6147
+      ],
+      [
+        974,
+        2,
+        3
+      ],
+      [
+        964,
+        2,
+        3842
+      ],
+      [
+        974,
+        2,
+        6147
+      ],
+      [
+        974,
+        2,
+        3
+      ]
+    ]
   },
   "ShowNotice.matrix.16": {
     "result": 0,
@@ -6247,9 +6309,8 @@
     "calls_at_entry": [
       [
         "KBGFX",
-        "DrawText",
+        "DrawDisabledText",
         [
-          0,
           2,
           249,
           "UNIT"
@@ -6338,29 +6399,9 @@
     },
     "calls_at_entry": [
       [
-        "KBGFX",
-        "DrawText",
-        [
-          1,
-          2,
-          241,
-          "UNIT"
-        ]
-      ],
-      [
         "KBINPUT",
         "ReadScanCode",
         []
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          241,
-          "UNIT"
-        ]
       ]
     ],
     "creature_delta": {},
@@ -6371,7 +6412,38 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": []
+    "ports": [
+      [
+        964,
+        2,
+        3842
+      ],
+      [
+        974,
+        2,
+        6147
+      ],
+      [
+        974,
+        2,
+        3
+      ],
+      [
+        964,
+        2,
+        3842
+      ],
+      [
+        974,
+        2,
+        6147
+      ],
+      [
+        974,
+        2,
+        3
+      ]
+    ]
   },
   "MenuBrowse.army": {
     "result": 0,
@@ -6384,29 +6456,9 @@
     },
     "calls_at_entry": [
       [
-        "KBGFX",
-        "DrawText",
-        [
-          1,
-          2,
-          241,
-          "UNIT"
-        ]
-      ],
-      [
         "KBINPUT",
         "ReadScanCode",
         []
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          241,
-          "UNIT"
-        ]
       ]
     ],
     "creature_delta": {},
@@ -6417,7 +6469,38 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": []
+    "ports": [
+      [
+        964,
+        2,
+        3842
+      ],
+      [
+        974,
+        2,
+        6147
+      ],
+      [
+        974,
+        2,
+        3
+      ],
+      [
+        964,
+        2,
+        3842
+      ],
+      [
+        974,
+        2,
+        6147
+      ],
+      [
+        974,
+        2,
+        3
+      ]
+    ]
   },
   "MenuSelect.empty": {
     "result": 48,
@@ -6435,7 +6518,38 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": []
+    "ports": [
+      [
+        964,
+        2,
+        3842
+      ],
+      [
+        974,
+        2,
+        6147
+      ],
+      [
+        974,
+        2,
+        3
+      ],
+      [
+        964,
+        2,
+        3842
+      ],
+      [
+        974,
+        2,
+        6147
+      ],
+      [
+        974,
+        2,
+        3
+      ]
+    ]
   },
   "MenuSelect.army": {
     "result": 48,
@@ -6453,7 +6567,38 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": []
+    "ports": [
+      [
+        964,
+        2,
+        3842
+      ],
+      [
+        974,
+        2,
+        6147
+      ],
+      [
+        974,
+        2,
+        3
+      ],
+      [
+        964,
+        2,
+        3842
+      ],
+      [
+        974,
+        2,
+        6147
+      ],
+      [
+        974,
+        2,
+        3
+      ]
+    ]
   },
   "DialogClose.empty": {
     "result": 0,
@@ -6578,5 +6723,257 @@
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
     "ports": []
+  },
+  "ArmyItem.empty": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {},
+    "calls_at_entry": [
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          3,
+          241,
+          "UNIT"
+        ]
+      ]
+    ],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "ArmyItem.army": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {},
+    "calls_at_entry": [
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          42,
+          241,
+          "UNIT"
+        ]
+      ]
+    ],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "Highlight.empty": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {},
+    "calls_at_entry": [],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "Highlight.army": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {},
+    "calls_at_entry": [],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "ArmyChoice.empty": {
+    "result": 27,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.LastScan": 27
+    },
+    "calls_at_entry": [],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "ArmyChoice.army": {
+    "result": 27,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.LastScan": 27
+    },
+    "calls_at_entry": [],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "Ask.empty": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.LastScan": 49
+    },
+    "calls_at_entry": [
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          35,
+          241,
+          "UNIT"
+        ]
+      ],
+      [
+        "KBINPUT",
+        "ReadScanCode",
+        []
+      ]
+    ],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": [
+      [
+        964,
+        2,
+        3842
+      ],
+      [
+        974,
+        2,
+        6147
+      ],
+      [
+        974,
+        2,
+        3
+      ],
+      [
+        964,
+        2,
+        3842
+      ],
+      [
+        974,
+        2,
+        6147
+      ],
+      [
+        974,
+        2,
+        3
+      ]
+    ]
+  },
+  "Ask.army": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.LastScan": 49
+    },
+    "calls_at_entry": [
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          35,
+          241,
+          "UNIT"
+        ]
+      ],
+      [
+        "KBINPUT",
+        "ReadScanCode",
+        []
+      ]
+    ],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": [
+      [
+        964,
+        2,
+        3842
+      ],
+      [
+        974,
+        2,
+        6147
+      ],
+      [
+        974,
+        2,
+        3
+      ],
+      [
+        964,
+        2,
+        3842
+      ],
+      [
+        974,
+        2,
+        6147
+      ],
+      [
+        974,
+        2,
+        3
+      ]
+    ]
   }
 }

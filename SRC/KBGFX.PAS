@@ -256,9 +256,9 @@ end;
 
 procedure DrawDisabledText(X: byte; Y: word; Text: string);
 begin
-  { Обнуляем плоскости RGB, оставляя маску букв в плоскости яркости EGA. }
+  { Обнуляем плоскость яркости EGA, оставляя маску букв в плоскостях RGB. }
   PortW[$3CE] := $0000;
-  PortW[$3CE] := $0701;
+  PortW[$3CE] := $0801;
   DrawText(false, X, Y, Text);
   PortW[$3CE] := $0001;
 end;

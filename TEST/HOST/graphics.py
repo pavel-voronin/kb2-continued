@@ -131,6 +131,71 @@ def cases(module):
 
         yield Case("menu.partial-grid-and-wrap", navigation)
 
+        def invert(v):
+            g = v.fixture()
+            for page in (802, 803, 32768):
+                g.Runtime.PicturePage = page
+                v.set_game(g)
+                ready(v, v.invoke("DialogBegin", 9))
+                start = (page & 32768) + (249 if page == 32768 else 263) * 80 + 4
+                for i, plane in enumerate(v.ega.planes):
+                    plane[start] = 17 + i
+                before = [bytes(p) for p in v.ega.planes]
+                for on in (True, False):
+                    ready(v, v.invoke("Highlight", 2, 1, 12))
+                    for plane, original in zip(v.ega.planes, before):
+                        expected = bytearray(original)
+                        if on:
+                            for y in range(8):
+                                for x in range(12):
+                                    expected[start + y * 80 + x] ^= 255
+                        assert expected == plane
+                    assert v.ega.gc[3] == 0
+            ready(v, v.invoke("Highlight", 70, 0, 8))
+            ready(v, v.invoke("Highlight", 70, 0, 8))
+            assert before == [bytes(p) for p in v.ega.planes]
+
+        yield Case("menu.inverse-and-restore", invert)
+
+        def groups(v):
+            v.fixture()
+            ready(v, v.invoke("DialogBegin", 10))
+            for side, count in [(False, 2), (True, 5)]:
+                for i in range(1, count + 1):
+                    ready(v, v.invoke("ArmyItem", side, i, 3 + i, v.string_arg(str(i))))
+            for side, keys, result in [(True, [(80,)] * 4 + [(75,)], 9),
+                                       (False, [(77,)], 9), (True, [13], 50),
+                                       (False, [53, 49], 49), (False, [9], 9)]:
+                assert ready(v, v.invoke("ArmyChoice", side, 4, keys=keys)) == result
+            ready(v, v.invoke("DialogBegin", 10))
+            ready(v, v.invoke("ArmyItem", True, 1, 4, v.string_arg("A")))
+            assert ready(v, v.invoke("ArmyChoice", False, 4)) == 9
+            assert ready(v, v.invoke("ArmyChoice", True, 4, keys=[9, 13])) == 49
+            ready(v, v.invoke("DialogBegin", 9))
+            assert ready(v, v.invoke("MenuSelect", 0, 6, 2, 1,
+                                     keys=[(80,)] * 4 + [(77,), (75,), 13])) == 49
+            assert ready(v, v.invoke("MenuSelect", 0, 6, 2, 1, keys=[27])) == 27
+            assert ready(v, v.invoke("MenuSelect", 1, 7, 2, 3, keys=[(80,), 9])) == 9
+            assert ready(v, v.invoke("MenuSelect", 1, 7, 2, 3, keys=[13])) == 50
+
+            ready(v, v.invoke("DialogBegin", 9))
+            ready(v, v.invoke("MenuItem", 1, False, v.string_arg("X")))
+            assert ready(v, v.invoke("MenuSelect", 1, 1, 2, 9, keys=[104])) == 104
+
+        yield Case("menu.columns-and-trade", groups)
+
+        def ask(v):
+            v.fixture()
+            ready(v, v.invoke("DialogBegin", 9))
+            for scans, expected in [([28], 21), ([75, 28], 21), ([77, 77, 28], 49),
+                                    ([15, 28], 49), ([21], 21), ([49], 49), ([1], 49),
+                                    ([2, 3, 77, 75, 75, 28], 21)]:
+                v.scans.extend(scans)
+                ready(v, v.invoke("Ask", 253, v.string_arg("OK? (Y-yes/N-no)")))
+                assert v.game().Runtime.LastScan == expected and not v.scans
+
+        yield Case("menu.yes-no", ask)
+
         def choices(v):
             v.fixture()
             ready(v, v.invoke("DialogBegin", 9))
@@ -480,10 +545,10 @@ def cases(module):
         for index, plane in enumerate(v.ega.planes):
             for row, bits in enumerate(glyph):
                 offset = (3 + row) * 80 + 2
-                assert plane[offset:offset + 2] == bytes([bits if index == 3 else 0]) * 2
+                assert plane[offset:offset + 2] == bytes([bits if index < 3 else 0]) * 2
         assert v.ega.gc[1] == 0
 
-    yield Case("text.disabled.dark-gray", disabled_text)
+    yield Case("text.disabled.light-gray", disabled_text)
     for highlighted in (False, True):
 
         def text(v, highlighted=highlighted):

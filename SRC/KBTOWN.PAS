@@ -201,7 +201,7 @@ procedure GoodsTransaction;
 
 const
   GoldBlank = '       ';
-  QuantityBlank = '            ';
+  QuantityBlank = '               ';
 
 var
   Capacity, Price: word;
@@ -231,7 +231,7 @@ begin
   DialogText(false, 50, 0, GoldBlank);
   Str(Game.Campaign.Gold, Game.Runtime.TextBuffer);
   DialogText(false, 50, 0, Game.Runtime.TextBuffer);
-  DialogText(false, 43, 8, QuantityBlank);
+  DialogText(false, 43, DialogFooter, QuantityBlank);
   HeaderPrompt(3);
 end;
 
@@ -317,6 +317,8 @@ begin
     case Game.Runtime.LastScan of
       49..55: GoodsTransaction;
       9: ToggleGoodsMode;
+      75: if not BuyMode then ToggleGoodsMode;
+      77: if BuyMode then ToggleGoodsMode;
     end;
   until Game.Runtime.LastScan = 27;
   Game.Runtime.LastScan := 48;
@@ -364,8 +366,7 @@ begin
         end;
     until false;
 Found:
-    DialogText(false, DialogCenter, DialogFooter, Caption);
-    Game.Runtime.LastScan := ReadScanCode;
+    Ask(DialogFooter, Caption);
 
     if Game.Runtime.LastScan = 21 then
     begin
@@ -415,9 +416,16 @@ begin
   end;
 
   repeat
-    if (Game.Campaign.Island > 1) and (TownState.Slot = 1) then HeaderPrompt(9)
-    else HeaderPrompt(2);
-    DialogBegin(DialogMin);
+    if (Game.Campaign.Island > 1) and (TownState.Slot = 1) then
+    begin
+      HeaderPrompt(9);
+      DialogBegin(10);
+    end
+    else
+    begin
+      HeaderPrompt(2);
+      DialogBegin(DialogMin);
+    end;
     DialogText(false, 0, 0, TownCaption);
     DialogText(false, 7, 0, TownNames[Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Name]);
     DialogText(false, 40, 0, GoldCaption);
@@ -439,7 +447,10 @@ begin
     MenuItem(6, true, WorkersMenuItem);
     MenuItem(7, true, GoodsMenuItem);
     if (Game.Campaign.Island > 1) and (TownState.Slot = 1) then
-      Game.Runtime.LastScan := MenuSelect(1, 8, 2, MenuCancel + MenuOnce)
+    begin
+      MenuItem(8, not Game.Campaign.Relics[Game.Campaign.Island].Owned, '8) Ритуальный пpедмет');
+      Game.Runtime.LastScan := MenuSelect(1, 8, 2, MenuCancel + MenuOnce);
+    end
     else Game.Runtime.LastScan := MenuSelect(1, 7, 2, MenuCancel + MenuOnce);
 
     case Game.Runtime.LastScan of

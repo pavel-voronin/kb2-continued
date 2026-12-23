@@ -157,8 +157,7 @@ var
   Title: string[25];
 
 begin
-  DialogBegin(12);
-  HeaderPrompt(5);
+  DialogBegin(14);
   Title := Game.Runtime.SpellTitles[Spell] + SpellCaption;
   DialogTitle(Title);
   Game.Campaign.Flags.SpellUsed[Spell] := true;
@@ -181,10 +180,6 @@ begin
     DialogText(false, 2, 7, SpiritSummoningLine3);
     DialogText(false, 2, 8, SpiritSummoningLine4);
   end;
-
-  repeat
-    Game.Runtime.LastScan := ReadScanCode
-  until Game.Runtime.LastScan = 1;
 end;
 
 procedure InstructionIntro(Basic: boolean);
@@ -214,8 +209,7 @@ const
   MutantCreationLine10 = 'недель, в течение котоpого эти воины жизнеспособны.';
 
 begin
-  DialogBegin(12);
-  HeaderPrompt(5);
+  DialogBegin(14);
   Game.Campaign.Flags.InstructionsShown := true;
 
   if Basic then
@@ -246,38 +240,52 @@ begin
     DialogText(false, 0, 9, MutantCreationLine9);
     DialogText(false, 0, 10, MutantCreationLine10);
   end;
-
-  repeat
-    Game.Runtime.LastScan := ReadScanCode
-  until Game.Runtime.LastScan = 1;
 end;
 
 procedure InstructionBook;
-label
-  ShowPages;
-
 var
-  I: byte;
+  Pages: array[0..8] of byte;
+  I, Page, Last: byte;
 
 begin
-  if Game.Campaign.Difficulty = 3 then
+  if Game.Campaign.Difficulty <> 3 then
   begin
-    if CountRitualSpells = 0 then
-      if Game.Campaign.Flags.InstructionsShown then ShowNotice(16)
-      else InstructionIntro(true)
-    else
-      if Game.Campaign.Flags.InstructionsShown then
+    ShowNotice(17);
+    Exit;
+  end;
+  Last := 0;
+  if CountRitualSpells <> 0 then
+    for I := 0 to 7 do
+      if Game.Campaign.Flags.SpellAvailable[I] then
       begin
-ShowPages:
-        for I := 0 to 7 do if Game.Campaign.Flags.SpellAvailable[I] then InstructionPage(I);
-      end
-      else
-      begin
-        InstructionIntro(false);
-        goto ShowPages;
+        Inc(Last);
+        Pages[Last] := I;
       end;
-  end
-  else ShowNotice(17);
+  if (Last = 0) and Game.Campaign.Flags.InstructionsShown then
+  begin
+    ShowNotice(16);
+    Exit;
+  end;
+  Page := Ord(Game.Campaign.Flags.InstructionsShown);
+  HeaderPrompt(31);
+  repeat
+    if Page = 0 then InstructionIntro(Last = 0)
+    else InstructionPage(Pages[Page]);
+    if Last <> 0 then
+      if Page = 0 then DialogText(false, DialogCenter, DialogFooter, 'Вправо - вперед')
+      else if Page = Last then DialogText(false, DialogCenter, DialogFooter, 'Влево - назад')
+      else DialogText(false, DialogCenter, DialogFooter, 'Влево - назад     Вправо - вперед');
+    repeat
+      Game.Runtime.LastScan := ReadScanCode
+    until Game.Runtime.LastScan in [1, 28, 72, 75, 77, 80];
+    case Game.Runtime.LastScan of
+      1: Exit;
+      28: Inc(Page);
+      72, 75: if Page > 0 then Dec(Page);
+    else
+      if Page < Last then Inc(Page);
+    end;
+  until Page > Last;
 end;
 
 begin

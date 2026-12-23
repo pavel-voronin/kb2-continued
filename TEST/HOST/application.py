@@ -1,11 +1,57 @@
 """Short orchestration protocols; the game loop is never a playthrough."""
 
 from cases import Case, ready
-from characterise import preset, tree, projection
-from runtime import INDEX
+from characterise import battle, preset, tree, projection
+from runtime import INDEX, linear
 
 
 def cases(module):
+    # The normal menu skips absent rows. Exercise the original callers'
+    # safeguards separately with a stale selection from the UI boundary.
+    if module in ("KBARMY", "KBCASTLE", "KBBRES"):
+        for peer in (False, True):
+            for number in ((1, 6) if peer and module != "KBBRES" else (1,)):
+                def stale(v, peer=peer, number=number):
+                    g = preset(v)
+                    g.Campaign.Flags.ArmyAvailable = True
+                    g.Campaign.Castles[0][0].Owned = True
+                    g.Campaign.Castles[0][0].Species[:] = [100] * 5
+                    v.set_game(g)
+                    steps = iter(([9] if peer != (module == "KBCASTLE") else []) + [48 + number, 27])
+                    responses = {"ArmyChoice": lambda vm, args: next(steps)}
+                    if module == "KBBRES":
+                        combat = battle(v, True)
+                        combat.Player[5].Species = 1
+                        address = v.alloc(combat)
+
+                        def remove_stack(vm, args):
+                            key = next(steps)
+                            if key == 49:
+                                combat.Player[5 if peer else 0].Species = 100
+                                vm.cpu.mem_write(linear(address), bytes(combat))
+                                current = vm.game()
+                                current.Runtime.BattleField[0][0] = 0
+                                vm.set_game(current)
+                            return key
+
+                        ready(v, v.invoke("ReserveMenu", address, responses={"ArmyChoice": remove_stack}))
+                        assert not any(n == "FindUnitCell" for _, n, _ in v.calls)
+                    else:
+                        entry = "CastleVisit" if module == "KBCASTLE" else "ArmyOverview"
+                        ready(v, v.invoke(entry, keys=[9, 27], responses=responses))
+                        assert any(n == "ShowNotice" and a == [12] for _, n, a in v.calls)
+                    assert bytes(g.Campaign.Army) == bytes(v.game().Campaign.Army)
+
+                yield Case(f"menu.stale-row.{peer}.{number}", stale)
+    if module == "KBTOWN":
+        def stale_relic(v):
+            g = preset(v)
+            steps = iter([56, 27])
+            ready(v, v.invoke("TownVisit", responses={"MenuSelect": lambda vm, args: next(steps)}))
+            assert bytes(g.Campaign.Relics) == bytes(v.game().Campaign.Relics)
+            assert not any(n == "ShowNotice" for _, n, _ in v.calls)
+
+        yield Case("menu.stale-relic", stale_relic)
     if module == "KBHERO":
 
         def unpopulated_row(v):
@@ -41,6 +87,28 @@ def cases(module):
             "dismiss.unpopulated-row-with-defined-stack-background", unpopulated_row
         )
     elif module == "KBARMY":
+        for available in (False, True):
+            def clear_overview(v, available=available):
+                g = preset(v)
+                g.Runtime.PicturePage = 802
+                g.Campaign.Flags.ArmyAvailable = available
+                v.set_game(g)
+                clears = []
+
+                def capture(vm, args):
+                    if args[1] == 22:
+                        clears.append((vm.game().Runtime.PicturePage, list(args)))
+                    return 0
+
+                v.responses["ClearRectangle"] = capture
+                ready(v, v.invoke("ArmyOverview", keys=[9, 27, 27] if available else [27]))
+                assert clears == [(0, [8, 22, 520, 341])] * (2 if available else 1), clears
+                assert v.game().Runtime.PicturePage == 802
+                if available:
+                    assert any(n == "DialogClose" for _, n, _ in v.calls)
+
+            yield Case(f"army.clear-field.available-{available}", clear_overview)
+
         for name, keys, expected in (
             ("return-first", [49, 54], list(range(10))),
             ("return-second", [50, 54], list(range(10))),
