@@ -3,9 +3,141 @@
 from cases import Case, ready
 from runtime import linear
 import struct
+import unicorn as uc
 
 
 def cases(module):
+    if module == "KBVIEW":
+        def fog(v):
+            g = v.fixture()
+            v.cpu.mem_write(linear(g.Runtime.PictureBanks[0]), b"\xff" * 2880)
+            for x in range(27, 34):
+                for y in range(27, 34):
+                    g.Campaign.Map[0][x][y] = 0
+                    g.Campaign.Flags.Discovery[0][x][y] = (x + y) % 2 == 1
+            # The host mocks KBGfx calls. Seed the central 5x5 tiles.
+            for plane in v.ega.planes:
+                for row in range(32, 332):
+                    for page in (0, 32768):
+                        start = page + row * 80 + 3
+                        plane[start:start + 60] = b"\xff" * 60
+            v.set_game(g)
+            ready(v, v.invoke("DrawAdventureField"))
+
+            def color(x, y):
+                offset = y * 80 + x // 8
+                return sum(((p[offset] >> (7 - x % 8)) & 1) << i
+                           for i, p in enumerate(v.ega.planes))
+
+            for x, y, dx, dy in [(24, 100, 1, 0), (503, 100, -1, 0),
+                                  (130, 32, 0, 1), (130, 331, 0, -1)]:
+                # The outside strip is hidden. The field is solid white.
+                colors = set()
+                for t in range(40):
+                    for d in range(-8, 7):
+                        c = color(x + dx*d + abs(dy)*t, y + dy*d + abs(dx)*t)
+                        if d < 0:
+                            assert c in (0, 7, 8), (x, y, d, t, c)
+                        elif d >= 3:
+                            assert c == 15, (x, y, d, t, c)
+                        else:
+                            colors.add(c)
+                assert 8 in colors and 15 in colors, (x, y, colors)
+            assert v.ega.gc[3] == 0
+
+            # A second draw must never erase even one visible fog byte.
+            start = 332 * 80 + 15
+            expected = [bytes(p[start:start + 12]) for p in v.ega.planes]
+            changes = []
+
+            def watch(cpu, access, address, size, value, user):
+                if any(p[start:start + 12] != row
+                       for p, row in zip(v.ega.planes, expected)):
+                    changes.append(address)
+
+            hook = v.cpu.hook_add(uc.UC_HOOK_MEM_WRITE, watch, None,
+                                  0xA0000 + start, 0xA0000 + start + 11)
+            try:
+                ready(v, v.invoke("DrawAdventureField"))
+            finally:
+                v.cpu.hook_del(hook)
+            assert not changes, ("visible fog erased", len(changes))
+
+            # Reveal a bottom tile, then cover it again. A cached strip must
+            # not survive on the open side of the new boundary.
+            g = v.game()
+            g.Campaign.Flags.Discovery[0][29][33] = True
+            v.set_game(g)
+            ready(v, v.invoke("DrawAdventureField"))
+            assert all(color(x, 332) == 15 for x in range(128, 208))
+            g.Campaign.Flags.Discovery[0][29][33] = False
+            v.set_game(g)
+            ready(v, v.invoke("DrawAdventureField"))
+            assert [bytes(p[start:start + 12]) for p in v.ega.planes] == expected
+            assert v.ega.gc[5] == 0
+
+        yield Case("fog.coverage", fog)
+
+        for inner in (False, True):
+            def corners(v, inner=inner):
+                g = v.fixture()
+                v.cpu.mem_write(linear(g.Runtime.PictureBanks[0]), b"\xff" * 2880)
+                for x in range(27, 34):
+                    for y in range(27, 34):
+                        g.Campaign.Map[0][x][y] = 0
+                        g.Campaign.Flags.Discovery[0][x][y] = (
+                            not inner and (x in range(28, 33) or y in range(28, 33))
+                        )
+                for plane in v.ega.planes:
+                    for row in range(32, 332):
+                        start = 32768 + row * 80 + 3
+                        plane[start:start + 60] = b"\xff" * 60
+                v.set_game(g)
+                ready(v, v.invoke("DrawAdventureField"))
+                # Rows run from the water towards the fog, mirrored on each side.
+                if inner:
+                    pattern = [
+                        "######o#oo..............",
+                        "######ooo...............",
+                        "######ooo...............",
+                        "#####o##o...............",
+                        "#######oooo.............",
+                        "######o###o.............",
+                        "##########+.............",
+                        "#########oo.............",
+                        "########o##.............",
+                        "########oo#ooo#o........",
+                        "##########o###o+...o....",
+                        "############o##oo+ooo##o",
+                        "#############o##ooo#oooo",
+                        "###############oooo###o#",
+                        "###############o########",
+                        "#################o######",
+                        "########################",
+                        "########################",
+                    ]
+                else:
+                    pattern = [
+                        "................",
+                        "o#o..o..........",
+                        "ooooooo.........",
+                        "oo#ooooo........",
+                        "#o####ooo.......",
+                        "###o##oo........",
+                        "#######ooo......",
+                        "########........",
+                    ]
+                for left, sx in ((24, 1), (503, -1)):
+                    for bottom, sy in ((331, 1), (32, -1)):
+                        for y, line in enumerate(pattern, -12 if inner else -3):
+                            for x, mark in enumerate(line, -8):
+                                color = v.ega.pixel(left + sx * x, bottom + sy * (y + 1))
+                                assert color == {".": 15, "o": 8, "+": 7, "#": 0}[mark], (
+                                    left, bottom, x, y, color, mark
+                                )
+
+            yield Case("fog.concave" if inner else "fog.convex", corners)
+
     if module != "KBGFX":
         return
 

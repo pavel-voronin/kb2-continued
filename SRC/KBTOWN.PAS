@@ -382,7 +382,7 @@ end;
 begin
   Page := Game.Runtime.PicturePage;
   Game.Runtime.PicturePage := 32768;
-  if Game.Runtime.TownPictureLoaded then TownState.LoadedTownArtwork := false
+  if not FieldBuffered and Game.Runtime.TownPictureLoaded then TownState.LoadedTownArtwork := false
   else
   begin
     Game.Runtime.PictureFileName := TownPictureName;

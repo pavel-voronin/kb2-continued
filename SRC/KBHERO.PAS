@@ -131,7 +131,7 @@ var
 begin
   Page := Game.Runtime.PicturePage;
   Game.Runtime.PicturePage := 32768;
-  if Game.Runtime.TownPictureLoaded then
+  if FieldBuffered or Game.Runtime.TownPictureLoaded then
   begin
     Game.Runtime.PictureFileName := 'STATUS.PIC';
     LoadScreenPicture;

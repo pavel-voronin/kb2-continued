@@ -7,6 +7,7 @@ const
   { The field extends 16 pixels to each side and 10 rows above and below. }
   FieldPage = 10 * 80 + 2;
   PanelPage = 10 * 80 + 4;
+  FieldBuffered: boolean = False;
 
 procedure SetVideoPage(Page: byte);
 
@@ -54,6 +55,7 @@ end;
 { Перед каждой плоскостью записана её длина. }
 procedure LoadScreenPicture; assembler;
 asm
+  mov FieldBuffered, 0
   push bp
   push ds
   mov ax, $a000
