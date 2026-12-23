@@ -3,8 +3,6 @@ const $ = (selector) => document.querySelector(selector);
 const player = $('#player'), canvas = $('#canvas'), screen = $('#screen');
 const context = canvas.getContext('2d', { alpha: false });
 const modeLinks = document.querySelectorAll('.versions [data-mode]');
-// The EGA frame is 640×350; the original UI occupies its upper-left 600×330.
-const viewWidth = 600, viewHeight = 330;
 const aspect = $('#aspect');
 // On a 4:3 display, the full 640×350 EGA frame is equivalent to 640×480.
 const egaPixelHeight = 480 / 350;
@@ -50,12 +48,23 @@ function send(code, down){if(!ci || !ready)return;if(down){if(held.has(code))ret
 function fit(){
   const full=!!document.fullscreenElement || document.body.classList.contains('browser-fullscreen');
   const viewport=$('#viewport');
+  const classic=mode==='classic';
+  const startup=$('#startup-screen');
+  if(startup.dataset.mode!==mode){
+    startup.src=startup.dataset[mode];
+    startup.dataset.mode=mode;
+  }
+  const viewWidth=classic?600:640,viewHeight=classic?330:350;
+  // Resizing the backing store clears the frame, so only do it on a mode change.
+  if(canvas.width!==viewWidth)canvas.width=viewWidth;
+  if(canvas.height!==viewHeight)canvas.height=viewHeight;
+  viewport.style.width=full?'':viewWidth+'px';
   const displayHeight=viewHeight*(aspect.value==='ega'?egaPixelHeight:1);
-  const ratio=full?Math.min(viewport.clientWidth/viewWidth,viewport.clientHeight/displayHeight):1;
+  const ratio=full?Math.min(viewport.clientWidth/viewWidth,viewport.clientHeight/displayHeight):Math.min(1,viewport.clientWidth/viewWidth);
   screen.style.width=`${viewWidth*ratio}px`;screen.style.height=`${displayHeight*ratio}px`;
-  // The artwork's visible frame spans x=4..596 inside the 600-pixel view.
-  player.style.setProperty('--toolbar-width',`${593*ratio}px`);
-  player.style.setProperty('--toolbar-offset',`${0.5*ratio}px`);
+  // The expanded frame uses the complete EGA scanline.
+  player.style.setProperty('--toolbar-width',`${(classic?593:640)*ratio}px`);
+  player.style.setProperty('--toolbar-offset',`${(classic?0.5:0)*ratio}px`);
 }
 const fullscreenDisplay=window.matchMedia('(display-mode: fullscreen)');
 function fitWindow(){
@@ -123,7 +132,7 @@ async function start(nextMode,discard=false){
     if(printer){printer.dispose();printer=null;}
     if(saveFiles){await saveFiles.dispose();saveFiles=null;}
     if(ci){if(discard&&window.kb2LocalScenarios)window.kb2LocalScenarios.discard(ci);else await ci.exit();ci=null;}
-    mode=nextMode;saveSettings();
+    mode=nextMode;fit();saveSettings();
     const url=new URL(window.location.href);
     if(mode==='classic')url.searchParams.set('mode','classic');
     else url.searchParams.delete('mode');

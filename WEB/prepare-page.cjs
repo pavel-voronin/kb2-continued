@@ -50,7 +50,8 @@ function preparePage({tag}={}) {
   const startup = fs.readFileSync(path.join(__dirname, 'assets/startup.png'));
   const hash = crypto.createHash('sha256').update(data);
   hash.update(startup);
-  for (const name of ['style.css', 'changelog.js', 'save-files.js', 'print.js', 'app.js', 'favicon.ico',
+  fs.mkdirSync(path.join(out, 'assets'), {recursive: true});
+  for (const name of ['assets/continued-startup.png', 'style.css', 'changelog.js', 'save-files.js', 'print.js', 'app.js', 'favicon.ico',
     'favicon-16.png', 'favicon-32.png', 'favicon-48.png', 'favicon-64.png']) {
     const bytes = fs.readFileSync(path.join(__dirname, name));
     hash.update(bytes);

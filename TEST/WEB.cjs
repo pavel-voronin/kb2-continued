@@ -12,6 +12,40 @@ for(const [index,line] of historyLines.entries()){
   const invalid=line.match(/[^ -~А-Яа-я]/u);
   if(invalid)assert.fail(`CHANGELOG.md:${index+1}: KB2.FNT cannot display U+${invalid[0].codePointAt(0).toString(16).toUpperCase()}`);
 }
+function testGameViewport(){
+  const html=fs.readFileSync(path.join(root,'WEB/index.html'),'utf8');
+  const [,width,height]=html.match(/<canvas id="canvas" width="(\d+)" height="(\d+)"/);
+  const canvas={width:+width,height:+height,getContext:()=>({})};
+  const style={setProperty(){}},viewport={style:{},clientWidth:960,clientHeight:720};
+  const elements={'#canvas':canvas,'#viewport':viewport,'#screen':{style},'#aspect':{value:'ega'},'#player':{style},'#release-data':{textContent:'{}'}};
+  const startup=elements['#startup-screen']={dataset:{}};
+  const page=require('../WEB/prepare-page.cjs');
+  const rendered=page.renderHtml(html,'{}',fs.readFileSync(path.join(root,'WEB/assets/startup.png')),'test','test');
+  const tag=rendered.match(/<img id="startup-screen"[^>]+>/)[0];
+  for(const [,key,value] of tag.matchAll(/data-(classic|continued)="([^"]+)"/g))startup.dataset[key]=value;
+  const document={querySelector:id=>elements[id],querySelectorAll:()=>[],body:{classList:{contains:()=>false}}};
+  const sandbox=require('node:vm').createContext({document,URL,window:{location:{href:'http://localhost/'}},ChangelogWindow:class{}});
+  const app=fs.readFileSync(path.join(root,'WEB/app.js'),'utf8');
+  require('node:vm').runInContext(app.slice(0,app.indexOf('const fullscreenDisplay')),sandbox);
+  function check(mode,aspect,full,w,h,cssWidth,cssHeight){
+    document.fullscreenElement=full?elements['#player']:null;
+    elements['#aspect'].value=aspect;
+    require('node:vm').runInContext(`mode='${mode}';fit()`,sandbox);
+    assert.deepEqual([canvas.width,canvas.height],[w,h],mode+' game canvas');
+    const png=startup.src.startsWith('data:')?Buffer.from(startup.src.split(',')[1],'base64')
+      :fs.readFileSync(path.join(root,'WEB',startup.src.split('?')[0]));
+    assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[w,h],mode+' startup raster');
+    assert.equal(parseFloat(style.width),cssWidth);
+    assert.equal(parseFloat(style.height),cssHeight);
+  }
+  check('continued','ega',false,640,350,640,480);
+  check('continued','square',false,640,350,640,350);
+  check('continued','ega',true,640,350,960,720);
+  check('classic','square',false,600,330,600,330);
+  viewport.clientWidth=320;
+  check('continued','ega',false,640,350,320,240);
+}
+testGameViewport();
 async function testBrowserSaves(){
   const saves=new Map(),downloads=[];
   const element=()=>({addEventListener(){},remove(){},focus(){},click(){downloads.push(this.download)}});
@@ -173,6 +207,7 @@ try {
   assert.ok(fs.existsSync(path.join(out,'vendor/licenses/GPL-2.0.txt')));
   assert.ok(fs.existsSync(path.join(out,'vendor/save-files.patch')));
   const html=fs.readFileSync(path.join(out,'index.html'),'utf8');assert.ok(html.includes('"version":"1.2.3"'));assert.ok(!html.includes('{{'));
+  assert.deepEqual(fs.readFileSync(path.join(out,'assets/continued-startup.png')),fs.readFileSync(path.join(web,'assets/continued-startup.png')));
   const pageData=JSON.parse(html.match(/<script type="application\/json" id="release-data">(.*?)<\/script>/s)[1]);
   assert.match(pageData.dosboxConf,/\[sblaster\]\noplmode=opl3/);
   assert.match(pageData.dosboxConf,/\nmixer fm 600 \/noshow\n/);

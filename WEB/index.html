@@ -9,6 +9,7 @@
   <link rel="icon" href="favicon-32.png?v={{ASSET_REV}}" type="image/png" sizes="32x32">
   <link rel="icon" href="favicon-48.png?v={{ASSET_REV}}" type="image/png" sizes="48x48">
   <link rel="icon" href="favicon-64.png?v={{ASSET_REV}}" type="image/png" sizes="64x64">
+  <link rel="preload" href="assets/continued-startup.png?v={{ASSET_REV}}" as="image">
   <link rel="preload" href="vendor/wdosbox-x.wasm?v={{RUNTIME_REV}}" as="fetch" type="application/wasm" crossorigin>
   <link rel="preload" href="vendor/wdosbox-x.js?v={{RUNTIME_REV}}" as="fetch" crossorigin>
   <style>#player:not(.ui-ready) { visibility: hidden; }</style>
@@ -50,8 +51,8 @@
     </header>
     <div id="viewport">
       <div id="screen" tabindex="0" role="application" aria-label="Игра">
-        <img id="startup-screen" src="{{STARTUP_IMAGE}}" width="600" height="330" alt="" decoding="sync" draggable="false">
-        <canvas id="canvas" width="600" height="330"></canvas>
+        <img id="startup-screen" data-classic="{{STARTUP_IMAGE}}" data-continued="assets/continued-startup.png?v={{ASSET_REV}}" alt="" decoding="sync" draggable="false">
+        <canvas id="canvas" width="640" height="350"></canvas>
         <div id="loading" role="status"><span id="status">Загрузка…</span><button id="retry" hidden>Повторить запуск</button></div>
         <div id="changelog-dialog" role="dialog" aria-describedby="changelog-text" hidden>
           <canvas id="changelog-canvas" width="600" height="330" aria-hidden="true"></canvas>
