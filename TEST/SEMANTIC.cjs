@@ -56,8 +56,8 @@ async function checkBattleRepaint(run,file){
   // Compare the enemy cell with its native redraw after the cursor leaves it.
   function enemyTile(){
     const rows=[];
-    for(let y=22;y<82;y++){
-      const start=(y*run.width+8+3*96)*3;
+    for(let y=32;y<92;y++){
+      const start=(y*run.width+32+3*96)*3;
       rows.push(run.rgb.subarray(start,start+96*3));
     }
     return Buffer.concat(rows);
@@ -90,6 +90,7 @@ async function testNative(){
     {id:'town',title:'Рынок города',economy:{gold:9000},runtime:{goodsStock:{$all:1},goodsBuyPrices:{$all:100},goodsSellPrices:{$all:90}},view:{kind:'dialog',target:'town',slot:1,section:'goods'}},
     {id:'castle',title:'Карта замка куплена',economy:{gold:9000},progress:{localMapOwned:{1:true}},world:castleApproach(1),view:{kind:'dialog',target:'castle',slot:1}},
     {id:'battle',title:'Бой с ограниченным боезапасом',hero:{leadership:100000},army:{active:[{species:'ЭЛЬФЫ',count:40}],reserve:[]},view:{kind:'battle',target:'army',slot:0},battle:{enemies:[{species:'СКЕЛЕТЫ',count:15},{species:'ЗОМБИ',count:10}],player:{0:{shots:1,hitPoints:300,initialCount:40}},poison:{0:2}}},
+    {id:'battle-field',title:'Бой двух отрядов с резервом',hero:{leadership:100000},army:{active:[{species:'ЭЛЬФЫ',count:40},{species:'ДРАКОНЫ',count:2}],reserve:[{species:'СКЕЛЕТЫ',count:20}]},magic:{magicPower:12,scrolls:{'МОРОЗ':2}},view:{kind:'battle',target:'army',slot:0},battle:{enemies:[{species:'СКЕЛЕТЫ',count:15},{species:'ЗОМБИ',count:10}]}},
     {id:'single',title:'Бой с одним отрядом',hero:{leadership:100000},army:{active:[{species:'ЭЛЬФЫ',count:40}],reserve:[]},view:{kind:'battle',target:'army',slot:0},battle:{enemies:[{species:'СКЕЛЕТЫ',count:15}],player:{0:{shots:0,position:{x:1,y:0}}},enemy:{0:{position:{x:4,y:4}}},terrain:{'3,2':'forest'}}},
     {id:'siege',title:'Осада',hero:{leadership:100000},army:{active:[{species:'ЭЛЬФЫ',count:40}],reserve:[]},world:castleApproach(2),view:{kind:'battle',target:'castle',slot:2},battle:{enemies:[{species:'СКЕЛЕТЫ',count:15},{species:'ЗОМБИ',count:10}]}},
     {id:'guardian',title:'Стражи заклинания',hero:{leadership:100000},army:{active:[{species:'ЭЛЬФЫ',count:40}],reserve:[]},world:{map:{1:{6:{19:'guardian'}}}},view:{kind:'battle',target:'guardian'},battle:{enemies:[{species:'СКЕЛЕТЫ',count:15},{species:'ЗОМБИ',count:10}]}},

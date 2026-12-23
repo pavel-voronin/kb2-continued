@@ -1126,6 +1126,41 @@ def cases(module):
                     changes={"Runtime.BattleTextColumn": killed},
                 )
     elif module == "KBBSCENE":
+        def battle_rim(v):
+            g = v.fixture()
+            # The isolated host gives the landscape banks the same address.
+            # Encode the frame, row and byte column in three separate planes.
+            art = bytearray()
+            for frame in range(16):
+                art.extend(bytes([frame]) * 720)
+                art.extend(bytes(i // 12 for i in range(720)))
+                art.extend(bytes(i % 12 for i in range(720)))
+                art.extend(b"\xff" * 720)
+            v.cpu.mem_write(linear(g.Runtime.PictureBanks[0]), bytes(art))
+            v.set_game(g)
+            ready(v, v.invoke("PaintBattleTerrain", v.alloc(C.sizeof(Battle)), 0))
+            assert v.game().Runtime.PicturePage == 803
+            assert not any(bytes(v.game().Runtime.BattleField))
+            lines = [args[:4] + [args[4] & 255] for _, name, args in v.calls if name == "DrawLine"]
+            assert [4, 3, 635, 3, 15] in lines and [635, 3, 635, 345, 15] in lines
+            for row in range(22, 342):
+                for col in range(80):
+                    at = row * 80 + col
+                    edge = 1 <= col < 79 and (col < 4 or col >= 76 or not 32 <= row < 332)
+                    assert v.ega.planes[0][at] == (255 if edge else 0), (row, col)
+                    if edge:
+                        assert v.ega.planes[2][at] == (row - 32) % 60
+                        assert v.ega.planes[1][at] == (col - 4) % 12
+            grass = []
+            for col, outward in ((1, 4), (76, 8)):
+                frames = [v.ega.planes[3][y * 80 + col] for y in (22, 32, 92, 152, 212, 272, 332)]
+                grass.extend(f == 0 for f in frames[1:-1])
+                assert all(f == 0 or f & 12 == outward for f in frames)
+                assert all(bool(a & 2) == bool(b & 1) for a, b in zip(frames, frames[1:]))
+            assert any(grass) and not all(grass), grass
+
+        yield Case("battle.frame-and-nonplayable-rim", battle_rim)
+
         yield trial(
             module,
             "PaintBattleTerrain",
@@ -1166,6 +1201,31 @@ def cases(module):
                 assert moves == expected[label], moves
 
             yield Case(flight.name, occupied, flight.identity)
+
+        def restore_border(v):
+            g = v.fixture()
+            g.Runtime.PicturePage = 803
+            v.set_game(g)
+            for i, plane in enumerate(v.ega.planes):
+                plane[:28000] = bytes((j + i) % 251 for j in range(28000))
+            before = [bytes(plane[:28000]) for plane in v.ega.planes]
+            ready(v, v.invoke("CopyBattleBorder", True))
+            for plane in v.ega.planes:
+                for row in range(240, 342):
+                    start = row * 80 + 1
+                    plane[start:start + 78] = bytes(78)
+            ready(v, v.invoke("RedrawLowerRows"))
+            # KBGfx tile calls are mocked. Only the original rim is restored.
+            for plane, original in zip(v.ega.planes, before):
+                expected = bytearray(original)
+                for row in range(240, 332):
+                    start = row * 80 + 4
+                    expected[start:start + 72] = bytes(72)
+                assert plane[:28000] == expected
+                assert not any(plane[32768:])
+            assert v.ega.gc[5] == 0
+
+        yield Case("battle.restore-dialog-rim", restore_border)
 
         for available in (False, True):
             for cancel in (False, True):

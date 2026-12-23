@@ -5,6 +5,7 @@ interface
 
 uses KBBType;
 
+procedure CopyBattleBorder(Save: boolean);
 procedure RedrawLowerRows;
 procedure SelectSpellTarget(var Combat: TBattleState; Spell: byte; ConsumeScroll: boolean);
 procedure MagicMenu(var Combat: TBattleState);
@@ -27,6 +28,7 @@ begin
         end;
       else DrawPictureTile(BattleCellOffsets[Y * 6 + X], Game.Runtime.BattleField[X, Y]);
       end;
+  if Game.Runtime.PicturePage = BattlePage then CopyBattleBorder(false);
 end;
 
 procedure SelectSpellTarget(var Combat: TBattleState; Spell: byte; ConsumeScroll: boolean);
@@ -263,6 +265,55 @@ begin
     RedrawLowerRows;
     HeaderPrompt(0);
   end;
+end;
+
+procedure CopyBattleBorder(Save: boolean);
+
+  procedure CopyBand(Screen, Buffer: word; Width, Height: byte; Store: boolean);
+  begin
+    { Write mode 1 copies all four EGA planes. Pack the rows in the
+      unused bytes between the screen and the second video page. }
+    asm
+      push ds
+      mov ax, $a000
+      mov es, ax
+      mov ds, ax
+      mov dx, $3c4
+      mov ax, $0f02
+      out dx, ax
+      mov dx, $3ce
+      mov ax, $0105
+      out dx, ax
+      xor ch, ch
+      mov bl, Height
+      mov si, Screen
+      mov di, Buffer
+    @Row:
+      mov cl, Width
+      push si
+      cmp Store, 0
+      je @Restore
+      rep movsb
+      jmp @Next
+    @Restore:
+      xchg si, di
+      rep movsb
+      xchg si, di
+    @Next:
+      pop si
+      add si, 80
+      dec bl
+      jne @Row
+      mov ax, 5
+      out dx, ax
+      pop ds
+    end;
+  end;
+
+begin
+  CopyBand(240 * 80 + 1, 28000, 3, 92, Save);
+  CopyBand(240 * 80 + 76, 28000 + 3 * 92, 3, 92, Save);
+  CopyBand(332 * 80 + 1, 28000 + 6 * 92, 78, 10, Save);
 end;
 
 end.

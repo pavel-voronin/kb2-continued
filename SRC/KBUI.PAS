@@ -21,7 +21,18 @@ const
   WeeksCaption = #141#133#132#133#139#136#58;
 
 procedure DrawDialog(X1, Y1, X2, Y2: word);
+var
+  Page: word;
 begin
+  Page := Game.Runtime.PicturePage;
+  if (X1 = 8) and (Y2 >= 320) and ((Page = FieldPage) or (Page = BattlePage)) then
+  begin
+    { Keep the text on its grid. Extend the box to the field frame. }
+    Game.Runtime.PicturePage := 0;
+    Inc(Y1, 10);
+    Y2 := 341;
+    if Page = BattlePage then X2 := 632 else X2 := 520;
+  end;
   ClearRectangle(X1, Y1, X2, Y2);
   DrawLine(X1, Y1, X2 - 1, Y1, 15);
   DrawLine(X1, Y2, X2 - 1, Y2, 15);
@@ -31,6 +42,7 @@ begin
   DrawLine(X1 + 1, Y2 - 1, X2 - 2, Y2 - 1, 7);
   DrawLine(X1 + 1, Y1 + 1, X1 + 1, Y2 - 1, 7);
   DrawLine(X2 - 2, Y1 + 1, X2 - 2, Y2 - 1, 7);
+  Game.Runtime.PicturePage := Page;
 end;
 
 procedure DrawTime;

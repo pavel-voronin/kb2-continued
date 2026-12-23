@@ -7,6 +7,28 @@ import unicorn as uc
 
 
 def cases(module):
+    if module == "KBUI":
+        for page, box, bounds in (
+            (803, (8, 230, 584, 320), (8, 240, 632, 341)),
+            (803, (8, 230, 488, 320), (8, 240, 632, 341)),
+            (802, (8, 230, 488, 321), (8, 240, 520, 341)),
+            (802, (8, 210, 488, 320), (8, 220, 520, 341)),
+            (802, (104, 24, 392, 254), (104, 24, 392, 254)),
+            (32768, (8, 230, 488, 320), (8, 230, 488, 320)),
+        ):
+            def dialog(v, page=page, box=box, bounds=bounds):
+                g = v.fixture()
+                g.Runtime.PicturePage = page
+                v.set_game(g)
+                ready(v, v.invoke("DrawDialog", *box))
+                assert v.game().Runtime.PicturePage == page
+                assert v.calls[0][1:] == ("ClearRectangle", list(bounds)), v.calls[0]
+                x, y, end, bottom = bounds
+                assert v.calls[2][2][:4] == [x, bottom, end - 1, bottom]
+                assert v.calls[4][2][:4] == [end - 1, y, end - 1, bottom]
+
+            yield Case(f"dialog.bounds.{page}.{box}", dialog)
+
     if module == "KBVIEW":
         def fog(v):
             g = v.fixture()
@@ -144,7 +166,7 @@ def cases(module):
     def adventure_header(v):
         g = v.fixture()
         g.Runtime.Font[65][:] = bytes([255]) * 8
-        for page, y, offset in [(802, 8, 0), (802, 240, 802), (32768, 8, 32768)]:
+        for page, y, offset in [(803, 8, 0), (803, 240, 803), (802, 8, 0), (802, 240, 802), (32768, 8, 32768)]:
             g.Runtime.PicturePage = page
             v.set_game(g)
             ready(v, v.invoke("DrawText", False, 2, y, v.string_arg("AA")))
@@ -236,6 +258,19 @@ def cases(module):
                     )
 
         yield Case(f"masked-tile.plane-{mask}", masked)
+    def battle_units(v):
+        g = v.fixture()
+        g.Runtime.PicturePage = 803
+        v.set_game(g)
+        v.cpu.mem_write(linear(g.Runtime.PictureBanks[0]), bytes(2880) + b"\xff" * 2880)
+        ready(v, v.invoke("DrawTile", 1761, 0, 1))
+        assert v.ega.pixel(32, 32) == v.ega.pixel(127, 91) == 15
+        assert v.ega.pixel(8, 22) == 0
+        ready(v, v.invoke("DrawMaskedTile", 21021, 0, 8))
+        assert v.ega.pixel(512, 272) == v.ega.pixel(607, 331) == 8
+
+    yield Case("battle.unit-and-impact-offsets", battle_units)
+
     def disabled_text(v):
         g = v.fixture()
         glyph = bytes((128, 64, 32, 16, 8, 4, 2, 1))

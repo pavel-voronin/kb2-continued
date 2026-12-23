@@ -7,7 +7,7 @@
     "KBBATTLE": "7308cc855d95cda4469b4c21f6d690b16bc5bae20e46c417b6fcb375c8536d64",
     "KBBDMG": "cf2dff2cda7bfe97073329a08d7a64aef4f7978a3b30aa9df61a9f655b551a4c",
     "KBBDRAW": "003a599ea9d1d2dc3a7e189ba2364ad3339066d08bfaaec929d8a6e71e017e7d",
-    "KBBMAGIC": "bbf775f7463e4e7479069abdd161d8396d60bd4ae6b4a1be3a2998e4a1db280f",
+    "KBBMAGIC": "0bd5a62741860178c31e32aebc17db127ba58f94b28e5547ac1b4c72756ea1fa",
     "KBBRES": "4d3c32d6e6d11420df82c830fa3b9d692acc1e1491ae7eae2ddd10f45f813c1b",
     "KBBTYPE": "a1f683ea51f8f8f7ab4ad6f5f46085c2014391b4bb0c566b368444353ed40030",
     "KBCAL": "e10bc0cc2a7ad72cd48d4e394ec02029f7fa57231045a733727018174ebf1293",
@@ -554,8 +554,8 @@
       "points": [
         {
           "module": "KBBMAGIC",
-          "local_id": 275,
-          "line": 245,
+          "local_id": 279,
+          "line": 247,
           "shape": {
             "routine": "magicmenu",
             "kind": "case-unmatched",

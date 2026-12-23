@@ -6,6 +6,7 @@ interface
 const
   { The field extends 16 pixels to each side and 10 rows above and below. }
   FieldPage = 10 * 80 + 2;
+  BattlePage = 10 * 80 + 3;
   PanelPage = 10 * 80 + 4;
   FieldBuffered: boolean = False;
 
@@ -157,6 +158,11 @@ begin
     mov dx, word ptr Game.Runtime.PicturePage
     cmp word ptr [bp + $a], 8
     jne @TextPage
+    cmp dx, BattlePage
+    jne @WorldHeader
+    xor dx, dx
+    jmp @TextPage
+  @WorldHeader:
     cmp dx, FieldPage
     jne @TextPage
     xor dx, dx
@@ -256,8 +262,11 @@ begin
     mov dx, word ptr Game.Runtime.PicturePage
     cmp word ptr [bp + $a], 8
     jne @ClearPage
+    cmp dx, BattlePage
+    je @ClearHeader
     cmp dx, FieldPage
     jne @ClearPage
+  @ClearHeader:
     xor dx, dx
   @ClearPage:
     add di, dx
@@ -416,6 +425,10 @@ begin
     mov word ptr Game.Runtime.BlitDestSegment, ax
     lea bp, [bp + $a]
     mov bp, word ptr [bp]
+    cmp word ptr Game.Runtime.PicturePage, BattlePage
+    jne @TilePosition
+    add bp, BattlePage
+  @TilePosition:
     mov word ptr Game.Runtime.BlitDestOffset, bp
     lea di, Game.Runtime.PictureMask
     mov bx, di
@@ -662,6 +675,10 @@ begin
     mov word ptr Game.Runtime.BlitSourceSegment, ax
     lea bx, [bp + $a]
     mov ax, word ptr ss:[bx]
+    cmp word ptr Game.Runtime.PicturePage, BattlePage
+    jne @MaskedPosition
+    add ax, BattlePage
+  @MaskedPosition:
     mov word ptr Game.Runtime.BlitDestOffset, ax
     lea di, Game.Runtime.PictureMask
     mov bx, di

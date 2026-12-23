@@ -41,11 +41,11 @@ try {
   function paint(x,y,w,h){
     for(let row=y;row<y+h;row++)cursorFrame.fill(0,(row*640+x)*3,(row*640+x+w)*3);
   }
-  for(const y of [263,312])for(const x of [498,558])paint(x,y,16,2);
-  for(const y of [263,303])for(const x of [497,572])paint(x,y,3,11);
+  for(const y of [273,322])for(const x of [522,582])paint(x,y,16,2);
+  for(const y of [273,313])for(const x of [521,596])paint(x,y,3,11);
   assert.ok(blackBattleCursor(cursorFrame,cursor));
   assert.ok(!blackBattleCursor(cursorFrame,{x:4,y:4}));
-  cursorFrame[(313*640+574)*3+1]=170;
+  cursorFrame[(323*640+598)*3+1]=170;
   assert.ok(!blackBattleCursor(cursorFrame,cursor),'a partially repainted cursor is not ready');
 
   // Native completion protocol has no guest-memory or keyboard API at all.

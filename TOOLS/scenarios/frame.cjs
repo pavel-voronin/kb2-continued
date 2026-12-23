@@ -7,7 +7,7 @@ function normalize(bytes,masks=[]){validate(masks);if(!masks.length)return bytes
 // Match a completed black phase of KBBDraw.PulseCell. Waiting for this phase
 // lets the verifier compare the entire battle frame without masking pixels.
 function blackBattleCursor(bytes,{x,y}) {
-  const left=x*96+18,top=y*60+23;
+  const left=x*96+42,top=y*60+33;
   const black=(dx,dy)=>{
     const i=((top+dy)*640+left+dx)*3;
     return bytes[i]===0&&bytes[i+1]===0&&bytes[i+2]===0;
