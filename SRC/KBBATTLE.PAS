@@ -104,6 +104,14 @@ begin
       Combat.Player[Combat.MainI].CanFly := CreatureDefinitions[Combat.Player[Combat.MainI].Species].Flags >= 128;
     end
     else Combat.Player[Combat.MainI].Species := 100;
+  { Отряды уже нарисованы вместе с фоном. Заполняем пустые места. }
+  for Combat.MainI := 0 to 4 do
+  begin
+    if Game.Runtime.BattleField[0, Combat.MainI] = 0 then
+      DrawPictureTile(BattleCellOffsets[Combat.MainI * 6], 0);
+    if Game.Runtime.BattleField[5, Combat.MainI] = 0 then
+      DrawPictureTile(BattleCellOffsets[Combat.MainI * 6 + 5], 0);
+  end;
   if Combat.PlayerCount = 0 then
   begin
     Game.Runtime.BattleResult := 2;

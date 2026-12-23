@@ -31,77 +31,20 @@ const
   WestCaption = '‡';
   EastCaption = 'B';
 
+  { Tile numbers 0..31, then sand, water, forest and mountains. }
+  MapColor: array[0..95] of byte = (
+    10,15, 8,15, 7,13, 0,13,13,13,13,13,12, 0,15, 0,
+     0, 0, 7, 0, 0, 0,13, 1, 0, 0, 0, 0,12, 0, 0, 0,
+    14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,
+     9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9,
+     2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+     6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6);
+
 var
-  X, Y: word;
-  Phase: byte;
-  CursorOffset, CursorOldColor: word;
-
-procedure MapDot(Update: byte; X, Y, Color: byte; var CursorOffset: word; var CursorOldColor: byte);
-begin
-  asm
-    test byte ptr [bp+$14], $ff
-    jne @Paint
-    mov di, $168f
-    add di, word ptr Game.Runtime.PicturePage
-    mov al, byte ptr [bp+$12]
-    shr al, 1
-    xor ah, ah
-    add di, ax
-    mov al, byte ptr [bp+$10]
-    mov dx, $f0
-    mul dx
-    add di, ax
-    les bx, [bp+$a]
-    mov es:[bx], di
-    les bx, [bp+6]
-    mov al, byte ptr [bp+$e]
-    mov es:[bx], al
-    jmp @Done
-
-  @Paint:
-    mov bh, 8
-
-  @Plane:
-    les si, [bp+$a]
-    mov di, es:[si]
-    mov dx, $3c4
-    mov al, 2
-    mov ah, bh
-    out dx, ax
-    mov dx, $4f
-    mov cx, 3
-    les si, [bp+6]
-    test byte ptr es:[si], bh
-    je @Dark
-    mov al, $f0
-    jmp @Foreground
-
-  @Dark:
-    xor al, al
-
-  @Foreground:
-    test byte ptr [bp+$e], bh
-    je @LowDark
-    or al, $f
-    jmp @Store
-
-  @LowDark:
-    and al, $f0
-
-  @Store:
-    mov si, $a000
-    mov es, si
-
-  @Pixel:
-    stosb
-    add di, dx
-    loop @Pixel
-    shr bh, 1
-    jne @Plane
-
-  @Done:
-  end;
-end;
+  X, Y, Index, Target: word;
+  Row: array[0..65] of byte;
+  ShowAll: boolean;
+  Color, I: byte;
 
 procedure PrintMap;
 
@@ -198,40 +141,68 @@ begin
   Str(Game.Campaign.Hero.Y, Game.Runtime.TextBuffer);
   DrawText(false, 40, 276, Game.Runtime.TextBuffer);
 Render:
-  Phase := 255;
-
+  ShowAll := RevealAll and Game.Campaign.Flags.LocalMapOwned[Island];
+  Index := (Island - 1) * 66 * 66;
+  Target := Game.Runtime.PicturePage + 72 * 80 + 15;
   for Y := 0 to 65 do
-    for X := 0 to 65 do
-    begin
-      Phase := Phase xor 255;
+  begin
+    { The map is stored by column. Collect one row, then switch the
+      EGA plane only four times for all 33 pairs of 4x3 dots. }
+    asm
+      mov si, Index
+      lea di, Row
+      lea bx, MapColor
+      mov ah, ShowAll
+      mov cx, 66
+    @Color:
+      mov al, byte ptr Game.Campaign.Flags.Discovery[si]
+      or al, ah
+      jz @Store
+      mov al, byte ptr Game.Campaign.Map[si]
+      cmp al, 96
+      jb @Known
+      xor al, al
+      jmp @Store
+    @Known:
+      xlat
+    @Store:
+      mov ss:[di], al
+      inc di
+      add si, 66
+      loop @Color
 
-      if Game.Campaign.Flags.Discovery[Island, X, Y] or
-        (RevealAll and Game.Campaign.Flags.LocalMapOwned[Island]) then
-        case Game.Campaign.Map[Island, X, Y] of
-          32..47: MapDot(Phase, X, Y, 14, CursorOffset, byte(CursorOldColor));
-          48..63: MapDot(Phase, X, Y, 9, CursorOffset, byte(CursorOldColor));
-          64..79: MapDot(Phase, X, Y, 2, CursorOffset, byte(CursorOldColor));
-          80..95: MapDot(Phase, X, Y, 6, CursorOffset, byte(CursorOldColor));
-          0: MapDot(Phase, X, Y, 10, CursorOffset, byte(CursorOldColor));
-          1: MapDot(Phase, X, Y, 15, CursorOffset, byte(CursorOldColor));
-          2: MapDot(Phase, X, Y, 8, CursorOffset, byte(CursorOldColor));
-          3: MapDot(Phase, X, Y, 15, CursorOffset, byte(CursorOldColor));
-          18: MapDot(Phase, X, Y, 7, CursorOffset, byte(CursorOldColor));
-          4: MapDot(Phase, X, Y, 7, CursorOffset, byte(CursorOldColor));
-          14: MapDot(Phase, X, Y, 15, CursorOffset, byte(CursorOldColor));
-          5: MapDot(Phase, X, Y, 13, CursorOffset, byte(CursorOldColor));
-          7: MapDot(Phase, X, Y, 13, CursorOffset, byte(CursorOldColor));
-          8: MapDot(Phase, X, Y, 13, CursorOffset, byte(CursorOldColor));
-          9: MapDot(Phase, X, Y, 13, CursorOffset, byte(CursorOldColor));
-          10: MapDot(Phase, X, Y, 13, CursorOffset, byte(CursorOldColor));
-          11: MapDot(Phase, X, Y, 13, CursorOffset, byte(CursorOldColor));
-          22: MapDot(Phase, X, Y, 13, CursorOffset, byte(CursorOldColor));
-          23: MapDot(Phase, X, Y, 1, CursorOffset, byte(CursorOldColor));
-          12: MapDot(Phase, X, Y, 12, CursorOffset, byte(CursorOldColor));
-          28: MapDot(Phase, X, Y, 12, CursorOffset, byte(CursorOldColor));
-        end
-      else MapDot(Phase, X, Y, 0, CursorOffset, byte(CursorOldColor));
+      mov ax, $a000
+      mov es, ax
+      mov dx, $3c4
+      mov bl, 8
+    @Plane:
+      mov ah, bl
+      mov al, 2
+      out dx, ax
+      lea si, Row
+      mov di, Target
+      mov cx, 33
+    @Pair:
+      xor al, al
+      test ss:[si], bl
+      jz @Right
+      mov al, $f0
+    @Right:
+      test ss:[si+1], bl
+      jz @Paint
+      or al, $0f
+    @Paint:
+      mov es:[di+80], al
+      mov es:[di+160], al
+      stosb
+      add si, 2
+      loop @Pair
+      shr bl, 1
+      jne @Plane
     end;
+    Inc(Index);
+    Inc(Target, 240);
+  end;
 
   X := Game.Campaign.Hero.X * 4 + 120;
   Y := Game.Campaign.Hero.Y * 3 + 72;
@@ -241,12 +212,17 @@ Render:
   DrawText(false, 47, 172, EastCaption);
 
   repeat
+    Color := 12;
     repeat
-    DrawMapCursor(12);
-    Delay(50);
-    DrawMapCursor(4);
-    Delay(50);
-    until BIOSKeyPressed;
+      DrawMapCursor(Color);
+      Color := Color xor 8;
+      I := 25;
+      while (I <> 0) and not BIOSKeyPressed do
+      begin
+        Delay(2);
+        Dec(I);
+      end;
+    until I <> 0;
     Game.Runtime.LastScan := ReadScanCode;
 
     if Game.Runtime.LastScan = 63 then

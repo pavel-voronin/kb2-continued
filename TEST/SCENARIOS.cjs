@@ -43,6 +43,7 @@ try {
   }
   for(const y of [273,322])for(const x of [522,582])paint(x,y,16,2);
   for(const y of [273,313])for(const x of [521,596])paint(x,y,3,11);
+  assert.ok(!blackBattleCursor(Buffer.alloc(cursorFrame.length),cursor),'a blank starting cell is not a cursor');
   assert.ok(blackBattleCursor(cursorFrame,cursor));
   assert.ok(!blackBattleCursor(cursorFrame,{x:4,y:4}));
   cursorFrame[(323*640+598)*3+1]=170;

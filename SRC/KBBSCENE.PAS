@@ -112,7 +112,9 @@ begin
   DrawScreenFrame;
   Game.Runtime.PicturePage := BattleOrigin;
   CopyBattleBorder(true);
-  for I := 0 to 29 do DrawPictureTile(BattleCellOffsets[I], 0);
+  { Боковые колонки заполняются при расстановке отрядов. }
+  for I := 0 to 29 do
+    if I mod 6 in [1..4] then DrawPictureTile(BattleCellOffsets[I], 0);
 
   case Game.Campaign.Island of
     1, 3: Terrain := 64;

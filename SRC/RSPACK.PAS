@@ -171,9 +171,66 @@ end;
 
 procedure PackScreen(Stem: string);
 var
-  P, Position, Last, J, N: word;
-  Size: longint;
-  ValueByte: byte;
+  P, Size, J: word;
+
+  procedure Encode(WriteData: boolean);
+  var
+    Position, Last, First, N: word;
+    ValueByte: byte;
+
+    procedure Literals;
+    var
+      Count, K: word;
+    begin
+      while First < Position do
+      begin
+        Count := Position - First;
+        if Count > 127 then Count := 127;
+        Inc(Size, Count + 1);
+        if WriteData then
+        begin
+          PutByte(Count);
+          for K := First to First + Count - 1 do PutByte(Image[P]^[K]);
+        end;
+        Inc(First, Count);
+      end;
+    end;
+
+  begin
+    Size := 0;
+    First := 0;
+    Position := 0;
+    while Position < 28000 do
+    begin
+      ValueByte := Image[P]^[Position];
+      Last := Position + 1;
+      while (Last < 28000) and (Image[P]^[Last] = ValueByte) do Inc(Last);
+      N := Last - Position;
+      { Короткие серии быстрее копировать в составе обычного блока. }
+      if N >= 10 then
+      begin
+        Literals;
+        if N <= 127 then
+        begin
+          Inc(Size, 2);
+          if WriteData then PutByte($80 + N);
+        end
+        else
+        begin
+          Inc(Size, 4);
+          if WriteData then
+          begin
+            PutByte($80);
+            PutWord(N);
+          end;
+        end;
+        if WriteData then PutByte(ValueByte);
+        First := Last;
+      end;
+      Position := Last;
+    end;
+    Literals;
+  end;
 
 begin
   if (Width <> 640) or (Height <> 350) then Fail('Screen must be 640x350');
@@ -181,23 +238,7 @@ begin
 
   for P := 0 to 3 do
   begin
-    Position := 0;
-    Size := 0;
-
-    while Position < 28000 do
-    begin
-      ValueByte := Image[P]^[Position];
-      Last := Position + 1;
-
-      if (ValueByte = 0) or (ValueByte = 255) then
-      begin
-        while (Last < 28000) and (Image[P]^[Last] = ValueByte) do Inc(Last);
-        Inc(Size, 3);
-      end
-      else Inc(Size);
-      Position := Last;
-    end;
-
+    Encode(False);
     if Size >= 28000 then
     begin
       PutWord(28000);
@@ -206,24 +247,9 @@ begin
     end
     else
     begin
-      PutWord(Size);
-      Position := 0;
-
-      while Position < 28000 do
-      begin
-        ValueByte := Image[P]^[Position];
-        Last := Position + 1;
-        PutByte(ValueByte);
-
-        if (ValueByte = 0) or (ValueByte = 255) then
-        begin
-          while (Last < 28000) and (Image[P]^[Last] = ValueByte) do Inc(Last);
-          N := Last - Position;
-          PutWord(N);
-        end;
-
-        Position := Last;
-      end;
+      { Старший бит размера отличает блоки от старого формата PIC. }
+      PutWord(Size or $8000);
+      Encode(True);
     end;
   end;
 

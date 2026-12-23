@@ -546,6 +546,30 @@ def cases(module):
             printer=True,
         )
 
+        def map_rows(v):
+            g = preset(v)
+            g.Runtime.PicturePage = 802
+            colors = [10, 15, 8, 15, 7, 13, 0, 13, 13, 13, 13, 13, 12, 0, 15, 0,
+                      0, 0, 7, 0, 0, 0, 13, 1, 0, 0, 0, 0, 12, 0, 0, 0]
+            colors += [14] * 16 + [9] * 16 + [2] * 16 + [6] * 16 + [0] * 160
+            for x in range(66):
+                for y in range(66):
+                    g.Campaign.Map[4][x][y] = (x + y * 66) % 256
+                    g.Campaign.Flags.Discovery[4][x][y] = (x + y) % 3 != 1
+            v.set_game(g)
+            v.scans.append(1)
+            ready(v, v.invoke("MapVisit", 5))
+            assert not v.effects
+            assert len(v.ega.port_log) == 66 * 4
+            for y in range(66):
+                for x in range(66):
+                    color = colors[(x + y * 66) % 256] if (x + y) % 3 != 1 else 0
+                    for dy in range(3):
+                        for dx in range(4):
+                            assert v.ega.pixel(120 + x*4 + dx, 72 + y*3 + dy, 802) == color
+
+        yield Case("map.rows-colors-and-hidden-cells", map_rows)
+
         def remember_map(v):
             preset(v, rich=True)
 
@@ -573,11 +597,13 @@ def cases(module):
             def pressed(vm, args):
                 nonlocal polls
                 polls += 1
-                return int(polls > 1)
+                return int(polls > 26)
 
             v.responses["BIOSKeyPressed"] = pressed
             v.scans.append(1)
             ready(v, v.invoke("MapVisit", 1, instructions=120_000_000, seconds=30))
-            assert polls == 2
+            assert polls == 27
+            assert v.effects == [("delay", 2)] * 26
+            assert [a[-1] for _, n, a in v.calls if n == "DrawLine"][-6:] == [12] * 3 + [4] * 3
 
         yield Case("map.cursor-blinks-until-key", blink)

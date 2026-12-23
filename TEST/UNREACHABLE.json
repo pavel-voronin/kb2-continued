@@ -4,7 +4,7 @@
   "modules": {
     "KBADVENT": "9f47e3bf29975bc9e2ec7be69d2466a0aeb1fe7495622da2a1c164bfd0307600",
     "KBBAI": "f758cc8d06d6aa4d0469ff5e75ba0796ac7515da926706ae265c19803170f15d",
-    "KBBATTLE": "634f32b53e43f93d7952d63936b5bbe23c65d33d898f5e852fce602da89e2817",
+    "KBBATTLE": "e6c6cf08f835873cb117528d317858e8e67737fdd30df8f382c3c9627579d4bf",
     "KBBDMG": "cf2dff2cda7bfe97073329a08d7a64aef4f7978a3b30aa9df61a9f655b551a4c",
     "KBBDRAW": "33ec7a11e7a6d0c1e36ca1827b65dc4113c7a3ba90fa40303c5b01b53564b0ce",
     "KBBMAGIC": "35a15a3a0642da07c11fb6d060feab54eada0c566ae236e4f88bbdf2f95247e2",
@@ -516,8 +516,8 @@
       "points": [
         {
           "module": "KBBATTLE",
-          "local_id": 243,
-          "line": 228,
+          "local_id": 254,
+          "line": 236,
           "shape": {
             "routine": "battle",
             "kind": "loop-exit",

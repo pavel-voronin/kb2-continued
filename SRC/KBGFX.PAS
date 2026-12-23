@@ -115,49 +115,69 @@ begin
   mov ah, $3f
   int $21
   mov cx, word ptr [si]
-  xor bh, bh
+  push cx
+  and ch, $7f
   mov ah, $3f
   int $21
   mov dx, $3c4
   mov ax, bp
   out dx, ax
   { Плоскость без сжатия занимает 28000 байт. }
+  pop dx
+  test dh, $80
+  jnz @ScreenBlocks
   cmp cx, ScreenBytes
-  jb @DecodeScreenByte
+  jne @InvalidPlane
   shr cx, 1
   rep movsw
   jmp @ScreenPlaneDone
 
-@DecodeScreenByte:
-  lodsb
-  cmp al, bh
-  je @ExpandScreenRun
-  not bh
-  cmp al, bh
-  je @ExpandScreenRun
-  stosb
-  loop @DecodeScreenByte
-  jmp @ScreenPlaneDone
+@InvalidPlane:
+  pop si
+  pop di
+  jmp @ScreenDone
 
-{ После 0 и 255 записано число повторов - слово. }
-@ExpandScreenRun:
-  dec cx
-  push cx
-  mov cx, word ptr [si]
-  inc si
-  inc si
-  rep stosb
-  pop cx
-  dec cx
-  dec cx
-  jne @DecodeScreenByte
+{ 1..127 - блок байтов, 129..255 - повтор, 128 - повтор с длиной в слове. }
+@ScreenBlocks:
+  mov dx, si
+  add dx, cx
+  xor cx, cx
+@ScreenBlock:
+  lodsb
+  mov cl, al
+  or al, al
+  js @ScreenRun
+  shr cx, 1
+  jnc @CopyWords
+  movsb
+@CopyWords:
+  rep movsw
+  jmp @NextBlock
+@ScreenRun:
+  and cl, 127
+  jnz @RunValue
+  lodsw
+  xchg ax, cx
+@RunValue:
+  lodsb
+  mov ah, al
+  shr cx, 1
+  jnc @FillWords
+  stosb
+@FillWords:
+  rep stosw
+@NextBlock:
+  cmp si, dx
+  jb @ScreenBlock
 
 @ScreenPlaneDone:
   mov ax, bp
   pop si
   pop di
   shr ah, 1
-  jne @ScreenPlane
+  je @ScreenDone
+  jmp @ScreenPlane
+@ScreenDone:
   mov ah, $3e
   int $21
   pop ds
@@ -485,6 +505,8 @@ begin
 end;
 
 procedure DrawTile(Destination: word; Foreground, Background: byte);
+var
+  Band: array[0..239] of byte;  { 5 строк по 12 байт для каждой из 4 плоскостей }
 begin
   asm
     push bp
@@ -539,97 +561,119 @@ begin
     mov bp, word ptr [bp]
     add bp, word ptr Game.Runtime.PicturePage
     mov word ptr Game.Runtime.BlitDestOffset, bp
-    lea di, Game.Runtime.PictureMask
-    mov bx, di
-    mov si, word ptr Game.Runtime.BlitSourceOffset
-    mov ax, ds
-    mov es, ax
-    mov cx, $168
-    xor ax, ax
-    rep stosw
-    mov di, bx
-    mov ds, word ptr Game.Runtime.BlitSourceSegment
-    mov bl, 4
-    mov bp, 0
-    mov dx, $ffff
-
-  @TileMaskPlane:
-    push di
-    not bp
-    mov cx, $168
-    cmp bp, dx
-    je @TileInvertedMaskWord
-    jmp @TileMaskWord
-
-  @TileInvertedMaskWord:
-    lodsw
-    xor ax, dx
-    or word ptr es:[di], ax
-    inc di
-    inc di
-    loop @TileInvertedMaskWord
-    jmp @TileMaskPlaneDone
-
-  @TileMaskWord:
-    lodsw
-    or word ptr es:[di], ax
-    inc di
-    inc di
-    loop @TileMaskWord
-
-  @TileMaskPlaneDone:
-    pop di
-    dec bl
-    jne @TileMaskPlane
-    mov ax, es
-    mov ds, ax
-    mov bp, word ptr Game.Runtime.BlitDestOffset
-    mov bx, word ptr Game.Runtime.BlitSourceOffset
-    mov di, word ptr Game.Runtime.BlitOverlayOffset
-    lea si, Game.Runtime.PictureMask
-    mov ah, 8
-
-  @TilePlane:
+    pop bp
+    lea di, Band
+    push ds
     push bp
-    push si
-    mov dx, $3c4
-    mov al, 2
-    out dx, ax
-    mov al, $3c
-
-  @TileScanline:
-    push ax
-    mov byte ptr Game.Runtime.BlitWordsLeft, 6
-
-  @TileWord:
-    lodsw
-    mov es, word ptr Game.Runtime.BlitSourceSegment
-    mov cx, word ptr es:[bx]
-    and cx, ax
-    not ax
+    mov bp, word ptr Game.Runtime.BlitDestOffset
+    mov bx, word ptr Game.Runtime.BlitOverlayOffset
     mov es, word ptr Game.Runtime.BlitOverlaySegment
-    mov dx, word ptr es:[di]
-    and dx, ax
-    or dx, cx
-    mov es, word ptr Game.Runtime.BlitDestSegment
-    mov word ptr es:[bp], dx
-    inc bx
-    inc bx
-    inc di
-    inc di
-    inc bp
-    inc bp
-    dec byte ptr Game.Runtime.BlitWordsLeft
-    jne @TileWord
-    add bp, $44
-    pop ax
-    dec al
-    jne @TileScanline
-    pop si
-    pop bp
+    mov si, word ptr Game.Runtime.BlitSourceOffset
+    mov ds, word ptr Game.Runtime.BlitSourceSegment
+    push 12
+  @Block:
+    push di
+    mov cx, 30
+  @Blend:
+    { Одна маска на 16 точек для всех плоскостей. Цвет 10 прозрачен. }
+    mov dx, [si]
+    and dx, [si+1440]
+    not dx
+    or dx, [si+720]
+    or dx, [si+2160]
+    jz @Transparent
+    cmp dx, $ffff
+    je @Solid
+    mov ax, es:[bx]
+    xor ax, [si]
+    and ax, dx
+    xor ax, es:[bx]
+    mov ss:[di], ax
+    mov ax, es:[bx+720]
+    xor ax, [si+720]
+    and ax, dx
+    xor ax, es:[bx+720]
+    mov ss:[di+60], ax
+    mov ax, es:[bx+1440]
+    xor ax, [si+1440]
+    and ax, dx
+    xor ax, es:[bx+1440]
+    mov ss:[di+120], ax
+    mov ax, es:[bx+2160]
+    xor ax, [si+2160]
+    and ax, dx
+    xor ax, es:[bx+2160]
+    mov ss:[di+180], ax
+    jmp @Next
+  @Transparent:
+    mov ax, es:[bx]
+    mov ss:[di], ax
+    mov ax, es:[bx+720]
+    mov ss:[di+60], ax
+    mov ax, es:[bx+1440]
+    mov ss:[di+120], ax
+    mov ax, es:[bx+2160]
+    mov ss:[di+180], ax
+    jmp @Next
+  @Solid:
+    mov ax, [si]
+    mov ss:[di], ax
+    mov ax, [si+720]
+    mov ss:[di+60], ax
+    mov ax, [si+1440]
+    mov ss:[di+120], ax
+    mov ax, [si+2160]
+    mov ss:[di+180], ax
+  @Next:
+    add di, 2
+    add si, 2
+    add bx, 2
+    dec cx
+    jz @Done
+    jmp @Blend
+  @Done:
+    { Вывести готовую полосу в EGA по плоскостям. }
+    pop di
+    push si
+    push di
+    push bx
+    push ds
+    push es
+    mov si, di
+    mov di, bp
+    push ss
+    pop ds
+    mov ax, $a000
+    mov es, ax
+    mov ax, $802
+    mov dx, $3c4
+  @Plane:
+    out dx, ax
+    push di
+    mov bl, 5
+  @Row:
+    mov cx, 6
+    rep movsw
+    add di, 68
+    dec bl
+    jne @Row
+    pop di
     shr ah, 1
-    jne @TilePlane
+    jnc @Plane
+    pop es
+    pop ds
+    pop bx
+    pop di
+    pop si
+    add bp, 400
+    pop ax
+    dec ax
+    jz @Finish
+    push ax
+    jmp @Block
+  @Finish:
     pop bp
+    pop ds
   end;
 end;
 
@@ -933,17 +977,39 @@ begin
     mov dl, $3c
 
   @MirrorScanline:
-    mov ch, 12
-
-  @MirrorByte:
-    mov al, byte ptr es:[di]
+    { Отражаем шесть пар байтов строки через таблицу Flip. }
+    mov ax, word ptr es:[di]
     xlat
-    mov byte ptr [si], al
-    inc di
-    dec si
-    dec ch
-    jne @MirrorByte
-    add si, 24
+    xchg ah, al
+    xlat
+    mov word ptr [si-1], ax
+    mov ax, word ptr es:[di+2]
+    xlat
+    xchg ah, al
+    xlat
+    mov word ptr [si-3], ax
+    mov ax, word ptr es:[di+4]
+    xlat
+    xchg ah, al
+    xlat
+    mov word ptr [si-5], ax
+    mov ax, word ptr es:[di+6]
+    xlat
+    xchg ah, al
+    xlat
+    mov word ptr [si-7], ax
+    mov ax, word ptr es:[di+8]
+    xlat
+    xchg ah, al
+    xlat
+    mov word ptr [si-9], ax
+    mov ax, word ptr es:[di+10]
+    xlat
+    xchg ah, al
+    xlat
+    mov word ptr [si-11], ax
+    add di, 12
+    add si, 12
     dec dl
     jne @MirrorScanline
     pop di

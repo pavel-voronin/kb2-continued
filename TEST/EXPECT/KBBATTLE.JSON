@@ -2,21 +2,12 @@
   "Battle.empty": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
       "Runtime.BattleResult": 2
     },
-    "buffers": {
-      "enemytypes": "6464646464",
-      "enemycounts": "64640000000000000000"
-    },
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "effects": [],
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBMUSIC",
@@ -30,6 +21,86 @@
         "PaintBattleTerrain",
         [
           "<buffer>",
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1761,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6561,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11361,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16161,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          20961,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          21021,
           0
         ]
       ],
@@ -49,11 +120,23 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {
+      "enemytypes": "6464646464",
+      "enemycounts": "64640000000000000000"
+    },
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "Battle.army": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 1655067934,
+    "output": "",
     "state_delta": {
       "Campaign.Army": [
         {
@@ -97,9 +180,53 @@
           "Count": 0
         }
       ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
+      ],
       "Runtime.BattlePriceTemporary": 25,
-      "Runtime.BattleValue": 250,
-      "Runtime.LastScan": 11,
       "Runtime.BattleDistances": [
         [
           3,
@@ -144,405 +271,7 @@
           10
         ]
       ],
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11,
-      "Runtime.BattleResult": 2
-    },
-    "buffers": {
-      "enemytypes": "0064646464",
-      "enemycounts": "0a000000000000000000"
-    },
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "effects": [],
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
-    "calls_at_entry": [
-      [
-        "KBMUSIC",
-        "SetBattleMusic",
-        [
-          1
-        ]
-      ],
-      [
-        "KBBSCENE",
-        "PaintBattleTerrain",
-        [
-          "<buffer>",
-          0
-        ]
-      ],
-      [
-        "KBART",
-        "LoadCreatureArt",
-        [
-          0
-        ]
-      ],
-      [
-        "KBFILES",
-        "CopyRecord",
-        [
-          0,
-          0,
-          8640,
-          "<buffer>",
-          "<buffer>"
-        ]
-      ],
-      [
-        "KBGFX",
-        "MirrorTileArt",
-        [
-          32
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawTile",
-        [
-          21021,
-          0,
-          32
-        ]
-      ],
-      [
-        "KBBDRAW",
-        "DrawCellCount",
-        [
-          5,
-          4
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawTile",
-        [
-          1761,
-          0,
-          112
-        ]
-      ],
-      [
-        "KBBDRAW",
-        "DrawCellCount",
-        [
-          0,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawTile",
-        [
-          6561,
-          0,
-          115
-        ]
-      ],
-      [
-        "KBBDRAW",
-        "DrawCellCount",
-        [
-          0,
-          1
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawTile",
-        [
-          11361,
-          0,
-          118
-        ]
-      ],
-      [
-        "KBBDRAW",
-        "DrawCellCount",
-        [
-          0,
-          2
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawTile",
-        [
-          16161,
-          0,
-          121
-        ]
-      ],
-      [
-        "KBBDRAW",
-        "DrawCellCount",
-        [
-          0,
-          3
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawTile",
-        [
-          20961,
-          0,
-          124
-        ]
-      ],
-      [
-        "KBBDRAW",
-        "DrawCellCount",
-        [
-          0,
-          4
-        ]
-      ],
-      [
-        "KBBAI",
-        "EnemyPhase",
-        [
-          "<buffer>"
-        ]
-      ],
-      [
-        "KBPLAYER",
-        "NextPlayerUnit",
-        [
-          "<buffer>"
-        ]
-      ],
-      [
-        "KBBRES",
-        "CheckLeadership",
-        [
-          "<buffer>"
-        ]
-      ],
-      [
-        "KBBRES",
-        "UncontrolledTurn",
-        [
-          "<buffer>"
-        ]
-      ],
-      [
-        "KBBDRAW",
-        "AwaitCellKey",
-        [
-          "<buffer>",
-          0,
-          0,
-          0,
-          0
-        ]
-      ],
-      [
-        "KBMUSIC",
-        "SetBattleMusic",
-        [
-          0
-        ]
-      ],
-      [
-        "KBFILES",
-        "LoadResourceFile",
-        [
-          "<buffer>",
-          ""
-        ]
-      ]
-    ],
-    "random_seed": 1655067934
-  },
-  "battle.command-18": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "Campaign.Army": [
-        {
-          "Species": 100,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        }
-      ],
-      "Runtime.BattleResult": 2,
-      "Runtime.BattleTextColumn": 11,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattlePriceTemporary": 25,
-      "Runtime.BattleValue": 500,
-      "Runtime.BattleDistances": [
-        [
-          3,
-          3,
-          3,
-          3,
-          3
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          20
-        ]
-      ],
+      "Runtime.BattleValue": 250,
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
@@ -686,6 +415,422 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
+        ]
+      ],
+      [
+        "KBBAI",
+        "EnemyPhase",
+        [
+          "<buffer>"
+        ]
+      ],
+      [
+        "KBPLAYER",
+        "NextPlayerUnit",
+        [
+          "<buffer>"
+        ]
+      ],
+      [
+        "KBBRES",
+        "CheckLeadership",
+        [
+          "<buffer>"
+        ]
+      ],
+      [
+        "KBBRES",
+        "UncontrolledTurn",
+        [
+          "<buffer>"
+        ]
+      ],
+      [
+        "KBBDRAW",
+        "AwaitCellKey",
+        [
+          "<buffer>",
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          0
+        ]
+      ],
+      [
+        "KBFILES",
+        "LoadResourceFile",
+        [
+          "<buffer>",
+          ""
+        ]
+      ]
+    ],
+    "creature_delta": {},
+    "buffers": {
+      "enemytypes": "0064646464",
+      "enemycounts": "0a000000000000000000"
+    },
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "battle.command-18": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 1655067934,
+    "output": "",
+    "state_delta": {
+      "Campaign.Army": [
+        {
+          "Species": 100,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
+      ],
+      "Runtime.BattlePriceTemporary": 25,
+      "Runtime.BattleDistances": [
+        [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          20
+        ]
+      ],
+      "Runtime.BattleValue": 500,
+      "Runtime.LastScan": 11
+    },
+    "calls_at_entry": [
+      [
+        "KBMUSIC",
+        "SetBattleMusic",
+        [
+          1
+        ]
+      ],
+      [
+        "KBBSCENE",
+        "PaintBattleTerrain",
+        [
+          "<buffer>",
+          0
+        ]
+      ],
+      [
+        "KBART",
+        "LoadCreatureArt",
+        [
+          0
+        ]
+      ],
+      [
+        "KBFILES",
+        "CopyRecord",
+        [
+          0,
+          0,
+          8640,
+          "<buffer>",
+          "<buffer>"
+        ]
+      ],
+      [
+        "KBGFX",
+        "MirrorTileArt",
+        [
+          32
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawTile",
+        [
+          21021,
+          0,
+          32
+        ]
+      ],
+      [
+        "KBBDRAW",
+        "DrawCellCount",
+        [
+          5,
+          4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawTile",
+        [
+          1761,
+          0,
+          112
+        ]
+      ],
+      [
+        "KBBDRAW",
+        "DrawCellCount",
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawTile",
+        [
+          6561,
+          0,
+          115
+        ]
+      ],
+      [
+        "KBBDRAW",
+        "DrawCellCount",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawTile",
+        [
+          11361,
+          0,
+          118
+        ]
+      ],
+      [
+        "KBBDRAW",
+        "DrawCellCount",
+        [
+          0,
+          2
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawTile",
+        [
+          16161,
+          0,
+          121
+        ]
+      ],
+      [
+        "KBBDRAW",
+        "DrawCellCount",
+        [
+          0,
+          3
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawTile",
+        [
+          20961,
+          0,
+          124
+        ]
+      ],
+      [
+        "KBBDRAW",
+        "DrawCellCount",
+        [
+          0,
+          4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -791,13 +936,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.command-22": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -842,8 +987,8 @@
           "Count": 0
         }
       ],
-      "Runtime.BattleResult": 2,
       "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
       "Runtime.BattleField": [
         [
           112,
@@ -889,7 +1034,6 @@
         ]
       ],
       "Runtime.BattlePriceTemporary": 25,
-      "Runtime.BattleValue": 500,
       "Runtime.BattleDistances": [
         [
           3,
@@ -934,6 +1078,7 @@
           20
         ]
       ],
+      "Runtime.BattleValue": 500,
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
@@ -1077,6 +1222,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -1189,13 +1366,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.command-24": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -1240,8 +1417,8 @@
           "Count": 0
         }
       ],
-      "Runtime.BattleResult": 2,
       "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
       "Runtime.BattleField": [
         [
           112,
@@ -1287,7 +1464,6 @@
         ]
       ],
       "Runtime.BattlePriceTemporary": 25,
-      "Runtime.BattleValue": 500,
       "Runtime.BattleDistances": [
         [
           3,
@@ -1332,6 +1508,7 @@
           20
         ]
       ],
+      "Runtime.BattleValue": 500,
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
@@ -1475,6 +1652,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -1585,13 +1794,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.command-30": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -1636,8 +1845,8 @@
           "Count": 0
         }
       ],
-      "Runtime.BattleResult": 2,
       "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
       "Runtime.BattleField": [
         [
           112,
@@ -1683,7 +1892,6 @@
         ]
       ],
       "Runtime.BattlePriceTemporary": 25,
-      "Runtime.BattleValue": 500,
       "Runtime.BattleDistances": [
         [
           3,
@@ -1728,6 +1936,7 @@
           20
         ]
       ],
+      "Runtime.BattleValue": 500,
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
@@ -1871,6 +2080,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -1983,13 +2224,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.command-31": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -2034,8 +2275,8 @@
           "Count": 0
         }
       ],
-      "Runtime.BattleResult": 2,
       "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
       "Runtime.BattleField": [
         [
           112,
@@ -2081,7 +2322,6 @@
         ]
       ],
       "Runtime.BattlePriceTemporary": 25,
-      "Runtime.BattleValue": 500,
       "Runtime.BattleDistances": [
         [
           3,
@@ -2126,6 +2366,7 @@
           20
         ]
       ],
+      "Runtime.BattleValue": 500,
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
@@ -2269,6 +2510,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -2374,13 +2647,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.command-33": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -2425,8 +2698,8 @@
           "Count": 0
         }
       ],
-      "Runtime.BattleResult": 2,
       "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
       "Runtime.BattleField": [
         [
           112,
@@ -2472,7 +2745,6 @@
         ]
       ],
       "Runtime.BattlePriceTemporary": 25,
-      "Runtime.BattleValue": 500,
       "Runtime.BattleDistances": [
         [
           3,
@@ -2517,6 +2789,7 @@
           20
         ]
       ],
+      "Runtime.BattleValue": 500,
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
@@ -2660,6 +2933,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -2781,13 +3086,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.command-48": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -2832,8 +3137,8 @@
           "Count": 0
         }
       ],
-      "Runtime.BattleResult": 2,
       "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
       "Runtime.BattleField": [
         [
           112,
@@ -2879,7 +3184,6 @@
         ]
       ],
       "Runtime.BattlePriceTemporary": 25,
-      "Runtime.BattleValue": 500,
       "Runtime.BattleDistances": [
         [
           3,
@@ -2924,6 +3228,7 @@
           20
         ]
       ],
+      "Runtime.BattleValue": 500,
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
@@ -3067,6 +3372,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -3179,13 +3516,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.command-49": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -3230,8 +3567,8 @@
           "Count": 0
         }
       ],
-      "Runtime.BattleResult": 2,
       "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
       "Runtime.BattleField": [
         [
           112,
@@ -3277,7 +3614,6 @@
         ]
       ],
       "Runtime.BattlePriceTemporary": 25,
-      "Runtime.BattleValue": 500,
       "Runtime.BattleDistances": [
         [
           3,
@@ -3322,6 +3658,7 @@
           20
         ]
       ],
+      "Runtime.BattleValue": 500,
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
@@ -3465,6 +3802,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -3577,13 +3946,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.command-50": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -3628,8 +3997,8 @@
           "Count": 0
         }
       ],
-      "Runtime.BattleResult": 2,
       "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
       "Runtime.BattleField": [
         [
           112,
@@ -3675,7 +4044,6 @@
         ]
       ],
       "Runtime.BattlePriceTemporary": 25,
-      "Runtime.BattleValue": 500,
       "Runtime.BattleDistances": [
         [
           3,
@@ -3720,6 +4088,7 @@
           20
         ]
       ],
+      "Runtime.BattleValue": 500,
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
@@ -3863,6 +4232,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -3983,13 +4384,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.command-71": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -4034,8 +4435,8 @@
           "Count": 0
         }
       ],
-      "Runtime.BattleResult": 2,
       "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
       "Runtime.BattleField": [
         [
           112,
@@ -4081,7 +4482,6 @@
         ]
       ],
       "Runtime.BattlePriceTemporary": 25,
-      "Runtime.BattleValue": 500,
       "Runtime.BattleDistances": [
         [
           3,
@@ -4126,6 +4526,7 @@
           20
         ]
       ],
+      "Runtime.BattleValue": 500,
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
@@ -4269,6 +4670,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -4452,13 +4885,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.command-72": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -4503,8 +4936,8 @@
           "Count": 0
         }
       ],
-      "Runtime.BattleResult": 2,
       "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
       "Runtime.BattleField": [
         [
           112,
@@ -4550,7 +4983,6 @@
         ]
       ],
       "Runtime.BattlePriceTemporary": 25,
-      "Runtime.BattleValue": 500,
       "Runtime.BattleDistances": [
         [
           3,
@@ -4595,6 +5027,7 @@
           20
         ]
       ],
+      "Runtime.BattleValue": 500,
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
@@ -4738,6 +5171,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -4921,13 +5386,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.command-73": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -4972,8 +5437,8 @@
           "Count": 0
         }
       ],
-      "Runtime.BattleResult": 2,
       "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
       "Runtime.BattleField": [
         [
           112,
@@ -5019,7 +5484,6 @@
         ]
       ],
       "Runtime.BattlePriceTemporary": 25,
-      "Runtime.BattleValue": 500,
       "Runtime.BattleDistances": [
         [
           3,
@@ -5064,6 +5528,7 @@
           20
         ]
       ],
+      "Runtime.BattleValue": 500,
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
@@ -5207,6 +5672,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -5390,13 +5887,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.command-75": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -5441,8 +5938,8 @@
           "Count": 0
         }
       ],
-      "Runtime.BattleResult": 2,
       "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
       "Runtime.BattleField": [
         [
           112,
@@ -5488,7 +5985,6 @@
         ]
       ],
       "Runtime.BattlePriceTemporary": 25,
-      "Runtime.BattleValue": 500,
       "Runtime.BattleDistances": [
         [
           3,
@@ -5533,6 +6029,7 @@
           20
         ]
       ],
+      "Runtime.BattleValue": 500,
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
@@ -5676,6 +6173,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -5859,13 +6388,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.command-77": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -5910,8 +6439,8 @@
           "Count": 0
         }
       ],
-      "Runtime.BattleResult": 2,
       "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
       "Runtime.BattleField": [
         [
           112,
@@ -5957,7 +6486,6 @@
         ]
       ],
       "Runtime.BattlePriceTemporary": 25,
-      "Runtime.BattleValue": 500,
       "Runtime.BattleDistances": [
         [
           3,
@@ -6002,6 +6530,7 @@
           20
         ]
       ],
+      "Runtime.BattleValue": 500,
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
@@ -6145,6 +6674,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -6328,13 +6889,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.command-79": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -6379,8 +6940,8 @@
           "Count": 0
         }
       ],
-      "Runtime.BattleResult": 2,
       "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
       "Runtime.BattleField": [
         [
           112,
@@ -6426,7 +6987,6 @@
         ]
       ],
       "Runtime.BattlePriceTemporary": 25,
-      "Runtime.BattleValue": 500,
       "Runtime.BattleDistances": [
         [
           3,
@@ -6471,6 +7031,7 @@
           20
         ]
       ],
+      "Runtime.BattleValue": 500,
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
@@ -6614,6 +7175,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -6797,13 +7390,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.command-80": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -6848,8 +7441,8 @@
           "Count": 0
         }
       ],
-      "Runtime.BattleResult": 2,
       "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
       "Runtime.BattleField": [
         [
           112,
@@ -6895,7 +7488,6 @@
         ]
       ],
       "Runtime.BattlePriceTemporary": 25,
-      "Runtime.BattleValue": 500,
       "Runtime.BattleDistances": [
         [
           3,
@@ -6940,6 +7532,7 @@
           20
         ]
       ],
+      "Runtime.BattleValue": 500,
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
@@ -7083,6 +7676,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -7266,13 +7891,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.command-81": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -7317,8 +7942,8 @@
           "Count": 0
         }
       ],
-      "Runtime.BattleResult": 2,
       "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
       "Runtime.BattleField": [
         [
           112,
@@ -7364,7 +7989,6 @@
         ]
       ],
       "Runtime.BattlePriceTemporary": 25,
-      "Runtime.BattleValue": 500,
       "Runtime.BattleDistances": [
         [
           3,
@@ -7409,6 +8033,7 @@
           20
         ]
       ],
+      "Runtime.BattleValue": 500,
       "Runtime.LastScan": 11
     },
     "calls_at_entry": [
@@ -7552,6 +8177,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -7735,13 +8392,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.victory.leadership-0": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -7786,8 +8443,8 @@
           "Count": 0
         }
       ],
-      "Runtime.BattleResult": 1,
       "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 1,
       "Runtime.BattleField": [
         [
           112,
@@ -7977,6 +8634,46 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          21021,
+          0
         ]
       ],
       [
@@ -8043,13 +8740,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.victory.leadership-2500": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -8094,8 +8791,8 @@
           "Count": 0
         }
       ],
-      "Runtime.BattleResult": 1,
       "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 1,
       "Runtime.BattleField": [
         [
           112,
@@ -8288,6 +8985,46 @@
         ]
       ],
       [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          21021,
+          0
+        ]
+      ],
+      [
         "KBBAI",
         "EnemyPhase",
         [
@@ -8351,13 +9088,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.boundary-71.0-0": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -8401,6 +9138,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -8447,54 +9230,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -8640,6 +9377,38 @@
         ]
       ],
       [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
+        ]
+      ],
+      [
         "KBBAI",
         "EnemyPhase",
         [
@@ -8714,13 +9483,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.boundary-71.5-4": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -8764,6 +9533,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -8810,54 +9625,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -9003,6 +9772,38 @@
         ]
       ],
       [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
+        ]
+      ],
+      [
         "KBBAI",
         "EnemyPhase",
         [
@@ -9077,13 +9878,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.boundary-72.0-0": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -9127,6 +9928,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -9173,54 +10020,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -9366,6 +10167,38 @@
         ]
       ],
       [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
+        ]
+      ],
+      [
         "KBBAI",
         "EnemyPhase",
         [
@@ -9440,13 +10273,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.boundary-72.5-4": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -9490,6 +10323,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -9536,54 +10415,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -9729,6 +10562,38 @@
         ]
       ],
       [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
+        ]
+      ],
+      [
         "KBBAI",
         "EnemyPhase",
         [
@@ -9803,13 +10668,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.boundary-73.0-0": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -9853,6 +10718,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -9899,54 +10810,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -10092,6 +10957,38 @@
         ]
       ],
       [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
+        ]
+      ],
+      [
         "KBBAI",
         "EnemyPhase",
         [
@@ -10166,13 +11063,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.boundary-73.5-4": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -10216,6 +11113,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -10262,54 +11205,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -10455,6 +11352,38 @@
         ]
       ],
       [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
+        ]
+      ],
+      [
         "KBBAI",
         "EnemyPhase",
         [
@@ -10529,13 +11458,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.boundary-75.0-0": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -10579,6 +11508,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -10625,54 +11600,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -10818,6 +11747,38 @@
         ]
       ],
       [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
+        ]
+      ],
+      [
         "KBBAI",
         "EnemyPhase",
         [
@@ -10892,13 +11853,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.boundary-75.5-4": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -10942,6 +11903,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -10988,54 +11995,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -11181,6 +12142,38 @@
         ]
       ],
       [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
+        ]
+      ],
+      [
         "KBBAI",
         "EnemyPhase",
         [
@@ -11255,13 +12248,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.boundary-77.0-0": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -11305,6 +12298,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -11351,54 +12390,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -11544,6 +12537,38 @@
         ]
       ],
       [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
+        ]
+      ],
+      [
         "KBBAI",
         "EnemyPhase",
         [
@@ -11618,13 +12643,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.boundary-77.5-4": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -11668,6 +12693,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -11714,54 +12785,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -11907,6 +12932,38 @@
         ]
       ],
       [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
+        ]
+      ],
+      [
         "KBBAI",
         "EnemyPhase",
         [
@@ -11981,13 +13038,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.boundary-79.0-0": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -12031,6 +13088,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -12077,54 +13180,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -12270,6 +13327,38 @@
         ]
       ],
       [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
+        ]
+      ],
+      [
         "KBBAI",
         "EnemyPhase",
         [
@@ -12344,13 +13433,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.boundary-79.5-4": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -12394,6 +13483,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -12440,54 +13575,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -12633,6 +13722,38 @@
         ]
       ],
       [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
+        ]
+      ],
+      [
         "KBBAI",
         "EnemyPhase",
         [
@@ -12707,13 +13828,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.boundary-80.0-0": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -12757,6 +13878,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -12803,54 +13970,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -12996,6 +14117,38 @@
         ]
       ],
       [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
+        ]
+      ],
+      [
         "KBBAI",
         "EnemyPhase",
         [
@@ -13070,13 +14223,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.boundary-80.5-4": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -13120,6 +14273,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -13166,54 +14365,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -13359,6 +14512,38 @@
         ]
       ],
       [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
+        ]
+      ],
+      [
         "KBBAI",
         "EnemyPhase",
         [
@@ -13433,13 +14618,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.boundary-81.0-0": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -13483,6 +14668,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -13529,54 +14760,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -13719,6 +14904,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -13796,13 +15013,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.boundary-81.5-4": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -13846,6 +15063,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -13892,54 +15155,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -14082,6 +15299,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -14159,13 +15408,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.shoot": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -14209,6 +15458,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -14255,54 +15550,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -14448,6 +15697,38 @@
         ]
       ],
       [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
+        ]
+      ],
+      [
         "KBBAI",
         "EnemyPhase",
         [
@@ -14538,13 +15819,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.shoot-defeat": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -14588,6 +15869,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -14634,54 +15961,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -14824,6 +16105,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -14899,13 +16212,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.move-defeat": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -14949,6 +16262,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -14995,54 +16354,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -15185,6 +16498,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -15259,13 +16604,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.disabled-cast": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -15309,6 +16654,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -15355,54 +16746,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -15545,6 +16890,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -15629,13 +17006,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.enemy-phase-defeat": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -15679,6 +17056,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -15725,53 +17148,7 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.BattleValue": 500
     },
     "calls_at_entry": [
       [
@@ -15914,6 +17291,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -15948,13 +17357,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.reserve-survivors": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -15998,6 +17407,52 @@
           "Species": 100,
           "Count": 3
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 1,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -16044,54 +17499,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 1,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -16234,6 +17643,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [
@@ -16300,13 +17741,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.fly-on-enemy": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -16350,6 +17791,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -16396,54 +17883,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -16589,6 +18030,38 @@
         ]
       ],
       [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
+        ]
+      ],
+      [
         "KBBAI",
         "EnemyPhase",
         [
@@ -16663,13 +18136,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.move-on-enemy": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Campaign.Army": [
@@ -16713,6 +18186,52 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.BattleTextColumn": 11,
+      "Runtime.BattleResult": 2,
+      "Runtime.BattleField": [
+        [
+          112,
+          115,
+          118,
+          121,
+          124
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
       ],
       "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
@@ -16759,54 +18278,8 @@
           20
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.LastScan": 11,
       "Runtime.BattleValue": 500,
-      "Runtime.BattleField": [
-        [
-          112,
-          115,
-          118,
-          121,
-          124
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          32
-        ]
-      ],
-      "Runtime.BattleTextColumn": 11
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -16952,6 +18425,38 @@
         ]
       ],
       [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
+        ]
+      ],
+      [
         "KBBAI",
         "EnemyPhase",
         [
@@ -17026,8 +18531,7 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "battle.script.initial-first-player-turn": {
     "result": 0,
@@ -17036,6 +18540,50 @@
     "random_seed": 2156413009,
     "output": "",
     "state_delta": {
+      "Campaign.Army": [
+        {
+          "Species": 100,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        }
+      ],
+      "Runtime.BattleTextColumn": 15,
+      "Runtime.BattleResult": 2,
       "Runtime.BattleField": [
         [
           112,
@@ -17080,9 +18628,7 @@
           32
         ]
       ],
-      "Runtime.BattleResult": 2,
-      "Runtime.BattleTextColumn": 15,
-      "Runtime.LastScan": 11,
+      "Runtime.BattlePriceTemporary": 25,
       "Runtime.BattleDistances": [
         [
           3,
@@ -17128,49 +18674,7 @@
         ]
       ],
       "Runtime.BattleValue": 500,
-      "Runtime.BattlePriceTemporary": 25,
-      "Campaign.Army": [
-        {
-          "Species": 100,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        }
-      ]
+      "Runtime.LastScan": 11
     },
     "calls_at_entry": [
       [
@@ -17313,6 +18817,38 @@
         [
           0,
           4
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          1821,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          6621,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          11421,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16221,
+          0
         ]
       ],
       [

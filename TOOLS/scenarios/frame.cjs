@@ -22,6 +22,9 @@ function blackBattleCursor(bytes,{x,y}) {
       if(!black(column,offset)||!black(column,40+offset))return false;
     }
   }
-  return true;
+  // Starting cells stay black until DrawTile paints the unit and its ground.
+  // Check for artwork in the gap between the lower cursor corners.
+  for(let dx=16;dx<60;dx++)if(!black(dx,50))return true;
+  return false;
 }
 module.exports={rectangles,normalize,validate,blackBattleCursor};

@@ -103,13 +103,13 @@ def cases(module):
 
     def mixed_screen(v):
         v.fixture()
-        remaining = 111999
+        remaining = 111989
         payload = bytearray()
         while remaining:
             size = min(remaining, 63)
             payload.extend((192 | size, 0))
             remaining -= size
-        payload.append(1)
+        payload.extend((0xCA, 42, 1))
         ready(v, load(v, pcx(640, 350)[:128] + payload))
         ready(
             v,
@@ -117,8 +117,8 @@ def cases(module):
                 "PackScreen", v.string_arg("UNIT"), instructions=200_000_000, seconds=30
             ),
         )
-        expected = struct.pack("<H", 4) + b"\x00" + struct.pack("<H", 27999) + b"\x01"
-        expected += (struct.pack("<H", 3) + b"\x00" + struct.pack("<H", 28000)) * 3
+        expected = struct.pack("<HBHB", 0x8008, 128, 27989, 0) + b"\x8a\x2a\x01\x01"
+        expected += struct.pack("<HBHB", 0x8004, 128, 28000, 0) * 3
         assert v.disk["UNIT.PIC"] == expected
         ready(v, v.invoke("FreeImage"))
 
@@ -177,8 +177,7 @@ def cases(module):
             )
             assert (
                 v.disk["UNIT.PIC"]
-                == (struct.pack("<H", 3) + bytes([value]) + struct.pack("<H", 28000))
-                * 4
+                == struct.pack("<HBHB", 0x8004, 128, 28000, value) * 4
             )
             ready(v, v.invoke("FreeImage"))
 
@@ -328,7 +327,7 @@ def cases(module):
                 output = {
                     "tiles": ("UNIT.PIC", 2880),
                     "font": ("KB2.FNT", 1920),
-                    "screen": ("UNIT.PIC", 20),
+                    "screen": ("UNIT.PIC", 24),
                 }.get(name)
                 if output:
                     assert len(v.disk[output[0]]) == output[1]

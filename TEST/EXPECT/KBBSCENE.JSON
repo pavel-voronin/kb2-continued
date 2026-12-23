@@ -25,14 +25,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -58,22 +50,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -113,22 +89,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -154,22 +114,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -209,22 +153,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -250,14 +178,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ]
@@ -819,14 +739,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -852,22 +764,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -907,22 +803,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -948,22 +828,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -1003,22 +867,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -1044,14 +892,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ]
@@ -1885,14 +1725,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -1918,22 +1750,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -1973,22 +1789,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -2014,22 +1814,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -2069,22 +1853,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -2110,14 +1878,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ]
@@ -2679,14 +2439,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -2712,22 +2464,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -2767,22 +2503,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -2808,22 +2528,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -2863,22 +2567,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -2904,14 +2592,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ]
@@ -3517,14 +3197,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -3550,22 +3222,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -3605,22 +3261,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -3646,22 +3286,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -3701,22 +3325,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -3742,14 +3350,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ],
@@ -4363,14 +3963,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -4396,22 +3988,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -4451,22 +4027,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -4492,22 +4052,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -4547,22 +4091,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -4588,14 +4116,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ],
@@ -5213,14 +4733,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -5246,22 +4758,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -5301,22 +4797,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -5342,22 +4822,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -5397,22 +4861,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -5438,14 +4886,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ]
@@ -6007,14 +5447,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -6040,22 +5472,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -6095,22 +5511,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -6136,22 +5536,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -6191,22 +5575,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -6232,14 +5600,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ]
@@ -6845,14 +6205,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -6878,22 +6230,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -6933,22 +6269,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -6974,22 +6294,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -7029,22 +6333,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -7070,14 +6358,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ],
@@ -7691,14 +6971,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -7724,22 +6996,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -7779,22 +7035,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -7820,22 +7060,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -7875,22 +7099,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -7916,14 +7124,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ],
@@ -8541,14 +7741,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -8574,22 +7766,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -8629,22 +7805,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -8670,22 +7830,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -8725,22 +7869,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -8766,14 +7894,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ]
@@ -9335,14 +8455,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -9368,22 +8480,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -9423,22 +8519,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -9464,22 +8544,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -9519,22 +8583,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -9560,14 +8608,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ]
@@ -10173,14 +9213,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -10206,22 +9238,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -10261,22 +9277,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -10302,22 +9302,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -10357,22 +9341,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -10398,14 +9366,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ],
@@ -11019,14 +9979,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -11052,22 +10004,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -11107,22 +10043,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -11148,22 +10068,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -11203,22 +10107,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -11244,14 +10132,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ],
@@ -11869,14 +10749,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -11902,22 +10774,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -11957,22 +10813,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -11998,22 +10838,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -12053,22 +10877,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -12094,14 +10902,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ]
@@ -12663,14 +11463,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -12696,22 +11488,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -12751,22 +11527,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -12792,22 +11552,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -12847,22 +11591,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -12888,14 +11616,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ]
@@ -13501,14 +12221,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -13534,22 +12246,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -13589,22 +12285,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -13630,22 +12310,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -13685,22 +12349,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -13726,14 +12374,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ],
@@ -14347,14 +12987,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -14380,22 +13012,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -14435,22 +13051,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -14476,22 +13076,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -14531,22 +13115,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -14572,14 +13140,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ],
@@ -15197,14 +13757,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -15230,22 +13782,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -15285,22 +13821,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -15326,22 +13846,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -15381,22 +13885,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -15422,14 +13910,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ]
@@ -15991,14 +14471,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -16024,22 +14496,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -16079,22 +14535,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -16120,22 +14560,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -16175,22 +14599,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -16216,14 +14624,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ]
@@ -16829,14 +15229,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -16862,22 +15254,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -16917,22 +15293,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -16958,22 +15318,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -17013,22 +15357,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -17054,14 +15382,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ],
@@ -17675,14 +15995,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -17708,22 +16020,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -17763,22 +16059,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -17804,22 +16084,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -17859,22 +16123,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -17900,14 +16148,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ],
@@ -18525,14 +16765,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1761,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           1773,
           0
         ]
@@ -18558,22 +16790,6 @@
         "DrawPictureTile",
         [
           1809,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          1821,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          6561,
           0
         ]
       ],
@@ -18613,22 +16829,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6621,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           11373,
           0
         ]
@@ -18654,22 +16854,6 @@
         "DrawPictureTile",
         [
           11409,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11421,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          16161,
           0
         ]
       ],
@@ -18709,22 +16893,6 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16221,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          20961,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
           20973,
           0
         ]
@@ -18750,14 +16918,6 @@
         "DrawPictureTile",
         [
           21009,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          21021,
           0
         ]
       ]

@@ -632,11 +632,9 @@ def cases(module):
                 )
             else:
                 v.disk["UNIT.PIC"] = (
-                    (struct.pack("<H", 3) + b"\x00" + struct.pack("<H", 28000)) * 3
-                    + struct.pack("<H", 4)
-                    + b"\x00"
-                    + struct.pack("<H", 27999)
-                    + b"\x04"
+                    struct.pack("<HBHB", 0x8004, 128, 28000, 0) * 3
+                    + struct.pack("<HBHB", 0x8008, 128, 27997, 255)
+                    + b"\x03\x04\x05\x06"
                 )
             ready(
                 v, v.invoke("LoadScreenPicture", instructions=120_000_000, seconds=15)
@@ -645,13 +643,32 @@ def cases(module):
                 wanted = (
                     bytes([4 - plane]) * 28000
                     if raw
-                    else bytes(27999) + bytes([4 if plane == 0 else 0])
+                    else (bytes(28000) if plane else b"\xff" * 27997 + b"\x04\x05\x06")
                 )
                 assert v.ega.planes[plane][:28000] == wanted
 
         yield Case(f"screen.raw-{raw}.literal-tail", screen)
 
-    def invalid_file_handle(v):
+    def screen_blocks(v):
+        g = v.fixture()
+        g.Runtime.PictureFileName[:9] = b"\x08UNIT.PIC"
+        g.Runtime.PicturePage = 32768
+        v.set_game(g)
+        data = bytearray()
+        for p in range(4):
+            blocks = bytes([127]) + bytes(range(127)) + bytes([138, p, 255, 254])
+            blocks += struct.pack("<BHB", 128, 27734, 255) + b"\x02\x00\x03"
+            data += struct.pack("<H", 0x8000 | len(blocks)) + blocks
+        v.disk["UNIT.PIC"] = bytes(data)
+        ready(v, v.invoke("LoadScreenPicture", instructions=120_000_000, seconds=15))
+        for p, plane in enumerate(v.ega.planes):
+            wanted = bytes(range(127)) + bytes([3 - p]) * 10 + b"\xfe" * 127
+            wanted += b"\xff" * 27734 + b"\x00\x03"
+            assert plane[32768:60768] == wanted
+
+    yield Case("screen.blocks.back-page", screen_blocks)
+
+    def unsupported_plane(v):
         g = v.fixture()
         name = b"UNIT.PIC"
         g.Runtime.PictureFileName[:] = (
@@ -663,19 +680,11 @@ def cases(module):
         v.disk["UNIT.PIC"] = (
             struct.pack("<H", 4) + b"\x00" + struct.pack("<H", 27999) + b"\x01"
         ) * 4
-        try:
-            v.invoke("LoadScreenPicture", instructions=120_000_000, seconds=15)
-        except KeyError as error:
-            assert (
-                error.args == (0xFF05,)
-                and v.r("bx") == 0xFF05
-                and v.r("ax") >> 8 == 0x3F
-            ), error
-            assert 5 in v.files and 0xFF05 not in v.files
-        else:
-            raise AssertionError("Expected BH to corrupt the next DOS file handle")
+        ready(v, v.invoke("LoadScreenPicture"))
+        assert 5 not in v.files
+        assert not any(any(plane[:28000]) for plane in v.ega.planes)
 
-    yield Case("B018.literal-tail-corrupts-next-plane-file-handle", invalid_file_handle)
+    yield Case("B018.unsupported-plane-closes-file", unsupported_plane)
     for mask in (1, 2, 4, 8):
 
         def masked(v, mask=mask):
@@ -704,6 +713,29 @@ def cases(module):
         assert v.ega.pixel(512, 272) == v.ega.pixel(607, 331) == 8
 
     yield Case("battle.unit-and-impact-offsets", battle_units)
+
+    def tile_bands(v):
+        g = v.fixture()
+        g.Runtime.PicturePage = 803
+        v.set_game(g)
+        # Each row has transparent, opaque and mixed words. Vary both images across bands.
+        bg = bytes((37 * i + 11) & 255 for i in range(2880))
+        fg = bytearray((13 * i + 17) & 255 for i in range(2880))
+        for p in range(4):
+            for row in range(60):
+                start = p * 720 + row * 12
+                fg[start:start + 4] = bytes([255 if p % 2 == 0 else 0] * 2 + [0, 255])
+        v.cpu.mem_write(linear(g.Runtime.PictureBanks[0]), bg + bytes(fg))
+        ready(v, v.invoke("DrawTile", 1761, 0, 1))
+        for i in range(720):
+            transparent = fg[i] & ~fg[720 + i] & fg[1440 + i] & ~fg[2160 + i]
+            dest = 1761 + 803 + (i // 12) * 80 + i % 12
+            for p in range(4):
+                at = p * 720 + i
+                expected = (bg[at] & transparent) | (fg[at] & ~transparent)
+                assert v.ega.planes[3 - p][dest] == expected, (i, p)
+
+    yield Case("tile.transparent-opaque-mixed-bands", tile_bands)
 
     def tile_origins(v):
         g = v.fixture()

@@ -1126,6 +1126,15 @@ def cases(module):
                     changes={"Runtime.BattleTextColumn": killed},
                 )
     elif module == "KBBSCENE":
+        def starting_cells(v):
+            g = v.fixture()
+            v.set_game(g)
+            ready(v, v.invoke("PaintBattleTerrain", v.alloc(C.sizeof(Battle)), 0))
+            grass = [args[0] for _, name, args in v.calls if name == "DrawPictureTile"]
+            assert grass == [1761 + 4800 * y + 12 * x for y in range(5) for x in range(1, 5)], grass
+
+        yield Case("battle.defer-starting-columns", starting_cells)
+
         def battle_rim(v):
             g = v.fixture()
             # The isolated host gives the landscape banks the same address.
