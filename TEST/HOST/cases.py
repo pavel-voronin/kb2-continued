@@ -141,6 +141,9 @@ def music_cases():
             for event in (("sound", hz), ("delay", 2), ("no-sound", 0))
         ]
 
+        v.effects.clear()
+        ready(v, v.invoke("PlayTone", 5, 0, keys=[13]))
+        assert not v.effects and v.keys.popleft() == 13
         assert not v.ega.port_log  # No repeated probes or FM writes.
 
     yield Case("effects.speaker", speaker)
@@ -218,6 +221,11 @@ def music_cases():
                 ]:
                     for hz, count in notes:
                         tone(cue, hz, count)
+                    if cue == 5:
+                        ready(v, v.invoke("EndTone"))
+                        v.keys.append(13)
+                        tone(5, 0, 8)
+                        assert v.keys.popleft() == 13
                     if cue == 2:
                         log.clear()
                         call_music_handler(v, timer, 240)
@@ -753,6 +761,17 @@ def cases(module):
                 assert v.read(v.addresses[2][0], 4) == struct.pack("<I", seed)
 
             yield Case(f"B020.hire-price.{name}", hire_price)
+    elif module == "KBSOUND":
+        def interrupt(v):
+            v.fixture()
+            for cue in (0, 1, 2, 3, 7):
+                ready(v, v.invoke("PlayCue", cue, keys=[13]))
+                assert v.keys.popleft() == 13
+                assert not v.effects
+                assert v.calls[-1][1] == "EndTone"
+
+        yield Case("effects.skip-without-consuming", interrupt)
+
     elif module == "KBMUSIC":
         for name, island, disabled, expected_attempts in (
             ("missing-track", 1, False, [r"MUSIC\RAVNOLES.MUS"]),

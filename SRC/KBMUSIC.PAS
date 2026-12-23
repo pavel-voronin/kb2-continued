@@ -660,6 +660,7 @@ begin
   ModLevel := 0;
   for J := 1 to 104 do
   begin
+    if KeyPressed then Exit;
     Delay(5);
     for I := 0 to 7 do
     begin
@@ -690,6 +691,7 @@ begin
     if Cue = 5 then
       for I := 500 downto 10 do
       begin
+        if KeyPressed then Exit;
         Sound(I);
         Delay(2);
         NoSound;
