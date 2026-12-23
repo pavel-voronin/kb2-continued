@@ -13,6 +13,7 @@ const
   MenuTab = 2;
   MenuScan = 4;
   MenuOnce = 8;
+  MenuTreasure = 128;
 
 procedure ArmyItem(Peer: boolean; Number, Row: byte; const Text: string);
 function ArmyChoice(Peer: boolean; Row: byte): byte;
@@ -40,7 +41,7 @@ procedure DrawArmyCaption(SelectPeer: boolean; Row: word; const PeerCaption: str
 
 implementation
 
-uses KBState, KBGfx, KBTables, KBInput, Crt, KBHud, KBSess;
+uses KBState, KBGfx, KBTables, KBInput, Crt, KBHud, KBSess, KBSound;
 
 const
   DaysCaption = #132#72#136#58;
@@ -426,6 +427,7 @@ begin
   while (Cursor < Last) and (Disabled and (1 shl Cursor) <> 0) do Inc(Cursor);
   if Disabled and (1 shl Cursor) <> 0 then Cursor := 255;
   if Cursor <> 255 then Mark(Cursor);
+  if Options and MenuTreasure <> 0 then PlayCue(1);
   repeat
     ReadChoice;
     if RawKey then Break;

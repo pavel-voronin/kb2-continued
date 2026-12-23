@@ -243,6 +243,18 @@ def cases(module):
 
         yield Case("menu.keyboard-and-disabled", choices)
 
+        def treasure(v):
+            v.fixture()
+            ready(v, v.invoke("DialogBegin", 9))
+            for i in (1, 2):
+                ready(v, v.invoke("MenuItem", i, True, v.string_arg(str(i))))
+            for options, cues in ((128, [[1]]), (0, [])):
+                start = len(v.calls)
+                assert ready(v, v.invoke("MenuSelect", 1, 2, 2, options, keys=[(80,), 13])) == 50
+                assert [args for _, name, args in v.calls[start:] if name == "PlayCue"] == cues
+
+        yield Case("menu.treasure-sound-once", treasure)
+
         def missing_number(v):
             v.fixture()
             ready(v, v.invoke("DialogBegin", 9))

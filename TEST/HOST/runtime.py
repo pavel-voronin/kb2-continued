@@ -299,9 +299,11 @@ class UnitVM(VM):
                 trace.append(self.read(address + 1, size).decode("cp866"))
             else:
                 trace.append(value)
-        # TP passes the Boolean flag or byte column in the low byte of a stack word.
+        # TP passes Boolean and byte arguments in the low byte of a stack word.
         if name in ("DrawText", "Highlight"):
             trace[0] &= 255
+        if name == "DrawText":
+            trace[1] &= 255
         self.calls.append((self.pending["owner"], name, trace))
         answer = self.responses.get(name, 0)
         if name not in self.responses:

@@ -61,9 +61,7 @@ begin
     Str(Game.World.GenerationLimit, Game.Runtime.TextBuffer);
     DialogText(false, 46, 3, Game.Runtime.TextBuffer);
     Game.Runtime.CueFrequency := Game.World.GenerationCount;
-    PlayCue(1);
-
-    Game.Runtime.LastScan := MenuSelect(1, 2, 2, 0);
+    Game.Runtime.LastScan := MenuSelect(1, 2, 2, MenuTreasure);
     if Game.Runtime.LastScan = 49 then
     begin
       Game.Campaign.Gold := Game.Campaign.Gold + Game.World.GenerationCount;
