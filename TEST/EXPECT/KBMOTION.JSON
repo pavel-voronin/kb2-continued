@@ -3,9 +3,9 @@
     "result": 0,
     "phase": "ready",
     "state_delta": {
-      "Runtime.ViewportBufferOffset": 5012,
+      "Runtime.ViewportBufferOffset": 5020,
       "Runtime.ViewportTopY": 28,
-      "Runtime.IslandBufferOffset": 3136,
+      "Runtime.IslandBufferOffset": 3144,
       "Runtime.ViewportLeftX": 28
     },
     "buffers": {},
@@ -24,9 +24,9 @@
     "result": 0,
     "phase": "ready",
     "state_delta": {
-      "Runtime.ViewportBufferOffset": 5012,
+      "Runtime.ViewportBufferOffset": 5020,
       "Runtime.ViewportTopY": 28,
-      "Runtime.IslandBufferOffset": 3136,
+      "Runtime.IslandBufferOffset": 3144,
       "Runtime.ViewportLeftX": 28
     },
     "buffers": {},
@@ -45,10 +45,10 @@
     "result": 0,
     "phase": "ready",
     "state_delta": {
-      "Runtime.ViewportBufferOffset": 31044,
+      "Runtime.ViewportBufferOffset": 31052,
       "Runtime.WorldMapPending": 1,
       "Runtime.ViewportTopY": 28,
-      "Runtime.IslandBufferOffset": 29168,
+      "Runtime.IslandBufferOffset": 29176,
       "Runtime.ViewportLeftX": 28
     },
     "buffers": {},
@@ -67,10 +67,10 @@
     "result": 0,
     "phase": "ready",
     "state_delta": {
-      "Runtime.ViewportBufferOffset": 31044,
+      "Runtime.ViewportBufferOffset": 31052,
       "Runtime.WorldMapPending": 1,
       "Runtime.ViewportTopY": 28,
-      "Runtime.IslandBufferOffset": 29168,
+      "Runtime.IslandBufferOffset": 29176,
       "Runtime.ViewportLeftX": 28
     },
     "buffers": {},
@@ -90,9 +90,9 @@
     "phase": "ready",
     "state_delta": {
       "Campaign.Flags.Discovery.sha256": "484cbfe3947f7a8c5e1669a07948a21ee290168a6293b310a1237b0f78a53fd7",
-      "Runtime.ViewportBufferOffset": 8962,
+      "Runtime.ViewportBufferOffset": 8970,
       "Runtime.ViewportTopY": 28,
-      "Runtime.IslandBufferOffset": 7086,
+      "Runtime.IslandBufferOffset": 7094,
       "Runtime.ViewportLeftX": 28
     },
     "buffers": {},
@@ -112,9 +112,9 @@
     "phase": "ready",
     "state_delta": {
       "Campaign.Flags.Discovery.sha256": "484cbfe3947f7a8c5e1669a07948a21ee290168a6293b310a1237b0f78a53fd7",
-      "Runtime.ViewportBufferOffset": 8962,
+      "Runtime.ViewportBufferOffset": 8970,
       "Runtime.ViewportTopY": 28,
-      "Runtime.IslandBufferOffset": 7086,
+      "Runtime.IslandBufferOffset": 7094,
       "Runtime.ViewportLeftX": 28
     },
     "buffers": {},
@@ -168,7 +168,7 @@
     "ports": []
   },
   "ArmyDestination.empty": {
-    "result": 29168,
+    "result": 29176,
     "phase": "ready",
     "exit_code": null,
     "random_seed": 12345,
@@ -184,7 +184,7 @@
     "ports": []
   },
   "ArmyDestination.army": {
-    "result": 29168,
+    "result": 29176,
     "phase": "ready",
     "exit_code": null,
     "random_seed": 12345,

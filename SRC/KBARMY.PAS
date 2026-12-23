@@ -18,7 +18,11 @@ begin
   Page := Game.Runtime.PicturePage;
   DialogClose;
   Game.Runtime.PicturePage := 0;
-  ClearRectangle(8, 22, 520, 341);
+  ClearRectangle(8, 19, 520, 345);
+  DrawLine(4, 19, 4, 345, 0);
+  DrawLine(5, 19, 5, 345, 0);
+  DrawLine(6, 19, 6, 345, 0);
+  DrawLine(7, 19, 7, 345, 0);
   Game.Runtime.PicturePage := Page;
 end;
 
@@ -34,7 +38,7 @@ begin
   for I := 0 to 4 do
     if Game.Campaign.Army[I].Species < 100 then
     begin
-      DrawTile(BattleCellOffsets[Row * 6] + Game.Runtime.PicturePage, 0, I * 3 + 112);
+      DrawTile(BattleCellOffsets[Row * 6], 0, I * 3 + 112);
       Str(Game.Campaign.Army[I].Count, Game.Runtime.TextBuffer);
       Game.Runtime.AuthorityChange := Row * 60 + 32;
       DrawLine(104, Row * 60 + 81, 487, Row * 60 + 81, 15);

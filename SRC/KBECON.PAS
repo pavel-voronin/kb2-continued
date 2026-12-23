@@ -3,6 +3,9 @@ unit KBEcon;
 
 interface
 
+const
+  HireColumn = 47;
+
 function PaymentFailed(Cost: longint): boolean;
 function ReadQuantity(var Quantity: longint): boolean;
 procedure BuyQuantity(Capacity, Price: word; var Destination, Stock: word);
@@ -38,10 +41,14 @@ function ReadQuantity(var Quantity: longint): boolean;
 const
   Caption = 'C'#170#174#171#236#170#174'?';
 
+var
+  Column: byte;
+
 begin
   HeaderPrompt(7);
-  DialogText(false, 43, DialogFooter, Caption);
-  Game.Runtime.QuantityText := DialogInput(52, DialogFooter, 6, true);
+  if Game.Runtime.PicturePage = FieldOrigin then Column := HireColumn else Column := 52;
+  DialogText(false, Column - Length(Caption) - 1, DialogFooter, Caption);
+  Game.Runtime.QuantityText := DialogInput(Column, DialogFooter, 6, true);
   ReadQuantity := Game.Runtime.LastScan <> 27;
   Val(Game.Runtime.QuantityText, Quantity, Game.World.GenerationCount);
 end;

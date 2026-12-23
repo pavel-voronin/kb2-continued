@@ -206,6 +206,7 @@ begin
   Game.Campaign.Gold := Game.Campaign.Gold - Payroll;
   LoseEmptyCastles;
   Game.Runtime.LastScan := ReadScanCode;
+  RefreshGold;
   Game.Campaign.WeeklySpecies := Random(24);
   Text := CreatureDefinitions[Game.Campaign.WeeklySpecies].Name + ' активизиpуются.';
   DialogBegin(DialogMin);
@@ -236,7 +237,6 @@ begin
   end;
 
   ReinforceEnemy;
-  RefreshGold;
   RelocateRitualStone;
   Game.Campaign.LeadershipBonus := 0;
   Game.Runtime.LastScan := ReadScanCode;

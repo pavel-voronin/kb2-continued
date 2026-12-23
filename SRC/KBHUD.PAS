@@ -4,6 +4,7 @@ unit KBHud;
 interface
 
 procedure RefreshMagic;
+procedure DrawMagic;
 procedure RefreshGold;
 procedure RefreshMapParts;
 
@@ -12,12 +13,17 @@ implementation
 uses KBAdvent, KBGfx, Crt, KBState;
 
 procedure RefreshMagic;
+begin
+  if (Game.Campaign.MagicPower > 9) and (Game.Campaign.HiddenSpellIsland = 100) then PlaceHiddenSpell;
+  DrawMagic;
+end;
+
+procedure DrawMagic;
 var
   Page: word;
 begin
   Page := Game.Runtime.PicturePage;
-  Game.Runtime.PicturePage := PanelPage;
-  if (Game.Campaign.MagicPower > 9) and (Game.Campaign.HiddenSpellIsland = 100) then PlaceHiddenSpell;
+  Game.Runtime.PicturePage := PanelOrigin;
   case Game.Campaign.MagicPower of
     0: begin
       ClearPicturePlanes(11422, 7);
@@ -83,7 +89,7 @@ var
   Page: word;
 begin
   Page := Game.Runtime.PicturePage;
-  Game.Runtime.PicturePage := PanelPage;
+  Game.Runtime.PicturePage := PanelOrigin;
   if Game.Campaign.Gold < 2000 then
   begin
     ClearPicturePlanes(16222, 7);
@@ -148,7 +154,7 @@ var
   Page: word;
 begin
   Page := Game.Runtime.PicturePage;
-  Game.Runtime.PicturePage := PanelPage;
+  Game.Runtime.PicturePage := PanelOrigin;
   case Game.Campaign.MapParts of
     0: begin
       ClearPicturePlanes(21022, 7);

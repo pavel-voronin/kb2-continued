@@ -145,7 +145,7 @@ class UnitVM(VM):
             return
         if entry and entry[0] == "KBUI" and entry[1]["name"] not in self.responses and entry[1]["name"] in (
             "DialogBegin", "DialogText", "DialogTitle", "DialogMessage", "DialogValue",
-            "DialogInput", "MenuItem", "MenuMove", "MenuSelect", "MenuBrowse", "PictureChoice",
+            "DialogInput", "MenuItem", "MenuMove", "MenuSpan", "MenuSelect", "MenuBrowse", "PictureChoice",
             "ArmyItem", "ArmyChoice", "Ask"
         ):
             # Execute layout and navigation with the caller's page and keyboard.
@@ -299,8 +299,8 @@ class UnitVM(VM):
                 trace.append(self.read(address + 1, size).decode("cp866"))
             else:
                 trace.append(value)
-        # TP passes a Boolean in the low byte of a stack word.
-        if name == "DrawText":
+        # TP passes the Boolean flag or byte column in the low byte of a stack word.
+        if name in ("DrawText", "Highlight"):
             trace[0] &= 255
         self.calls.append((self.pending["owner"], name, trace))
         answer = self.responses.get(name, 0)

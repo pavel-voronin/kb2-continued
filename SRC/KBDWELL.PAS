@@ -28,12 +28,37 @@ var
   DwellingIndex, ArmyIndex: shortint;
   Limit: word;
 
+procedure ShowLimit;
+var
+  Available, Price: word;
+  Reason: string[20];
+begin
+  Available := Limit;
+  Reason := ' (Макс. Авторитет)';
+  with Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex] do
+  begin
+    Price := CreatureDefinitions[Species].Cost.Price;
+    if Count < Available then
+    begin
+      Available := Count;
+      Reason := ' (Макс. Запас)';
+    end;
+  end;
+  { Quote the full price. BuyQuantity can still grant a discount. }
+  if (Price <> 0) and (LongInt(Available) * Price > Game.Campaign.Gold) then
+  begin
+    Available := Game.Campaign.Gold div Price;
+    Reason := ' (Макс. Денег)';
+  end;
+  Str(Available, Game.Runtime.TextBuffer);
+  DialogText(false, HireColumn, 5, Game.Runtime.TextBuffer + Reason);
+end;
+
 procedure BuyExisting;
 begin
   if Game.Campaign.Army[ArmyIndex].Count > Limit then Limit := Game.Campaign.Army[ArmyIndex].Count;
   Limit := Limit - Game.Campaign.Army[ArmyIndex].Count;
-  Str(Limit, Game.Runtime.TextBuffer);
-  DialogText(false, 52, 5, Game.Runtime.TextBuffer);
+  ShowLimit;
   BuyQuantity(Limit, CreatureDefinitions[Game.Campaign.Army[ArmyIndex].Species].Cost.Price,
     Game.Campaign.Army[ArmyIndex].Count,
     Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].Count);
@@ -47,7 +72,7 @@ begin
     (Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].Y = Game.World.GenerationY);
   if Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].Species <> Game.Runtime.CachedCreatureId then
     LoadCreatureArt(Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].Species);
-  DrawTile(BattleCellOffsets[14] + Game.Runtime.PicturePage,
+  DrawTile(BattleCellOffsets[14],
     Game.Campaign.Map[Game.Campaign.Island, Game.Campaign.Hero.X, Game.Campaign.Hero.Y], 96);
 
   repeat
@@ -58,7 +83,7 @@ begin
     Str(Game.Campaign.Gold, Game.Runtime.TextBuffer);
     DialogText(false, 49, 0, Game.Runtime.TextBuffer);
     DialogText(false, 0, 2, StockPriceCaption);
-    DialogText(false, 34, 5, HireCaption);
+    DialogText(false, HireColumn - Length(HireCaption) - 1, 5, HireCaption);
     DialogText(false, 0, 5, MovementCaption);
     DialogText(false, 0, 6, DefenseCaption);
     DialogText(false, 0, 7, AttackCaption);
@@ -96,8 +121,7 @@ begin
     ShowNotice(6);
     goto Finished;
 FreeSlot:
-    Str(Limit, Game.Runtime.TextBuffer);
-    DialogText(false, 52, 5, Game.Runtime.TextBuffer);
+    ShowLimit;
     Game.Campaign.Army[ArmyIndex].Count := 0;
     BuyQuantity(Limit, CreatureDefinitions[Game.Campaign.Dwellings[Game.Campaign.Island,
     DwellingIndex].Species].Cost.Price,

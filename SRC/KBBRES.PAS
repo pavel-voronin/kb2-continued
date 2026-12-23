@@ -22,6 +22,7 @@ const
 
 var
   ReserveState: TReserveState;
+  Changed: boolean;
 
 procedure DrawReserve;
 var
@@ -83,6 +84,7 @@ begin
           Game.Runtime.BattleDistances[0, Y] := Combat.Player[Slot].Count;
           Combat.Player[ReserveState.ReserveSlots[ReserveState.Count]].Species := 100;
           Inc(Combat.PlayerCount);
+          Changed := true;
           goto Finished;
         end;
   end
@@ -98,6 +100,7 @@ begin
           Combat.Player[Slot] := Combat.Player[ReserveState.ActiveSlots[ReserveState.Count]];
           Combat.Player[ReserveState.ActiveSlots[ReserveState.Count]].Species := 100;
           Dec(Combat.PlayerCount);
+          Changed := true;
           goto Finished;
         end;
   end;
@@ -118,7 +121,7 @@ begin
       begin
         Inc(Combat.PlayerCount);
 
-        if X = 0 then
+        if Changed and (X = 0) then
         begin
           ReserveState.Selected := (Game.Runtime.BattleField[X, Y] - 112) div 3;
           LoadCreatureArt(Combat.Player[ReserveState.Selected].Species);
@@ -128,12 +131,13 @@ begin
         end;
       end
       else
-        if (X = 0) and (Game.Runtime.BattleField[0, Y] = 0) then
+        if Changed and (X = 0) and (Game.Runtime.BattleField[0, Y] = 0) then
           DrawPictureTile(BattleCellOffsets[Y * 6], 0);
   if Combat.PlayerCount = 0 then Game.Runtime.BattleResult := 2;
 end;
 
 begin
+  Changed := false;
   ReserveState.ReserveMode := false;
   DrawReserve;
   HeaderPrompt(24);

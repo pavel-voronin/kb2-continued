@@ -41,7 +41,7 @@ begin
   asm
     test byte ptr [bp+$14], $ff
     jne @Paint
-    mov di, $c8f
+    mov di, $168f
     add di, word ptr Game.Runtime.PicturePage
     mov al, byte ptr [bp+$12]
     shr al, 1
@@ -180,23 +180,23 @@ begin
 end;
 
 begin
-  DrawDialog(104, 24, 392, 254);
+  DrawDialog(104, 56, 392, 286);
 
   if Game.Campaign.Flags.LocalMapOwned[Island] then HeaderPrompt(4)
   else HeaderPrompt(5);
-  DrawLine(105, 38, 391, 38, 15);
-  DrawLine(105, 240, 391, 240, 15);
-  DrawLine(105, 37, 391, 37, 7);
-  DrawLine(105, 39, 391, 39, 7);
-  DrawLine(105, 239, 391, 239, 7);
-  DrawLine(105, 241, 391, 241, 7);
-  DrawIslandName(Island, 26, 28, true);
-  DrawText(false, 20, 244, XCaption);
+  DrawLine(105, 70, 391, 70, 15);
+  DrawLine(105, 272, 391, 272, 15);
+  DrawLine(105, 69, 391, 69, 7);
+  DrawLine(105, 71, 391, 71, 7);
+  DrawLine(105, 271, 391, 271, 7);
+  DrawLine(105, 273, 391, 273, 7);
+  DrawIslandName(Island, 26, 60, true);
+  DrawText(false, 20, 276, XCaption);
   Str(Game.Campaign.Hero.X, Game.Runtime.TextBuffer);
-  DrawText(false, 23, 244, Game.Runtime.TextBuffer);
-  DrawText(false, 37, 244, YCaption);
+  DrawText(false, 23, 276, Game.Runtime.TextBuffer);
+  DrawText(false, 37, 276, YCaption);
   Str(Game.Campaign.Hero.Y, Game.Runtime.TextBuffer);
-  DrawText(false, 40, 244, Game.Runtime.TextBuffer);
+  DrawText(false, 40, 276, Game.Runtime.TextBuffer);
 Render:
   Phase := 255;
 
@@ -234,11 +234,11 @@ Render:
     end;
 
   X := Game.Campaign.Hero.X * 4 + 120;
-  Y := Game.Campaign.Hero.Y * 3 + 40;
-  DrawText(false, 31, 42, NorthCaption);
-  DrawText(false, 31, 228, SouthCaption);
-  DrawText(false, 14, 140, WestCaption);
-  DrawText(false, 47, 140, EastCaption);
+  Y := Game.Campaign.Hero.Y * 3 + 72;
+  DrawText(false, 31, 74, NorthCaption);
+  DrawText(false, 31, 260, SouthCaption);
+  DrawText(false, 14, 172, WestCaption);
+  DrawText(false, 47, 172, EastCaption);
 
   repeat
     repeat

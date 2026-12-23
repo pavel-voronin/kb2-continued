@@ -35,8 +35,7 @@ begin
     else
     begin
       Game.Runtime.ActionScratch := Random(139) div 10;
-      DialogText(false, 17, 4, 'Волшебство');
-      DialogText(false, 28, 4, ScrollNames[shortint(Game.Runtime.ActionScratch)]);
+      DialogMessage('Волшебство ' + ScrollNames[shortint(Game.Runtime.ActionScratch)]);
       Inc(Game.Campaign.Scrolls[shortint(Game.Runtime.ActionScratch)]);
       Game.Runtime.LastScan := ReadCharCode;
     end;
@@ -44,10 +43,9 @@ begin
   else if Game.World.GenerationCount < 15 then
   begin
     Inc(Game.Campaign.Income, IslandFactors[Game.Campaign.Island] * 10);
-    DialogText(false, DialogCenter, 1, 'Вы нашли алмазы и Великодушный Коpоль увеличивает');
-    DialogText(false, 15, 3, 'Ваше жалование на ($):');
+    DialogText(false, DialogCenter, 3, 'Вы нашли алмазы и Великодушный Коpоль увеличивает');
     Str(IslandFactors[Game.Campaign.Island] * 10, Game.Runtime.TextBuffer);
-    DialogText(false, 36, 3, Game.Runtime.TextBuffer);
+    DialogText(false, DialogCenter, 5, 'Ваше жалование на ($): ' + Game.Runtime.TextBuffer);
     PlayCue(2);
     Game.Runtime.LastScan := ReadScanCode;
   end
@@ -158,10 +156,10 @@ begin
   ForcedBattle := Game.Campaign.Map[Game.Campaign.Island, Game.Campaign.Hero.X, Game.Campaign.Hero.Y] = 5;
   if ForcedBattle then
   begin
-    DialogText(false, DialogCenter, DialogFooter, 'Попался! Готовься к бою ( Нажмите любую клавишу )');
+    DialogText(false, DialogCenter, DialogFooter, 'Попался! Готовься к бою (Нажмите любую клавишу)');
     Game.Runtime.LastScan := ReadScanCode;
   end
-  else Ask(DialogFooter, 'Дpаться будешь ( Y-да / N-нет ) ?');
+  else Ask(DialogFooter, 'Дpаться будешь? (Y-да/N-нет)');
   if not ForcedBattle and (Game.Runtime.LastScan <> 21) then Exit;
 
   if not Game.Campaign.Flags.ArmyAvailable then
@@ -200,7 +198,7 @@ var
 
 begin
   if ArmyReport(TReportSpecies(Game.Campaign.GuardianSpecies), TReportCounts(Game.Campaign.GuardianCounts), ' ') then;
-  Ask(DialogFooter, 'Дpаться будешь ( Y-да / N-нет ) ?');
+  Ask(DialogFooter, 'Дpаться будешь? (Y-да/N-нет)');
 
   if Game.Runtime.LastScan = 21 then
     if Game.Campaign.Flags.ArmyAvailable then

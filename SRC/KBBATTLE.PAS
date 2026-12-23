@@ -19,7 +19,7 @@ var
 
 begin
   { Тип 100 означает пустой отряд. }
-  if Game.Runtime.PicturePage = FieldPage then
+  if Game.Runtime.PicturePage = FieldOrigin then
   begin
     Game.Runtime.PicturePage := 0;
     ClearRectangle(0, 0, 640, 349);

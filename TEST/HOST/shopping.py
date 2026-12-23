@@ -193,7 +193,7 @@ def cases(module):
                 assert any(n == "DrawDisabledText" and a[2] ==
                            "*) Усиление воинов достигло максимума"
                            for _, n, a in v.calls) == (bonus == 65535)
-                assert any(n == "DrawText" and a[3] == "6) Усилить воинов($100000)"
+                assert any(n == "DrawText" and a[3] == "6) Усилить воинов ($100000)"
                            for _, n, a in v.calls) == (bonus < 65535)
 
             yield Case(f"damage-purchase.bonus-{bonus}.gold-{gold}", damage_purchase)
@@ -244,7 +244,7 @@ def cases(module):
                 assert any(n == "DrawDisabledText" and a[2] ==
                            "*) Запас смерчей достиг максимума"
                            for _, n, a in v.calls) == (charges == 255 and affinity > 3)
-                assert any(n == "DrawText" and a[3] == "5) Дать СМЕРЧ.($10000)"
+                assert any(n == "DrawText" and a[3] == "5) Дать СМЕРЧ. ($10000)"
                            for _, n, a in v.calls) == allowed
 
             yield Case(f"tornado-purchase.charges-{charges}.gold-{gold}.affinity-{affinity}", tornado_purchase)
@@ -805,15 +805,15 @@ def cases(module):
                     if label == "temporary":
                         texts = [args for _, name, args in v.calls if name == "DrawText"]
                         rows = [(y, text[:2]) for _, x, y, text in texts if x == 42]
-                        expected_rows = [(257 + row * 8, f"{row})") for row in range(1, 6)]
-                        assert rows == expected_rows + expected_rows + [(305, "6)")], rows
+                        expected_rows = [(272 + row * 8, f"{row})") for row in range(1, 6)]
+                        assert rows == expected_rows + expected_rows + [(320, "6)")], rows
                         counts = [(y, text) for _, x, y, text in texts if x == 55]
-                        expected_counts = [(257 + row * 8, str(24 + row)) for row in range(1, 6)]
-                        assert counts == expected_counts + expected_counts + [(305, "11")], counts
+                        expected_counts = [(272 + row * 8, str(24 + row)) for row in range(1, 6)]
+                        assert counts == expected_counts + expected_counts + [(320, "11")], counts
                         guard_captions = [(highlight, y) for highlight, x, y, _ in texts if x == 44]
-                        assert guard_captions == [(1, 249), (0, 249), (1, 249)], guard_captions
+                        assert guard_captions == [(1, 264), (0, 264), (1, 264)], guard_captions
                         army_captions = [(highlight, y) for highlight, x, y, _ in texts if x == 5]
-                        assert army_captions == [(0, 249), (1, 249), (0, 249)], army_captions
+                        assert army_captions == [(0, 264), (1, 264), (0, 264)], army_captions
 
                     after = v.game().Campaign
                     assert (after.Army[0].Species, after.Army[0].Count) == (0, 10)
@@ -836,8 +836,8 @@ def cases(module):
                 v.fixture()
                 v.scans.append(57)
                 ready(v, v.invoke("ShowNotice", notice))
-                assert v.calls[0][1:] == ("ClearRectangle", [8, 232, 592, 321])
-                assert v.calls[-2][1:] == ("DrawText", [0, (75 - len(message)) // 2, 273, message]), v.calls[-2]
+                assert v.calls[0][1:] == ("ClearRectangle", [8, 240, 632, 345])
+                assert v.calls[-2][1:] == ("DrawText", [0, (80 - len(message)) // 2, 288, message]), v.calls[-2]
                 assert v.calls[-1][1] == "ReadScanCode"
                 assert v.game().Runtime.LastScan == 57
 
@@ -867,8 +867,16 @@ def cases(module):
                 finally:
                     v.functions.update(economy)
 
+                lines = [a for _, n, a in v.calls if n == "DrawText"]
+                hire = next(a for a in lines if a[3] == "Вы можете нанять:")
+                limit = next(a for a in lines if "(Макс." in a[3])
+                prompt = next(a for a in lines if a[3].endswith("колько?"))
+                typed = next(a for a in lines if a[2] == prompt[2] and a[3] == str(wanted))
+                assert hire[1] + len(hire[3]) == prompt[1] + len(prompt[3]), (hire, prompt)
+                assert limit[1] == typed[1] == prompt[1] + len(prompt[3]) + 1, (limit, typed)
+
                 portrait = next(args for _, name, args in v.calls if name == "DrawTile")
-                assert portrait[0] == 152 * 80 + 216 // 8, portrait
+                assert portrait[0] + g.Runtime.PicturePage == 152 * 80 + 216 // 8, portrait
                 after = v.game().Campaign
                 assert after.Army[0].Species == 100, after.Army[0].Species
                 assert after.Army[0].Count == 0
@@ -1044,10 +1052,10 @@ def cases(module):
                     rows = []
                     cleared = False
                     for _, name, args in calls:
-                        if name == "DrawDialog" and list(args) == [8, 232, 592, 321]:
+                        if name == "DrawDialog" and list(args) == [8, 232, 632, 345]:
                             cleared = True
-                        if (name == "DrawText" and list(args[:3]) == [0, 2, 289]) or (
-                            name == "DrawDisabledText" and list(args[:2]) == [2, 289]
+                        if (name == "DrawText" and list(args[:3]) == [0, 2, 300]) or (
+                            name == "DrawDisabledText" and list(args[:2]) == [2, 300]
                         ):
                             assert cleared, "Menu must be cleared before drawing the row"
                             assert (name == "DrawDisabledText") == args[-1].startswith("*)")

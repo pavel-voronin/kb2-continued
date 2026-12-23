@@ -15,7 +15,6 @@ uses KBState, KBTables, KBUI, KBGfx, KBInput, Crt, KBBMagic;
 procedure PaintBattleTerrain(var Combat: TBattleState; TerrainDensity: byte);
 var
   I, Terrain: byte;
-  Color: byte;
   SavedSeed: longint;
 
   procedure BorderTile(Target: word; Picture, Left, Top, Width, Height: byte);
@@ -90,40 +89,28 @@ var
         if (Row = 6) or (Tiles[Row + 1] = Tiles[Row]) then Inc(Frame, 2);
       end;
       case Row of
-        0: BorderTile(22 * 80 + Column, Frame, Left, 50, 3, 10);
-        6: BorderTile(332 * 80 + Column, Frame, Left, 0, 3, 10);
-      else BorderTile((32 + (Row - 1) * 60) * 80 + Column, Frame, Left, 0, 3, 60);
+        0: BorderTile(19 * 80 + Column, Frame, Left, 47, 4, 13);
+        6: BorderTile(332 * 80 + Column, Frame, Left, 0, 4, 14);
+      else BorderTile((32 + (Row - 1) * 60) * 80 + Column, Frame, Left, 0, 4, 60);
       end;
     end;
   end;
 
 begin
   Game.Runtime.PicturePage := 0;
-  for I := 0 to 3 do
-  begin
-    if I < 2 then Color := 15 else Color := 7;
-    DrawLine(4 + I, 3 + I, 635 - I, 3 + I, Color);
-    DrawLine(4 + I, 345 - I, 635 - I, 345 - I, Color);
-    DrawLine(4 + I, 3 + I, 4 + I, 345 - I, Color);
-    DrawLine(635 - I, 3 + I, 635 - I, 345 - I, Color);
-    DrawLine(8, 16 + I, 631, 16 + I, 7);
-  end;
-  DrawLine(8, 20, 631, 20, 7);
-  DrawLine(8, 21, 631, 21, 7);
-  DrawLine(6, 18, 633, 18, 15);
-  DrawLine(6, 19, 633, 19, 15);
 
   { Paint sand before the enemy sprites replace picture bank 2. }
   SavedSeed := RandSeed;
-  Side(1, 9, 4);
+  Side(0, 8, 4);
   Side(76, 0, 8);
   RandSeed := SavedSeed;
   for I := 0 to 5 do
   begin
-    BorderTile(22 * 80 + 4 + I * 12, 0, 0, 50, 12, 10);
-    BorderTile(332 * 80 + 4 + I * 12, 0, 0, 0, 12, 10);
+    BorderTile(19 * 80 + 4 + I * 12, 0, 0, 47, 12, 13);
+    BorderTile(332 * 80 + 4 + I * 12, 0, 0, 0, 12, 14);
   end;
-  Game.Runtime.PicturePage := BattlePage;
+  DrawScreenFrame;
+  Game.Runtime.PicturePage := BattleOrigin;
   CopyBattleBorder(true);
   for I := 0 to 29 do DrawPictureTile(BattleCellOffsets[I], 0);
 
@@ -146,14 +133,14 @@ end;
 procedure BattleHelp;
 
 const
-  ReserveHelp = '( A )  Ввод pезеpва';
-  ShowUnitsHelp = '( B )  Показать своих воинов';
-  EndTurnHelp = '( E )  Пеpедача хода пpотивнику';
-  FlyHelp = '( F )  Пpиказ: лететь';
-  MoveHelp = '( M )  Пpиказ: идти';
-  NextUnitHelp = '( N )  Куpсоp на следующего воина';
-  ShootHelp = '( S )  Пpиказ: стpелять';
-  MagicHelp = '( U )  Волшебство';
+  ReserveHelp = '(A)  Ввод pезеpва';
+  ShowUnitsHelp = '(B)  Показать своих воинов';
+  EndTurnHelp = '(E)  Пеpедача хода пpотивнику';
+  FlyHelp = '(F)  Пpиказ: лететь';
+  MoveHelp = '(M)  Пpиказ: идти';
+  NextUnitHelp = '(N)  Куpсоp на следующего воина';
+  ShootHelp = '(S)  Пpиказ: стpелять';
+  MagicHelp = '(U)  Волшебство';
   FleeHelp = '(F10)  Бежать с поля боя';
 
 begin

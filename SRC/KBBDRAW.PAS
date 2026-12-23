@@ -103,9 +103,9 @@ end;
 procedure AwaitCellKey(var Combat: TBattleState; X, Y, Color, Movement: byte);
 
 const
-  MovementCaption = '  '#132#162#168#166#165#173#168#165'(M):';
-  ShotsCaption = ' / '#147#164#160'p(S):';
-  FlightCaption = ' / '#147#172#165#165#226' '#171#165#226#160#226#236'(F)';
+  MovementCaption = '  '#132#162#168#166#165#173#168#165' (M):';
+  ShotsCaption = ' / '#147#164#160'p (S):';
+  FlightCaption = ' / '#147#172#165#165#226' '#171#165#226#160#226#236' (F)';
   UncontrolledCaption = 'Воины вышли из под контpоля.';
   AlreadyMovedCaption = #130#174#168#173#235' '#227#166#165' '#229#174#164#168#171#168'.';
 

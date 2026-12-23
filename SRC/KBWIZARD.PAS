@@ -15,14 +15,15 @@ const
   WizardCaption = 'ВОЛШЕБНИК';
   GoldCaption = 'Деньги: $';
   WorkersMenuItem = '1) Увеличить pаботников';
-  MagicPowerMenuItem = '2) Увеличить волшебную силу.($5000)';
-  IslandTravelMenuItem = '3) Пеpеместить на дpугой континент.($5000)';
-  CastleHintMenuItem = '4) Где находится замок по контpакту?($1000)';
+  MagicPowerMenuItem = '2) Увеличить волшебную силу. ($5000)';
+  IslandTravelMenuItem = '3) Пеpеместить на дpугой континент. ($5000)';
+  CastleHintMenuItem = '4) Где находится замок по контpакту? ($1000)';
   SpellHintMenuItem = '4) Спpосить о заклинании.';
-  TornadoMenuItem = '5) Дать СМЕРЧ.($10000)';
+  TornadoMenuItem = '5) Дать СМЕРЧ. ($10000)';
 
 var
   WorkersNeeded, DwellingsNeeded: boolean;
+  Available: set of 1..6;
   I, Offer: word;
 
 procedure HireWorkers;
@@ -288,27 +289,34 @@ begin
   until Page > Last;
 end;
 
+procedure Service(Number: byte; Enabled: boolean; const Caption: string);
 begin
+  if Enabled then Include(Available, Number);
+  MenuItem(Number, Enabled, Caption);
+end;
+
+begin
+  Available := [];
   DialogBegin(DialogMin);
   HeaderPrompt(29);
   DialogText(false, 0, 0, WizardCaption);
   DialogText(false, 40, 0, GoldCaption);
   Str(Game.Campaign.Gold, Game.Runtime.TextBuffer);
   DialogText(false, 49, 0, Game.Runtime.TextBuffer);
-  MenuItem(1, true, WorkersMenuItem);
+  Service(1, true, WorkersMenuItem);
 
   if Game.Campaign.WizardRelations[Game.Campaign.Island] > 0 then
     if Game.Campaign.MagicPower = 255 then
-      MenuItem(2, false, '*) Волшебная сила достигла максимума')
-    else MenuItem(2, true, MagicPowerMenuItem);
-  if Game.Campaign.WizardRelations[Game.Campaign.Island] > 1 then MenuItem(3, true, IslandTravelMenuItem);
+      Service(2, false, '*) Волшебная сила достигла максимума')
+    else Service(2, true, MagicPowerMenuItem);
+  if Game.Campaign.WizardRelations[Game.Campaign.Island] > 1 then Service(3, true, IslandTravelMenuItem);
   if Game.Campaign.WizardRelations[Game.Campaign.Island] > 2 then
-    if Game.Campaign.MagicPower < 10 then MenuItem(4, true, CastleHintMenuItem)
-    else MenuItem(4, true, SpellHintMenuItem);
+    if Game.Campaign.MagicPower < 10 then Service(4, true, CastleHintMenuItem)
+    else Service(4, true, SpellHintMenuItem);
   if Game.Campaign.WizardRelations[Game.Campaign.Island] > 3 then
     if Game.Campaign.TornadoCharges = 255 then
-      MenuItem(5, false, '*) Запас смерчей достиг максимума')
-    else MenuItem(5, true, TornadoMenuItem);
+      Service(5, false, '*) Запас смерчей достиг максимума')
+    else Service(5, true, TornadoMenuItem);
 
   if Game.Campaign.WizardRelations[Game.Campaign.Island] > 4 then
   begin
@@ -331,19 +339,21 @@ begin
           WeeklyDwellingCapacities[Game.Campaign.Dwellings[Game.Campaign.Island, I].Species] then
           DwellingsNeeded := true;
     if (Offer = 2) and (Game.Campaign.WizardVisited[Game.Campaign.Island] and 2 <> 0) then
-      MenuItem(6, false, '*) Часть древней карты уже получена')
+      Service(6, false, '*) Часть древней карты уже получена')
     else if (Offer = 3) and not WorkersNeeded then
-      MenuItem(6, false, '*) Работников во всех городах достаточно')
+      Service(6, false, '*) Работников во всех городах достаточно')
     else if (Offer = 4) and not DwellingsNeeded then
-      MenuItem(6, false, '*) Воинов во всех жилищах достаточно')
+      Service(6, false, '*) Воинов во всех жилищах достаточно')
     else if (Offer = 5) and (Game.Campaign.MagicPower < 2) then
-      MenuItem(6, false, '*) Для изменения воинов нужна волшебная сила 2')
+      Service(6, false, '*) Для изменения воинов нужна волшебная сила 2')
     else if (Offer = 6) and (Game.Campaign.DamageBonus = 65535) then
-      MenuItem(6, false, '*) Усиление воинов достигло максимума')
-    else MenuItem(6, true, WizardNames[Offer]);
+      Service(6, false, '*) Усиление воинов достигло максимума')
+    else Service(6, true, WizardNames[Offer]);
   end;
 
   Game.Runtime.LastScan := MenuSelect(1, 0, 2, MenuCancel + MenuOnce);
+  if (Game.Runtime.LastScan in [49..54]) and
+    not (Game.Runtime.LastScan - 48 in Available) then Game.Runtime.LastScan := 0;
   case Game.Runtime.LastScan of
     49: HireWorkers;
     50: if not PaymentFailed(5000) then

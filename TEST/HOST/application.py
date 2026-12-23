@@ -96,13 +96,13 @@ def cases(module):
                 clears = []
 
                 def capture(vm, args):
-                    if args[1] == 22:
+                    if args[1] == 19:
                         clears.append((vm.game().Runtime.PicturePage, list(args)))
                     return 0
 
                 v.responses["ClearRectangle"] = capture
                 ready(v, v.invoke("ArmyOverview", keys=[9, 27, 27] if available else [27]))
-                assert clears == [(0, [8, 22, 520, 341])] * (2 if available else 1), clears
+                assert clears == [(0, [8, 19, 520, 345])] * (2 if available else 1), clears
                 assert v.game().Runtime.PicturePage == 802
                 if available:
                     assert any(n == "DialogClose" for _, n, _ in v.calls)
@@ -196,7 +196,7 @@ def cases(module):
             assert not any(n == "ReadCampaign" for _, n, _ in v.calls), "read missing KB2.DAT"
             assert any(n == "GenerateWorld" for _, n, _ in v.calls)
             assert [a[2] for _, n, a in v.calls if n == "DrawText" and a[0]][:5] == [80, 90, 90, 80, 90]
-            assert any(n == "DrawDisabledText" and a == [60, 70, "Продолжить"] for _, n, a in v.calls)
+            assert any(n == "DrawDisabledText" and a == [65, 70, "Продолжить"] for _, n, a in v.calls)
 
         yield Case("startup.skip-missing-save", no_save)
 
@@ -267,8 +267,8 @@ def cases(module):
             v.set_game(g)
             ready(v, v.invoke("AdventureHelp", keys=[27]))
             captions = [a[3] for _, n, a in v.calls if n == "DrawText"]
-            assert "( F ) выключить звук" in captions
-            assert "( H ) включить музыку" in captions
+            assert "(F) выключить звук" in captions
+            assert "(H) включить музыку" in captions
 
         yield Case("help.independent-audio-captions", audio_captions)
     elif module == "KBAPP":

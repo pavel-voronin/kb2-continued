@@ -9,7 +9,7 @@ procedure TownVisit;
 
 implementation
 
-uses KBAdvent, KBEcon, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBFiles, KBTypes, KBState, KBMusic;
+uses KBView, KBAdvent, KBEcon, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBFiles, KBTypes, KBState, KBMusic;
 
 procedure PlaceShip(X, Y: byte);
 begin
@@ -56,6 +56,7 @@ const
 var
   TownState: TTownVisitState;
   Page: word;
+  WasBuffered: boolean;
 
 procedure WorkerMarket;
 
@@ -64,8 +65,8 @@ const
   GoldCaption = 'Золото: $';
   CarpentersMenuItem = '1) Плотники ($500):';
   WoodcuttersMenuItem = '2) Лесоpубы ($500):';
-  DiggersMenuItem = '3) Землекопы($800):';
-  StonecuttersMenuItem = '4) Камнетесы($800):';
+  DiggersMenuItem = '3) Землекопы ($800):';
+  StonecuttersMenuItem = '4) Камнетесы ($800):';
 
 procedure BuyWorkers(var Workers: word; var Stock: byte; Price: word);
 var
@@ -86,16 +87,16 @@ begin
     DialogText(false, 49, 0, Game.Runtime.TextBuffer);
     MenuItem(1, true, CarpentersMenuItem);
     Str(Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Workers[1], Game.Runtime.TextBuffer);
-    DialogText(false, 20, 2, Game.Runtime.TextBuffer);
+    DialogText(false, 21, 2, Game.Runtime.TextBuffer);
     MenuItem(2, true, WoodcuttersMenuItem);
     Str(Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Workers[2], Game.Runtime.TextBuffer);
-    DialogText(false, 20, 3, Game.Runtime.TextBuffer);
+    DialogText(false, 21, 3, Game.Runtime.TextBuffer);
     MenuItem(3, true, DiggersMenuItem);
     Str(Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Workers[4], Game.Runtime.TextBuffer);
-    DialogText(false, 20, 4, Game.Runtime.TextBuffer);
+    DialogText(false, 21, 4, Game.Runtime.TextBuffer);
     MenuItem(4, true, StonecuttersMenuItem);
     Str(Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Workers[3], Game.Runtime.TextBuffer);
-    DialogText(false, 20, 5, Game.Runtime.TextBuffer);
+    DialogText(false, 21, 5, Game.Runtime.TextBuffer);
     Game.Runtime.LastScan := MenuSelect(1, 4, 2, MenuCancel + MenuScan);
 
     case Game.Runtime.LastScan of
@@ -168,8 +169,7 @@ begin
     Game.World.GenerationCount := Game.Campaign.ScrollCapacity - Count;
     Str(Game.World.GenerationCount, Game.Runtime.TextBuffer);
     DialogBegin(DialogMin);
-    DialogText(false, 11, 4, Caption);
-    DialogText(false, 44, 4, Game.Runtime.TextBuffer);
+    DialogMessage(Caption + ' ' + Game.Runtime.TextBuffer);
     Game.Runtime.LastScan := ReadScanCode;
     end;
   end
@@ -238,8 +238,8 @@ end;
 procedure GoodsModeCaption(BuySelected, SellSelected: boolean);
 
 const
-  BuyCaption = #138#227#175#168#226#236'('#167#160'#1)';
-  SellCaption = #143'p'#174#164#160#226#236'('#167#160'#1)';
+  BuyCaption = #138#227#175#168#226#236' ('#167#160'#1)';
+  SellCaption = #143'p'#174#164#160#226#236' ('#167#160'#1)';
 begin
   DialogText(BuySelected, 18, 0, BuyCaption);
   DialogText(SellSelected, 32, 0, SellCaption);
@@ -372,7 +372,7 @@ Found:
     begin
       Game.Campaign.ContractIsland := Game.Campaign.Island;
       Game.Campaign.ContractSlot := Game.Runtime.CurrentContractOffer;
-      Game.Runtime.PicturePage := PanelPage;
+      Game.Runtime.PicturePage := PanelOrigin;
       DrawPictureTile(1822, 17);
       Game.Runtime.PicturePage := BackPage;
       ShowNotice(19);
@@ -382,6 +382,7 @@ end;
 
 begin
   Page := Game.Runtime.PicturePage;
+  WasBuffered := FieldBuffered and (PanelCovered = 0);
   Game.Runtime.PicturePage := BackPage;
   if not FieldBuffered and Game.Runtime.TownPictureLoaded then TownState.LoadedTownArtwork := false
   else
@@ -475,7 +476,7 @@ begin
       52: BuyScroll(ScrollPrices[Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Scroll]);
       53: if not PaymentFailed(3000) then
       begin
-        Game.Runtime.PicturePage := PanelPage;
+        Game.Runtime.PicturePage := PanelOrigin;
         DrawPictureTile(6622, 16);
         Game.Runtime.PicturePage := BackPage;
         Game.Campaign.Flags.SiegeEngineOwned := true;
@@ -494,6 +495,7 @@ begin
   SetVideoPage(0);
   SetTownMusic(false);
 
+  RestoreFieldBuffer(WasBuffered);
   if TownState.LoadedTownArtwork then
   begin
     LoadResourceFile(Game.Runtime.PictureBanks[4], Game.Runtime.IslandPictureFileName);

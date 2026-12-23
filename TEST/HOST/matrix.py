@@ -1482,7 +1482,7 @@ def cases(module):
             "DismissArmy",
             "last-stack",
             rich=False,
-            keys=[48],
+            keys=[49],
             changes={"Campaign.Army.0.Species": 0, "Campaign.Army.0.Count": 3},
         )
         yield sample(
@@ -1576,7 +1576,7 @@ def cases(module):
         for key in range(49, 55):
             yield sample(module, "SeaVoyage", f"island-menu-{key - 48}", keys=[key, 27])
         for row in range(5):
-            yield sample(module, "DismissArmy", f"row-{row}", keys=[48 + row])
+            yield sample(module, "DismissArmy", f"row-{row}", keys=[49 + row])
         yield sample(module, "SeaVoyage", "locked", rich=False, keys=[54, 27])
     if module == "KBARMY":
         yield sample(

@@ -1141,12 +1141,11 @@ def cases(module):
             ready(v, v.invoke("PaintBattleTerrain", v.alloc(C.sizeof(Battle)), 0))
             assert v.game().Runtime.PicturePage == 803
             assert not any(bytes(v.game().Runtime.BattleField))
-            lines = [args[:4] + [args[4] & 255] for _, name, args in v.calls if name == "DrawLine"]
-            assert [4, 3, 635, 3, 15] in lines and [635, 3, 635, 345, 15] in lines
-            for row in range(22, 342):
+            assert any(name == "DrawScreenFrame" for _, name, _ in v.calls)
+            for row in range(19, 346):
                 for col in range(80):
                     at = row * 80 + col
-                    edge = 1 <= col < 79 and (col < 4 or col >= 76 or not 32 <= row < 332)
+                    edge = col < 4 or col >= 76 or not 32 <= row < 332
                     assert v.ega.planes[0][at] == (255 if edge else 0), (row, col)
                     if edge:
                         assert v.ega.planes[2][at] == (row - 32) % 60
@@ -1211,9 +1210,9 @@ def cases(module):
             before = [bytes(plane[:28000]) for plane in v.ega.planes]
             ready(v, v.invoke("CopyBattleBorder", True))
             for plane in v.ega.planes:
-                for row in range(240, 342):
-                    start = row * 80 + 1
-                    plane[start:start + 78] = bytes(78)
+                for row in range(240, 346):
+                    start = row * 80
+                    plane[start:start + 80] = bytes(80)
             ready(v, v.invoke("RedrawLowerRows"))
             # KBGfx tile calls are mocked. Only the original rim is restored.
             for plane, original in zip(v.ega.planes, before):

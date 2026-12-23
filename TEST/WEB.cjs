@@ -7,6 +7,10 @@ const readRelease=require('../WEB/prepare-page.cjs').readRelease;
 const {EpsonPrintStream,printPageSvg}=require('../WEB/print.js');
 // KB2.FNT has glyphs for printable ASCII and Russian letters except Yo.
 const historyLines=fs.readFileSync(path.join(root,'CHANGELOG.md'),'utf8').split(/\r?\n/);
+const releaseVersion=readRelease(historyLines.join('\n')).version;
+const creditsSource=new TextDecoder('ibm866').decode(fs.readFileSync(path.join(root,'SRC/KBHELP.PAS')));
+const gameVersion=creditsSource.match(/'KB2, версия ([^']+)'/u)?.[1];
+assert.equal(gameVersion,releaseVersion,'Update the version in SRC/KBHELP.PAS to match CHANGELOG.md');
 for(const [index,line] of historyLines.entries()){
   assert.doesNotMatch(line,/['`]/,`CHANGELOG.md:${index+1}: use straight double quotes only`);
   const invalid=line.match(/[^ -~А-Яа-я]/u);

@@ -4,6 +4,7 @@ unit KBView;
 interface
 
 procedure DrawAdventureField;
+procedure RestoreFieldBuffer(WasBuffered: boolean);
 
 implementation
 
@@ -11,6 +12,50 @@ uses KBState, KBGfx, KBUI;
 
 var
   Buffered: array[-3..3, -3..3] of integer;
+  BufferedHeading, BufferedShip: boolean;
+
+const
+  FieldTop = 19 * 80;
+
+procedure CopyField(Source, Target: word);
+begin
+  { EGA write mode 1 copies all four planes with each byte. }
+  asm
+    push ds
+    mov ax, $a000
+    mov es, ax
+    mov ds, ax
+    mov dx, $3c4
+    mov ax, $0f02
+    out dx, ax
+    mov dx, $3ce
+    mov ax, $0105
+    out dx, ax
+    mov di, Target
+    mov si, Source
+    mov bx, 327
+  @Line:
+    mov cx, 65
+    rep movsb
+    add di, 15
+    add si, 15
+    dec bx
+    jne @Line
+    mov ax, 5
+    out dx, ax
+    pop ds
+  end;
+end;
+
+procedure RestoreFieldBuffer(WasBuffered: boolean);
+begin
+  { Town and status replace the back page but leave the field on screen. }
+  if WasBuffered then
+  begin
+    CopyField(FieldTop, BackPage + FieldTop);
+    FieldBuffered := True;
+  end;
+end;
 
 procedure DrawAdventureField;
 const
@@ -267,11 +312,12 @@ var
         begin
           if Visible[DX, DY] then Source := LeftFog else Source := RightFog;
           Height := 60;
-          if Abs(DY) = 3 then Height := 10;
+          if DY = -3 then Height := 13;
+          if DY = 3 then Height := 14;
           if DY = -3 then
           begin
-            Inc(Source, 100);
-            Inc(Start, 4000);
+            Inc(Source, 94);
+            Inc(Start, 3760);
           end;
           Cut := CutY[Corner[DX, DY]];
           Dec(Height, Cut + CutY[Corner[DX, DY + 1]]);
@@ -285,8 +331,9 @@ var
           if Abs(DX) = 3 then Width := 2;
           if DX = -3 then
           begin
-            Inc(Start, 10);
-            Inc(Source, 10);
+            Width := 3;
+            Inc(Start, 9);
+            Inc(Source, 9);
           end;
           Cut := CutX[Corner[DX, DY]];
           Dec(Width, Cut + CutX[Corner[DX + 1, DY]]);
@@ -311,13 +358,16 @@ var
     Top := 0;
     Width := 12;
     Height := 60;
-    if DX = -3 then Left := 10;
-    if DY = -3 then Top := 50;
-    if Abs(DX) = 3 then Width := 2;
-    if Abs(DY) = 3 then Height := 10;
+    if DX = -3 then Left := 9;
+    if DY = -3 then Top := 47;
+    if DX = -3 then Width := 3;
+    if DX = 3 then Width := 2;
+    if DY = -3 then Height := 13;
+    if DY = 3 then Height := 14;
     Inc(Target, Top * 80 + Left);
     if not Visible[DX, DY] then
     begin
+      if Width = 3 then ClearRectangle(8, Target div 80, 24, Target div 80 + Height - 1);
       ClearRectangle((Target mod 80) * 8, Target div 80,
         (Target mod 80 + Width) * 8, Target div 80 + Height - 1);
       Exit;
@@ -326,7 +376,7 @@ var
     Inc(Target, BackPage);
     Bank := Game.Runtime.PictureBanks[Picture shr 4];
     Source := (Picture and 15) * 2880 + Top * 12 + Left;
-    { Each plane has 60 rows of 12 bytes. Copy one or six words per row. }
+    { Each plane has 60 rows of 12 bytes. The left edge spans three bytes. }
     asm
       push ds
       mov ax, $a000
@@ -343,7 +393,17 @@ var
       push di
       mov bl, Height
       cmp Width, 2
+      je @NarrowRow
+      cmp Width, 3
       jne @WideRow
+    @LeftRow:
+      movsw
+      movsb
+      add si, 9
+      add di, 77
+      dec bl
+      jne @LeftRow
+      jmp @NextPlane
     @NarrowRow:
       movsw
       add si, 10
@@ -367,44 +427,17 @@ var
     end;
   end;
 
-  procedure Present;
-  begin
-    { EGA write mode 1 copies all four planes with each byte. }
-    asm
-      push ds
-      mov ax, $a000
-      mov es, ax
-      mov ds, ax
-      mov dx, $3c4
-      mov ax, $0f02
-      out dx, ax
-      mov dx, $3ce
-      mov ax, $0105
-      out dx, ax
-      mov di, 1761
-      mov si, di
-      add si, BackPage
-      mov bx, 320
-    @Line:
-      mov cx, 64
-      rep movsb
-      add di, 16
-      add si, 16
-      dec bx
-      jne @Line
-      mov ax, 5
-      out dx, ax
-      pop ds
-    end;
-  end;
-
 begin
   DialogClose;
   Game.Runtime.PicturePage := BackPage;
   Island := Game.Campaign.Island;
   { The extra row and column on each side absorb marks beyond the field. }
   FillChar(Changed, SizeOf(Changed), Ord(not FieldBuffered));
-  Changed[0, 0] := True;
+  { The tile check below also covers a change of ground under the knight. }
+  if Game.Runtime.HeroOnShip or BufferedShip or
+    (BufferedHeading <> Game.Campaign.Flags.Heading) then Changed[0, 0] := True;
+  BufferedHeading := Game.Campaign.Flags.Heading;
+  BufferedShip := Game.Runtime.HeroOnShip;
   for DY := -3 to 3 do
     for DX := -3 to 3 do
     begin
@@ -441,14 +474,19 @@ begin
         Picture := Buffered[DX, DY];
         if (Abs(DX) = 3) or (Abs(DY) = 3) then DrawEdge(Destination)
         else if (DX <> 0) or (DY <> 0) then DrawPictureTile(Destination, Picture)
-        else if Game.Runtime.HeroOnShip then DrawTile(Destination + BackPage, Picture, 15)
-        else DrawTile(Destination + BackPage, Picture, 6);
+        else if Game.Runtime.HeroOnShip then DrawTile(Destination, Picture, 15)
+        else DrawTile(Destination, Picture, 6);
       end;
 
   DrawFog;
+  { Clip the partial byte on the back page before presenting it. }
+  DrawLine(0, 19, 0, 345, 15);
+  DrawLine(1, 19, 1, 345, 15);
+  DrawLine(2, 19, 2, 345, 7);
+  DrawLine(3, 19, 3, 345, 7);
   FieldBuffered := True;
-  Present;
-  Game.Runtime.PicturePage := FieldPage;
+  CopyField(BackPage + FieldTop, FieldTop);
+  Game.Runtime.PicturePage := FieldOrigin;
 end;
 
 end.

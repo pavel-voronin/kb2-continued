@@ -256,13 +256,13 @@ begin
   DrawPictureTile(20985, Game.Campaign.Map[OldIsland, Game.Campaign.Hero.X, Game.Campaign.Hero.Y + 2]);
   DrawPictureTile(20997, Game.Campaign.Map[OldIsland, Game.Campaign.Hero.X + 1, Game.Campaign.Hero.Y + 2]);
   DrawPictureTile(21009, Game.Campaign.Map[OldIsland, Game.Campaign.Hero.X + 2, Game.Campaign.Hero.Y + 2]);
-  DrawMaskedTile(11385 + Game.Runtime.PicturePage, 6, 1);
+  DrawMaskedTile(11385, 6, 1);
   Delay(50);
-  DrawMaskedTile(11385 + Game.Runtime.PicturePage, 6, 2);
+  DrawMaskedTile(11385, 6, 2);
   Delay(50);
-  DrawMaskedTile(11385 + Game.Runtime.PicturePage, 6, 4);
+  DrawMaskedTile(11385, 6, 4);
   Delay(50);
-  DrawMaskedTile(11385 + Game.Runtime.PicturePage, 6, 8);
+  DrawMaskedTile(11385, 6, 8);
   Delay(50);
 end;
 
@@ -310,6 +310,7 @@ begin
 
   Str(Total, Game.Runtime.TextBuffer);
   DialogText(true, 50, 3, Game.Runtime.TextBuffer);
+  MenuSpan(19, 24);
   Game.Runtime.LastScan := MenuSelect(1, 7, 2, MenuCancel + MenuScan);
 
   if Game.Runtime.LastScan = 1 then goto RestoreHeader;

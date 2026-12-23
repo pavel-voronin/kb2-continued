@@ -9,7 +9,7 @@ procedure TalkingStoneVisit;
 
 implementation
 
-uses KBHud, KBReport, KBFiles, KBUI, KBInput, KBGfx, KBTables, KBWorld, KBAdvent, KBTypes, KBState;
+uses KBView, KBHud, KBReport, KBFiles, KBUI, KBInput, KBGfx, KBTables, KBWorld, KBAdvent, KBTypes, KBState;
 
 type
   TWorkshopState = packed record
@@ -52,18 +52,18 @@ begin
   Event := Random(119) div 10;
 
   case Event of
-    0: DialogText(false, DialogCenter, 4, PowerLostMessage);
-    1: DialogText(false, DialogCenter, 4, IslandTravelMessage);
-    2: DialogText(false, DialogCenter, 4, TeleportMessage);
-    3: DialogText(false, DialogCenter, 4, WorkersLostMessage);
-    4: DialogText(false, DialogCenter, 4, GoldLostMessage);
-    5: DialogText(false, DialogCenter, 4, LeadershipLostMessage);
-    6: DialogText(false, DialogCenter, 4, ShipSunkMessage);
-    7: DialogText(false, DialogCenter, 4, ChartLostMessage);
-    8: DialogText(false, DialogCenter, 4, DiscoveryLostMessage);
-    9: DialogText(false, DialogCenter, 4, TimeLostMessage);
-    10: DialogText(false, DialogCenter, 4, ScrollsLostMessage);
-    11: DialogText(false, DialogCenter, 4, ArmyLostMessage);
+    0: DialogMessage(PowerLostMessage);
+    1: DialogMessage(IslandTravelMessage);
+    2: DialogMessage(TeleportMessage);
+    3: DialogMessage(WorkersLostMessage);
+    4: DialogMessage(GoldLostMessage);
+    5: DialogMessage(LeadershipLostMessage);
+    6: DialogMessage(ShipSunkMessage);
+    7: DialogMessage(ChartLostMessage);
+    8: DialogMessage(DiscoveryLostMessage);
+    9: DialogMessage(TimeLostMessage);
+    10: DialogMessage(ScrollsLostMessage);
+    11: DialogMessage(ArmyLostMessage);
   end;
 
   case Event of
@@ -134,9 +134,9 @@ begin
   if Game.Campaign.Island > 1 then
   begin
     Text := TownHintPrefix + TownNames[Game.Campaign.Towns[Game.Campaign.Island, 1].Name];
-    DialogText(false, DialogCenter, 3, Text);
+    DialogMessage(Text);
   end
-  else DialogText(false, DialogCenter, 3, EmptyTownsMessage);
+  else DialogMessage(EmptyTownsMessage);
 end;
 
 procedure HiddenSpellHint;
@@ -144,27 +144,24 @@ procedure HiddenSpellHint;
 const
   SpellUnavailableMessage = 'Ты не можешь еще владеть заклинаниями.';
   SpellLocationCaption = 'Заклинание спpятано:';
-  SpellCoordinatesCaption = 'Континент    X    Y';
   CuckooMessage = 'Ку-ку.';
 
 begin
   if Game.Campaign.Difficulty = 3 then
   begin
-    if Game.Campaign.MagicPower < 10 then DialogText(false, DialogCenter, 3, SpellUnavailableMessage)
+    if Game.Campaign.MagicPower < 10 then DialogMessage(SpellUnavailableMessage)
     else if Game.Campaign.HiddenSpellIsland < 100 then
     begin
       DialogText(false, DialogCenter, 2, SpellLocationCaption);
-      DialogText(false, DialogCenter, 4, SpellCoordinatesCaption);
-      DrawIslandName(Game.Campaign.HiddenSpellIsland, 18, 6, false);
+      DrawIslandName(Game.Campaign.HiddenSpellIsland, DialogCenter, 4, false);
       Inc(Game.Runtime.InstructionCounter, 2);
-      Str(Game.Campaign.HiddenSpellPosition.X, Game.Runtime.TextBuffer);
-      DialogText(false, 31, 6, Game.Runtime.TextBuffer);
+      Str(Game.Campaign.HiddenSpellPosition.X, Text);
       Str(Game.Campaign.HiddenSpellPosition.Y, Game.Runtime.TextBuffer);
-      DialogText(false, 36, 6, Game.Runtime.TextBuffer);
+      DialogText(false, DialogCenter, 6, 'X: ' + Text + '    Y: ' + Game.Runtime.TextBuffer);
     end
-    else DialogText(false, DialogCenter, 3, CuckooMessage);
+    else DialogMessage(CuckooMessage);
   end
-  else DialogText(false, DialogCenter, 3, CuckooMessage);
+  else DialogMessage(CuckooMessage);
 end;
 
 procedure StoneReport;
@@ -186,12 +183,11 @@ const
 begin
   DialogBegin(DialogMin);
   DialogTitle(StoneCaption);
-
   if (Game.Campaign.Island = 5) and (Game.Runtime.SpiritStonePosition.X = Game.World.GenerationX) and
     (Game.Runtime.SpiritStonePosition.Y = Game.World.GenerationY) and Game.Campaign.Flags.SpellAvailable[7] and
     (Game.Campaign.Cargo[7] > 99) then
   begin
-    DialogText(false, DialogCenter, 3, RitualSpiritMessage);
+    DialogMessage(RitualSpiritMessage);
     Game.Campaign.RitualStoneIsland := 5;
     Game.Campaign.RitualStonePosition.X := Game.World.GenerationX;
     Game.Campaign.RitualStonePosition.Y := Game.World.GenerationY;
@@ -207,21 +203,21 @@ begin
 
     case Event of
       0: TownHint;
-      1: DialogText(false, DialogCenter, 3, GardenMessage);
+      1: DialogMessage(GardenMessage);
       2: TownHint;
-      3: DialogText(false, DialogCenter, 3, RestMessage);
+      3: DialogMessage(RestMessage);
       4: TownHint;
-      5: DialogText(false, DialogCenter, 3, UnreadableMessage);
+      5: DialogMessage(UnreadableMessage);
       6: HiddenSpellHint;
       7: HiddenSpellHint;
-      8: DialogText(false, DialogCenter, 3, ReleaseAnimalsMessage);
-      9: DialogText(false, DialogCenter, 3, DoomedPlaceMessage);
+      8: DialogMessage(ReleaseAnimalsMessage);
+      9: DialogMessage(DoomedPlaceMessage);
       10: HiddenSpellHint;
-      11: DialogText(false, DialogCenter, 3, PredecessorMessage);
-      12: DialogText(false, DialogCenter, 3, AllegroMessage);
-      13: DialogText(false, DialogCenter, 3, FindRitualStoneMessage);
-      14: DialogText(false, DialogCenter, 3, StatueMessage);
-      15: DialogText(false, DialogCenter, 3, ComeTomorrowMessage);
+      11: DialogMessage(PredecessorMessage);
+      12: DialogMessage(AllegroMessage);
+      13: DialogMessage(FindRitualStoneMessage);
+      14: DialogMessage(StatueMessage);
+      15: DialogMessage(ComeTomorrowMessage);
     end;
 
     HeaderPrompt(6);
@@ -232,6 +228,7 @@ end;
 procedure Workshop;
 var
   WorkshopState: TWorkshopState;
+  WasBuffered: boolean;
   Page: word;
 
 procedure EffectRow(Effect: byte; Selected: boolean);
@@ -239,10 +236,22 @@ var
   Cost: byte;
 
 begin
-  DrawText(Selected, 7, WorkshopState.Row, Game.Runtime.SpellTitles[Effect]);
+  DrawText(Selected, 9, WorkshopState.Row, Game.Runtime.SpellTitles[Effect]);
   Cost := RitualCosts[Effect] - WorkshopState.Discount;
   Str(Cost, WorkshopState.Number);
-  DrawText(Selected, 49, WorkshopState.Row, WorkshopState.Number);
+  DrawText(Selected, 51, WorkshopState.Row, WorkshopState.Number);
+end;
+
+procedure DonorEdge(Slot, Color: byte);
+var
+  Y, Top: word;
+begin
+  case Slot of
+    0: Top := 19;
+    4: Top := 332;
+  else Exit;
+  end;
+  for Y := Top to Top + 12 + Ord(Slot = 4) do DrawLine(536, Y, 634, Y, Color);
 end;
 
 function PrepareWorkshop: boolean;
@@ -254,7 +263,7 @@ var
 
 begin
   WorkshopState.Discount := 0;
-  WorkshopState.Row := 44;
+  WorkshopState.Row := 54;
   WorkshopState.LastEffect := -1;
   WorkshopState.ArmyCount := 0;
   Str(Game.Campaign.RitualPower, WorkshopState.Number);
@@ -273,6 +282,7 @@ begin
       Inc(WorkshopState.ArmyCount);
       DrawPictureTile(WorkshopArmyPositions[I], I * 3 + 112);
       ClearPicturePlanes(WorkshopArmyPositions[I], 8);
+      DonorEdge(I, 2);
     end;
 
   for I := 0 to 6 do
@@ -295,7 +305,7 @@ FreeSlot:
   WorkshopState.NewSpecies := I;
   PrepareWorkshop := true;
   WorkshopState.Creature.Name := CreatureDefinitions[WorkshopState.NewSpecies].Name;
-  DrawText(false, 5, 232, CreatureDefinitions[WorkshopState.NewSpecies].Name);
+  DrawText(false, 7, 242, CreatureDefinitions[WorkshopState.NewSpecies].Name);
 Finished:
 end;
 
@@ -306,7 +316,7 @@ const
 
 begin
   WorkshopState.Cursor := 0;
-  WorkshopState.Row := 44;
+  WorkshopState.Row := 54;
   DrawText(false, 2, 8, Caption);
 
   repeat
@@ -315,7 +325,7 @@ begin
     EffectRow(WorkshopState.Spells[WorkshopState.Cursor], false);
 
     MenuMove(WorkshopState.Cursor, 0, WorkshopState.LastEffect, 8);
-    WorkshopState.Row := 44 + WorkshopState.Cursor * 10;
+    WorkshopState.Row := 54 + WorkshopState.Cursor * 10;
   until (Game.Runtime.LastScan = 28) or (Game.Runtime.LastScan = 1);
   EffectRow(WorkshopState.Spells[WorkshopState.Cursor], true);
   WorkshopState.Spell := WorkshopState.Cursor;
@@ -334,33 +344,34 @@ var
 
 begin
   DrawPictureTile(WorkshopArmyPositions[Slot], Slot * 3 + 112);
-  DrawText(false, 43, 232, Blank);
-  DrawText(false, 43, 232, CreatureDefinitions[Game.Campaign.Army[Slot].Species].Name);
+  DonorEdge(Slot, 10);
+  DrawText(false, 45, 242, Blank);
+  DrawText(false, 45, 242, CreatureDefinitions[Game.Campaign.Army[Slot].Species].Name);
   Str(Game.Campaign.Army[Slot].Count: 6, WorkshopState.Number);
-  DrawText(false, 54, 248, WorkshopState.Number);
+  DrawText(false, 56, 258, WorkshopState.Number);
   Str(CreatureDefinitions[Game.Campaign.Army[Slot].Species].Movement: 6, WorkshopState.Number);
-  DrawText(false, 54, 258, WorkshopState.Number);
+  DrawText(false, 56, 268, WorkshopState.Number);
   Flags := CreatureDefinitions[Game.Campaign.Army[Slot].Species].Flags;
   Str((Flags and 96) shr 5: 6, WorkshopState.Number);
-  DrawText(false, 54, 268, WorkshopState.Number);
+  DrawText(false, 56, 278, WorkshopState.Number);
   WorkshopState.AttackTotal := CreatureDefinitions[Game.Campaign.Army[Slot].Species].Attack;
   WorkshopState.AttackTotal := Game.Campaign.Army[Slot].Count * WorkshopState.AttackTotal;
 
   if WorkshopState.AttackTotal >= 1000000 then WorkshopState.AttackTotal := 999999;
   Str(WorkshopState.AttackTotal: 6, WorkshopState.Number);
-  DrawText(false, 54, 278, WorkshopState.Number);
+  DrawText(false, 56, 288, WorkshopState.Number);
   WorkshopState.DefenseTotal := CreatureDefinitions[Game.Campaign.Army[Slot].Species].Defense;
   WorkshopState.DefenseTotal := Game.Campaign.Army[Slot].Count * WorkshopState.DefenseTotal;
 
   if WorkshopState.DefenseTotal >= 1000000 then WorkshopState.DefenseTotal := 999999;
   Str(WorkshopState.DefenseTotal: 6, WorkshopState.Number);
-  DrawText(false, 54, 288, WorkshopState.Number);
+  DrawText(false, 56, 298, WorkshopState.Number);
 
-  if Flags >= 128 then DrawText(false, 57, 298, YesCaption)
-  else DrawText(false, 57, 298, NoCaption);
+  if Flags >= 128 then DrawText(false, 59, 308, YesCaption)
+  else DrawText(false, 59, 308, NoCaption);
   Flags := Flags and 31;
   Str(Flags: 6, WorkshopState.Number);
-  DrawText(false, 54, 308, WorkshopState.Number);
+  DrawText(false, 56, 318, WorkshopState.Number);
 end;
 
 procedure SelectDonor;
@@ -399,6 +410,7 @@ begin
       DonorReport(WorkshopState.DonorCursor);
       Game.Runtime.LastScan := ReadScanCode;
       ClearPicturePlanes(WorkshopArmyPositions[WorkshopState.DonorCursor], 8);
+      DonorEdge(WorkshopState.DonorCursor, 2);
 
       MenuMove(WorkshopState.DonorCursor, 0, 4, 5);
     until (Game.Runtime.LastScan = 28) or (Game.Runtime.LastScan = 1);
@@ -409,11 +421,11 @@ end;
 
 procedure TransferSpecies;
 begin
-  DrawPictureTile(11385, WorkshopState.DonorCursor * 3 + 112);
+  DrawPictureTile(12187, WorkshopState.DonorCursor * 3 + 112);
   WorkshopState.DonorSpecies := Game.Campaign.Army[WorkshopState.DonorCursor].Species;
   WorkshopState.ArmySlot := WorkshopState.DonorCursor;
   Str(Game.Campaign.Army[WorkshopState.DonorCursor].Count: 6, WorkshopState.Number);
-  DrawText(false, 17, 248, WorkshopState.Number);
+  DrawText(false, 19, 258, WorkshopState.Number);
 end;
 
 procedure TransferMovement;
@@ -421,7 +433,7 @@ begin
   WorkshopState.Creature.Movement :=
     CreatureDefinitions[Game.Campaign.Army[WorkshopState.DonorCursor].Species].Movement;
   Str(WorkshopState.Creature.Movement: 6, WorkshopState.Number);
-  DrawText(false, 17, 258, WorkshopState.Number);
+  DrawText(false, 19, 268, WorkshopState.Number);
 end;
 
 procedure TransferAttack;
@@ -429,7 +441,7 @@ begin
   WorkshopState.Creature.Attack :=
     CreatureDefinitions[Game.Campaign.Army[WorkshopState.DonorCursor].Species].Attack;
   Str(WorkshopState.AttackTotal: 6, WorkshopState.Number);
-  DrawText(false, 17, 278, WorkshopState.Number);
+  DrawText(false, 19, 288, WorkshopState.Number);
 end;
 
 procedure TransferDefense;
@@ -437,7 +449,7 @@ begin
   WorkshopState.Creature.Defense :=
     CreatureDefinitions[Game.Campaign.Army[WorkshopState.DonorCursor].Species].Defense;
   Str(WorkshopState.DefenseTotal: 6, WorkshopState.Number);
-  DrawText(false, 17, 288, WorkshopState.Number);
+  DrawText(false, 19, 298, WorkshopState.Number);
 end;
 
 procedure TransferRetaliations;
@@ -447,7 +459,7 @@ begin
     and 96)
     or WorkshopState.Creature.Flags;
   Str((WorkshopState.Creature.Flags and 96) shr 5: 6, WorkshopState.Number);
-  DrawText(false, 17, 268, WorkshopState.Number);
+  DrawText(false, 19, 278, WorkshopState.Number);
 end;
 
 procedure TransferFlight;
@@ -457,8 +469,8 @@ begin
     and 128)
     or WorkshopState.Creature.Flags;
 
-  if WorkshopState.Creature.Flags >= 128 then DrawText(false, 20, 298, ' Да')
-  else DrawText(false, 20, 298, 'Нет');
+  if WorkshopState.Creature.Flags >= 128 then DrawText(false, 22, 308, ' Да')
+  else DrawText(false, 22, 308, 'Нет');
 end;
 
 procedure TransferShots;
@@ -468,7 +480,7 @@ begin
     and 31)
     or WorkshopState.Creature.Flags;
   Str(WorkshopState.Creature.Flags and 31: 6, WorkshopState.Number);
-  DrawText(false, 17, 308, WorkshopState.Number);
+  DrawText(false, 19, 318, WorkshopState.Number);
 end;
 
 procedure ApplyEffect;
@@ -479,6 +491,7 @@ begin
   if Game.Campaign.RitualPower + WorkshopState.Discount <= RitualCosts[WorkshopState.Effect] then Exit;
 
   ClearPicturePlanes(WorkshopArmyPositions[WorkshopState.DonorCursor], 2);
+  DonorEdge(WorkshopState.DonorCursor, 0);
   Game.Campaign.RitualPower := Game.Campaign.RitualPower + WorkshopState.Discount -
     RitualCosts[WorkshopState.Effect];
   Dec(WorkshopState.ArmyCount);
@@ -518,6 +531,7 @@ begin
     FillChar(WorkshopState.MutantUsed, 5, 0);
     WorkshopState.DonorSpecies := 100;
     Page := Game.Runtime.PicturePage;
+    WasBuffered := FieldBuffered and (PanelCovered = 0);
     Game.Runtime.PicturePage := BackPage;
     Game.Runtime.PictureFileName := 'CHARM.PIC';
     LoadScreenPicture;
@@ -564,8 +578,7 @@ begin
     end;
 
     SetVideoPage(0);
-    Game.Runtime.PictureFileName := 'STATUS.PIC';
-    LoadScreenPicture;
+    RestoreFieldBuffer(WasBuffered);
     LoadResourceFile(Game.Runtime.PictureBanks[4], Game.Runtime.IslandPictureFileName);
     Game.Runtime.TownPictureLoaded := false;
     Game.Runtime.PicturePage := Page;
@@ -574,7 +587,7 @@ begin
   begin
     DialogBegin(DialogMin);
     DialogTitle('РИТУАЛЬНЫЙ КАМЕНЬ');
-    DialogText(false, DialogCenter, 2, 'Став более искусным Магом, Ты обpетешь новое качество.');
+    DialogMessage('Став более искусным Магом, Ты обpетешь новое качество.');
     Game.Runtime.LastScan := ReadScanCode;
   end;
 end;

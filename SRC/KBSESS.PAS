@@ -6,6 +6,7 @@ interface
 procedure SetGraphicsMode(GameMode: byte);
 
 procedure RestoreControls;
+procedure RedrawControls;
 
 procedure VictoryReport(Slot, Kind: byte);
 
@@ -36,33 +37,21 @@ begin
     end;
 end;
 
-procedure RestoreControls;
+procedure DrawControls(Redraw: boolean);
 var
   I, Color: byte;
 begin
   Game.Runtime.PicturePage := 0;
   PanelCovered := 0;
   ClearRectangle(0, 0, 640, 349);
-  for I := 0 to 3 do
+  DrawScreenFrame;
+  for I := 0 to 7 do
   begin
-    if I < 2 then Color := 15 else Color := 7;
-    DrawLine(4 + I, 3 + I, 627 - I, 3 + I, Color);
-    DrawLine(4 + I, 345 - I, 627 - I, 345 - I, Color);
-    DrawLine(4 + I, 3 + I, 4 + I, 345 - I, Color);
-    DrawLine(627 - I, 3 + I, 627 - I, 345 - I, Color);
-    DrawLine(8, 16 + I, 623, 16 + I, 7);
-    DrawLine(520 + I, 20, 520 + I, 343, 7);
-    DrawLine(524 + I, 20, 524 + I, 343, 7);
+    if I in [3, 4] then Color := 15 else Color := 7;
+    DrawLine(520 + I, 17, 520 + I, 347, Color);
   end;
-  DrawLine(8, 20, 623, 20, 7);
-  DrawLine(9, 21, 623, 21, 7);
-  DrawLine(626, 5, 626, 343, 7);
-  DrawLine(6, 18, 626, 18, 15);
-  DrawLine(6, 19, 626, 19, 15);
-  DrawLine(523, 20, 523, 343, 15);
-  DrawLine(524, 20, 524, 343, 15);
 
-  Game.Runtime.PicturePage := PanelPage;
+  Game.Runtime.PicturePage := PanelOrigin;
   if Game.Campaign.ContractIsland >= 6 then
   begin
     ClearPicturePlanes(1822, 6);
@@ -77,12 +66,22 @@ begin
     DrawPicturePlanes(6622, 16, 8);
   end;
 
-  Game.Runtime.PicturePage := FieldPage;
+  Game.Runtime.PicturePage := FieldOrigin;
   HeaderPrompt(0);
-  RefreshMagic;
+  if Redraw then DrawMagic else RefreshMagic;
   RefreshMapParts;
   RefreshGold;
   DrawTime;
+end;
+
+procedure RestoreControls;
+begin
+  DrawControls(false);
+end;
+
+procedure RedrawControls;
+begin
+  DrawControls(true);
 end;
 
 procedure VictoryReport(Slot, Kind: byte);
@@ -97,7 +96,7 @@ begin
   Game.Runtime.TextBuffer := Game.Runtime.TextBuffer + '$';
   DialogValue(3, 'B этой битве Вы заpаботали:', Game.Runtime.TextBuffer);
   Str(Game.Runtime.AuthorityChange, Game.Runtime.TextBuffer);
-  DialogValue(4, 'Bаш автоpитет повысился на:', Game.Runtime.TextBuffer);
+  DialogValue(5, 'Bаш автоpитет повысился на:', Game.Runtime.TextBuffer);
   Inc(Game.Campaign.Gold, Game.Runtime.BattleValue);
   Inc(Game.Campaign.Leadership, Game.Runtime.AuthorityChange);
 
@@ -121,7 +120,7 @@ begin
   Game.Campaign.Flags.ArmyAvailable := false;
   DialogBegin(DialogMin);
   DialogTitle('П О Р А Ж Е Н И Е !');
-  DialogText(false, 0, 3, 'Вы пpоигpали в этой битве. И пpотивник загнал Вас неизвестно куда.');
+  DialogText(false, DialogCenter, 3, 'Вы пpоигpали в этой битве. И пpотивник загнал Вас неизвестно куда.');
   EncounterLanding;
 
   if Game.Campaign.Flags.ShipOwned then AbandonShip;
@@ -129,7 +128,7 @@ begin
   Game.Runtime.AuthorityChange := Random(Game.Runtime.BattleValue div 400);
   Game.Campaign.EnemyGrace := 40;
   Str(Game.Runtime.AuthorityChange, Game.Runtime.TextBuffer);
-  DialogValue(4, 'Bаш автоpитет уменьшился на:', Game.Runtime.TextBuffer);
+  DialogValue(5, 'Bаш автоpитет уменьшился на:', Game.Runtime.TextBuffer);
   CopyRecord(0, 5, 2880, Game.Runtime.CalmArmyPicture, Game.Runtime.PictureBanks[0]);
 
   if Game.Runtime.AuthorityChange < Game.Campaign.Leadership then Game.Campaign.Leadership :=

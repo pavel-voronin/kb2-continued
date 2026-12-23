@@ -8,6 +8,26 @@ import unicorn as uc
 
 def cases(module):
     if module == "KBUI":
+        def tall_panel(v):
+            g = v.fixture()
+            g.Runtime.PicturePage = 802
+            g.Campaign.MagicPower = 12
+            g.Campaign.HiddenSpellIsland = 100
+            v.set_game(g)
+            # Follow the redraw into the HUD, keeping world placement observable.
+            real = {a: e for a, e in v.functions.items() if e[0] in ("KBSESS", "KBHUD")}
+            try:
+                for address in real:
+                    del v.functions[address]
+                ready(v, v.invoke("DialogBegin", 14))
+                ready(v, v.invoke("DialogClose"))
+            finally:
+                v.functions.update(real)
+            assert not any(n == "PlaceHiddenSpell" for _, n, _ in v.calls)
+            assert bytes(v.game().Campaign) == bytes(g.Campaign)
+
+        yield Case("dialog.tall-panel-does-not-place-spell", tall_panel)
+
         def battle_notice(v):
             g = v.fixture()
             g.Runtime.PicturePage = 803
@@ -19,13 +39,19 @@ def cases(module):
         yield Case("dialog.center-battle-notice", battle_notice)
 
         for page, rows, bounds in (
-            (803, 0, (8, 240, 632, 341)),
-            (803, 9, (8, 240, 632, 341)),
-            (802, 9, (8, 240, 624, 341)),
-            (802, 12, (8, 216, 624, 341)),
-            (802, None, (104, 24, 392, 254)),
-            (32768, 9, (8, 232, 592, 321)),
-            (32768, 255, (8, 32, 592, 321)),
+            (803, 0, (8, 240, 632, 345)),
+            (803, 5, (8, 240, 632, 345)),
+            (802, 3, (8, 240, 632, 345)),
+            (802, 7, (8, 240, 632, 345)),
+            (32768, 3, (8, 232, 632, 345)),
+            (803, 9, (8, 240, 632, 345)),
+            (802, 9, (8, 240, 632, 345)),
+            (802, 12, (8, 216, 632, 345)),
+            (802, None, (104, 56, 392, 286)),
+            (0, None, (8, 240, 624, 343)),
+            (32768, 9, (8, 232, 632, 345)),
+            (32768, 10, (8, 232, 632, 345)),
+            (32768, 255, (8, 40, 632, 345)),
         ):
             def dialog(v, page=page, rows=rows, bounds=bounds):
                 g = v.fixture()
@@ -45,6 +71,9 @@ def cases(module):
                 assert cleared == set(range(bounds[0], bounds[2])), bounds
                 x, y, end, bottom = bounds
                 lines = [args for _, name, args in v.calls if name == "DrawLine"]
+                if rows is not None:
+                    assert [line[0] for line in lines[:3]] == [6, 7, 632]
+                    x, end, lines = 4, 635, lines[3:]
                 assert lines[1][:4] == [x, bottom, end - 1, bottom]
                 assert lines[3][:4] == [end - 1, y, end - 1, bottom]
 
@@ -61,11 +90,11 @@ def cases(module):
                 ready(v, v.invoke("DialogBegin", rows))
             ready(v, v.invoke("DialogClose"))
             assert [n for _, n, _ in v.calls][-2:] == ["RefreshGold", "RefreshMapParts"]
-            assert any(n == "ClearRectangle" and a == [528, 332, 624, 341] for _, n, a in v.calls)
+            assert any(n == "ClearRectangle" and a == [528, 332, 624, 345] for _, n, a in v.calls)
             g.Runtime.PicturePage = 802
             v.set_game(g)
             for i, plane in enumerate(v.ega.planes):
-                assert all(plane[y * 80 + 65] == (255, 255, 255, 24)[i] for y in range(216, 342))
+                assert all(plane[y * 80 + 65] == (255, 255, 255, 24)[i] for y in range(216, 346))
                 plane[290 * 80 + 66] = 0
                 plane[239 * 80 + 66] = 50 + i
                 plane[240 * 80 + 66] = 50 + i
@@ -92,19 +121,19 @@ def cases(module):
             v.set_game(g)
             ready(v, v.invoke("DialogBegin", 13))
             ready(v, v.invoke("DialogClose"))
-            assert v.calls[-1][1] == "RestoreControls"
+            assert v.calls[-1][1] == "RedrawControls"
 
         yield Case("dialog.restore-covered-panel", close)
 
         def clipped(v):
             v.fixture()
             ready(v, v.invoke("DialogBegin", 9))
-            for x, y, text in [(255, 0, "A" * 78), (70, 253, "END"), (0, 9, "X"), (1, 1, "")]:
+            for x, y, text in [(255, 0, "A" * 78), (75, 253, "END"), (0, 9, "X"), (1, 1, "")]:
                 ptr = v.string_arg(text)
                 ready(v, v.invoke("DialogText", False, x, y, ptr))
                 assert v.read(linear(ptr), len(text) + 1) == bytes([len(text)]) + text.encode()
             assert [a for _, n, a in v.calls if n == "DrawText"] == [
-                [0, 2, 241, "A" * 71], [0, 72, 305, "E"]
+                [0, 2, 256, "A" * 76], [0, 77, 320, "E"]
             ]
 
         yield Case("dialog.clipping-and-empty", clipped)
@@ -123,7 +152,7 @@ def cases(module):
             cursor = v.alloc(bytes([0]))
             for scan, step, want in [(72, 9, 0), (75, 9, 0), (77, 9, 9), (77, 9, 9),
                                      (75, 9, 0), (72, 0, 9), (80, 9, 9), (72, 9, 8),
-                                     (80, 9, 9), (80, 0, 0)]:
+                                     (77, 9, 9), (80, 0, 0)]:
                 g.Runtime.LastScan = scan
                 v.set_game(g)
                 ready(v, v.invoke("MenuMove", cursor, 0, 9, step))
@@ -137,7 +166,7 @@ def cases(module):
                 g.Runtime.PicturePage = page
                 v.set_game(g)
                 ready(v, v.invoke("DialogBegin", 9))
-                start = (page & 32768) + (249 if page == 32768 else 263) * 80 + 4
+                start = (page & 32768) + (260 if page == 32768 else 264) * 80 + 4
                 for i, plane in enumerate(v.ega.planes):
                     plane[start] = 17 + i
                 before = [bytes(p) for p in v.ega.planes]
@@ -172,9 +201,6 @@ def cases(module):
             assert ready(v, v.invoke("ArmyChoice", False, 4)) == 9
             assert ready(v, v.invoke("ArmyChoice", True, 4, keys=[9, 13])) == 49
             ready(v, v.invoke("DialogBegin", 9))
-            assert ready(v, v.invoke("MenuSelect", 0, 6, 2, 1,
-                                     keys=[(80,)] * 4 + [(77,), (75,), 13])) == 49
-            assert ready(v, v.invoke("MenuSelect", 0, 6, 2, 1, keys=[27])) == 27
             assert ready(v, v.invoke("MenuSelect", 1, 7, 2, 3, keys=[(80,), 9])) == 9
             assert ready(v, v.invoke("MenuSelect", 1, 7, 2, 3, keys=[13])) == 50
 
@@ -206,8 +232,7 @@ def cases(module):
             assert ready(v, v.invoke("MenuSelect", 1, 3, 2, 9, keys=[50])) == 0
             assert ready(v, v.invoke("MenuSelect", 1, 3, 2, 9, keys=[104])) == 104
             ready(v, v.invoke("DialogBegin", 9))
-            assert ready(v, v.invoke("MenuSelect", 0, 9, 2, 1, keys=[(72,), 13])) == 57
-            assert ready(v, v.invoke("MenuSelect", 0, 9, 2, 1, keys=[48])) == 48
+            assert ready(v, v.invoke("MenuSelect", 1, 7, 2, 1, keys=[48, (72,), 13])) == 55
             ready(v, v.invoke("MenuItem", 1, False, v.string_arg("1")))
             ready(v, v.invoke("MenuItem", 2, True, v.string_arg("2")))
             assert ready(v, v.invoke("MenuSelect", 1, 0, 2, 1, keys=[13])) == 50
@@ -228,6 +253,55 @@ def cases(module):
         yield Case("menu.skip-unavailable-islands", missing_number)
 
     if module == "KBVIEW":
+        def restore_field(v):
+            v.fixture()
+            expected = []
+            for i, plane in enumerate(v.ega.planes):
+                plane[:28000] = bytes((x + i) % 251 for x in range(28000))
+                plane[32768:60768] = b"X" * 28000
+                expected.append(bytearray(plane))
+            ready(v, v.invoke("RestoreFieldBuffer", False))
+            assert all(p == data for p, data in zip(v.ega.planes, expected))
+            ready(v, v.invoke("RestoreFieldBuffer", True))
+            for plane, data in zip(v.ega.planes, expected):
+                for row in range(19, 346):
+                    start = row * 80
+                    dest = 32768 + start
+                    data[dest:dest + 65] = data[start:start + 65]
+                assert plane == data
+            assert v.ega.gc[5] == 0
+
+        yield Case("field.restore-after-town-or-status", restore_field)
+
+        def knight(v):
+            g = v.fixture()
+
+            def draw(x, heading, tile, ship, expected):
+                g.Campaign.Hero.X = x
+                g.Campaign.Flags.Heading = heading
+                g.Campaign.Map[0][x][30] = tile
+                g.Runtime.HeroOnShip = ship
+                v.set_game(g)
+                start = len(v.calls)
+                ready(v, v.invoke("DrawAdventureField"))
+                center = [(a[0], a[1] & 255, a[2] & 255) for _, name, a in v.calls[start:]
+                          if name == "DrawTile"]
+                assert center == ([(152 * 80 + 27, tile, 15 if ship else 6)]
+                                  if expected else []), (x, heading, tile, ship, center)
+
+            draw(30, False, 0, False, True)
+            draw(31, False, 0, False, False)
+            draw(30, True, 0, False, True)
+            draw(30, True, 0, False, False)
+            draw(30, True, 7, False, True)
+            draw(30, True, 0, False, True)
+            draw(30, True, 0, True, True)
+            draw(30, True, 0, True, True)
+            draw(30, True, 0, False, True)
+            draw(30, True, 0, False, False)
+
+        yield Case("field.knight-cache", knight)
+
         def fog(v):
             g = v.fixture()
             v.cpu.mem_write(linear(g.Runtime.PictureBanks[0]), b"\xff" * 2880)
@@ -361,6 +435,86 @@ def cases(module):
     if module != "KBGFX":
         return
 
+    for stem in ("TITL", "TOWN", "CHARM", "STATUS", "YOULOSE"):
+        def picture(v, stem=stem):
+            from config import WORK
+            name = stem + ".PIC"
+            data = (WORK / "UNIT/ASSETS/DIST" / name).read_bytes()
+
+            def load(filename, page):
+                g = v.fixture()
+                g.Runtime.PicturePage = page
+                g.Runtime.PictureFileName[:len(filename)+1] = bytes([len(filename)]) + filename.encode()
+                v.set_game(g)
+                v.disk[filename] = data
+                ready(v, v.invoke("LoadScreenPicture", instructions=120_000_000, seconds=30))
+
+            page = 0 if stem == "TITL" else 32768
+            load(name, page)
+            check_edges(v, page, stem)
+
+            def row(x, y, width):
+                return [v.ega.pixel(x + i, y, page) for i in range(width)]
+
+            if stem == "TITL":
+                assert row(319, 32, 89) == row(319, 33, 89)
+                assert row(8, 20, 16) == [11] * 16
+                # Original TITL.PCX, x=459..591 and y=22..158, including the outline.
+                from hashlib import sha256
+                wing = bytes(c for y in range(26, 79) for c in row(439, y, 63))
+                assert sha256(wing).hexdigest() == "ec4db460dc67f8fb9a14be937ff893e4aba14eb331d92ad1445ebdcf354132d4"
+                assert row(502, 155, 133) == [15] + [0] * 132
+                credits = bytes(c for y in range(19, 156) for c in row(502, y, 133))
+                assert sha256(credits).hexdigest() == "8a0bfcfc622cb3450b9420ec341248dbb4c5b74804b91e950bc051c2526d4e8f"
+            elif stem == "TOWN":
+                assert row(536, 20, 96) == [11] * 96
+                assert row(24, 103, 1) == [7]
+                assert row(8, 231, 520) == [10] * 520
+            elif stem == "CHARM":
+                assert 15 in row(467, 5, 117)
+                assert row(203, 21, 2) == [9, 9]
+                assert row(513, 141, 2) == [9, 9]
+            elif stem == "STATUS":
+                assert row(4, 20, 5) == [7, 9, 9, 9, 9]
+                assert row(9, 20, 196) == row(9, 32, 196)
+                assert row(488, 93, 40) == [15] * 40
+            else:
+                assert 15 in row(8, 5, 230)
+                assert row(8, 20, 624) == [9] * 624
+                assert row(450, 343, 1) == [1]
+
+        yield Case("frame.original-art." + stem, picture)
+
+    def screen_frame(v):
+        g = v.fixture()
+        g.Runtime.PicturePage = 0
+        v.set_game(g)
+        ready(v, v.invoke("DrawScreenFrame"))
+        check_edges(v)
+        assert all(v.ega.pixel(x, y) == 0 for x in (8, 631) for y in (20, 343))
+
+    def check_edges(v, page=0, stem=None):
+        # Original PCX frame at x=4..596, y=3..325, extended to the EGA edges.
+        for y in range(350):
+            for x in (0, 1, 2, 3, 635, 636, 637, 638, 639):
+                white = x < 2 or x >= 638 or y < 2 or y >= 348 or y in (15, 16)
+                if stem == "STATUS" and x in (2, 3) and y in (264, 265):
+                    white = True
+                assert v.ega.pixel(x, y, page) == (15 if white else 7), (stem, x, y)
+        for y in (*range(4), *range(13, 19), *range(346, 350)):
+            for x in range(4, 635):
+                white = y < 2 or y >= 348 or y in (15, 16)
+                color = 15 if white else 7
+                if stem in ("TOWN", "CHARM", "STATUS") and x in (531, 532) and y in (17, 18, 346, 347):
+                    color = 15
+                if stem == "STATUS" and x in (200, 201) and y in (17, 18):
+                    color = 15
+                if stem == "TITL" and (x, y) == (4, 18):
+                    color = 0
+                assert v.ega.pixel(x, y, page) == color, (stem, x, y)
+
+    yield Case("frame.full-ega", screen_frame)
+
     def video_pool(v):
         v.fixture()
         def call(name, *args):
@@ -368,7 +522,7 @@ def cases(module):
 
         for i, plane in enumerate(v.ega.planes):
             plane[:28000] = bytes((j + i) % 251 for j in range(28000))
-            plane[28000:29332] = b"B" * 1332
+            plane[28000:29856] = b"B" * 1856
             plane[32768:60768] = b"P" * 28000
         before = [bytes(p) for p in v.ega.planes]
         assert not call("CopyVideo", 0, False, 0)
@@ -379,28 +533,24 @@ def cases(module):
             assert not call("SaveVideo", 4, start, w, h)
         assert all(p == q for p, q in zip(v.ega.planes, before))
         # Fill both tails exactly, including the last byte at $FFFF.
-        for slot, start, w, h in [(4, 0, 20, 170), (6, 60, 12, 3), (5, 24, 32, 149)]:
+        for slot, start, w, h in [(4, 0, 16, 182), (5, 24, 32, 149)]:
             assert call("SaveVideo", slot, start, w, h)
         assert not call("SaveVideo", 7, 0, 1, 1)
         assert not call("CopyVideo", 7, False, 0)
         assert not call("CopyVideo", 5, False, 149)
         for p, q in zip(v.ega.planes, before):
-            assert p[:29332] == q[:29332] and p[32768:60768] == q[32768:60768]
+            assert p[:29856] == q[:29856] and p[32768:60768] == q[32768:60768]
             assert p[65535] == q[148 * 80 + 55]
             p[:28000] = bytes(28000)
         call("FreeVideo", 4)
         assert not call("CopyVideo", 4, False, 0)
-        assert call("SaveVideo", 7, 0, 20, 170)
+        assert call("SaveVideo", 7, 0, 16, 182)
         assert call("CopyVideo", 5, False, 1)
-        assert call("CopyVideo", 6, False, 0)
         for p, q in zip(v.ega.planes, before):
             want = bytearray(28000)
             for y in range(1, 149):
                 start = y * 80 + 24
                 want[start:start + 32] = q[start:start + 32]
-            for y in range(3):
-                start = y * 80 + 60
-                want[start:start + 12] = q[start:start + 12]
             assert p[:28000] == want
         assert v.ega.gc[5] == 0
 
@@ -408,7 +558,7 @@ def cases(module):
 
     def copy_band(v):
         v.fixture()
-        start, buf = 212 * 80 + 65, 29332
+        start, buf = 212 * 80 + 65, 29856
         rows = [slice(y, y + 13) for y in range(start, start + 130 * 80, 80)]
         expected = []
         for i, plane in enumerate(v.ega.planes):
@@ -435,15 +585,34 @@ def cases(module):
             g.Runtime.PicturePage = page
             v.set_game(g)
             ready(v, v.invoke("DrawText", False, 2, y, v.string_arg("AA")))
-            at = 80 * y + 2 + offset
+            at = 80 * (5 if y == 8 else y) + 2 + offset
             assert v.ega.planes[0][at] == 255, (y, at)
+            if y == 8:
+                assert v.ega.planes[0][at-1] == 15 and v.ega.planes[0][at+1] == 240
             ready(v, v.invoke("ClearRectangle", 16, y, 32, y + 7))
             assert v.ega.planes[0][at] == 0
+            if y == 8:
+                assert v.ega.planes[0][at-1] == 0
 
         g.Runtime.PicturePage = 802
         v.set_game(g)
         ready(v, v.invoke("DrawText", False, 64, 8, v.string_arg("AA")))
-        assert v.ega.planes[0][8 * 80 + 68] == 255
+        assert v.ega.planes[0][5 * 80 + 70] == 255
+        g.Runtime.PicturePage = 0
+        v.set_game(g)
+        ready(v, v.invoke("DrawScreenFrame"))
+        g.Runtime.PicturePage = 802
+        v.set_game(g)
+        ready(v, v.invoke("DrawText", False, 71, 8, v.string_arg("AAA")))
+        assert all(v.ega.pixel(x, 5) == 15 for x in range(611, 635))
+        check_edges(v)
+        ready(v, v.invoke("DrawText", False, 3, 8, v.string_arg("A")))
+        ready(v, v.invoke("ClearRectangle", 32, 8, 48, 15))
+        g.Runtime.PicturePage = 32768
+        v.set_game(g)
+        ready(v, v.invoke("DrawText", False, 69, 8, v.string_arg("A")))
+        assert v.ega.pixel(595, 5, 32768) == 15
+        ready(v, v.invoke("DrawText", False, 3, 8, v.string_arg("A")))
 
     yield Case("adventure.fixed-header-and-centered-dialog", adventure_header)
     for raw in (False, True):
@@ -535,6 +704,18 @@ def cases(module):
         assert v.ega.pixel(512, 272) == v.ega.pixel(607, 331) == 8
 
     yield Case("battle.unit-and-impact-offsets", battle_units)
+
+    def tile_origins(v):
+        g = v.fixture()
+        v.cpu.mem_write(linear(g.Runtime.PictureBanks[0]), bytes(2880) + bytes([255]) * 2880)
+        for origin, x, y, page in [(802, 216, 152, 0), (32768, 216, 152, 32768)]:
+            g.Runtime.PicturePage = origin
+            v.set_game(g)
+            ready(v, v.invoke("DrawTile", (y * 80 + x // 8) - (origin & 32767), 0, 1))
+            assert v.ega.pixel(x, y, page) == v.ega.pixel(x + 95, y + 59, page) == 15
+            assert v.ega.pixel(x - 1, y, page) == 0
+
+    yield Case("tile.field-and-back-page-origins", tile_origins)
 
     def disabled_text(v):
         g = v.fixture()
@@ -698,7 +879,7 @@ def cases(module):
             address = (
                 linear(g.Runtime.PictureBanks[picture >> 4]) + (picture & 15) * 2880
             )
-            raw = bytes(i % 251 for i in range(2880))
+            raw = bytes(i % 256 for i in range(2880))
             v.cpu.mem_write(address, raw)
             ready(v, v.invoke("MirrorTileArt", picture))
             expected = b"".join(

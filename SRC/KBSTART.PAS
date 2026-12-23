@@ -84,10 +84,12 @@ var
   I: byte;
 
 begin
-  ClearRectangle(464, 26, 592, 154);
-  if FirstChoice = 1 then DrawDisabledText(60, 70, MainMenu[0]);
+  ClearRectangle(504, 23, 632, 152);
+  DrawLine(504, 23, 504, 152, 8);
+  DrawLine(505, 23, 505, 152, 15);
+  if FirstChoice = 1 then DrawDisabledText(65, 70, MainMenu[0]);
   for I := FirstChoice to 2 do
-    if I <> MenuChoice then DrawText(false, 60, I * 10 + 70, MainMenu[I]);
+    if I <> MenuChoice then DrawText(false, 65, I * 10 + 70, MainMenu[I]);
   DrawText(false, 2, 8, 'Выбеpите ваpиант загpузки игpы и нажмите "Enter"');
 end;
 
@@ -100,9 +102,9 @@ begin
   MenuChoice := 0;
   DrawText(false, 2, 8, 'Выбеpите уpовень сложности игpы                 ');
 
-  for I := 1 to 3 do DrawText(false, 60, I * 10 + 60, Difficulties[I]);
+  for I := 1 to 3 do DrawText(false, 65, I * 10 + 60, Difficulties[I]);
   repeat
-    PictureChoice(MenuChoice, 0, 3, 60, 6, Difficulties[MenuChoice]);
+    PictureChoice(MenuChoice, 0, 3, 65, 6, Difficulties[MenuChoice]);
     if Game.Runtime.LastScan = 1 then Exit;
   until Game.Runtime.LastScan = 28;
   NewGame := true;
@@ -159,8 +161,8 @@ var
   J: byte;
 
 begin
-  for J := 0 to 2 do DrawText(false, 60, J * 10 + 70, '            ');
-  for J := 0 to SaveFileCount do DrawText(false, 62, J * 10 + 30, SaveFileNames[J]);
+  for J := 0 to 2 do DrawText(false, 65, J * 10 + 70, '            ');
+  for J := 0 to SaveFileCount do DrawText(false, 68, J * 10 + 40, SaveFileNames[J]);
 end;
 
 function LoadNamedGame: boolean;
@@ -183,7 +185,7 @@ begin
   LoadNamedGame := true;
 
   repeat
-    PictureChoice(MenuChoice, 0, SaveFileCount, 62, 3, SaveFileNames[MenuChoice]);
+    PictureChoice(MenuChoice, 0, SaveFileCount, 68, 4, SaveFileNames[MenuChoice]);
   until Game.Runtime.LastScan = 28;
   ResetMenuPage;
   Game.Runtime.DataFileName := SaveFileNames[MenuChoice] + '.KB2';
@@ -207,7 +209,7 @@ MenuAgain:
   DrawStartupMenu;
 
   repeat
-    PictureChoice(MenuChoice, FirstChoice, 2, 60, 7, MainMenu[MenuChoice]);
+    PictureChoice(MenuChoice, FirstChoice, 2, 65, 7, MainMenu[MenuChoice]);
   until Game.Runtime.LastScan = 28;
 
   case MenuChoice of

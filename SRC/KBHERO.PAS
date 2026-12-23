@@ -14,7 +14,7 @@ procedure SeaVoyage;
 
 implementation
 
-uses KBAdvent, KBRandom, KBSess, KBWorld, KBReport, KBVisit, KBTables, KBUI, KBGfx, KBInput, KBFiles, KBState;
+uses KBView, KBAdvent, KBRandom, KBSess, KBWorld, KBReport, KBVisit, KBTables, KBUI, KBGfx, KBInput, KBFiles, KBState;
 
 procedure FirstSeriesEnding;
 begin
@@ -26,55 +26,50 @@ begin
 end;
 
 procedure DismissArmy;
-label
-  Finished;
-
 var
-  Rows: array[0..9] of byte;
-  I, Row, Count: byte;
-  Text: string[60];
+  Rows: array[boolean, 1..5] of byte;
+  Count: array[boolean] of byte;
+  I: byte;
+  Reserve: boolean;
 
 begin
-  Row := 0;
-  Count := 0;
   DialogBegin(DialogMin);
-  HeaderPrompt(2);
+  HeaderPrompt(24);
   DialogTitle('- ìÇéãúçÖçàÖ Ç áÄèÄë -');
-
+  Count[false] := 0;
+  Count[true] := 0;
   for I := 0 to 9 do
     if Game.Campaign.Army[I].Species < 100 then
     begin
-      Inc(Count);
-      Rows[Row] := I;
-      Str(Row, Game.Runtime.TextBuffer);
-      Text := Game.Runtime.TextBuffer + ') ' + CreatureDefinitions[Game.Campaign.Army[I].Species].Name;
-      Game.World.GenerationLimit := Row div 5 * 20 + 3;
-      DialogText(false, Lo(Game.World.GenerationLimit) - 2, Row mod 5 + 2, Text);
-      Inc(Row);
+      Reserve := I >= 5;
+      Inc(Count[Reserve]);
+      Rows[Reserve, Count[Reserve]] := I;
+      Str(Count[Reserve], Game.Runtime.TextBuffer);
+      ArmyItem(Reserve, Count[Reserve], Count[Reserve] + 3,
+        Game.Runtime.TextBuffer + ') ' + CreatureDefinitions[Game.Campaign.Army[I].Species].Name);
     end;
 
-  if Count > 0 then
+  if Count[false] + Count[true] > 0 then
   begin
-    Game.Runtime.LastScan := MenuSelect(0, Count - 1, 2, MenuCancel);
-
-    if Game.Runtime.LastScan = 27 then
+    Reserve := Count[false] = 0;
+    repeat
+      DrawArmyCaption(Reserve, 2, 'ÅéÖÇéâ êÖáÖêÇ');
+      Game.Runtime.LastScan := ArmyChoice(Reserve, 4);
+      if Game.Runtime.LastScan = 9 then Reserve := not Reserve;
+    until Game.Runtime.LastScan <> 9;
+    if Game.Runtime.LastScan <> 27 then
     begin
-      HeaderPrompt(0);
-      goto Finished
+      I := Rows[Reserve, Game.Runtime.LastScan - 48];
+      Game.Campaign.Army[I].Species := 100;
+      if Count[false] + Count[true] = 1 then Game.Campaign.Flags.ArmyAvailable := false;
     end;
-
-    Val(Chr(Game.Runtime.LastScan), Row, Game.World.GenerationCount);
-    Game.Campaign.Army[Rows[Row]].Species := 100;
-    if Count = 1 then Game.Campaign.Flags.ArmyAvailable := false;
   end
   else
   begin
     DialogMessage('Ä „¢Æ´Ï≠Ô‚Ï ≠•™Æ£Æ.');
     Game.Runtime.LastScan := ReadScanCode;
   end;
-
   HeaderPrompt(0);
-Finished:
 end;
 
 procedure SearchRitualSpell;
@@ -120,9 +115,11 @@ var
   Reloaded: boolean;
   Payroll, Cost: longint;
   Page: word;
+  WasBuffered: boolean;
 
 begin
   Page := Game.Runtime.PicturePage;
+  WasBuffered := FieldBuffered and (PanelCovered = 0);
   Game.Runtime.PicturePage := BackPage;
   if FieldBuffered or Game.Runtime.TownPictureLoaded then
   begin
@@ -147,24 +144,25 @@ begin
     end;
 
   Str(Game.Campaign.Leadership + Game.Campaign.LeadershipBonus: 5, Game.Runtime.TextBuffer);
-  DrawText(false, 67, 30, Game.Runtime.TextBuffer);
+  DrawText(false, 72, 40, Game.Runtime.TextBuffer);
   Str(Game.Campaign.Gold: 8, Game.Runtime.TextBuffer);
-  DrawText(false, 64, 50, Game.Runtime.TextBuffer);
+  DrawText(false, 69, 60, Game.Runtime.TextBuffer);
   Str(Game.Campaign.Income: 6, Game.Runtime.TextBuffer);
-  DrawText(false, 66, 60, Game.Runtime.TextBuffer);
+  DrawText(false, 71, 70, Game.Runtime.TextBuffer);
   Str(Payroll: 6, Game.Runtime.TextBuffer);
-  DrawText(false, 66, 70, Game.Runtime.TextBuffer);
+  DrawText(false, 71, 80, Game.Runtime.TextBuffer);
   Str(Game.Campaign.MagicPower: 3, Game.Runtime.TextBuffer);
-  DrawText(false, 69, 90, Game.Runtime.TextBuffer);
+  DrawText(false, 74, 100, Game.Runtime.TextBuffer);
   Str(Game.Campaign.ScrollCapacity: 3, Game.Runtime.TextBuffer);
-  DrawText(false, 69, 100, Game.Runtime.TextBuffer);
+  DrawText(false, 74, 110, Game.Runtime.TextBuffer);
   Str(Game.Campaign.TornadoCharges: 3, Game.Runtime.TextBuffer);
-  DrawText(false, 69, 120, Game.Runtime.TextBuffer);
+  DrawText(false, 74, 130, Game.Runtime.TextBuffer);
   Str(Game.Campaign.MapParts: 3, Game.Runtime.TextBuffer);
-  DrawText(false, 69, 130, Game.Runtime.TextBuffer);
+  DrawText(false, 74, 140, Game.Runtime.TextBuffer);
   Game.Runtime.LastScan := ReadScanCode;
   SetVideoPage(0);
 
+  RestoreFieldBuffer(WasBuffered);
   if Reloaded then LoadResourceFile(Game.Runtime.PictureBanks[4], Game.Runtime.IslandPictureFileName);
   Game.Runtime.PicturePage := Page;
 end;
@@ -210,7 +208,7 @@ begin
     repeat
       for X := X0 to X0 + 4 do
         for Y := Y0 to Y0 + 4 do
-          DrawMaskedTile(BattleCellOffsets[(Y - Y0) * 6 + (X - X0)] + Game.Runtime.PicturePage,
+          DrawMaskedTile(BattleCellOffsets[(Y - Y0) * 6 + (X - X0)],
             Game.Campaign.Map[Game.Campaign.Island, X, Y], Mask);
       Mask := Mask shl 1;
     until Mask = 16;
@@ -246,7 +244,8 @@ var
 begin
   DialogBegin(DialogMin);
   HeaderPrompt(6);
-  DialogText(false, 15, 0, '#     å†™·.Ê•≠†(#1)');
+  DialogText(false, 16, 0, '#');
+  DialogText(false, 18, 0, 'å†™·. Ê•≠† (#1)');
 
   for I := 1 to 7 do
   begin
@@ -257,7 +256,7 @@ begin
     Str(Game.Campaign.Cargo[I]: 3, Game.Runtime.TextBuffer);
     DialogText(false, 14, I + 1, Game.Runtime.TextBuffer);
     Str(Game.Campaign.CargoMaxPrices[I]: 3, Game.Runtime.TextBuffer);
-    DialogText(false, 26, I + 1, Game.Runtime.TextBuffer);
+    DialogText(false, 30, I + 1, Game.Runtime.TextBuffer);
   end;
 
   Game.Runtime.LastScan := ReadCharCode;

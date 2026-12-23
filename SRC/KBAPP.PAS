@@ -25,7 +25,7 @@ begin
     if Game.Campaign.Gold > 999999 then
     begin
       Game.Runtime.WealthPicture := Random(39) div 10 + 128;
-      Game.Runtime.PicturePage := PanelPage;
+      Game.Runtime.PicturePage := PanelOrigin;
       DrawPictureTile(16222, Game.Runtime.WealthPicture);
       Game.Runtime.PicturePage := Page;
     end;

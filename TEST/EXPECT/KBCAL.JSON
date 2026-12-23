@@ -6,6 +6,7 @@
     "random_seed": 1376306845,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Runtime.WorkerRestockPhase": 1,
       "Runtime.QuantityText": [
         3,
@@ -20,15 +21,14 @@
         0,
         0
       ],
-      "Runtime.LastScan": 1,
-      "Campaign.RitualPower": 10,
-      "Campaign.WanderingArmies.sha256": "a4d703a691f6c4f5267b7baba63f604fc902031aefe3477bd9602a456923d6f3",
-      "Campaign.Weeks": 99,
+      "Campaign.WeeklySpecies": 9,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
+      "Campaign.WanderingArmies.sha256": "a4d703a691f6c4f5267b7baba63f604fc902031aefe3477bd9602a456923d6f3",
+      "Campaign.RitualStoneIsland": 5,
       "Campaign.RitualStonePosition.X": 20,
       "Campaign.RitualStonePosition.Y": 10,
-      "Campaign.RitualStoneIsland": 5,
-      "Campaign.WeeklySpecies": 9
+      "Campaign.RitualPower": 10,
+      "Campaign.Weeks": 99
     },
     "calls_at_entry": [
       [
@@ -46,9 +46,9 @@
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -63,8 +63,8 @@
         "DrawText",
         [
           0,
-          21,
-          241,
+          23,
+          256,
           "\u0424\u0418\u041d\u0410\u041d\u0421\u041e\u0412\u042b\u0419 \u041e\u0422\u0427\u0415\u0422 \u041f\u0420\u041e\u0428\u0415\u0414\u0428\u0415\u0419 \u041d\u0415\u0414\u0415\u041b\u0418"
         ]
       ],
@@ -74,7 +74,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u0418\u043c\u0435\u0435\u0442\u0441\u044f \u0432\u0441\u0435\u0433\u043e ($) :"
         ]
       ],
@@ -84,7 +84,7 @@
         [
           0,
           22,
-          265,
+          280,
           "100000"
         ]
       ],
@@ -94,7 +94,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u041d\u0435\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u043fp\u0438\u0431\u0430\u0432\u043a\u0430:"
         ]
       ],
@@ -104,7 +104,7 @@
         [
           0,
           22,
-          273,
+          288,
           "0"
         ]
       ],
@@ -114,7 +114,7 @@
         [
           0,
           2,
-          281,
+          296,
           "\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0430p\u043c\u0438\u044e  :"
         ]
       ],
@@ -124,7 +124,7 @@
         [
           0,
           22,
-          281,
+          296,
           "0"
         ]
       ],
@@ -134,13 +134,18 @@
         []
       ],
       [
+        "KBHUD",
+        "RefreshGold",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -156,7 +161,7 @@
         [
           0,
           2,
-          241,
+          256,
           "\u041a\u0410\u0420\u041b\u0418\u041a\u0418 \u0430\u043a\u0442\u0438\u0432\u0438\u0437\u0438p\u0443\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -166,7 +171,7 @@
         [
           0,
           2,
-          257,
+          272,
           "\u041d\u0430\u0441\u0442\u0443\u043f\u0430\u0435\u0442 \u0431\u043b\u0430\u0433\u043e\u043fp\u0438\u044f\u0442\u043d\u044b\u0439 \u043f\u0435p\u0438\u043e\u0434 \u043f\u043e p\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044e \u0437\u0432\u0435\u0437\u0434 \u0434\u043b\u044f"
         ]
       ],
@@ -176,7 +181,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u044d\u0442\u0438x \u0432\u043e\u0438\u043d\u043e\u0432."
         ]
       ],
@@ -186,7 +191,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u0412\u0441\u0435 \u0438\u0445 \u0436\u0438\u043b\u0438\u0449\u0430 \u043f\u0435p\u0435\u043d\u0430\u0441\u0435\u043b\u044f\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -196,7 +201,7 @@
         [
           0,
           2,
-          289,
+          304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
         ]
       ],
@@ -207,11 +212,6 @@
           3,
           0
         ]
-      ],
-      [
-        "KBHUD",
-        "RefreshGold",
-        []
       ],
       [
         "KBINPUT",
@@ -241,6 +241,7 @@
     "random_seed": 1376306845,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Runtime.WorkerRestockPhase": 1,
       "Runtime.QuantityText": [
         3,
@@ -255,16 +256,15 @@
         0,
         0
       ],
-      "Runtime.LastScan": 1,
-      "Campaign.Gold": 1997450,
-      "Campaign.RitualPower": 40,
-      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
-      "Campaign.Weeks": 99,
+      "Campaign.WeeklySpecies": 9,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
+      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
+      "Campaign.RitualStoneIsland": 5,
+      "Campaign.Gold": 1997450,
       "Campaign.RitualStonePosition.X": 20,
       "Campaign.RitualStonePosition.Y": 10,
-      "Campaign.RitualStoneIsland": 5,
-      "Campaign.WeeklySpecies": 9
+      "Campaign.RitualPower": 40,
+      "Campaign.Weeks": 99
     },
     "calls_at_entry": [
       [
@@ -282,9 +282,9 @@
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -299,8 +299,8 @@
         "DrawText",
         [
           0,
-          21,
-          241,
+          23,
+          256,
           "\u0424\u0418\u041d\u0410\u041d\u0421\u041e\u0412\u042b\u0419 \u041e\u0422\u0427\u0415\u0422 \u041f\u0420\u041e\u0428\u0415\u0414\u0428\u0415\u0419 \u041d\u0415\u0414\u0415\u041b\u0418"
         ]
       ],
@@ -310,7 +310,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u0418\u043c\u0435\u0435\u0442\u0441\u044f \u0432\u0441\u0435\u0433\u043e ($) :"
         ]
       ],
@@ -320,7 +320,7 @@
         [
           0,
           22,
-          265,
+          280,
           "2001500"
         ]
       ],
@@ -330,7 +330,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u041d\u0435\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u043fp\u0438\u0431\u0430\u0432\u043a\u0430:"
         ]
       ],
@@ -340,7 +340,7 @@
         [
           0,
           22,
-          273,
+          288,
           "1500"
         ]
       ],
@@ -350,7 +350,7 @@
         [
           0,
           2,
-          281,
+          296,
           "\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0430p\u043c\u0438\u044e  :"
         ]
       ],
@@ -360,7 +360,7 @@
         [
           0,
           22,
-          281,
+          296,
           "4050"
         ]
       ],
@@ -370,13 +370,18 @@
         []
       ],
       [
+        "KBHUD",
+        "RefreshGold",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -392,7 +397,7 @@
         [
           0,
           2,
-          241,
+          256,
           "\u041a\u0410\u0420\u041b\u0418\u041a\u0418 \u0430\u043a\u0442\u0438\u0432\u0438\u0437\u0438p\u0443\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -402,7 +407,7 @@
         [
           0,
           2,
-          257,
+          272,
           "\u041d\u0430\u0441\u0442\u0443\u043f\u0430\u0435\u0442 \u0431\u043b\u0430\u0433\u043e\u043fp\u0438\u044f\u0442\u043d\u044b\u0439 \u043f\u0435p\u0438\u043e\u0434 \u043f\u043e p\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044e \u0437\u0432\u0435\u0437\u0434 \u0434\u043b\u044f"
         ]
       ],
@@ -412,7 +417,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u044d\u0442\u0438x \u0432\u043e\u0438\u043d\u043e\u0432."
         ]
       ],
@@ -422,7 +427,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u0412\u0441\u0435 \u0438\u0445 \u0436\u0438\u043b\u0438\u0449\u0430 \u043f\u0435p\u0435\u043d\u0430\u0441\u0435\u043b\u044f\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -432,7 +437,7 @@
         [
           0,
           2,
-          289,
+          304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
         ]
       ],
@@ -443,11 +448,6 @@
           3,
           0
         ]
-      ],
-      [
-        "KBHUD",
-        "RefreshGold",
-        []
       ],
       [
         "KBINPUT",
@@ -477,6 +477,7 @@
     "random_seed": 1376306845,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Runtime.WorkerRestockPhase": 1,
       "Runtime.QuantityText": [
         3,
@@ -491,12 +492,6 @@
         0,
         0
       ],
-      "Runtime.LastScan": 1,
-      "Campaign.Gold": 451,
-      "Campaign.RitualPower": 40,
-      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
-      "Campaign.Weeks": 99,
-      "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
       "Campaign.Army": [
         {
           "Species": 100,
@@ -539,10 +534,15 @@
           "Count": 0
         }
       ],
+      "Campaign.WeeklySpecies": 9,
+      "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
+      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
+      "Campaign.RitualStoneIsland": 5,
+      "Campaign.Gold": 451,
       "Campaign.RitualStonePosition.X": 20,
       "Campaign.RitualStonePosition.Y": 10,
-      "Campaign.RitualStoneIsland": 5,
-      "Campaign.WeeklySpecies": 9
+      "Campaign.RitualPower": 40,
+      "Campaign.Weeks": 99
     },
     "calls_at_entry": [
       [
@@ -560,9 +560,9 @@
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -577,8 +577,8 @@
         "DrawText",
         [
           0,
-          21,
-          241,
+          23,
+          256,
           "\u0424\u0418\u041d\u0410\u041d\u0421\u041e\u0412\u042b\u0419 \u041e\u0422\u0427\u0415\u0422 \u041f\u0420\u041e\u0428\u0415\u0414\u0428\u0415\u0419 \u041d\u0415\u0414\u0415\u041b\u0418"
         ]
       ],
@@ -588,7 +588,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u0418\u043c\u0435\u0435\u0442\u0441\u044f \u0432\u0441\u0435\u0433\u043e ($) :"
         ]
       ],
@@ -598,7 +598,7 @@
         [
           0,
           22,
-          265,
+          280,
           "751"
         ]
       ],
@@ -608,7 +608,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u041d\u0435\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u043fp\u0438\u0431\u0430\u0432\u043a\u0430:"
         ]
       ],
@@ -618,7 +618,7 @@
         [
           0,
           22,
-          273,
+          288,
           "0"
         ]
       ],
@@ -628,7 +628,7 @@
         [
           0,
           2,
-          281,
+          296,
           "\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0430p\u043c\u0438\u044e  :"
         ]
       ],
@@ -638,7 +638,7 @@
         [
           0,
           22,
-          281,
+          296,
           "300"
         ]
       ],
@@ -648,13 +648,18 @@
         []
       ],
       [
+        "KBHUD",
+        "RefreshGold",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -670,7 +675,7 @@
         [
           0,
           2,
-          241,
+          256,
           "\u041a\u0410\u0420\u041b\u0418\u041a\u0418 \u0430\u043a\u0442\u0438\u0432\u0438\u0437\u0438p\u0443\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -680,7 +685,7 @@
         [
           0,
           2,
-          257,
+          272,
           "\u041d\u0430\u0441\u0442\u0443\u043f\u0430\u0435\u0442 \u0431\u043b\u0430\u0433\u043e\u043fp\u0438\u044f\u0442\u043d\u044b\u0439 \u043f\u0435p\u0438\u043e\u0434 \u043f\u043e p\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044e \u0437\u0432\u0435\u0437\u0434 \u0434\u043b\u044f"
         ]
       ],
@@ -690,7 +695,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u044d\u0442\u0438x \u0432\u043e\u0438\u043d\u043e\u0432."
         ]
       ],
@@ -700,7 +705,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u0412\u0441\u0435 \u0438\u0445 \u0436\u0438\u043b\u0438\u0449\u0430 \u043f\u0435p\u0435\u043d\u0430\u0441\u0435\u043b\u044f\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -710,7 +715,7 @@
         [
           0,
           2,
-          289,
+          304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
         ]
       ],
@@ -721,11 +726,6 @@
           3,
           0
         ]
-      ],
-      [
-        "KBHUD",
-        "RefreshGold",
-        []
       ],
       [
         "KBINPUT",
@@ -755,6 +755,7 @@
     "random_seed": 3964786223,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Runtime.WorkerRestockPhase": 0,
       "Runtime.QuantityText": [
         3,
@@ -769,11 +770,6 @@
         0,
         0
       ],
-      "Runtime.LastScan": 1,
-      "Campaign.Gold": 451,
-      "Campaign.RitualPower": 40,
-      "Campaign.WanderingArmies.sha256": "817c3bcf12dc27a291f5b2c4c54b20461c0551bbcbbf5b8584b0b7540c004e9a",
-      "Campaign.Weeks": 99,
       "Campaign.Army": [
         {
           "Species": 100,
@@ -816,10 +812,14 @@
           "Count": 0
         }
       ],
+      "Campaign.WeeklySpecies": 9,
+      "Campaign.WanderingArmies.sha256": "817c3bcf12dc27a291f5b2c4c54b20461c0551bbcbbf5b8584b0b7540c004e9a",
+      "Campaign.RitualStoneIsland": 1,
+      "Campaign.Gold": 451,
       "Campaign.RitualStonePosition.X": 50,
       "Campaign.RitualStonePosition.Y": 10,
-      "Campaign.RitualStoneIsland": 1,
-      "Campaign.WeeklySpecies": 9
+      "Campaign.RitualPower": 40,
+      "Campaign.Weeks": 99
     },
     "calls_at_entry": [
       [
@@ -837,9 +837,9 @@
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -854,8 +854,8 @@
         "DrawText",
         [
           0,
-          21,
-          241,
+          23,
+          256,
           "\u0424\u0418\u041d\u0410\u041d\u0421\u041e\u0412\u042b\u0419 \u041e\u0422\u0427\u0415\u0422 \u041f\u0420\u041e\u0428\u0415\u0414\u0428\u0415\u0419 \u041d\u0415\u0414\u0415\u041b\u0418"
         ]
       ],
@@ -865,7 +865,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u0418\u043c\u0435\u0435\u0442\u0441\u044f \u0432\u0441\u0435\u0433\u043e ($) :"
         ]
       ],
@@ -875,7 +875,7 @@
         [
           0,
           22,
-          265,
+          280,
           "751"
         ]
       ],
@@ -885,7 +885,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u041d\u0435\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u043fp\u0438\u0431\u0430\u0432\u043a\u0430:"
         ]
       ],
@@ -895,7 +895,7 @@
         [
           0,
           22,
-          273,
+          288,
           "0"
         ]
       ],
@@ -905,7 +905,7 @@
         [
           0,
           2,
-          281,
+          296,
           "\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0430p\u043c\u0438\u044e  :"
         ]
       ],
@@ -915,7 +915,7 @@
         [
           0,
           22,
-          281,
+          296,
           "300"
         ]
       ],
@@ -925,13 +925,18 @@
         []
       ],
       [
+        "KBHUD",
+        "RefreshGold",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -947,7 +952,7 @@
         [
           0,
           2,
-          241,
+          256,
           "\u041a\u0410\u0420\u041b\u0418\u041a\u0418 \u0430\u043a\u0442\u0438\u0432\u0438\u0437\u0438p\u0443\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -957,7 +962,7 @@
         [
           0,
           2,
-          257,
+          272,
           "\u041d\u0430\u0441\u0442\u0443\u043f\u0430\u0435\u0442 \u0431\u043b\u0430\u0433\u043e\u043fp\u0438\u044f\u0442\u043d\u044b\u0439 \u043f\u0435p\u0438\u043e\u0434 \u043f\u043e p\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044e \u0437\u0432\u0435\u0437\u0434 \u0434\u043b\u044f"
         ]
       ],
@@ -967,7 +972,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u044d\u0442\u0438x \u0432\u043e\u0438\u043d\u043e\u0432."
         ]
       ],
@@ -977,7 +982,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u0412\u0441\u0435 \u0438\u0445 \u0436\u0438\u043b\u0438\u0449\u0430 \u043f\u0435p\u0435\u043d\u0430\u0441\u0435\u043b\u044f\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -988,11 +993,6 @@
           2,
           0
         ]
-      ],
-      [
-        "KBHUD",
-        "RefreshGold",
-        []
       ],
       [
         "KBINPUT",
@@ -1022,6 +1022,7 @@
     "random_seed": 1376306845,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Runtime.WorkerRestockPhase": 1,
       "Runtime.QuantityText": [
         3,
@@ -1036,12 +1037,6 @@
         0,
         0
       ],
-      "Runtime.LastScan": 1,
-      "Campaign.Gold": 460,
-      "Campaign.RitualPower": 40,
-      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
-      "Campaign.Weeks": 99,
-      "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
       "Campaign.Army": [
         {
           "Species": 100,
@@ -1084,10 +1079,15 @@
           "Count": 0
         }
       ],
+      "Campaign.WeeklySpecies": 9,
+      "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
+      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
+      "Campaign.RitualStoneIsland": 5,
+      "Campaign.Gold": 460,
       "Campaign.RitualStonePosition.X": 20,
       "Campaign.RitualStonePosition.Y": 10,
-      "Campaign.RitualStoneIsland": 5,
-      "Campaign.WeeklySpecies": 9
+      "Campaign.RitualPower": 40,
+      "Campaign.Weeks": 99
     },
     "calls_at_entry": [
       [
@@ -1105,9 +1105,9 @@
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -1122,8 +1122,8 @@
         "DrawText",
         [
           0,
-          21,
-          241,
+          23,
+          256,
           "\u0424\u0418\u041d\u0410\u041d\u0421\u041e\u0412\u042b\u0419 \u041e\u0422\u0427\u0415\u0422 \u041f\u0420\u041e\u0428\u0415\u0414\u0428\u0415\u0419 \u041d\u0415\u0414\u0415\u041b\u0418"
         ]
       ],
@@ -1133,7 +1133,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u0418\u043c\u0435\u0435\u0442\u0441\u044f \u0432\u0441\u0435\u0433\u043e ($) :"
         ]
       ],
@@ -1143,7 +1143,7 @@
         [
           0,
           22,
-          265,
+          280,
           "760"
         ]
       ],
@@ -1153,7 +1153,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u041d\u0435\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u043fp\u0438\u0431\u0430\u0432\u043a\u0430:"
         ]
       ],
@@ -1163,7 +1163,7 @@
         [
           0,
           22,
-          273,
+          288,
           "0"
         ]
       ],
@@ -1173,7 +1173,7 @@
         [
           0,
           2,
-          281,
+          296,
           "\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0430p\u043c\u0438\u044e  :"
         ]
       ],
@@ -1183,7 +1183,7 @@
         [
           0,
           22,
-          281,
+          296,
           "300"
         ]
       ],
@@ -1193,13 +1193,18 @@
         []
       ],
       [
+        "KBHUD",
+        "RefreshGold",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -1215,7 +1220,7 @@
         [
           0,
           2,
-          241,
+          256,
           "\u041a\u0410\u0420\u041b\u0418\u041a\u0418 \u0430\u043a\u0442\u0438\u0432\u0438\u0437\u0438p\u0443\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -1225,7 +1230,7 @@
         [
           0,
           2,
-          257,
+          272,
           "\u041d\u0430\u0441\u0442\u0443\u043f\u0430\u0435\u0442 \u0431\u043b\u0430\u0433\u043e\u043fp\u0438\u044f\u0442\u043d\u044b\u0439 \u043f\u0435p\u0438\u043e\u0434 \u043f\u043e p\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044e \u0437\u0432\u0435\u0437\u0434 \u0434\u043b\u044f"
         ]
       ],
@@ -1235,7 +1240,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u044d\u0442\u0438x \u0432\u043e\u0438\u043d\u043e\u0432."
         ]
       ],
@@ -1245,7 +1250,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u0412\u0441\u0435 \u0438\u0445 \u0436\u0438\u043b\u0438\u0449\u0430 \u043f\u0435p\u0435\u043d\u0430\u0441\u0435\u043b\u044f\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -1255,7 +1260,7 @@
         [
           0,
           2,
-          289,
+          304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
         ]
       ],
@@ -1266,11 +1271,6 @@
           3,
           0
         ]
-      ],
-      [
-        "KBHUD",
-        "RefreshGold",
-        []
       ],
       [
         "KBINPUT",
@@ -1300,6 +1300,7 @@
     "random_seed": 3964786223,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Runtime.WorkerRestockPhase": 0,
       "Runtime.QuantityText": [
         3,
@@ -1314,11 +1315,6 @@
         0,
         0
       ],
-      "Runtime.LastScan": 1,
-      "Campaign.Gold": 460,
-      "Campaign.RitualPower": 40,
-      "Campaign.WanderingArmies.sha256": "817c3bcf12dc27a291f5b2c4c54b20461c0551bbcbbf5b8584b0b7540c004e9a",
-      "Campaign.Weeks": 99,
       "Campaign.Army": [
         {
           "Species": 100,
@@ -1361,10 +1357,14 @@
           "Count": 0
         }
       ],
+      "Campaign.WeeklySpecies": 9,
+      "Campaign.WanderingArmies.sha256": "817c3bcf12dc27a291f5b2c4c54b20461c0551bbcbbf5b8584b0b7540c004e9a",
+      "Campaign.RitualStoneIsland": 1,
+      "Campaign.Gold": 460,
       "Campaign.RitualStonePosition.X": 50,
       "Campaign.RitualStonePosition.Y": 10,
-      "Campaign.RitualStoneIsland": 1,
-      "Campaign.WeeklySpecies": 9
+      "Campaign.RitualPower": 40,
+      "Campaign.Weeks": 99
     },
     "calls_at_entry": [
       [
@@ -1382,9 +1382,9 @@
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -1399,8 +1399,8 @@
         "DrawText",
         [
           0,
-          21,
-          241,
+          23,
+          256,
           "\u0424\u0418\u041d\u0410\u041d\u0421\u041e\u0412\u042b\u0419 \u041e\u0422\u0427\u0415\u0422 \u041f\u0420\u041e\u0428\u0415\u0414\u0428\u0415\u0419 \u041d\u0415\u0414\u0415\u041b\u0418"
         ]
       ],
@@ -1410,7 +1410,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u0418\u043c\u0435\u0435\u0442\u0441\u044f \u0432\u0441\u0435\u0433\u043e ($) :"
         ]
       ],
@@ -1420,7 +1420,7 @@
         [
           0,
           22,
-          265,
+          280,
           "760"
         ]
       ],
@@ -1430,7 +1430,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u041d\u0435\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u043fp\u0438\u0431\u0430\u0432\u043a\u0430:"
         ]
       ],
@@ -1440,7 +1440,7 @@
         [
           0,
           22,
-          273,
+          288,
           "0"
         ]
       ],
@@ -1450,7 +1450,7 @@
         [
           0,
           2,
-          281,
+          296,
           "\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0430p\u043c\u0438\u044e  :"
         ]
       ],
@@ -1460,7 +1460,7 @@
         [
           0,
           22,
-          281,
+          296,
           "300"
         ]
       ],
@@ -1470,13 +1470,18 @@
         []
       ],
       [
+        "KBHUD",
+        "RefreshGold",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -1492,7 +1497,7 @@
         [
           0,
           2,
-          241,
+          256,
           "\u041a\u0410\u0420\u041b\u0418\u041a\u0418 \u0430\u043a\u0442\u0438\u0432\u0438\u0437\u0438p\u0443\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -1502,7 +1507,7 @@
         [
           0,
           2,
-          257,
+          272,
           "\u041d\u0430\u0441\u0442\u0443\u043f\u0430\u0435\u0442 \u0431\u043b\u0430\u0433\u043e\u043fp\u0438\u044f\u0442\u043d\u044b\u0439 \u043f\u0435p\u0438\u043e\u0434 \u043f\u043e p\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044e \u0437\u0432\u0435\u0437\u0434 \u0434\u043b\u044f"
         ]
       ],
@@ -1512,7 +1517,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u044d\u0442\u0438x \u0432\u043e\u0438\u043d\u043e\u0432."
         ]
       ],
@@ -1522,7 +1527,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u0412\u0441\u0435 \u0438\u0445 \u0436\u0438\u043b\u0438\u0449\u0430 \u043f\u0435p\u0435\u043d\u0430\u0441\u0435\u043b\u044f\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -1533,11 +1538,6 @@
           2,
           0
         ]
-      ],
-      [
-        "KBHUD",
-        "RefreshGold",
-        []
       ],
       [
         "KBINPUT",
@@ -1567,6 +1567,7 @@
     "random_seed": 1376306845,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Runtime.WorkerRestockPhase": 1,
       "Runtime.QuantityText": [
         3,
@@ -1581,16 +1582,15 @@
         0,
         0
       ],
-      "Runtime.LastScan": 1,
-      "Campaign.Gold": 95950,
-      "Campaign.RitualPower": 40,
-      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
-      "Campaign.Weeks": 99,
+      "Campaign.WeeklySpecies": 9,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
+      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
+      "Campaign.RitualStoneIsland": 5,
+      "Campaign.Gold": 95950,
       "Campaign.RitualStonePosition.X": 20,
       "Campaign.RitualStonePosition.Y": 10,
-      "Campaign.RitualStoneIsland": 5,
-      "Campaign.WeeklySpecies": 9
+      "Campaign.RitualPower": 40,
+      "Campaign.Weeks": 99
     },
     "calls_at_entry": [
       [
@@ -1608,9 +1608,9 @@
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -1625,8 +1625,8 @@
         "DrawText",
         [
           0,
-          21,
-          241,
+          23,
+          256,
           "\u0424\u0418\u041d\u0410\u041d\u0421\u041e\u0412\u042b\u0419 \u041e\u0422\u0427\u0415\u0422 \u041f\u0420\u041e\u0428\u0415\u0414\u0428\u0415\u0419 \u041d\u0415\u0414\u0415\u041b\u0418"
         ]
       ],
@@ -1636,7 +1636,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u0418\u043c\u0435\u0435\u0442\u0441\u044f \u0432\u0441\u0435\u0433\u043e ($) :"
         ]
       ],
@@ -1646,7 +1646,7 @@
         [
           0,
           22,
-          265,
+          280,
           "100000"
         ]
       ],
@@ -1656,7 +1656,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u041d\u0435\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u043fp\u0438\u0431\u0430\u0432\u043a\u0430:"
         ]
       ],
@@ -1666,7 +1666,7 @@
         [
           0,
           22,
-          273,
+          288,
           "0"
         ]
       ],
@@ -1676,7 +1676,7 @@
         [
           0,
           2,
-          281,
+          296,
           "\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0430p\u043c\u0438\u044e  :"
         ]
       ],
@@ -1686,7 +1686,7 @@
         [
           0,
           22,
-          281,
+          296,
           "4050"
         ]
       ],
@@ -1696,13 +1696,18 @@
         []
       ],
       [
+        "KBHUD",
+        "RefreshGold",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -1718,7 +1723,7 @@
         [
           0,
           2,
-          241,
+          256,
           "\u041a\u0410\u0420\u041b\u0418\u041a\u0418 \u0430\u043a\u0442\u0438\u0432\u0438\u0437\u0438p\u0443\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -1728,7 +1733,7 @@
         [
           0,
           2,
-          257,
+          272,
           "\u041d\u0430\u0441\u0442\u0443\u043f\u0430\u0435\u0442 \u0431\u043b\u0430\u0433\u043e\u043fp\u0438\u044f\u0442\u043d\u044b\u0439 \u043f\u0435p\u0438\u043e\u0434 \u043f\u043e p\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044e \u0437\u0432\u0435\u0437\u0434 \u0434\u043b\u044f"
         ]
       ],
@@ -1738,7 +1743,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u044d\u0442\u0438x \u0432\u043e\u0438\u043d\u043e\u0432."
         ]
       ],
@@ -1748,7 +1753,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u0412\u0441\u0435 \u0438\u0445 \u0436\u0438\u043b\u0438\u0449\u0430 \u043f\u0435p\u0435\u043d\u0430\u0441\u0435\u043b\u044f\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -1758,7 +1763,7 @@
         [
           0,
           2,
-          289,
+          304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
         ]
       ],
@@ -1769,11 +1774,6 @@
           3,
           0
         ]
-      ],
-      [
-        "KBHUD",
-        "RefreshGold",
-        []
       ],
       [
         "KBINPUT",
@@ -1803,6 +1803,7 @@
     "random_seed": 3964786223,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Runtime.WorkerRestockPhase": 0,
       "Runtime.QuantityText": [
         3,
@@ -1817,15 +1818,14 @@
         0,
         0
       ],
-      "Runtime.LastScan": 1,
-      "Campaign.Gold": 95950,
-      "Campaign.RitualPower": 40,
+      "Campaign.WeeklySpecies": 9,
       "Campaign.WanderingArmies.sha256": "817c3bcf12dc27a291f5b2c4c54b20461c0551bbcbbf5b8584b0b7540c004e9a",
-      "Campaign.Weeks": 99,
+      "Campaign.RitualStoneIsland": 1,
+      "Campaign.Gold": 95950,
       "Campaign.RitualStonePosition.X": 50,
       "Campaign.RitualStonePosition.Y": 10,
-      "Campaign.RitualStoneIsland": 1,
-      "Campaign.WeeklySpecies": 9
+      "Campaign.RitualPower": 40,
+      "Campaign.Weeks": 99
     },
     "calls_at_entry": [
       [
@@ -1843,9 +1843,9 @@
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -1860,8 +1860,8 @@
         "DrawText",
         [
           0,
-          21,
-          241,
+          23,
+          256,
           "\u0424\u0418\u041d\u0410\u041d\u0421\u041e\u0412\u042b\u0419 \u041e\u0422\u0427\u0415\u0422 \u041f\u0420\u041e\u0428\u0415\u0414\u0428\u0415\u0419 \u041d\u0415\u0414\u0415\u041b\u0418"
         ]
       ],
@@ -1871,7 +1871,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u0418\u043c\u0435\u0435\u0442\u0441\u044f \u0432\u0441\u0435\u0433\u043e ($) :"
         ]
       ],
@@ -1881,7 +1881,7 @@
         [
           0,
           22,
-          265,
+          280,
           "100000"
         ]
       ],
@@ -1891,7 +1891,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u041d\u0435\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u043fp\u0438\u0431\u0430\u0432\u043a\u0430:"
         ]
       ],
@@ -1901,7 +1901,7 @@
         [
           0,
           22,
-          273,
+          288,
           "0"
         ]
       ],
@@ -1911,7 +1911,7 @@
         [
           0,
           2,
-          281,
+          296,
           "\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0430p\u043c\u0438\u044e  :"
         ]
       ],
@@ -1921,7 +1921,7 @@
         [
           0,
           22,
-          281,
+          296,
           "4050"
         ]
       ],
@@ -1931,13 +1931,18 @@
         []
       ],
       [
+        "KBHUD",
+        "RefreshGold",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -1953,7 +1958,7 @@
         [
           0,
           2,
-          241,
+          256,
           "\u041a\u0410\u0420\u041b\u0418\u041a\u0418 \u0430\u043a\u0442\u0438\u0432\u0438\u0437\u0438p\u0443\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -1963,7 +1968,7 @@
         [
           0,
           2,
-          257,
+          272,
           "\u041d\u0430\u0441\u0442\u0443\u043f\u0430\u0435\u0442 \u0431\u043b\u0430\u0433\u043e\u043fp\u0438\u044f\u0442\u043d\u044b\u0439 \u043f\u0435p\u0438\u043e\u0434 \u043f\u043e p\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044e \u0437\u0432\u0435\u0437\u0434 \u0434\u043b\u044f"
         ]
       ],
@@ -1973,7 +1978,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u044d\u0442\u0438x \u0432\u043e\u0438\u043d\u043e\u0432."
         ]
       ],
@@ -1983,7 +1988,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u0412\u0441\u0435 \u0438\u0445 \u0436\u0438\u043b\u0438\u0449\u0430 \u043f\u0435p\u0435\u043d\u0430\u0441\u0435\u043b\u044f\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -1994,11 +1999,6 @@
           2,
           0
         ]
-      ],
-      [
-        "KBHUD",
-        "RefreshGold",
-        []
       ],
       [
         "KBINPUT",
@@ -2028,6 +2028,7 @@
     "random_seed": 1376306845,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Runtime.WorkerRestockPhase": 1,
       "Runtime.QuantityText": [
         3,
@@ -2042,12 +2043,6 @@
         0,
         0
       ],
-      "Runtime.LastScan": 1,
-      "Campaign.Gold": 10,
-      "Campaign.RitualPower": 40,
-      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
-      "Campaign.Weeks": 99,
-      "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
       "Campaign.Army": [
         {
           "Species": 20,
@@ -2090,10 +2085,15 @@
           "Count": 0
         }
       ],
+      "Campaign.WeeklySpecies": 9,
+      "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
+      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
+      "Campaign.RitualStoneIsland": 5,
+      "Campaign.Gold": 10,
       "Campaign.RitualStonePosition.X": 20,
       "Campaign.RitualStonePosition.Y": 10,
-      "Campaign.RitualStoneIsland": 5,
-      "Campaign.WeeklySpecies": 9
+      "Campaign.RitualPower": 40,
+      "Campaign.Weeks": 99
     },
     "calls_at_entry": [
       [
@@ -2111,9 +2111,9 @@
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -2128,8 +2128,8 @@
         "DrawText",
         [
           0,
-          21,
-          241,
+          23,
+          256,
           "\u0424\u0418\u041d\u0410\u041d\u0421\u041e\u0412\u042b\u0419 \u041e\u0422\u0427\u0415\u0422 \u041f\u0420\u041e\u0428\u0415\u0414\u0428\u0415\u0419 \u041d\u0415\u0414\u0415\u041b\u0418"
         ]
       ],
@@ -2139,7 +2139,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u0418\u043c\u0435\u0435\u0442\u0441\u044f \u0432\u0441\u0435\u0433\u043e ($) :"
         ]
       ],
@@ -2149,7 +2149,7 @@
         [
           0,
           22,
-          265,
+          280,
           "1510"
         ]
       ],
@@ -2159,7 +2159,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u041d\u0435\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u043fp\u0438\u0431\u0430\u0432\u043a\u0430:"
         ]
       ],
@@ -2169,7 +2169,7 @@
         [
           0,
           22,
-          273,
+          288,
           "1000"
         ]
       ],
@@ -2179,7 +2179,7 @@
         [
           0,
           2,
-          281,
+          296,
           "\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0430p\u043c\u0438\u044e  :"
         ]
       ],
@@ -2189,7 +2189,7 @@
         [
           0,
           22,
-          281,
+          296,
           "1500"
         ]
       ],
@@ -2199,13 +2199,18 @@
         []
       ],
       [
+        "KBHUD",
+        "RefreshGold",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -2221,7 +2226,7 @@
         [
           0,
           2,
-          241,
+          256,
           "\u041a\u0410\u0420\u041b\u0418\u041a\u0418 \u0430\u043a\u0442\u0438\u0432\u0438\u0437\u0438p\u0443\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -2231,7 +2236,7 @@
         [
           0,
           2,
-          257,
+          272,
           "\u041d\u0430\u0441\u0442\u0443\u043f\u0430\u0435\u0442 \u0431\u043b\u0430\u0433\u043e\u043fp\u0438\u044f\u0442\u043d\u044b\u0439 \u043f\u0435p\u0438\u043e\u0434 \u043f\u043e p\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044e \u0437\u0432\u0435\u0437\u0434 \u0434\u043b\u044f"
         ]
       ],
@@ -2241,7 +2246,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u044d\u0442\u0438x \u0432\u043e\u0438\u043d\u043e\u0432."
         ]
       ],
@@ -2251,7 +2256,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u0412\u0441\u0435 \u0438\u0445 \u0436\u0438\u043b\u0438\u0449\u0430 \u043f\u0435p\u0435\u043d\u0430\u0441\u0435\u043b\u044f\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -2261,7 +2266,7 @@
         [
           0,
           2,
-          289,
+          304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
         ]
       ],
@@ -2272,11 +2277,6 @@
           3,
           0
         ]
-      ],
-      [
-        "KBHUD",
-        "RefreshGold",
-        []
       ],
       [
         "KBINPUT",
@@ -2306,6 +2306,7 @@
     "random_seed": 3964786223,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Runtime.WorkerRestockPhase": 0,
       "Runtime.QuantityText": [
         3,
@@ -2320,11 +2321,6 @@
         0,
         0
       ],
-      "Runtime.LastScan": 1,
-      "Campaign.Gold": 10,
-      "Campaign.RitualPower": 40,
-      "Campaign.WanderingArmies.sha256": "817c3bcf12dc27a291f5b2c4c54b20461c0551bbcbbf5b8584b0b7540c004e9a",
-      "Campaign.Weeks": 99,
       "Campaign.Army": [
         {
           "Species": 20,
@@ -2367,10 +2363,14 @@
           "Count": 0
         }
       ],
+      "Campaign.WeeklySpecies": 9,
+      "Campaign.WanderingArmies.sha256": "817c3bcf12dc27a291f5b2c4c54b20461c0551bbcbbf5b8584b0b7540c004e9a",
+      "Campaign.RitualStoneIsland": 1,
+      "Campaign.Gold": 10,
       "Campaign.RitualStonePosition.X": 50,
       "Campaign.RitualStonePosition.Y": 10,
-      "Campaign.RitualStoneIsland": 1,
-      "Campaign.WeeklySpecies": 9
+      "Campaign.RitualPower": 40,
+      "Campaign.Weeks": 99
     },
     "calls_at_entry": [
       [
@@ -2388,9 +2388,9 @@
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -2405,8 +2405,8 @@
         "DrawText",
         [
           0,
-          21,
-          241,
+          23,
+          256,
           "\u0424\u0418\u041d\u0410\u041d\u0421\u041e\u0412\u042b\u0419 \u041e\u0422\u0427\u0415\u0422 \u041f\u0420\u041e\u0428\u0415\u0414\u0428\u0415\u0419 \u041d\u0415\u0414\u0415\u041b\u0418"
         ]
       ],
@@ -2416,7 +2416,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u0418\u043c\u0435\u0435\u0442\u0441\u044f \u0432\u0441\u0435\u0433\u043e ($) :"
         ]
       ],
@@ -2426,7 +2426,7 @@
         [
           0,
           22,
-          265,
+          280,
           "1510"
         ]
       ],
@@ -2436,7 +2436,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u041d\u0435\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u043fp\u0438\u0431\u0430\u0432\u043a\u0430:"
         ]
       ],
@@ -2446,7 +2446,7 @@
         [
           0,
           22,
-          273,
+          288,
           "1000"
         ]
       ],
@@ -2456,7 +2456,7 @@
         [
           0,
           2,
-          281,
+          296,
           "\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0430p\u043c\u0438\u044e  :"
         ]
       ],
@@ -2466,7 +2466,7 @@
         [
           0,
           22,
-          281,
+          296,
           "1500"
         ]
       ],
@@ -2476,13 +2476,18 @@
         []
       ],
       [
+        "KBHUD",
+        "RefreshGold",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -2498,7 +2503,7 @@
         [
           0,
           2,
-          241,
+          256,
           "\u041a\u0410\u0420\u041b\u0418\u041a\u0418 \u0430\u043a\u0442\u0438\u0432\u0438\u0437\u0438p\u0443\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -2508,7 +2513,7 @@
         [
           0,
           2,
-          257,
+          272,
           "\u041d\u0430\u0441\u0442\u0443\u043f\u0430\u0435\u0442 \u0431\u043b\u0430\u0433\u043e\u043fp\u0438\u044f\u0442\u043d\u044b\u0439 \u043f\u0435p\u0438\u043e\u0434 \u043f\u043e p\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044e \u0437\u0432\u0435\u0437\u0434 \u0434\u043b\u044f"
         ]
       ],
@@ -2518,7 +2523,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u044d\u0442\u0438x \u0432\u043e\u0438\u043d\u043e\u0432."
         ]
       ],
@@ -2528,7 +2533,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u0412\u0441\u0435 \u0438\u0445 \u0436\u0438\u043b\u0438\u0449\u0430 \u043f\u0435p\u0435\u043d\u0430\u0441\u0435\u043b\u044f\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -2539,11 +2544,6 @@
           2,
           0
         ]
-      ],
-      [
-        "KBHUD",
-        "RefreshGold",
-        []
       ],
       [
         "KBINPUT",
@@ -2573,6 +2573,7 @@
     "random_seed": 1376306845,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Runtime.WorkerRestockPhase": 1,
       "Runtime.QuantityText": [
         3,
@@ -2587,16 +2588,15 @@
         0,
         0
       ],
-      "Runtime.LastScan": 1,
-      "Campaign.Gold": 1997450,
-      "Campaign.RitualPower": 40,
-      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
-      "Campaign.Weeks": 0,
+      "Campaign.WeeklySpecies": 9,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
+      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
+      "Campaign.RitualStoneIsland": 5,
+      "Campaign.Gold": 1997450,
       "Campaign.RitualStonePosition.X": 20,
       "Campaign.RitualStonePosition.Y": 10,
-      "Campaign.RitualStoneIsland": 5,
-      "Campaign.WeeklySpecies": 9
+      "Campaign.RitualPower": 40,
+      "Campaign.Weeks": 0
     },
     "calls_at_entry": [
       [
@@ -2619,9 +2619,9 @@
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -2636,8 +2636,8 @@
         "DrawText",
         [
           0,
-          21,
-          241,
+          23,
+          256,
           "\u0424\u0418\u041d\u0410\u041d\u0421\u041e\u0412\u042b\u0419 \u041e\u0422\u0427\u0415\u0422 \u041f\u0420\u041e\u0428\u0415\u0414\u0428\u0415\u0419 \u041d\u0415\u0414\u0415\u041b\u0418"
         ]
       ],
@@ -2647,7 +2647,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u0418\u043c\u0435\u0435\u0442\u0441\u044f \u0432\u0441\u0435\u0433\u043e ($) :"
         ]
       ],
@@ -2657,7 +2657,7 @@
         [
           0,
           22,
-          265,
+          280,
           "2001500"
         ]
       ],
@@ -2667,7 +2667,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u041d\u0435\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u043fp\u0438\u0431\u0430\u0432\u043a\u0430:"
         ]
       ],
@@ -2677,7 +2677,7 @@
         [
           0,
           22,
-          273,
+          288,
           "1500"
         ]
       ],
@@ -2687,7 +2687,7 @@
         [
           0,
           2,
-          281,
+          296,
           "\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0430p\u043c\u0438\u044e  :"
         ]
       ],
@@ -2697,7 +2697,7 @@
         [
           0,
           22,
-          281,
+          296,
           "4050"
         ]
       ],
@@ -2707,13 +2707,18 @@
         []
       ],
       [
+        "KBHUD",
+        "RefreshGold",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -2729,7 +2734,7 @@
         [
           0,
           2,
-          241,
+          256,
           "\u041a\u0410\u0420\u041b\u0418\u041a\u0418 \u0430\u043a\u0442\u0438\u0432\u0438\u0437\u0438p\u0443\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -2739,7 +2744,7 @@
         [
           0,
           2,
-          257,
+          272,
           "\u041d\u0430\u0441\u0442\u0443\u043f\u0430\u0435\u0442 \u0431\u043b\u0430\u0433\u043e\u043fp\u0438\u044f\u0442\u043d\u044b\u0439 \u043f\u0435p\u0438\u043e\u0434 \u043f\u043e p\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044e \u0437\u0432\u0435\u0437\u0434 \u0434\u043b\u044f"
         ]
       ],
@@ -2749,7 +2754,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u044d\u0442\u0438x \u0432\u043e\u0438\u043d\u043e\u0432."
         ]
       ],
@@ -2759,7 +2764,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u0412\u0441\u0435 \u0438\u0445 \u0436\u0438\u043b\u0438\u0449\u0430 \u043f\u0435p\u0435\u043d\u0430\u0441\u0435\u043b\u044f\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -2769,7 +2774,7 @@
         [
           0,
           2,
-          289,
+          304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
         ]
       ],
@@ -2780,11 +2785,6 @@
           3,
           0
         ]
-      ],
-      [
-        "KBHUD",
-        "RefreshGold",
-        []
       ],
       [
         "KBINPUT",
@@ -2814,6 +2814,7 @@
     "random_seed": 1376306845,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Runtime.WorkerRestockPhase": 1,
       "Runtime.QuantityText": [
         3,
@@ -2828,16 +2829,15 @@
         0,
         0
       ],
-      "Runtime.LastScan": 1,
-      "Campaign.Gold": 1997450,
-      "Campaign.RitualPower": 40,
-      "Campaign.WanderingArmies.sha256": "7dcb554957057ade3b43e9628e8ed4b614f5e5ee540a5ea7fb5a431e4006841b",
-      "Campaign.Weeks": 99,
+      "Campaign.WeeklySpecies": 9,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
+      "Campaign.WanderingArmies.sha256": "7dcb554957057ade3b43e9628e8ed4b614f5e5ee540a5ea7fb5a431e4006841b",
+      "Campaign.RitualStoneIsland": 5,
+      "Campaign.Gold": 1997450,
       "Campaign.RitualStonePosition.X": 20,
       "Campaign.RitualStonePosition.Y": 10,
-      "Campaign.RitualStoneIsland": 5,
-      "Campaign.WeeklySpecies": 9
+      "Campaign.RitualPower": 40,
+      "Campaign.Weeks": 99
     },
     "calls_at_entry": [
       [
@@ -2855,9 +2855,9 @@
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -2872,8 +2872,8 @@
         "DrawText",
         [
           0,
-          21,
-          241,
+          23,
+          256,
           "\u0424\u0418\u041d\u0410\u041d\u0421\u041e\u0412\u042b\u0419 \u041e\u0422\u0427\u0415\u0422 \u041f\u0420\u041e\u0428\u0415\u0414\u0428\u0415\u0419 \u041d\u0415\u0414\u0415\u041b\u0418"
         ]
       ],
@@ -2883,7 +2883,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u0418\u043c\u0435\u0435\u0442\u0441\u044f \u0432\u0441\u0435\u0433\u043e ($) :"
         ]
       ],
@@ -2893,7 +2893,7 @@
         [
           0,
           22,
-          265,
+          280,
           "2001500"
         ]
       ],
@@ -2903,7 +2903,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u041d\u0435\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u043fp\u0438\u0431\u0430\u0432\u043a\u0430:"
         ]
       ],
@@ -2913,7 +2913,7 @@
         [
           0,
           22,
-          273,
+          288,
           "1500"
         ]
       ],
@@ -2923,7 +2923,7 @@
         [
           0,
           2,
-          281,
+          296,
           "\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0430p\u043c\u0438\u044e  :"
         ]
       ],
@@ -2933,7 +2933,7 @@
         [
           0,
           22,
-          281,
+          296,
           "4050"
         ]
       ],
@@ -2943,13 +2943,18 @@
         []
       ],
       [
+        "KBHUD",
+        "RefreshGold",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -2965,7 +2970,7 @@
         [
           0,
           2,
-          241,
+          256,
           "\u041a\u0410\u0420\u041b\u0418\u041a\u0418 \u0430\u043a\u0442\u0438\u0432\u0438\u0437\u0438p\u0443\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -2975,7 +2980,7 @@
         [
           0,
           2,
-          257,
+          272,
           "\u041d\u0430\u0441\u0442\u0443\u043f\u0430\u0435\u0442 \u0431\u043b\u0430\u0433\u043e\u043fp\u0438\u044f\u0442\u043d\u044b\u0439 \u043f\u0435p\u0438\u043e\u0434 \u043f\u043e p\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044e \u0437\u0432\u0435\u0437\u0434 \u0434\u043b\u044f"
         ]
       ],
@@ -2985,7 +2990,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u044d\u0442\u0438x \u0432\u043e\u0438\u043d\u043e\u0432."
         ]
       ],
@@ -2995,7 +3000,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u0412\u0441\u0435 \u0438\u0445 \u0436\u0438\u043b\u0438\u0449\u0430 \u043f\u0435p\u0435\u043d\u0430\u0441\u0435\u043b\u044f\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -3005,14 +3010,9 @@
         [
           0,
           2,
-          289,
+          304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
         ]
-      ],
-      [
-        "KBHUD",
-        "RefreshGold",
-        []
       ],
       [
         "KBINPUT",
@@ -3042,6 +3042,7 @@
     "random_seed": 1376306845,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Runtime.WorkerRestockPhase": 1,
       "Runtime.QuantityText": [
         3,
@@ -3056,16 +3057,15 @@
         0,
         0
       ],
-      "Runtime.LastScan": 1,
-      "Campaign.Gold": 1997450,
-      "Campaign.RitualPower": 40,
-      "Campaign.WanderingArmies.sha256": "de41d66b7545af9f19bc95c6658619f3d1c667b8eb155be5e7b262d93ea3ea35",
-      "Campaign.Weeks": 99,
+      "Campaign.WeeklySpecies": 9,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
+      "Campaign.WanderingArmies.sha256": "de41d66b7545af9f19bc95c6658619f3d1c667b8eb155be5e7b262d93ea3ea35",
+      "Campaign.RitualStoneIsland": 5,
+      "Campaign.Gold": 1997450,
       "Campaign.RitualStonePosition.X": 20,
       "Campaign.RitualStonePosition.Y": 10,
-      "Campaign.RitualStoneIsland": 5,
-      "Campaign.WeeklySpecies": 9
+      "Campaign.RitualPower": 40,
+      "Campaign.Weeks": 99
     },
     "calls_at_entry": [
       [
@@ -3083,9 +3083,9 @@
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -3100,8 +3100,8 @@
         "DrawText",
         [
           0,
-          21,
-          241,
+          23,
+          256,
           "\u0424\u0418\u041d\u0410\u041d\u0421\u041e\u0412\u042b\u0419 \u041e\u0422\u0427\u0415\u0422 \u041f\u0420\u041e\u0428\u0415\u0414\u0428\u0415\u0419 \u041d\u0415\u0414\u0415\u041b\u0418"
         ]
       ],
@@ -3111,7 +3111,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u0418\u043c\u0435\u0435\u0442\u0441\u044f \u0432\u0441\u0435\u0433\u043e ($) :"
         ]
       ],
@@ -3121,7 +3121,7 @@
         [
           0,
           22,
-          265,
+          280,
           "2001500"
         ]
       ],
@@ -3131,7 +3131,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u041d\u0435\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u043fp\u0438\u0431\u0430\u0432\u043a\u0430:"
         ]
       ],
@@ -3141,7 +3141,7 @@
         [
           0,
           22,
-          273,
+          288,
           "1500"
         ]
       ],
@@ -3151,7 +3151,7 @@
         [
           0,
           2,
-          281,
+          296,
           "\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0430p\u043c\u0438\u044e  :"
         ]
       ],
@@ -3161,7 +3161,7 @@
         [
           0,
           22,
-          281,
+          296,
           "4050"
         ]
       ],
@@ -3171,13 +3171,18 @@
         []
       ],
       [
+        "KBHUD",
+        "RefreshGold",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -3193,7 +3198,7 @@
         [
           0,
           2,
-          241,
+          256,
           "\u041a\u0410\u0420\u041b\u0418\u041a\u0418 \u0430\u043a\u0442\u0438\u0432\u0438\u0437\u0438p\u0443\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -3203,7 +3208,7 @@
         [
           0,
           2,
-          257,
+          272,
           "\u041d\u0430\u0441\u0442\u0443\u043f\u0430\u0435\u0442 \u0431\u043b\u0430\u0433\u043e\u043fp\u0438\u044f\u0442\u043d\u044b\u0439 \u043f\u0435p\u0438\u043e\u0434 \u043f\u043e p\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044e \u0437\u0432\u0435\u0437\u0434 \u0434\u043b\u044f"
         ]
       ],
@@ -3213,7 +3218,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u044d\u0442\u0438x \u0432\u043e\u0438\u043d\u043e\u0432."
         ]
       ],
@@ -3223,7 +3228,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u0412\u0441\u0435 \u0438\u0445 \u0436\u0438\u043b\u0438\u0449\u0430 \u043f\u0435p\u0435\u043d\u0430\u0441\u0435\u043b\u044f\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -3233,14 +3238,9 @@
         [
           0,
           2,
-          289,
+          304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
         ]
-      ],
-      [
-        "KBHUD",
-        "RefreshGold",
-        []
       ],
       [
         "KBINPUT",
@@ -3270,6 +3270,7 @@
     "random_seed": 1889648464,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Runtime.WorkerRestockPhase": 1,
       "Runtime.QuantityText": [
         3,
@@ -3284,15 +3285,14 @@
         0,
         0
       ],
-      "Runtime.LastScan": 1,
-      "Campaign.Gold": 1997450,
-      "Campaign.RitualPower": 40,
-      "Campaign.Weeks": 99,
+      "Campaign.WeeklySpecies": 9,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
+      "Campaign.RitualStoneIsland": 2,
+      "Campaign.Gold": 1997450,
       "Campaign.RitualStonePosition.X": 30,
       "Campaign.RitualStonePosition.Y": 10,
-      "Campaign.RitualStoneIsland": 2,
-      "Campaign.WeeklySpecies": 9
+      "Campaign.RitualPower": 40,
+      "Campaign.Weeks": 99
     },
     "calls_at_entry": [
       [
@@ -3310,9 +3310,9 @@
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -3327,8 +3327,8 @@
         "DrawText",
         [
           0,
-          21,
-          241,
+          23,
+          256,
           "\u0424\u0418\u041d\u0410\u041d\u0421\u041e\u0412\u042b\u0419 \u041e\u0422\u0427\u0415\u0422 \u041f\u0420\u041e\u0428\u0415\u0414\u0428\u0415\u0419 \u041d\u0415\u0414\u0415\u041b\u0418"
         ]
       ],
@@ -3338,7 +3338,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u0418\u043c\u0435\u0435\u0442\u0441\u044f \u0432\u0441\u0435\u0433\u043e ($) :"
         ]
       ],
@@ -3348,7 +3348,7 @@
         [
           0,
           22,
-          265,
+          280,
           "2001500"
         ]
       ],
@@ -3358,7 +3358,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u041d\u0435\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u043fp\u0438\u0431\u0430\u0432\u043a\u0430:"
         ]
       ],
@@ -3368,7 +3368,7 @@
         [
           0,
           22,
-          273,
+          288,
           "1500"
         ]
       ],
@@ -3378,7 +3378,7 @@
         [
           0,
           2,
-          281,
+          296,
           "\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0430p\u043c\u0438\u044e  :"
         ]
       ],
@@ -3388,7 +3388,7 @@
         [
           0,
           22,
-          281,
+          296,
           "4050"
         ]
       ],
@@ -3398,13 +3398,18 @@
         []
       ],
       [
+        "KBHUD",
+        "RefreshGold",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -3420,7 +3425,7 @@
         [
           0,
           2,
-          241,
+          256,
           "\u041a\u0410\u0420\u041b\u0418\u041a\u0418 \u0430\u043a\u0442\u0438\u0432\u0438\u0437\u0438p\u0443\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -3430,7 +3435,7 @@
         [
           0,
           2,
-          257,
+          272,
           "\u041d\u0430\u0441\u0442\u0443\u043f\u0430\u0435\u0442 \u0431\u043b\u0430\u0433\u043e\u043fp\u0438\u044f\u0442\u043d\u044b\u0439 \u043f\u0435p\u0438\u043e\u0434 \u043f\u043e p\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044e \u0437\u0432\u0435\u0437\u0434 \u0434\u043b\u044f"
         ]
       ],
@@ -3440,7 +3445,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u044d\u0442\u0438x \u0432\u043e\u0438\u043d\u043e\u0432."
         ]
       ],
@@ -3450,7 +3455,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u0412\u0441\u0435 \u0438\u0445 \u0436\u0438\u043b\u0438\u0449\u0430 \u043f\u0435p\u0435\u043d\u0430\u0441\u0435\u043b\u044f\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -3460,14 +3465,9 @@
         [
           0,
           2,
-          289,
+          304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
         ]
-      ],
-      [
-        "KBHUD",
-        "RefreshGold",
-        []
       ],
       [
         "KBINPUT",
@@ -3497,6 +3497,7 @@
     "random_seed": 1376306845,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Runtime.WorkerRestockPhase": 1,
       "Runtime.QuantityText": [
         3,
@@ -3511,16 +3512,15 @@
         0,
         0
       ],
-      "Runtime.LastScan": 1,
-      "Campaign.Gold": 1997450,
-      "Campaign.RitualPower": 40,
-      "Campaign.WanderingArmies.sha256": "78698d0727adb3d9b28cabdcad4d757733c13eb8a7c649c6229ca6a9d0544aba",
-      "Campaign.Weeks": 99,
+      "Campaign.WeeklySpecies": 9,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
+      "Campaign.WanderingArmies.sha256": "78698d0727adb3d9b28cabdcad4d757733c13eb8a7c649c6229ca6a9d0544aba",
+      "Campaign.RitualStoneIsland": 5,
+      "Campaign.Gold": 1997450,
       "Campaign.RitualStonePosition.X": 20,
       "Campaign.RitualStonePosition.Y": 10,
-      "Campaign.RitualStoneIsland": 5,
-      "Campaign.WeeklySpecies": 9
+      "Campaign.RitualPower": 40,
+      "Campaign.Weeks": 99
     },
     "calls_at_entry": [
       [
@@ -3538,9 +3538,9 @@
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -3555,8 +3555,8 @@
         "DrawText",
         [
           0,
-          21,
-          241,
+          23,
+          256,
           "\u0424\u0418\u041d\u0410\u041d\u0421\u041e\u0412\u042b\u0419 \u041e\u0422\u0427\u0415\u0422 \u041f\u0420\u041e\u0428\u0415\u0414\u0428\u0415\u0419 \u041d\u0415\u0414\u0415\u041b\u0418"
         ]
       ],
@@ -3566,7 +3566,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u0418\u043c\u0435\u0435\u0442\u0441\u044f \u0432\u0441\u0435\u0433\u043e ($) :"
         ]
       ],
@@ -3576,7 +3576,7 @@
         [
           0,
           22,
-          265,
+          280,
           "2001500"
         ]
       ],
@@ -3586,7 +3586,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u041d\u0435\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u043fp\u0438\u0431\u0430\u0432\u043a\u0430:"
         ]
       ],
@@ -3596,7 +3596,7 @@
         [
           0,
           22,
-          273,
+          288,
           "1500"
         ]
       ],
@@ -3606,7 +3606,7 @@
         [
           0,
           2,
-          281,
+          296,
           "\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0430p\u043c\u0438\u044e  :"
         ]
       ],
@@ -3616,7 +3616,7 @@
         [
           0,
           22,
-          281,
+          296,
           "4050"
         ]
       ],
@@ -3626,13 +3626,18 @@
         []
       ],
       [
+        "KBHUD",
+        "RefreshGold",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -3648,7 +3653,7 @@
         [
           0,
           2,
-          241,
+          256,
           "\u041a\u0410\u0420\u041b\u0418\u041a\u0418 \u0430\u043a\u0442\u0438\u0432\u0438\u0437\u0438p\u0443\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -3658,7 +3663,7 @@
         [
           0,
           2,
-          257,
+          272,
           "\u041d\u0430\u0441\u0442\u0443\u043f\u0430\u0435\u0442 \u0431\u043b\u0430\u0433\u043e\u043fp\u0438\u044f\u0442\u043d\u044b\u0439 \u043f\u0435p\u0438\u043e\u0434 \u043f\u043e p\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044e \u0437\u0432\u0435\u0437\u0434 \u0434\u043b\u044f"
         ]
       ],
@@ -3668,7 +3673,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u044d\u0442\u0438x \u0432\u043e\u0438\u043d\u043e\u0432."
         ]
       ],
@@ -3678,7 +3683,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u0412\u0441\u0435 \u0438\u0445 \u0436\u0438\u043b\u0438\u0449\u0430 \u043f\u0435p\u0435\u043d\u0430\u0441\u0435\u043b\u044f\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -3688,7 +3693,7 @@
         [
           0,
           2,
-          289,
+          304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
         ]
       ],
@@ -3699,11 +3704,6 @@
           5,
           0
         ]
-      ],
-      [
-        "KBHUD",
-        "RefreshGold",
-        []
       ],
       [
         "KBINPUT",
@@ -3733,6 +3733,7 @@
     "random_seed": 1889648464,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Runtime.WorkerRestockPhase": 1,
       "Runtime.QuantityText": [
         3,
@@ -3747,15 +3748,14 @@
         0,
         0
       ],
-      "Runtime.LastScan": 1,
-      "Campaign.Gold": 1997450,
-      "Campaign.RitualPower": 40,
-      "Campaign.Weeks": 99,
+      "Campaign.WeeklySpecies": 9,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
+      "Campaign.RitualStoneIsland": 2,
+      "Campaign.Gold": 1997450,
       "Campaign.RitualStonePosition.X": 30,
       "Campaign.RitualStonePosition.Y": 10,
-      "Campaign.RitualStoneIsland": 2,
-      "Campaign.WeeklySpecies": 9
+      "Campaign.RitualPower": 40,
+      "Campaign.Weeks": 99
     },
     "calls_at_entry": [
       [
@@ -3773,9 +3773,9 @@
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -3790,8 +3790,8 @@
         "DrawText",
         [
           0,
-          21,
-          241,
+          23,
+          256,
           "\u0424\u0418\u041d\u0410\u041d\u0421\u041e\u0412\u042b\u0419 \u041e\u0422\u0427\u0415\u0422 \u041f\u0420\u041e\u0428\u0415\u0414\u0428\u0415\u0419 \u041d\u0415\u0414\u0415\u041b\u0418"
         ]
       ],
@@ -3801,7 +3801,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u0418\u043c\u0435\u0435\u0442\u0441\u044f \u0432\u0441\u0435\u0433\u043e ($) :"
         ]
       ],
@@ -3811,7 +3811,7 @@
         [
           0,
           22,
-          265,
+          280,
           "2001500"
         ]
       ],
@@ -3821,7 +3821,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u041d\u0435\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u043fp\u0438\u0431\u0430\u0432\u043a\u0430:"
         ]
       ],
@@ -3831,7 +3831,7 @@
         [
           0,
           22,
-          273,
+          288,
           "1500"
         ]
       ],
@@ -3841,7 +3841,7 @@
         [
           0,
           2,
-          281,
+          296,
           "\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0430p\u043c\u0438\u044e  :"
         ]
       ],
@@ -3851,7 +3851,7 @@
         [
           0,
           22,
-          281,
+          296,
           "4050"
         ]
       ],
@@ -3861,13 +3861,18 @@
         []
       ],
       [
+        "KBHUD",
+        "RefreshGold",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -3883,7 +3888,7 @@
         [
           0,
           2,
-          241,
+          256,
           "\u041a\u0410\u0420\u041b\u0418\u041a\u0418 \u0430\u043a\u0442\u0438\u0432\u0438\u0437\u0438p\u0443\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -3893,7 +3898,7 @@
         [
           0,
           2,
-          257,
+          272,
           "\u041d\u0430\u0441\u0442\u0443\u043f\u0430\u0435\u0442 \u0431\u043b\u0430\u0433\u043e\u043fp\u0438\u044f\u0442\u043d\u044b\u0439 \u043f\u0435p\u0438\u043e\u0434 \u043f\u043e p\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044e \u0437\u0432\u0435\u0437\u0434 \u0434\u043b\u044f"
         ]
       ],
@@ -3903,7 +3908,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u044d\u0442\u0438x \u0432\u043e\u0438\u043d\u043e\u0432."
         ]
       ],
@@ -3913,7 +3918,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u0412\u0441\u0435 \u0438\u0445 \u0436\u0438\u043b\u0438\u0449\u0430 \u043f\u0435p\u0435\u043d\u0430\u0441\u0435\u043b\u044f\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -3923,14 +3928,9 @@
         [
           0,
           2,
-          289,
+          304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
         ]
-      ],
-      [
-        "KBHUD",
-        "RefreshGold",
-        []
       ],
       [
         "KBINPUT",
@@ -3960,6 +3960,7 @@
     "random_seed": 3620809102,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Runtime.WorkerRestockPhase": 1,
       "Runtime.QuantityText": [
         3,
@@ -3974,18 +3975,17 @@
         0,
         0
       ],
-      "Runtime.LastScan": 1,
-      "Campaign.Gold": 1997450,
-      "Campaign.RitualPower": 40,
-      "Campaign.Weeks": 99,
+      "Campaign.WeeklySpecies": 8,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
+      "Campaign.RitualStoneIsland": 3,
       "Campaign.Castles.sha256": "f975470042ccb74902b05ec4b3b73c663c54117fb65081a3ec490a40abb54ac6",
+      "Campaign.Income": 500,
+      "Campaign.Map.sha256": "13a644e39513f9120ad9e686afdc56e8ed5becf5be7f670eb98631911bdfc83f",
+      "Campaign.Gold": 1997450,
       "Campaign.RitualStonePosition.X": 50,
       "Campaign.RitualStonePosition.Y": 10,
-      "Campaign.Map.sha256": "13a644e39513f9120ad9e686afdc56e8ed5becf5be7f670eb98631911bdfc83f",
-      "Campaign.RitualStoneIsland": 3,
-      "Campaign.Income": 500,
-      "Campaign.WeeklySpecies": 8
+      "Campaign.RitualPower": 40,
+      "Campaign.Weeks": 99
     },
     "calls_at_entry": [
       [
@@ -4003,9 +4003,9 @@
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -4020,8 +4020,8 @@
         "DrawText",
         [
           0,
-          21,
-          241,
+          23,
+          256,
           "\u0424\u0418\u041d\u0410\u041d\u0421\u041e\u0412\u042b\u0419 \u041e\u0422\u0427\u0415\u0422 \u041f\u0420\u041e\u0428\u0415\u0414\u0428\u0415\u0419 \u041d\u0415\u0414\u0415\u041b\u0418"
         ]
       ],
@@ -4031,7 +4031,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u0418\u043c\u0435\u0435\u0442\u0441\u044f \u0432\u0441\u0435\u0433\u043e ($) :"
         ]
       ],
@@ -4041,7 +4041,7 @@
         [
           0,
           22,
-          265,
+          280,
           "2001500"
         ]
       ],
@@ -4051,7 +4051,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u041d\u0435\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u043fp\u0438\u0431\u0430\u0432\u043a\u0430:"
         ]
       ],
@@ -4061,7 +4061,7 @@
         [
           0,
           22,
-          273,
+          288,
           "1500"
         ]
       ],
@@ -4071,7 +4071,7 @@
         [
           0,
           2,
-          281,
+          296,
           "\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0430p\u043c\u0438\u044e  :"
         ]
       ],
@@ -4081,7 +4081,7 @@
         [
           0,
           22,
-          281,
+          296,
           "4050"
         ]
       ],
@@ -4091,13 +4091,18 @@
         []
       ],
       [
+        "KBHUD",
+        "RefreshGold",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -4113,7 +4118,7 @@
         [
           0,
           2,
-          241,
+          256,
           "\u0413\u041e\u0420\u0418\u041b\u041b\u042b \u0430\u043a\u0442\u0438\u0432\u0438\u0437\u0438p\u0443\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -4123,7 +4128,7 @@
         [
           0,
           2,
-          257,
+          272,
           "\u041d\u0430\u0441\u0442\u0443\u043f\u0430\u0435\u0442 \u0431\u043b\u0430\u0433\u043e\u043fp\u0438\u044f\u0442\u043d\u044b\u0439 \u043f\u0435p\u0438\u043e\u0434 \u043f\u043e p\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044e \u0437\u0432\u0435\u0437\u0434 \u0434\u043b\u044f"
         ]
       ],
@@ -4133,7 +4138,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u044d\u0442\u0438x \u0432\u043e\u0438\u043d\u043e\u0432."
         ]
       ],
@@ -4143,7 +4148,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u0412\u0441\u0435 \u0438\u0445 \u0436\u0438\u043b\u0438\u0449\u0430 \u043f\u0435p\u0435\u043d\u0430\u0441\u0435\u043b\u044f\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -4153,7 +4158,7 @@
         [
           0,
           2,
-          289,
+          304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
         ]
       ],
@@ -4164,11 +4169,6 @@
           1,
           0
         ]
-      ],
-      [
-        "KBHUD",
-        "RefreshGold",
-        []
       ],
       [
         "KBINPUT",
@@ -4198,6 +4198,7 @@
     "random_seed": 1376306845,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Runtime.WorkerRestockPhase": 1,
       "Runtime.QuantityText": [
         3,
@@ -4212,16 +4213,15 @@
         0,
         0
       ],
-      "Runtime.LastScan": 1,
-      "Campaign.Gold": 1997450,
-      "Campaign.RitualPower": 40,
-      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
-      "Campaign.Weeks": 99,
+      "Campaign.WeeklySpecies": 9,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
+      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
+      "Campaign.RitualStoneIsland": 5,
+      "Campaign.Gold": 1997450,
       "Campaign.RitualStonePosition.X": 65,
       "Campaign.RitualStonePosition.Y": 65,
-      "Campaign.RitualStoneIsland": 5,
-      "Campaign.WeeklySpecies": 9
+      "Campaign.RitualPower": 40,
+      "Campaign.Weeks": 99
     },
     "calls_at_entry": [
       [
@@ -4239,9 +4239,9 @@
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -4256,8 +4256,8 @@
         "DrawText",
         [
           0,
-          21,
-          241,
+          23,
+          256,
           "\u0424\u0418\u041d\u0410\u041d\u0421\u041e\u0412\u042b\u0419 \u041e\u0422\u0427\u0415\u0422 \u041f\u0420\u041e\u0428\u0415\u0414\u0428\u0415\u0419 \u041d\u0415\u0414\u0415\u041b\u0418"
         ]
       ],
@@ -4267,7 +4267,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u0418\u043c\u0435\u0435\u0442\u0441\u044f \u0432\u0441\u0435\u0433\u043e ($) :"
         ]
       ],
@@ -4277,7 +4277,7 @@
         [
           0,
           22,
-          265,
+          280,
           "2001500"
         ]
       ],
@@ -4287,7 +4287,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u041d\u0435\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u043fp\u0438\u0431\u0430\u0432\u043a\u0430:"
         ]
       ],
@@ -4297,7 +4297,7 @@
         [
           0,
           22,
-          273,
+          288,
           "1500"
         ]
       ],
@@ -4307,7 +4307,7 @@
         [
           0,
           2,
-          281,
+          296,
           "\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0430p\u043c\u0438\u044e  :"
         ]
       ],
@@ -4317,7 +4317,7 @@
         [
           0,
           22,
-          281,
+          296,
           "4050"
         ]
       ],
@@ -4327,13 +4327,18 @@
         []
       ],
       [
+        "KBHUD",
+        "RefreshGold",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -4349,7 +4354,7 @@
         [
           0,
           2,
-          241,
+          256,
           "\u041a\u0410\u0420\u041b\u0418\u041a\u0418 \u0430\u043a\u0442\u0438\u0432\u0438\u0437\u0438p\u0443\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -4359,7 +4364,7 @@
         [
           0,
           2,
-          257,
+          272,
           "\u041d\u0430\u0441\u0442\u0443\u043f\u0430\u0435\u0442 \u0431\u043b\u0430\u0433\u043e\u043fp\u0438\u044f\u0442\u043d\u044b\u0439 \u043f\u0435p\u0438\u043e\u0434 \u043f\u043e p\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044e \u0437\u0432\u0435\u0437\u0434 \u0434\u043b\u044f"
         ]
       ],
@@ -4369,7 +4374,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u044d\u0442\u0438x \u0432\u043e\u0438\u043d\u043e\u0432."
         ]
       ],
@@ -4379,7 +4384,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u0412\u0441\u0435 \u0438\u0445 \u0436\u0438\u043b\u0438\u0449\u0430 \u043f\u0435p\u0435\u043d\u0430\u0441\u0435\u043b\u044f\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -4389,7 +4394,7 @@
         [
           0,
           2,
-          289,
+          304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
         ]
       ],
@@ -4400,11 +4405,6 @@
           3,
           0
         ]
-      ],
-      [
-        "KBHUD",
-        "RefreshGold",
-        []
       ],
       [
         "KBINPUT",
@@ -4434,6 +4434,7 @@
     "random_seed": 1376306845,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Runtime.WorkerRestockPhase": 1,
       "Runtime.QuantityText": [
         3,
@@ -4448,17 +4449,16 @@
         0,
         0
       ],
-      "Runtime.LastScan": 1,
-      "Campaign.Gold": 1997450,
-      "Campaign.RitualPower": 40,
-      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
-      "Campaign.Weeks": 99,
+      "Campaign.WeeklySpecies": 9,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
-      "Campaign.Dwellings.sha256": "4e79ede5076ffbdd2f8642cb7bd6ada2437febf391694d304c8391272233295c",
+      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
+      "Campaign.RitualStoneIsland": 5,
+      "Campaign.Gold": 1997450,
       "Campaign.RitualStonePosition.X": 20,
       "Campaign.RitualStonePosition.Y": 10,
-      "Campaign.RitualStoneIsland": 5,
-      "Campaign.WeeklySpecies": 9
+      "Campaign.Dwellings.sha256": "4e79ede5076ffbdd2f8642cb7bd6ada2437febf391694d304c8391272233295c",
+      "Campaign.RitualPower": 40,
+      "Campaign.Weeks": 99
     },
     "calls_at_entry": [
       [
@@ -4476,9 +4476,9 @@
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -4493,8 +4493,8 @@
         "DrawText",
         [
           0,
-          21,
-          241,
+          23,
+          256,
           "\u0424\u0418\u041d\u0410\u041d\u0421\u041e\u0412\u042b\u0419 \u041e\u0422\u0427\u0415\u0422 \u041f\u0420\u041e\u0428\u0415\u0414\u0428\u0415\u0419 \u041d\u0415\u0414\u0415\u041b\u0418"
         ]
       ],
@@ -4504,7 +4504,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u0418\u043c\u0435\u0435\u0442\u0441\u044f \u0432\u0441\u0435\u0433\u043e ($) :"
         ]
       ],
@@ -4514,7 +4514,7 @@
         [
           0,
           22,
-          265,
+          280,
           "2001500"
         ]
       ],
@@ -4524,7 +4524,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u041d\u0435\u0434\u0435\u043b\u044c\u043d\u0430\u044f \u043fp\u0438\u0431\u0430\u0432\u043a\u0430:"
         ]
       ],
@@ -4534,7 +4534,7 @@
         [
           0,
           22,
-          273,
+          288,
           "1500"
         ]
       ],
@@ -4544,7 +4544,7 @@
         [
           0,
           2,
-          281,
+          296,
           "\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0430p\u043c\u0438\u044e  :"
         ]
       ],
@@ -4554,7 +4554,7 @@
         [
           0,
           22,
-          281,
+          296,
           "4050"
         ]
       ],
@@ -4564,13 +4564,18 @@
         []
       ],
       [
+        "KBHUD",
+        "RefreshGold",
+        []
+      ],
+      [
         "KBUI",
         "DrawDialog",
         [
           8,
-          232,
-          592,
-          321
+          240,
+          632,
+          345
         ]
       ],
       [
@@ -4586,7 +4591,7 @@
         [
           0,
           2,
-          241,
+          256,
           "\u041a\u0410\u0420\u041b\u0418\u041a\u0418 \u0430\u043a\u0442\u0438\u0432\u0438\u0437\u0438p\u0443\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -4596,7 +4601,7 @@
         [
           0,
           2,
-          257,
+          272,
           "\u041d\u0430\u0441\u0442\u0443\u043f\u0430\u0435\u0442 \u0431\u043b\u0430\u0433\u043e\u043fp\u0438\u044f\u0442\u043d\u044b\u0439 \u043f\u0435p\u0438\u043e\u0434 \u043f\u043e p\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044e \u0437\u0432\u0435\u0437\u0434 \u0434\u043b\u044f"
         ]
       ],
@@ -4606,7 +4611,7 @@
         [
           0,
           2,
-          265,
+          280,
           "\u044d\u0442\u0438x \u0432\u043e\u0438\u043d\u043e\u0432."
         ]
       ],
@@ -4616,7 +4621,7 @@
         [
           0,
           2,
-          273,
+          288,
           "\u0412\u0441\u0435 \u0438\u0445 \u0436\u0438\u043b\u0438\u0449\u0430 \u043f\u0435p\u0435\u043d\u0430\u0441\u0435\u043b\u044f\u044e\u0442\u0441\u044f."
         ]
       ],
@@ -4626,7 +4631,7 @@
         [
           0,
           2,
-          289,
+          304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
         ]
       ],
@@ -4637,11 +4642,6 @@
           3,
           0
         ]
-      ],
-      [
-        "KBHUD",
-        "RefreshGold",
-        []
       ],
       [
         "KBINPUT",

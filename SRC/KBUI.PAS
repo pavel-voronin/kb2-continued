@@ -29,6 +29,7 @@ procedure MenuItem(Number: byte; Enabled: boolean; const Text: string);
 procedure PictureChoice(var Cursor: byte; First, Last, Column, Row: byte; const Text: string);
 procedure MenuBrowse(var Cursor: byte; Last, Width: byte; const Text: string);
 procedure MenuMove(var Cursor: byte; First, Last, Step: byte);
+procedure MenuSpan(Column, Width: byte);
 function MenuSelect(First, Last, Row, Options: byte): byte;
 
 procedure DrawDialog(X1, Y1, X2, Y2: word);
@@ -48,6 +49,14 @@ const
 procedure DrawDialog(X1, Y1, X2, Y2: word);
 begin
   ClearRectangle(X1, Y1, X2, Y2);
+  if (X1 = 8) and (X2 = 632) then
+  begin
+    X1 := 4;
+    X2 := 635;
+    DrawLine(6, Y1, 6, Y2, 0);
+    DrawLine(7, Y1, 7, Y2, 0);
+    DrawLine(632, Y1, 632, Y2, 0);
+  end;
   { The EGA clear loop writes whole words. Cover an odd last column. }
   if (X2 - X1) and 15 = 8 then ClearRectangle(X2 - 16, Y1, X2, Y2);
   DrawLine(X1, Y1, X2 - 1, Y1, 15);
@@ -62,8 +71,8 @@ end;
 
 const
   DialogRows: byte = DialogMin;
-  DialogWidth: byte = 73;
-  DialogY: word = 241;
+  DialogWidth = 78;
+  DialogY: word = 256;
   MenuDisabled: word = 0;
   MenuLast: byte = 0;
   MenuQuestion = 16;
@@ -71,6 +80,8 @@ const
   MenuRight = 64;
   MenuColumns = MenuLeft + MenuRight;
   MenuRow: byte = 1;
+  MenuColumn: byte = 0;
+  MenuWidth: byte = 0;
   ArmyMask: array[boolean] of byte = (0, 0);
 
 
@@ -86,7 +97,7 @@ var
   Rebuild: boolean;
   Skip: byte;
 begin
-  if PanelCovered > 12 then RestoreControls
+  if PanelCovered > 12 then RedrawControls
   else if PanelCovered <> 0 then
   begin
     Game.Runtime.PicturePage := 0;
@@ -102,7 +113,10 @@ begin
     end;
     if Rebuild then
     begin
-      ClearRectangle(528, 332, 624, 341);
+      ClearRectangle(616, 216, 632, 345);
+      ClearRectangle(528, 332, 624, 345);
+      DrawLine(633, 216, 633, 345, 0);
+      DrawLine(634, 216, 634, 345, 0);
       { Row 215 is above the tallest partial overlay. Copy its divider
         byte to all four EGA planes through the write mode 1 latches. }
       asm
@@ -116,7 +130,7 @@ begin
         out dx, ax
         mov di, 215 * 80 + 65
         mov al, es:[di]
-        mov cx, 126
+        mov cx, 130
       @Divider:
         add di, 80
         mov es:[di], al
@@ -128,7 +142,7 @@ begin
       RefreshMapParts;
       PanelGold := Game.Campaign.Gold;
       PanelParts := Game.Campaign.MapParts;
-      SaveVideo(PanelSlot, 212 * 80 + 65, 13, 130);
+      SaveVideo(PanelSlot, 212 * 80 + 65, 15, 134);
     end;
     PanelCovered := 0;
   end;
@@ -144,24 +158,17 @@ begin
   DialogRows := Rows;
   MenuDisabled := 0;
   MenuLast := 0;
+  MenuColumn := 0;
+  MenuWidth := 0;
   FillChar(RowEnd, SizeOf(RowEnd), 0);
   FillChar(ArmyMask, SizeOf(ArmyMask), 0);
   MenuRow := 1;
-  Bottom := 341;
-  Padding := 15;
-  if Page = BattlePage then DialogWidth := 78
-  else if Page = FieldPage then
-  begin
-    DialogWidth := 77;
-    if Rows > PanelCovered then PanelCovered := Rows;
-  end
-  else
-  begin
-    DialogWidth := 73;
-    Bottom := 321;
-    Padding := 9;
-  end;
-  DialogY := Bottom + 1 - Padding - Rows * 8;
+  Bottom := 345;
+  { Keep the town border fixed when a submenu replaces the eighth item. }
+  if (Page = BackPage) and (Rows = DialogMin) then Padding := 20
+  else Padding := 16;
+  if (Page = FieldOrigin) and (Rows > PanelCovered) then PanelCovered := Rows;
+  DialogY := Bottom - 1 - Padding - Rows * 8;
   Game.Runtime.PicturePage := Page and BackPage;
   DrawDialog(8, DialogY - Padding, (DialogWidth + 1) * 8, Bottom);
   Game.Runtime.PicturePage := Page;
@@ -201,8 +208,7 @@ end;
 
 procedure DialogValue(Row: byte; const Caption, Value: string);
 begin
-  DialogText(false, 0, Row, Caption);
-  DialogText(false, Length(Caption) + 1, Row, Value);
+  DialogText(false, DialogCenter, Row, Caption + ' ' + Value);
 end;
 
 function DialogInput(Column, Row, Limit: byte; Numeric: boolean): string;
@@ -336,10 +342,17 @@ begin
   MenuMove(Cursor, First, Last, 0);
 end;
 
+procedure MenuSpan(Column, Width: byte);
+begin
+  MenuColumn := Column;
+  MenuWidth := Width;
+end;
+
 function MenuSelect(First, Last, Row, Options: byte): byte;
 var
-  Key, Cursor, Previous, Step, Width, I: byte;
+  Key, Cursor, Width, I: byte;
   Disabled: word;
+  RawKey: boolean;
 
   procedure Mark(Item: byte);
   begin
@@ -347,44 +360,24 @@ var
       Highlight(AnswerColumn[Item], Row, Item + 3)
     else if Options and MenuColumns <> 0 then
       Highlight(1 + 39 * Ord(Options and MenuRight <> 0), Row + Item - 1, 19)
-    else if First = 0 then
-      Highlight(1 + (Item div 5) * 20, Row + Item mod 5, 19)
-    else Highlight(0, Row + Item - First, Width);
+    else Highlight(MenuColumn, Row + Item - First, Width);
   end;
 
-begin
-  if (Last = 0) and (First = 1) then Last := MenuLast;
-  Disabled := MenuDisabled;
-  Cursor := First;
-  Step := 0;
-  Width := 0;
-  if Options and MenuTab <> 0 then Cursor := MenuRow;
-  if Options and MenuColumns <> 0 then
+  procedure ReadChoice;
   begin
-    Disabled := not ArmyMask[Options and MenuRight <> 0];
-    while (Cursor > First) and (Disabled and (1 shl Cursor) <> 0) do Dec(Cursor);
-  end
-  else if Options and MenuQuestion <> 0 then Cursor := 1
-  else if (First <> 0) and (Last >= First) then
-    for I := Row to Row + Last - First do
-      if (I < DialogRows) and (RowEnd[I] > Width) then Width := RowEnd[I];
-  while (Cursor < Last) and (Disabled and (1 shl Cursor) <> 0) do Inc(Cursor);
-  if Disabled and (1 shl Cursor) <> 0 then Cursor := 255;
-  if Cursor <> 255 then Mark(Cursor);
-  repeat
+    RawKey := false;
     if Options and MenuScan <> 0 then Key := ReadScanCode
     else
     begin
       Key := Ord(ReadKey);
       if Key = 0 then Key := Ord(ReadKey)
-      else if Key in [48..57] then Key := Key - 47 + Ord(Key = 48) * 10
+      else if Key in [49..57] then Key := Key - 47
       else if Key = 27 then Key := 1
       else if Key = 9 then Key := 15
       else if Key = 13 then Key := 28
       else if Options and MenuOnce <> 0 then
       begin
-        if Cursor <> 255 then Mark(Cursor);
-        MenuSelect := Key;
+        RawKey := true;
         Exit
       end
       else Key := 0;
@@ -398,30 +391,55 @@ begin
         49: Key := 3;
         2, 3: Key := 0;
       end;
+  end;
+
+  procedure MoveChoice;
+  var
+    Previous: byte;
+  begin
+    Previous := Cursor;
+    repeat
+      MenuMove(Cursor, First, Last, 0)
+    until (Cursor = Previous) or (Disabled and (1 shl Cursor) = 0);
+    if Cursor <> Previous then
+    begin
+      Mark(Previous);
+      Mark(Cursor);
+    end;
+  end;
+
+begin
+  if (Last = 0) and (First = 1) then Last := MenuLast;
+  Disabled := MenuDisabled;
+  Cursor := First;
+  Width := MenuWidth;
+  if Options and MenuTab <> 0 then Cursor := MenuRow;
+  if Options and MenuColumns <> 0 then
+  begin
+    Disabled := not ArmyMask[Options and MenuRight <> 0];
+    while (Cursor > First) and (Disabled and (1 shl Cursor) <> 0) do Dec(Cursor);
+  end
+  else if Options and MenuQuestion <> 0 then Cursor := 1
+  else if (Width = 0) and (Last >= First) then
+    for I := Row to Row + Last - First do
+      if (I < DialogRows) and (RowEnd[I] > Width) then Width := RowEnd[I];
+  while (Cursor < Last) and (Disabled and (1 shl Cursor) <> 0) do Inc(Cursor);
+  if Disabled and (1 shl Cursor) <> 0 then Cursor := 255;
+  if Cursor <> 255 then Mark(Cursor);
+  repeat
+    ReadChoice;
+    if RawKey then Break;
     { In a mode switch the arrows select a side, Tab toggles it. }
     if (Options and (MenuTab + MenuColumns) = MenuTab) and (Key in [75, 77]) then Break;
     if ((Key = 75) and (Options and MenuRight <> 0)) or
        ((Key = 77) and (Options and MenuLeft <> 0)) then Key := 15;
     Game.Runtime.LastScan := Key;
-    if (Cursor <> 255) and (Key in [72, 80, 75, 77]) then
-    begin
-      if First = 0 then Step := Ord(Key in [75, 77]) * 5;
-      Previous := Cursor;
-      repeat
-        MenuMove(Cursor, First, Last, Step)
-      until (Cursor = Previous) or (Disabled and (1 shl Cursor) = 0);
-      if Cursor <> Previous then
-      begin
-        Mark(Previous);
-        Mark(Cursor);
-      end;
-    end;
+    if (Cursor <> 255) and (Key in [72, 80]) then MoveChoice;
     if (Key = 1) and (Options and MenuCancel <> 0) then
     begin
       if Options and MenuScan = 0 then Key := 27;
       Break;
     end;
-    if (Key = 11) and (First = 0) then Key := 1;
     if (Key = 28) and (Cursor <> 255) then Key := Cursor + 1;
     if (Key in [2..10]) and (Disabled and (1 shl (Key - 1)) <> 0) then
     begin
@@ -432,7 +450,7 @@ begin
     ((Key = 15) and (Options and MenuTab <> 0));
   if Cursor <> 255 then Mark(Cursor);
   if (Options and MenuTab <> 0) and (Cursor <> 255) then MenuRow := Cursor;
-  if Options and MenuScan <> 0 then MenuSelect := Key
+  if RawKey or (Options and MenuScan <> 0) then MenuSelect := Key
   else if Key in [27, 75, 77] then MenuSelect := Key
   else if Key = 15 then MenuSelect := 9
   else if Key = 0 then MenuSelect := 0
@@ -491,7 +509,7 @@ begin
     DrawText(false, 2, 8, 'Для пеpеноса сначала выбеpите тела.           ');
     Exit;
   end;
-  if Game.Runtime.PicturePage = FieldPage then ClearRectangle(16, 8, 544, 15)
+  if Game.Runtime.PicturePage = FieldOrigin then ClearRectangle(16, 8, 544, 15)
   else ClearRectangle(16, 8, 560, 15);
   case Prompt of
     0: begin

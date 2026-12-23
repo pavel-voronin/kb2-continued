@@ -28,7 +28,7 @@ begin
         end;
       else DrawPictureTile(BattleCellOffsets[Y * 6 + X], Game.Runtime.BattleField[X, Y]);
       end;
-  if Game.Runtime.PicturePage = BattlePage then CopyBattleBorder(false);
+  if Game.Runtime.PicturePage = BattleOrigin then CopyBattleBorder(false);
 end;
 
 procedure SelectSpellTarget(var Combat: TBattleState; Spell: byte; ConsumeScroll: boolean);

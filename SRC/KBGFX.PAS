@@ -18,10 +18,11 @@ const
   VideoStores: longint = 0;
   VideoBytes: longint = 0;
   {$ENDIF}
-  { The field extends 16 pixels to each side and 10 rows above and below. }
-  FieldPage = 10 * 80 + 2;
-  BattlePage = 10 * 80 + 3;
-  PanelPage = 10 * 80 + 4;
+  { PicturePage - базовый адрес рисования. Старший бит выбирает
+    видеостраницу, остальные биты задают начало области на ней. }
+  FieldOrigin = 10 * 80 + 2;
+  BattleOrigin = 10 * 80 + 3;
+  PanelOrigin = 10 * 80 + 4;
   PanelCovered: byte = 0;
   FieldBuffered: boolean = False;
 
@@ -59,6 +60,7 @@ function SaveVideo(Slot: byte; Start: word; W, H: byte): boolean;
 function CopyVideo(Slot: byte; Store: boolean; Skip: byte): boolean;
 
 procedure DrawLine(X1, Y1, X2, Y2: word; Color: byte);
+procedure DrawScreenFrame;
 
 implementation
 
@@ -74,8 +76,9 @@ begin
 end;
 
 { Перед каждой плоскостью записана её длина. }
-procedure LoadScreenPicture; assembler;
-asm
+procedure LoadScreenPicture;
+begin
+  asm
   mov FieldBuffered, 0
   push bp
   push ds
@@ -159,6 +162,30 @@ asm
   int $21
   pop ds
   pop bp
+  end;
+  with Game.Runtime do
+    if (PictureFileName = 'TITL.PIC') or (PictureFileName = 'YOULOSE.PIC') or
+      (PictureFileName = 'TOWN.PIC') or (PictureFileName = 'CHARM.PIC') or
+      (PictureFileName = 'STATUS.PIC') then
+    begin
+      DrawScreenFrame;
+      { Keep the original junctions with the white frame. }
+      if PictureFileName = 'TITL.PIC' then DrawLine(4, 18, 4, 18, 0)
+      else if PictureFileName <> 'YOULOSE.PIC' then
+      begin
+        DrawLine(531, 17, 531, 18, 15);
+        DrawLine(532, 17, 532, 18, 15);
+        DrawLine(531, 346, 531, 347, 15);
+        DrawLine(532, 346, 532, 347, 15);
+        if PictureFileName = 'STATUS.PIC' then
+        begin
+          DrawLine(2, 264, 3, 264, 15);
+          DrawLine(2, 265, 3, 265, 15);
+          DrawLine(200, 17, 200, 18, 15);
+          DrawLine(201, 17, 201, 18, 15);
+        end;
+      end;
+    end;
 end;
 
 { В строке экрана 80 байт, в знаке 8 строк. }
@@ -178,17 +205,13 @@ begin
     mov dx, word ptr Game.Runtime.PicturePage
     cmp word ptr [bp + $a], 8
     jne @TextPage
-    cmp dx, BattlePage
-    jne @WorldHeader
-    xor dx, dx
-    jmp @TextPage
-  @WorldHeader:
-    cmp dx, FieldPage
+    sub di, 240
+    and dx, BackPage
+    cmp word ptr Game.Runtime.PicturePage, FieldOrigin
     jne @TextPage
-    xor dx, dx
     cmp byte ptr [bp + $c], 64
     jb @TextPage
-    mov dx, 4
+    mov dx, 5
   @TextPage:
     add di, dx
     mov cl, byte ptr ss:[bx]
@@ -196,6 +219,73 @@ begin
     mov dx, $3c4
     mov ax, $f02
     out dx, ax
+
+    { The original prompt starts 12 pixels from the frame. The
+      right counter ends immediately before the five-pixel border. }
+    cmp word ptr [bp + $a], 8
+    jne @DrawGlyph
+    cmp byte ptr [bp + $c], 2
+    jne @CheckCounter
+    dec di
+    mov dx, $0ff0
+    jmp @Header
+  @CheckCounter:
+    cmp byte ptr [bp + $c], 69
+    jne @FieldCounter
+    add di, 5
+    jmp @Counter
+  @FieldCounter:
+    cmp word ptr Game.Runtime.PicturePage, FieldOrigin
+    jne @DrawGlyph
+    cmp byte ptr [bp + $c], 64
+    jb @DrawGlyph
+  @Counter:
+    mov dx, $1fe0
+  @Header:
+    inc bx
+    mov al, byte ptr ss:[bx]
+    xor ah, ah
+    shl ax, 3
+    lea si, Game.Runtime.Font
+    add si, ax
+    push cx
+    push di
+    push bx
+    mov cx, 8
+  @HeaderRow:
+    lodsb
+    xor ah, ah
+    ror ax, 3
+    cmp dx, $0ff0
+    jne @Merge
+    ror ax, 1
+  @Merge:
+    mov bx, es:[di]
+    and bx, dx
+    or ax, bx
+    mov es:[di], ax
+    add di, 80
+    loop @HeaderRow
+    pop bx
+    pop di
+    inc di
+    pop cx
+    loop @Header
+    cmp di, 5 * 80 + 79
+    jne @SkipGlyphs
+    { Keep the three grey pixels of the right border in plane 3. }
+    mov ax, $0802
+    mov dx, $3c4
+    out dx, ax
+    mov cx, 8
+  @RightEdge:
+    and byte ptr es:[di], $e3
+    add di, 80
+    loop @RightEdge
+    mov ax, $0f02
+    out dx, ax
+  @SkipGlyphs:
+    jmp @TextDone
 
   @DrawGlyph:
     inc bx
@@ -251,6 +341,7 @@ begin
 
   @GlyphDone:
     loop @DrawGlyph
+  @TextDone:
   end;
 end;
 
@@ -282,12 +373,13 @@ begin
     mov dx, word ptr Game.Runtime.PicturePage
     cmp word ptr [bp + $a], 8
     jne @ClearPage
-    cmp dx, BattlePage
-    je @ClearHeader
-    cmp dx, FieldPage
-    jne @ClearPage
-  @ClearHeader:
-    xor dx, dx
+    sub di, 240
+    cmp word ptr [bp + $c], 16
+    jne @PageCheck
+    dec di
+    inc si
+  @PageCheck:
+    and dx, BackPage
   @ClearPage:
     add di, dx
     mov bx, word ptr [bp + 6]
@@ -445,10 +537,7 @@ begin
     mov word ptr Game.Runtime.BlitDestSegment, ax
     lea bp, [bp + $a]
     mov bp, word ptr [bp]
-    cmp word ptr Game.Runtime.PicturePage, BattlePage
-    jne @TilePosition
-    add bp, BattlePage
-  @TilePosition:
+    add bp, word ptr Game.Runtime.PicturePage
     mov word ptr Game.Runtime.BlitDestOffset, bp
     lea di, Game.Runtime.PictureMask
     mov bx, di
@@ -695,10 +784,7 @@ begin
     mov word ptr Game.Runtime.BlitSourceSegment, ax
     lea bx, [bp + $a]
     mov ax, word ptr ss:[bx]
-    cmp word ptr Game.Runtime.PicturePage, BattlePage
-    jne @MaskedPosition
-    add ax, BattlePage
-  @MaskedPosition:
+    add ax, word ptr Game.Runtime.PicturePage
     mov word ptr Game.Runtime.BlitDestOffset, ax
     lea di, Game.Runtime.PictureMask
     mov bx, di
@@ -794,6 +880,24 @@ begin
 end;
 
 procedure MirrorTileArt(Picture: byte);
+const
+  Flip: array[0..255] of byte = (
+    0,128,64,192,32,160,96,224,16,144,80,208,48,176,112,240,
+    8,136,72,200,40,168,104,232,24,152,88,216,56,184,120,248,
+    4,132,68,196,36,164,100,228,20,148,84,212,52,180,116,244,
+    12,140,76,204,44,172,108,236,28,156,92,220,60,188,124,252,
+    2,130,66,194,34,162,98,226,18,146,82,210,50,178,114,242,
+    10,138,74,202,42,170,106,234,26,154,90,218,58,186,122,250,
+    6,134,70,198,38,166,102,230,22,150,86,214,54,182,118,246,
+    14,142,78,206,46,174,110,238,30,158,94,222,62,190,126,254,
+    1,129,65,193,33,161,97,225,17,145,81,209,49,177,113,241,
+    9,137,73,201,41,169,105,233,25,153,89,217,57,185,121,249,
+    5,133,69,197,37,165,101,229,21,149,85,213,53,181,117,245,
+    13,141,77,205,45,173,109,237,29,157,93,221,61,189,125,253,
+    3,131,67,195,35,163,99,227,19,147,83,211,51,179,115,243,
+    11,139,75,203,43,171,107,235,27,155,91,219,59,187,123,251,
+    7,135,71,199,39,167,103,231,23,151,87,215,55,183,119,247,
+    15,143,79,207,47,175,111,239,31,159,95,223,63,191,127,255);
 begin
   asm
     mov ax, $b40
@@ -819,8 +923,7 @@ begin
     mov es, ax
     lea si, Game.Runtime.PictureMask
     mov dh, 4
-    mov bx, $c
-    mov ah, $80
+    lea bx, Flip
 
   @MirrorPlane:
     push si
@@ -830,28 +933,17 @@ begin
     mov dl, $3c
 
   @MirrorScanline:
-    mov ch, bl
+    mov ch, 12
 
   @MirrorByte:
-    xor cl, cl
     mov al, byte ptr es:[di]
-
-  @MirrorBit:
-    ror al, 1
-    jae @NextMirrorBit
-    or cl, ah
-
-  @NextMirrorBit:
-    ror ah, 1
-    jae @MirrorBit
-    mov byte ptr [si], cl
+    xlat
+    mov byte ptr [si], al
     inc di
     dec si
     dec ch
     jne @MirrorByte
-    shl bl, 1
-    add si, bx
-    shr bl, 1
+    add si, 24
     dec dl
     jne @MirrorScanline
     pop di
@@ -1059,8 +1151,8 @@ end;
 const
   { The three rim bands must survive replacement of the combat artwork.
     Only the other slots can be released. Sizes are per EGA plane. }
-  SideBytes = 3 * 92;
-  PoolStart = ScreenBytes + 2 * SideBytes + 78 * 10;
+  SideBytes = 4 * 92;
+  PoolStart = ScreenBytes + 2 * SideBytes + 80 * 14;
   PoolSize = BackPage - ScreenBytes;
 type
   TVideoBlock = record
@@ -1069,9 +1161,9 @@ type
   end;
 const
   Blocks: array[1..VideoSlots] of TVideoBlock = (
-    (Screen: 240 * 80 + 1; Address: ScreenBytes; Width: 3; Height: 92),
-    (Screen: 240 * 80 + 76; Address: ScreenBytes + SideBytes; Width: 3; Height: 92),
-    (Screen: 332 * 80 + 1; Address: ScreenBytes + 2 * SideBytes; Width: 78; Height: 10),
+    (Screen: 240 * 80; Address: ScreenBytes; Width: 4; Height: 92),
+    (Screen: 240 * 80 + 76; Address: ScreenBytes + SideBytes; Width: 4; Height: 92),
+    (Screen: 332 * 80; Address: ScreenBytes + 2 * SideBytes; Width: 80; Height: 14),
     (Screen: 0; Address: 0; Width: 0; Height: 0),
     (Screen: 0; Address: 0; Width: 0; Height: 0),
     (Screen: 0; Address: 0; Width: 0; Height: 0),
@@ -1160,6 +1252,26 @@ begin
     Height := H;
   end;
   SaveVideo := CopyVideo(Slot, true, 0);
+end;
+
+procedure DrawScreenFrame;
+var
+  I, Color: byte;
+begin
+  for I := 0 to 3 do
+  begin
+    if I < 2 then Color := 15 else Color := 7;
+    DrawLine(I, I, I, 349 - I, Color);
+    DrawLine(639 - I, I, 639 - I, 349 - I, Color);
+    DrawLine(I, I, 639 - I, I, Color);
+    DrawLine(I, 349 - I, 639 - I, 349 - I, Color);
+  end;
+  DrawLine(635, 2, 635, 347, 7);
+  for I := 13 to 18 do
+  begin
+    if I in [15, 16] then Color := 15 else Color := 7;
+    DrawLine(2, I, 637, I, Color);
+  end;
 end;
 
 procedure DrawLine(X1, Y1, X2, Y2: word; Color: byte);

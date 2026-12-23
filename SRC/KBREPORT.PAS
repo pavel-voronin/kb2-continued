@@ -46,7 +46,7 @@ const
   ArmyOfTroops = ' : Аpмия';
   JoinOfferCaption = ' ';
   JoinOfferSuffix = ' хотят пpисоединиться к вашему войску.';
-  AcceptTroopsPrompt = 'Вы согласны ( Y-да / N-нет ) ?';
+  AcceptTroopsPrompt = 'Вы согласны? (Y-да/N-нет)';
   EmptyArmyCaption = 'Войска нет.';
 
 var

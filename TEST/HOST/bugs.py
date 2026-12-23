@@ -7,6 +7,130 @@ from runtime import INDEX, Battle, linear
 
 
 def cases(module):
+    if module == "KBMAP":
+        def atlas(v):
+            g = preset(v)
+            g.Runtime.PicturePage = 802
+            v.set_game(g)
+            v.scans.extend([1])
+            ready(v, v.invoke("MapVisit", 1))
+            assert any(n == "DrawDialog" and a == [104, 56, 392, 286] for _, n, a in v.calls)
+            labels = [a for _, n, a in v.calls if n == "DrawText"]
+            assert [a[1:3] for a in labels[:4]] == [[20, 276], [23, 276], [37, 276], [40, 276]], labels
+            assert not any(n == "RestoreControls" for _, n, _ in v.calls)
+
+        yield Case("map.field-window-and-coordinates", atlas)
+
+    if module == "KBDWELL":
+        for gold, stock, reason in ((0, 200, "Денег"), (200000, 0, "Запас"), (200000, 200, "Авторитет")):
+            def hire(v, gold=gold, stock=stock, reason=reason):
+                g = preset(v)
+                g.Campaign.Gold = gold
+                g.Campaign.Leadership = 50
+                g.Campaign.Dwellings[0][0].Count = stock
+                v.set_game(g)
+                ready(v, v.invoke("DwellingVisit", keys=[27]))
+                texts = [a[3] for _, n, a in v.calls if n == "DrawText"]
+                count = 25 if reason == "Авторитет" else 0
+                assert f"{count} (Макс. {reason})" in texts, texts
+
+            yield Case(f"hire.limit-{gold}-{stock}", hire)
+
+    if module == "KBSESS":
+        for result in ("VictoryReport", "DefeatReport"):
+            def centered_result(v, result=result):
+                g = preset(v)
+                g.Runtime.PicturePage = 803
+                g.Runtime.BattleValue = 10000
+                v.set_game(g)
+                args = (0, 2) if result == "VictoryReport" else ()
+                ready(v, v.invoke(result, *args))
+                lines = [a for _, n, a in v.calls if n == "DrawText"]
+                assert [a[2] for a in lines] == [256, 280, 296], lines
+                assert all(x == 2 + (76 - len(s)) // 2 for _, x, _, s in lines), lines
+
+            yield Case("centered." + result, centered_result)
+
+    if module == "KBVISIT":
+        for seed, prefix in ((6, "Ваше жалование"), (2, "Волшебство ")):
+            def found(v, seed=seed, prefix=prefix):
+                preset(v, True)
+                v.cpu.mem_write(v.addresses[2][0], seed.to_bytes(4, "little"))
+                ready(v, v.invoke("TreasureVisit", keys=[27]))
+                lines = [a for _, n, a in v.calls if n == "DrawText"]
+                assert any(a[3].startswith(prefix) for a in lines), lines
+                for _, x, _, text in lines:
+                    assert x == 2 + (76 - len(text)) // 2, lines
+                if seed == 6:
+                    assert lines[-1][3].endswith("($): 500"), lines
+                    assert [a[2] for a in lines] == [280, 296], lines
+
+            yield Case(f"treasure.centered-{seed}", found)
+
+    if module == "KBHERO":
+        def cargo(v):
+            preset(v)
+            ready(v, v.invoke("CargoReport", keys=[27]))
+            texts = [a for _, n, a in v.calls if n == "DrawText"]
+            assert any(a[1] == 18 and a[3] == "#" for a in texts), texts
+            assert any(a[1] + len(a[3]) == 35 and "цена" in a[3] for a in texts)
+
+        yield Case("cargo.numeric-headings", cargo)
+
+        for keys in ([9, 49], [(77,), 13]):
+            def dismiss(v, keys=keys):
+                g = preset(v)
+                for i in (2, 8):
+                    g.Campaign.Army[i].Species = i
+                    g.Campaign.Army[i].Count = 10
+                g.Campaign.Flags.ArmyAvailable = True
+                v.set_game(g)
+                ready(v, v.invoke("DismissArmy", keys=keys))
+                a = v.game().Campaign.Army
+                assert a[2].Species == 2 and a[8].Species == 100
+
+            yield Case(f"dismiss.reserve-{keys[1]}", dismiss)
+
+    if module == "KBCAL":
+        def weekly(v):
+            g = preset(v)
+            g.Runtime.PicturePage = 802
+            v.set_game(g)
+            ready(v, v.invoke("EndWeek"))
+            calls = [n for _, n, _ in v.calls]
+            assert calls.index("RefreshGold") < len(calls) - 1 - calls[::-1].index("DrawDialog")
+
+        yield Case("week.frame-after-gold", weekly)
+
+    if module == "KBMAGIC":
+        def selection(v):
+            preset(v, True)
+            v.scans.append(1)
+            ready(v, v.invoke("AdventureMagic"))
+            marks = [a for _, n, a in v.calls if n == "Highlight"]
+            assert marks == [[19, 2, 24]] * 2, marks
+
+        yield Case("magic.traveller-only", selection)
+
+    if module == "KBHELP":
+        def credits(v):
+            preset(v)
+            v.scans.extend([57, 28, 75, 77, 1])
+            ready(v, v.invoke("Credits"))
+            lines = [a[3] for _, n, a in v.calls if n == "DrawText"]
+            assert not v.scans and sum("Воронин" in line for line in lines) == 2
+            assert lines.count("Игpа КВ2, веpс.1.00") == 2
+
+        yield Case("credits.two-pages", credits)
+
+        def enter(v):
+            preset(v)
+            v.scans.extend([28, 28, 1])
+            ready(v, v.invoke("Credits"))
+            assert list(v.scans) == [1]
+
+        yield Case("credits.enter", enter)
+
     if module == "KBUI":
         def workshop_header(v):
             g = v.fixture()
@@ -25,7 +149,7 @@ def cases(module):
             v.fixture()
             ready(v, v.invoke("DialogBegin", 9))
             ready(v, v.invoke("MenuItem", 2, False, v.string_arg("TEST")))
-            assert v.calls[-1][1:] == ("DrawDisabledText", [2, 265, "TEST"]), v.calls[-1]
+            assert v.calls[-1][1:] == ("DrawDisabledText", [2, 280, "TEST"]), v.calls[-1]
 
             before = len(v.calls)
             ready(v, v.invoke("MenuItem", 8, False, v.string_arg("HIDDEN")))
@@ -39,12 +163,21 @@ def cases(module):
             ready(v, v.invoke("ShowNotice", 13))
             text = "Вы хотите уйти в ДОС !? (Y-да/N-нет)"
             draws = [a for _, n, a in v.calls if n == "DrawText"]
-            assert draws == [[0, 2 + (71 - len(text)) // 2, 273, text]], draws
+            assert draws == [[0, 2 + (76 - len(text)) // 2, 288, text]], draws
             assert v.game().Runtime.LastScan == 21
 
         yield Case("menu.original-yes-no", original_question)
 
     if module == "KBTOWN":
+        def centered_scroll(v):
+            preset(v, True)
+            ready(v, v.invoke("TownVisit", keys=[52, 27]))
+            texts = [a for _, n, a in v.calls if n == "DrawText"]
+            assert any("коpабль (" in a[3] for a in texts)
+            assert any("волшебств: " in s and x == 2 + (76 - len(s)) // 2 for _, x, _, s in texts), texts
+
+        yield Case("town.centered-scroll", centered_scroll)
+
         def clear_amount(v):
             preset(v, True)
             ready(v, v.invoke("TownVisit", keys=[55, 9, 49, 27, 27]))
@@ -56,7 +189,7 @@ def cases(module):
         def modes(v):
             preset(v, True)
             ready(v, v.invoke("TownVisit", keys=[55, (80,), (77,), (77,), (75,), (75,), 27, 27]))
-            modes = [a[0] for _, n, a in v.calls if n == "DrawText" and a[1] == 20 and a[3].startswith("Купить(")]
+            modes = [a[0] for _, n, a in v.calls if n == "DrawText" and a[1] == 20 and a[3].startswith("Купить (")]
             assert modes == [1, 0, 1], modes
 
         yield Case("market.horizontal", modes)
@@ -74,7 +207,7 @@ def cases(module):
             ready(v, v.invoke("WizardVisit", keys=[52]))
             used = [i for i in range(8) if v.game().Campaign.Flags.SpellUsed[i]]
             assert used == [1, 5], used
-            hints = [a[3] for _, n, a in v.calls if n == "DrawText" and a[2] == 305 and ("Влево" in a[3] or "Вправо" in a[3])]
+            hints = [a[3] for _, n, a in v.calls if n == "DrawText" and a[2] == 320 and ("Влево" in a[3] or "Вправо" in a[3])]
             assert hints == ["Вправо - вперед"] + ["Влево - назад     Вправо - вперед"] * 3, hints
             assert not v.scans
 
@@ -95,6 +228,31 @@ def cases(module):
         yield Case("book.first-and-last", limits)
 
     if module == "KBEVENTS":
+        def coordinates(v):
+            g = preset(v, True)
+            g.Runtime.PicturePage = 802
+            g.Runtime.WorldMapRedraw = 1
+            g.Runtime.InstructionCounter = 6
+            v.set_game(g)
+            ready(v, v.invoke("TalkingStoneVisit"))
+            lines = [a for _, n, a in v.calls if n == "DrawText"]
+            assert any(n == "DrawIslandName" and (a[1] & 255) == 255 for _, n, a in v.calls), v.calls
+            assert all(x == 2 + (76 - len(s)) // 2 for _, x, _, s in lines), lines
+
+        yield Case("stone.centered-coordinates", coordinates)
+
+        def mage_window(v):
+            g = preset(v)
+            g.Runtime.PicturePage = 802
+            v.set_game(g)
+            v.cpu.mem_write(v.addresses[2][0], bytes(4))
+            ready(v, v.invoke("BlackMage"))
+            bounds = next(a for _, n, a in v.calls if n == "DrawDialog")
+            assert bounds == [8, 240, 632, 345], bounds
+            rows = [a[2] for _, n, a in v.calls if n == "DrawText"]
+            assert rows == [256, 288], rows
+
+        yield Case("mage.standard-window", mage_window)
 
         for name, spells, expected_prompts in (
             ("no-spells", (), [11, 0]),
@@ -224,6 +382,17 @@ def cases(module):
 
         yield Case("B011.surrounded-ritual-lands-in-blocked-cell", surrounded)
     elif module == "KBWIZARD":
+
+        def wizard_payment(v):
+            g = v.fixture()
+            g.Campaign.MagicPower = 255
+            g.Campaign.WizardRelations[0] = 5
+            v.set_game(g)
+            ready(v, v.invoke("WizardVisit", responses={"MenuSelect": 50}))
+            assert not any(n == "PaymentFailed" for _, n, _ in v.calls)
+            assert v.game().Campaign.MagicPower == 255
+
+        yield Case("wizard.check-payment-independently-of-menu", wizard_payment)
 
         def maximum_power(v):
             g = v.fixture()
