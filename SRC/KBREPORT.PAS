@@ -7,7 +7,7 @@ uses KBTypes;
 
 procedure ContractReport(Island, Slot: byte);
 function ArmyReport(Species: TReportSpecies; Counts: TReportCounts; Caption: string): boolean;
-procedure DrawIslandName(Island, X: byte; Y: word);
+procedure DrawIslandName(Island, X, Y: byte; OnMap: boolean);
 
 implementation
 
@@ -24,14 +24,14 @@ var
   Amount: longint;
 
 begin
-  DrawDialog(8, 230, 488, 320);
-  DrawText(false, 2, 240, Title);
-  DrawText(false, 2, 256, Target);
-  DrawText(false, 21, 256, CastleNames[Game.Campaign.Castles[Island, Slot].Name]);
+  DialogBegin(DialogMin);
+  DialogTitle(Title);
+  DialogText(false, 0, 2, Target);
+  DialogText(false, 19, 2, CastleNames[Game.Campaign.Castles[Island, Slot].Name]);
   Amount := Game.Campaign.Castles[Island, Slot].Value div 100;
   Str(Amount, Game.Runtime.TextBuffer);
-  DrawText(false, 2, 272, Reward);
-  DrawText(false, 29, 272, Game.Runtime.TextBuffer);
+  DialogText(false, 0, 4, Reward);
+  DialogText(false, 27, 4, Game.Runtime.TextBuffer);
 end;
 
 function ArmyReport(Species: TReportSpecies; Counts: TReportCounts; Caption: string): boolean;
@@ -54,20 +54,20 @@ var
   UnknownLocal, Quantity: word;
 
 begin
-  DrawDialog(8, 230, 488, 320);
-  DrawText(false, 2, 240, Caption);
+  DialogBegin(DialogMin);
+  DialogTitle(Caption);
   Rows := 0;
   I := 0;
 
   repeat
     if Species[I] < 100 then
     begin
-      if Counts[I] < 30 then DrawText(false, 12, Rows * 8 + 256, FewTroops)
-      else if Counts[I] < 100 then DrawText(false, 12, Rows * 8 + 256, SomeTroops)
-      else if Counts[I] < 250 then DrawText(false, 12, Rows * 8 + 256, ManyTroops)
-      else if Counts[I] < 500 then DrawText(false, 12, Rows * 8 + 256, HordeOfTroops)
-      else DrawText(false, 12, Rows * 8 + 256, ArmyOfTroops);
-      DrawText(false, 2, Rows * 8 + 256, CreatureDefinitions[Species[I]].Name);
+      if Counts[I] < 30 then DialogText(false, 10, Rows + 2, FewTroops)
+      else if Counts[I] < 100 then DialogText(false, 10, Rows + 2, SomeTroops)
+      else if Counts[I] < 250 then DialogText(false, 10, Rows + 2, ManyTroops)
+      else if Counts[I] < 500 then DialogText(false, 10, Rows + 2, HordeOfTroops)
+      else DialogText(false, 10, Rows + 2, ArmyOfTroops);
+      DialogText(false, 0, Rows + 2, CreatureDefinitions[Species[I]].Name);
       Inc(Rows);
     end;
 
@@ -85,8 +85,8 @@ begin
 
       if Quantity = 0 then Quantity := 10;
       Caption := CreatureDefinitions[Rows].Name + JoinOfferSuffix;
-      DrawText(false, 2, 256, Caption);
-      DrawText(false, 15, 304, AcceptTroopsPrompt);
+      DialogText(false, 0, 2, Caption);
+      DialogText(false, DialogCenter, DialogFooter, AcceptTroopsPrompt);
       Game.Runtime.LastScan := ReadScanCode;
       Game.Campaign.Map[Game.Campaign.Island, Game.World.GenerationX, Game.World.GenerationY] := 0;
 
@@ -115,12 +115,12 @@ Existing:
         Inc(Game.Campaign.Army[I].Count, Quantity);
       end;
     end
-    else if Rows = 0 then DrawText(false, 25, 256, EmptyArmyCaption);
+    else if Rows = 0 then DialogMessage(EmptyArmyCaption);
   end
   else ArmyReport := false;
 end;
 
-procedure DrawIslandName(Island, X: byte; Y: word);
+procedure DrawIslandName(Island, X, Y: byte; OnMap: boolean);
 
 const
   Name1 = 'A‚Ž‹…‘œ…';
@@ -129,13 +129,19 @@ const
   Name4 = '€‹œˆŸ';
   Name5 = 'C€•€ˆŸ';
 
+  procedure PutName(Text: string);
+  begin
+    if OnMap then DrawText(false, X, Y, Text)
+    else DialogText(false, X, Y, Text);
+  end;
+
 begin
   case Island of
-    1: DrawText(false, X, Y, Name1);
-    2: DrawText(false, X, Y, Name2);
-    3: DrawText(false, X, Y, Name3);
-    4: DrawText(false, X, Y, Name4);
-    5: DrawText(false, X, Y, Name5);
+    1: PutName(Name1);
+    2: PutName(Name2);
+    3: PutName(Name3);
+    4: PutName(Name4);
+    5: PutName(Name5);
   end;
 end;
 end.

@@ -4,10 +4,25 @@ unit KBGfx;
 interface
 
 const
+  ScreenBytes = 80 * 350;
+  BackPage = 32768;
+  RimLeft = 1;
+  RimRight = 2;
+  RimBottom = 3;
+  PanelSlot = 4;
+  VideoSlots = 7;
+  {$IFDEF VRAMTRACE}
+  VideoHits: longint = 0;
+  VideoMisses: longint = 0;
+  VideoRefusals: longint = 0;
+  VideoStores: longint = 0;
+  VideoBytes: longint = 0;
+  {$ENDIF}
   { The field extends 16 pixels to each side and 10 rows above and below. }
   FieldPage = 10 * 80 + 2;
   BattlePage = 10 * 80 + 3;
   PanelPage = 10 * 80 + 4;
+  PanelCovered: byte = 0;
   FieldBuffered: boolean = False;
 
 procedure SetVideoPage(Page: byte);
@@ -37,6 +52,11 @@ procedure ClearPicturePlanes(Destination: word; Mask: byte);
 procedure DrawPicturePlanes(Destination: word; Picture, Mask: byte);
 
 procedure StoreMutantFrames(Packet, Picture: byte);
+
+{ Start and W are in bytes. H and Skip are in scan lines. }
+procedure FreeVideo(Slot: byte);
+function SaveVideo(Slot: byte; Start: word; W, H: byte): boolean;
+function CopyVideo(Slot: byte; Store: boolean; Skip: byte): boolean;
 
 procedure DrawLine(X1, Y1, X2, Y2: word; Color: byte);
 
@@ -99,7 +119,7 @@ asm
   mov ax, bp
   out dx, ax
   { Плоскость без сжатия занимает 28000 байт. }
-  cmp cx, $6d60
+  cmp cx, ScreenBytes
   jb @DecodeScreenByte
   shr cx, 1
   rep movsw
@@ -992,6 +1012,154 @@ begin
     int $21
     pop ds
   end;
+end;
+
+procedure CopyBand(Screen, Buffer: word; Width, Height: byte; Store: boolean);
+begin
+  if (Width = 0) or (Height = 0) then Exit;
+  { Write mode 1 copies all four EGA planes. Pack the rows in the
+    unused bytes after either screen. Only the screen has a stride. }
+  asm
+    push ds
+    mov ax, $a000
+    mov es, ax
+    mov ds, ax
+    mov dx, $3c4
+    mov ax, $0f02
+    out dx, ax
+    mov dx, $3ce
+    mov ax, $0105
+    out dx, ax
+    mov ah, Height
+    mov al, Width
+    mov si, Screen
+    mov di, Buffer
+    xor cx, cx
+    mov bx, 80
+    sub bl, al
+    xor dx, dx
+    cmp Store, 0
+    jne @Row
+    xchg si, di
+    xchg bx, dx
+  @Row:
+    mov cl, al
+    rep movsb
+    add si, bx
+    add di, dx
+    dec ah
+    jne @Row
+    mov dx, $3ce
+    mov ax, 5
+    out dx, ax
+    pop ds
+  end;
+end;
+
+const
+  { The three rim bands must survive replacement of the combat artwork.
+    Only the other slots can be released. Sizes are per EGA plane. }
+  SideBytes = 3 * 92;
+  PoolStart = ScreenBytes + 2 * SideBytes + 78 * 10;
+  PoolSize = BackPage - ScreenBytes;
+type
+  TVideoBlock = record
+    Screen, Address: word;
+    Width, Height: byte;
+  end;
+const
+  Blocks: array[1..VideoSlots] of TVideoBlock = (
+    (Screen: 240 * 80 + 1; Address: ScreenBytes; Width: 3; Height: 92),
+    (Screen: 240 * 80 + 76; Address: ScreenBytes + SideBytes; Width: 3; Height: 92),
+    (Screen: 332 * 80 + 1; Address: ScreenBytes + 2 * SideBytes; Width: 78; Height: 10),
+    (Screen: 0; Address: 0; Width: 0; Height: 0),
+    (Screen: 0; Address: 0; Width: 0; Height: 0),
+    (Screen: 0; Address: 0; Width: 0; Height: 0),
+    (Screen: 0; Address: 0; Width: 0; Height: 0));
+
+procedure FreeVideo(Slot: byte);
+begin
+  if (Slot >= PanelSlot) and (Slot <= VideoSlots) then Blocks[Slot].Address := 0;
+end;
+
+{ First fit in either page tail. Compare relative lengths so the end
+  of the second tail at 65536 never has to fit in a word. }
+function FindVideo(Size: word): word;
+var
+  I: byte;
+  Base, Pos, Used: word;
+begin
+  FindVideo := 0;
+  if (Size = 0) or (Size > PoolSize) then Exit;
+  Base := 0;
+  Pos := PoolStart;
+  I := PanelSlot;
+  repeat
+    if BackPage - Pos < Size then
+    begin
+      if Base <> 0 then Exit;
+      Base := BackPage;
+      Pos := ScreenBytes;
+      I := PanelSlot;
+    end;
+    with Blocks[I] do
+    begin
+      Used := Address - Base - Pos;
+      if Used < Size then
+      begin
+        Inc(Pos, Used + Width * Height);
+        I := PanelSlot;
+      end
+      else Inc(I);
+    end;
+  until I > VideoSlots;
+  FindVideo := Base + Pos;
+end;
+
+function CopyVideo(Slot: byte; Store: boolean; Skip: byte): boolean;
+begin
+  CopyVideo := false;
+  if (Slot = 0) or (Slot > VideoSlots) then Exit;
+  with Blocks[Slot] do
+  begin
+    if (Address = 0) or (Skip >= Height) then
+    begin
+      {$IFDEF VRAMTRACE} Inc(VideoMisses); {$ENDIF}
+      Exit;
+    end;
+    CopyBand(Screen + Skip * 80, Address + Skip * Width, Width, Height - Skip, Store);
+    {$IFDEF VRAMTRACE}
+    if Store then Inc(VideoStores) else Inc(VideoHits);
+    Inc(VideoBytes, Width * (Height - Skip));
+    {$ENDIF}
+  end;
+  CopyVideo := true;
+end;
+
+function SaveVideo(Slot: byte; Start: word; W, H: byte): boolean;
+begin
+  SaveVideo := false;
+  if (Slot < PanelSlot) or (Slot > VideoSlots) then Exit;
+  with Blocks[Slot] do
+  begin
+    if (W <> Width) or (H <> Height) then Address := 0;
+    if (W = 0) or (H = 0) or (Start >= ScreenBytes) or
+       (Start mod 80 + W > 80) or (Start div 80 + H > 350) then
+    begin
+      Address := 0;
+      Exit;
+    end;
+    if Address = 0 then Address := FindVideo(W * H);
+    if Address = 0 then
+    begin
+      {$IFDEF VRAMTRACE} Inc(VideoRefusals); {$ENDIF}
+      Exit;
+    end;
+    Screen := Start;
+    Width := W;
+    Height := H;
+  end;
+  SaveVideo := CopyVideo(Slot, true, 0);
 end;
 
 procedure DrawLine(X1, Y1, X2, Y2: word; Color: byte);

@@ -5,35 +5,47 @@ interface
 
 const
   ArmyCaption = #129#142#133#130#142#137#32#144#128#145#151#133#146;
+  DialogMin = 9;
+  DialogCenter = 255;
+  DialogMiddle = 254;
+  DialogFooter = 253;
+  MenuCancel = 1;
+  MenuTab = 2;
+  MenuScan = 4;
+  MenuOnce = 8;
+
+procedure DialogBegin(Rows: byte);
+procedure DialogClose;
+procedure DialogText(Selected: boolean; Column, Row: byte; const Text: string);
+procedure DialogTitle(const Text: string);
+procedure DialogMessage(const Text: string);
+procedure DialogValue(Row: byte; const Caption, Value: string);
+function DialogInput(Column, Row, Limit: byte; Numeric: boolean): string;
+procedure MenuItem(Number: byte; Enabled: boolean; const Text: string);
+procedure PictureChoice(var Cursor: byte; First, Last, Column, Row: byte; const Text: string);
+procedure MenuBrowse(var Cursor: byte; Last, Width: byte; const Text: string);
+procedure MenuMove(var Cursor: byte; First, Last, Step: byte);
+function MenuSelect(First, Last, Row, Options: byte): byte;
 
 procedure DrawDialog(X1, Y1, X2, Y2: word);
 procedure DrawTime;
 procedure HeaderPrompt(Prompt: byte);
 procedure ShowNotice(Notice: byte);
-procedure DrawArmyCaption(SelectPeer: boolean; Row: word; PeerCaption: string);
+procedure DrawArmyCaption(SelectPeer: boolean; Row: word; const PeerCaption: string);
 
 implementation
 
-uses KBState, KBGfx, KBTables, KBInput;
+uses KBState, KBGfx, KBTables, KBInput, Crt, KBHud, KBSess;
 
 const
   DaysCaption = #132#72#136#58;
   WeeksCaption = #141#133#132#133#139#136#58;
 
 procedure DrawDialog(X1, Y1, X2, Y2: word);
-var
-  Page: word;
 begin
-  Page := Game.Runtime.PicturePage;
-  if (X1 = 8) and (Y2 >= 320) and ((Page = FieldPage) or (Page = BattlePage)) then
-  begin
-    { Keep the text on its grid. Extend the box to the field frame. }
-    Game.Runtime.PicturePage := 0;
-    Inc(Y1, 10);
-    Y2 := 341;
-    if Page = BattlePage then X2 := 632 else X2 := 520;
-  end;
   ClearRectangle(X1, Y1, X2, Y2);
+  { The EGA clear loop writes whole words. Cover an odd last column. }
+  if (X2 - X1) and 15 = 8 then ClearRectangle(X2 - 16, Y1, X2, Y2);
   DrawLine(X1, Y1, X2 - 1, Y1, 15);
   DrawLine(X1, Y2, X2 - 1, Y2, 15);
   DrawLine(X1, Y1, X1, Y2, 15);
@@ -42,7 +54,270 @@ begin
   DrawLine(X1 + 1, Y2 - 1, X2 - 2, Y2 - 1, 7);
   DrawLine(X1 + 1, Y1 + 1, X1 + 1, Y2 - 1, 7);
   DrawLine(X2 - 2, Y1 + 1, X2 - 2, Y2 - 1, 7);
+end;
+
+const
+  DialogRows: byte = DialogMin;
+  DialogWidth: byte = 73;
+  DialogY: word = 241;
+  MenuDisabled: word = 0;
+  MenuLast: byte = 0;
+
+  PanelGold: longint = 0;
+  PanelParts: byte = 0;
+
+procedure DialogClose;
+var
+  Rebuild: boolean;
+  Skip: byte;
+begin
+  if PanelCovered > 12 then RestoreControls
+  else if PanelCovered <> 0 then
+  begin
+    Game.Runtime.PicturePage := 0;
+    Rebuild := (PanelGold <> Game.Campaign.Gold) or
+      (PanelParts <> Game.Campaign.MapParts);
+    if not Rebuild then
+    begin
+      { Dialog top is 312 - 8 * rows. Restore the whole animated
+        gold icon when it may have changed above the dialog. }
+      Skip := 0;
+      if PanelGold <= 999999 then Skip := 100 - 8 * PanelCovered;
+      Rebuild := not CopyVideo(PanelSlot, false, Skip);
+    end;
+    if Rebuild then
+    begin
+      ClearRectangle(528, 332, 624, 341);
+      { Row 215 is above the tallest partial overlay. Copy its divider
+        byte to all four EGA planes through the write mode 1 latches. }
+      asm
+        mov ax, $a000
+        mov es, ax
+        mov dx, $3c4
+        mov ax, $0f02
+        out dx, ax
+        mov dx, $3ce
+        mov ax, $0105
+        out dx, ax
+        mov di, 215 * 80 + 65
+        mov al, es:[di]
+        mov cx, 126
+      @Divider:
+        add di, 80
+        mov es:[di], al
+        loop @Divider
+        mov ax, 5
+        out dx, ax
+      end;
+      RefreshGold;
+      RefreshMapParts;
+      PanelGold := Game.Campaign.Gold;
+      PanelParts := Game.Campaign.MapParts;
+      SaveVideo(PanelSlot, 212 * 80 + 65, 13, 130);
+    end;
+    PanelCovered := 0;
+  end;
+end;
+
+procedure DialogBegin(Rows: byte);
+var
+  Page, Bottom, Padding: word;
+begin
+  Page := Game.Runtime.PicturePage;
+  if Rows < DialogMin then Rows := DialogMin;
+  if Rows > 34 then Rows := 34;
+  DialogRows := Rows;
+  MenuDisabled := 0;
+  MenuLast := 0;
+  Bottom := 341;
+  Padding := 15;
+  if Page = BattlePage then DialogWidth := 78
+  else if Page = FieldPage then
+  begin
+    DialogWidth := 77;
+    if Rows > PanelCovered then PanelCovered := Rows;
+  end
+  else
+  begin
+    DialogWidth := 73;
+    Bottom := 321;
+    Padding := 9;
+  end;
+  DialogY := Bottom + 1 - Padding - Rows * 8;
+  Game.Runtime.PicturePage := Page and BackPage;
+  DrawDialog(8, DialogY - Padding, (DialogWidth + 1) * 8, Bottom);
   Game.Runtime.PicturePage := Page;
+end;
+
+procedure DialogText(Selected: boolean; Column, Row: byte; const Text: string);
+var
+  Page: word;
+  Width: byte;
+begin
+  if Row = DialogFooter then Row := DialogRows - 1
+  else if Row = DialogMiddle then Row := DialogRows shr 1;
+  Width := DialogWidth - 2;
+  if Column = DialogCenter then
+    if Length(Text) < Width then Column := (Width - Length(Text)) shr 1
+    else Column := 0;
+  if (Row >= DialogRows) or (Column >= Width) or (Length(Text) = 0) then Exit;
+  Page := Game.Runtime.PicturePage;
+  Game.Runtime.PicturePage := Page and BackPage;
+  if Length(Text) > Width - Column then
+    DrawText(Selected, Column + 2, DialogY + Row * 8, Copy(Text, 1, Width - Column))
+  else DrawText(Selected, Column + 2, DialogY + Row * 8, Text);
+  Game.Runtime.PicturePage := Page;
+end;
+
+procedure DialogTitle(const Text: string);
+begin
+  DialogText(false, DialogCenter, 0, Text);
+end;
+
+procedure DialogMessage(const Text: string);
+begin
+  DialogText(false, DialogCenter, DialogMiddle, Text);
+end;
+
+procedure DialogValue(Row: byte; const Caption, Value: string);
+begin
+  DialogText(false, 0, Row, Caption);
+  DialogText(false, Length(Caption) + 1, Row, Value);
+end;
+
+function DialogInput(Column, Row, Limit: byte; Numeric: boolean): string;
+var
+  Text: string[12];
+begin
+  if Column = DialogCenter then Column := (DialogWidth - 2 - Limit) shr 1;
+  Text := '';
+  repeat
+    Game.Runtime.LastScan := ReadCharCode;
+    if Game.Runtime.LastScan = 8 then
+    begin
+      if Text <> '' then
+      begin
+        Dec(Text[0]);
+        DialogText(false, Column + Length(Text), Row, ' ');
+      end;
+    end
+    else if (Game.Runtime.LastScan >= 48) and (not Numeric or (Game.Runtime.LastScan <= 57)) then
+    begin
+      Text := Text + Chr(Game.Runtime.LastScan);
+      DialogText(false, Column, Row, Text);
+    end;
+  until (Game.Runtime.LastScan in [13, 27]) or (Length(Text) >= Limit) or (Length(Text) = 12);
+  DialogInput := Text;
+end;
+
+procedure MenuItem(Number: byte; Enabled: boolean; const Text: string);
+begin
+  while MenuLast < Number do
+  begin
+    Inc(MenuLast);
+    MenuDisabled := MenuDisabled or (1 shl MenuLast);
+  end;
+  if Enabled then MenuDisabled := MenuDisabled and not (1 shl Number)
+  else MenuDisabled := MenuDisabled or (1 shl Number);
+  DialogText(false, 0, Number + 1, Text);
+end;
+
+{ Step zero wraps a vertical list. A grid stops at its last occupied cell. }
+procedure MenuMove(var Cursor: byte; First, Last, Step: byte);
+begin
+  case Game.Runtime.LastScan of
+    72: if Cursor > First then Dec(Cursor) else if Step = 0 then Cursor := Last;
+    80: if Cursor < Last then Inc(Cursor) else if Step = 0 then Cursor := First;
+    75: if Cursor >= First + Step then Dec(Cursor, Step);
+    77: if Cursor + Step <= Last then Inc(Cursor, Step);
+  end;
+end;
+
+procedure MenuBrowse(var Cursor: byte; Last, Width: byte; const Text: string);
+var
+  Column, Row: byte;
+begin
+  Column := Cursor div DialogRows * Width;
+  Row := Cursor mod DialogRows;
+  DialogText(true, Column, Row, Text);
+  Game.Runtime.LastScan := ReadScanCode;
+  DialogText(false, Column, Row, Text);
+  MenuMove(Cursor, 0, Last, DialogRows);
+end;
+
+{ The title picture has a ten-pixel line pitch. }
+procedure PictureChoice(var Cursor: byte; First, Last, Column, Row: byte; const Text: string);
+begin
+  DrawText(true, Column, (Row + Cursor) * 10, Text);
+  Game.Runtime.LastScan := ReadScanCode;
+  DrawText(false, Column, (Row + Cursor) * 10, Text);
+  MenuMove(Cursor, First, Last, 0);
+end;
+
+{ Keep LastScan in the caller's original keyboard convention. }
+function MenuSelect(First, Last, Row, Options: byte): byte;
+var
+  Key, Cursor, Previous: byte;
+
+  procedure Mark(Selected: boolean; const MarkText: string);
+  begin
+    if First = 0 then
+      DialogText(Selected, 18 + (Cursor div 5) * 20, Row + Cursor mod 5, MarkText)
+    else DialogText(Selected, DialogWidth - 3, Row + Cursor - First, MarkText);
+  end;
+
+begin
+  if (Last = 0) and (First = 1) then Last := MenuLast;
+  Cursor := First;
+  while (Cursor < Last) and (MenuDisabled and (1 shl Cursor) <> 0) do Inc(Cursor);
+  repeat
+    if Options and MenuScan <> 0 then Key := ReadScanCode
+    else
+    begin
+      Key := Ord(ReadKey);
+      if Key = 0 then Key := Ord(ReadKey)
+      else if Key in [48..57] then Key := Key - 47 + Ord(Key = 48) * 10
+      else if Key = 27 then Key := 1
+      else if Key = 9 then Key := 15
+      else if Key = 13 then Key := 28
+      else if Options and MenuOnce <> 0 then
+      begin
+        MenuSelect := Key;
+        Exit
+      end
+      else Key := 0;
+    end;
+    Game.Runtime.LastScan := Key;
+    if Key in [72, 80] then
+    begin
+      Mark(false, ' ');
+      Previous := Cursor;
+      repeat
+        MenuMove(Cursor, First, Last, 0)
+      until (Cursor = Previous) or (MenuDisabled and (1 shl Cursor) = 0);
+      Mark(true, '<');
+    end;
+    if (Key = 1) and (Options and MenuCancel <> 0) then
+    begin
+      if Options and MenuScan <> 0 then MenuSelect := 1 else MenuSelect := 27;
+      Exit
+    end;
+    if (Key = 11) and (First = 0) then Key := 1;
+    if Key = 28 then Key := Cursor + 1;
+    if (Key in [2..10]) and (MenuDisabled and (1 shl (Key - 1)) <> 0) then
+    begin
+      if Options and MenuOnce <> 0 then
+      begin
+        MenuSelect := 0;
+        Exit
+      end;
+      Key := 0;
+    end;
+  until (Key in [First + 1..Last + 1]) or
+    ((Key = 15) and (Options and MenuTab <> 0));
+  if Options and MenuScan <> 0 then MenuSelect := Key
+  else if Key = 15 then MenuSelect := 9
+  else MenuSelect := Key + 47;
 end;
 
 procedure DrawTime;
@@ -108,46 +383,46 @@ end;
 
 procedure ShowNotice(Notice: byte);
 begin
-  DrawDialog(8, 230, 488, 320);
+  DialogBegin(DialogMin);
   case Notice of
-    0: DrawText(false, 13, 272, 'Вы сейчас не владеете этим волшебством.');
-    1: DrawText(false, 13, 272, 'У вас не хватает денег на покупку.');
-    2: DrawText(false, 13, 272, 'Вы не были еще ни в одном замке.');
-    3: DrawText(false, 13, 272, 'Вы не можете больше бpать волшебство.');
-    4: DrawText(false, 13, 272, 'Вы не были еще ни в одном гоpоде.');
-    5: DrawText(false, 13, 272, 'Ваша волшебная сила pавна нулю.');
-    6: DrawText(false, 13, 272, 'Вы не можете взять еще один вид воинов.');
-    7: DrawText(false, 13, 272, 'Вы должны купить стенобитное оpудие.');
-    8: DrawText(false, 18, 272, 'Вы не заключили контpакт.');
-    9: DrawText(false, 9, 272, 'Без войска? Дpаться? Ну, pассмешил...Молодец.');
-    10: DrawText(false, 13, 272, 'В боевом pасчете свободных мест нет.');
-    11: DrawText(false, 15, 272, 'В pезеpве свободных мест нет.');
-    12: DrawText(false, 15, 272, 'Так нет же такого войска..?');
-    13: DrawText(false, 13, 272, 'Вы хотите уйти в ДОС !? (Y-да/N-нет)');
-    14: DrawText(false, 22, 272, 'Контpактов нет !');
-    15: DrawText(false, 6, 272, 'Записать игpу под уникальным именем? (Y-да/N-нет)');
-    16: DrawText(false, 13, 272, 'Вы не знаете ни одного заклинания.');
-    17: DrawText(false, 6, 272, 'О заклинаниях можно узнать на самом сложном уpовне');
-    18: DrawText(false, 13, 272, 'Вы нашли один из pитуальных пpедметов.');
-    19: DrawText(false, 21, 272, 'Контpакт заключен.');
-    20: DrawText(false, 18, 272, 'Клавиша не задействована.');
-    21: DrawText(false, 9, 272, 'Найдено ничего. Может быть в дpугом месте?');
-    22: DrawText(false, 4, 272, 'На этой неделе Вы не можете больше останавливать вpемя.');
-    23: DrawText(false, 23, 272, 'Игpа записана.');
-    24: DrawText(false, 17, 272, 'У Вас нет ни одного смеpча.');
-    25: DrawText(false, 18, 272, 'Не удалось сохранить игру.');
-    26: DrawText(false, 13, 272, 'Отряд полон. Выберите другую награду.');
-    27: DrawText(false, 25, 272, 'Отряд полон.');
-    28: DrawText(false, 15, 272, 'Придется сначала сойти с корабля');
+    0: DialogMessage('Вы сейчас не владеете этим волшебством.');
+    1: DialogMessage('У вас не хватает денег на покупку.');
+    2: DialogMessage('Вы не были еще ни в одном замке.');
+    3: DialogMessage('Вы не можете больше бpать волшебство.');
+    4: DialogMessage('Вы не были еще ни в одном гоpоде.');
+    5: DialogMessage('Ваша волшебная сила pавна нулю.');
+    6: DialogMessage('Вы не можете взять еще один вид воинов.');
+    7: DialogMessage('Вы должны купить стенобитное оpудие.');
+    8: DialogMessage('Вы не заключили контpакт.');
+    9: DialogMessage('Без войска? Дpаться? Ну, pассмешил...Молодец.');
+    10: DialogMessage('В боевом pасчете свободных мест нет.');
+    11: DialogMessage('В pезеpве свободных мест нет.');
+    12: DialogMessage('Так нет же такого войска..?');
+    13: DialogMessage('Вы хотите уйти в ДОС !? (Y-да/N-нет)');
+    14: DialogMessage('Контpактов нет !');
+    15: DialogMessage('Записать игpу под уникальным именем? (Y-да/N-нет)');
+    16: DialogMessage('Вы не знаете ни одного заклинания.');
+    17: DialogMessage('О заклинаниях можно узнать на самом сложном уpовне');
+    18: DialogMessage('Вы нашли один из pитуальных пpедметов.');
+    19: DialogMessage('Контpакт заключен.');
+    20: DialogMessage('Клавиша не задействована.');
+    21: DialogMessage('Найдено ничего. Может быть в дpугом месте?');
+    22: DialogMessage('На этой неделе Вы не можете больше останавливать вpемя.');
+    23: DialogMessage('Игpа записана.');
+    24: DialogMessage('У Вас нет ни одного смеpча.');
+    25: DialogMessage('Не удалось сохранить игру.');
+    26: DialogMessage('Отряд полон. Выберите другую награду.');
+    27: DialogMessage('Отряд полон.');
+    28: DialogMessage('Придется сначала сойти с корабля');
   end;
 
   Game.Runtime.LastScan := ReadScanCode;
 end;
 
-procedure DrawArmyCaption(SelectPeer: boolean; Row: word; PeerCaption: string);
+procedure DrawArmyCaption(SelectPeer: boolean; Row: word; const PeerCaption: string);
 begin
-  DrawText(SelectionHighlights[not SelectPeer], 5, Row, ArmyCaption);
-  DrawText(SelectionHighlights[SelectPeer], 44, Row, PeerCaption);
+  DialogText(SelectionHighlights[not SelectPeer], 3, Row, ArmyCaption);
+  DialogText(SelectionHighlights[SelectPeer], 42, Row, PeerCaption);
 end;
 
 end.

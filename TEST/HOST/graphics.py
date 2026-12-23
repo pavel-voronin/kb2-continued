@@ -8,26 +8,159 @@ import unicorn as uc
 
 def cases(module):
     if module == "KBUI":
-        for page, box, bounds in (
-            (803, (8, 230, 584, 320), (8, 240, 632, 341)),
-            (803, (8, 230, 488, 320), (8, 240, 632, 341)),
-            (802, (8, 230, 488, 321), (8, 240, 520, 341)),
-            (802, (8, 210, 488, 320), (8, 220, 520, 341)),
-            (802, (104, 24, 392, 254), (104, 24, 392, 254)),
-            (32768, (8, 230, 488, 320), (8, 230, 488, 320)),
+        def battle_notice(v):
+            g = v.fixture()
+            g.Runtime.PicturePage = 803
+            v.set_game(g)
+            ready(v, v.invoke("ShowNotice", 23))
+            text = next(args for _, name, args in v.calls if name == "DrawText")
+            assert text[1] == (80 - 14) // 2, text
+
+        yield Case("dialog.center-battle-notice", battle_notice)
+
+        for page, rows, bounds in (
+            (803, 0, (8, 240, 632, 341)),
+            (803, 9, (8, 240, 632, 341)),
+            (802, 9, (8, 240, 624, 341)),
+            (802, 12, (8, 216, 624, 341)),
+            (802, None, (104, 24, 392, 254)),
+            (32768, 9, (8, 232, 592, 321)),
+            (32768, 255, (8, 32, 592, 321)),
         ):
-            def dialog(v, page=page, box=box, bounds=bounds):
+            def dialog(v, page=page, rows=rows, bounds=bounds):
                 g = v.fixture()
                 g.Runtime.PicturePage = page
                 v.set_game(g)
-                ready(v, v.invoke("DrawDialog", *box))
+                if rows is None:
+                    ready(v, v.invoke("DrawDialog", *bounds))
+                else:
+                    ready(v, v.invoke("DialogBegin", rows))
                 assert v.game().Runtime.PicturePage == page
                 assert v.calls[0][1:] == ("ClearRectangle", list(bounds)), v.calls[0]
+                # ClearRectangle writes whole 16-pixel words.
+                cleared = set()
+                for _, name, (left, top, right, bottom) in (c for c in v.calls if c[1] == "ClearRectangle"):
+                    assert (top, bottom) == (bounds[1], bounds[3])
+                    cleared.update(range(left, left + (right - left) // 16 * 16))
+                assert cleared == set(range(bounds[0], bounds[2])), bounds
                 x, y, end, bottom = bounds
-                assert v.calls[2][2][:4] == [x, bottom, end - 1, bottom]
-                assert v.calls[4][2][:4] == [end - 1, y, end - 1, bottom]
+                lines = [args for _, name, args in v.calls if name == "DrawLine"]
+                assert lines[1][:4] == [x, bottom, end - 1, bottom]
+                assert lines[3][:4] == [end - 1, y, end - 1, bottom]
 
-            yield Case(f"dialog.bounds.{page}.{box}", dialog)
+            yield Case(f"dialog.bounds.{page}.{rows}", dialog)
+
+        def close(v):
+            g = v.fixture()
+            g.Runtime.PicturePage = 802
+            v.set_game(g)
+            for i, plane in enumerate(v.ega.planes):
+                plane[215 * 80 + 65] = (255, 255, 255, 24)[i]
+                plane[290 * 80 + 66] = 77 + i
+            for rows in (9, 12, 9):
+                ready(v, v.invoke("DialogBegin", rows))
+            ready(v, v.invoke("DialogClose"))
+            assert [n for _, n, _ in v.calls][-2:] == ["RefreshGold", "RefreshMapParts"]
+            assert any(n == "ClearRectangle" and a == [528, 332, 624, 341] for _, n, a in v.calls)
+            g.Runtime.PicturePage = 802
+            v.set_game(g)
+            for i, plane in enumerate(v.ega.planes):
+                assert all(plane[y * 80 + 65] == (255, 255, 255, 24)[i] for y in range(216, 342))
+                plane[290 * 80 + 66] = 0
+                plane[239 * 80 + 66] = 50 + i
+                plane[240 * 80 + 66] = 50 + i
+            ready(v, v.invoke("DialogBegin", 9))
+            ready(v, v.invoke("DialogClose"))
+            assert [p[290 * 80 + 66] for p in v.ega.planes] == [77, 78, 79, 80]
+            assert [p[239 * 80 + 66] for p in v.ega.planes] == [50, 51, 52, 53]
+            assert all(p[240 * 80 + 66] == 0 for p in v.ega.planes)
+            assert sum(n == "RefreshGold" for _, n, _ in v.calls) == 1
+            for field in ("Gold", "MapParts"):
+                setattr(g.Campaign, field, getattr(g.Campaign, field) + 1)
+                v.set_game(g)
+                ready(v, v.invoke("DialogBegin", 9))
+                ready(v, v.invoke("DialogClose"))
+                assert [n for _, n, _ in v.calls][-2:] == ["RefreshGold", "RefreshMapParts"]
+            g.Campaign.Gold = 1000000
+            for step in range(2):
+                v.set_game(g)
+                for p in v.ega.planes:
+                    p[212 * 80 + 66] = 1 + step
+                ready(v, v.invoke("DialogBegin", 9))
+                ready(v, v.invoke("DialogClose"))
+                assert all(p[212 * 80 + 66] == 1 for p in v.ega.planes)
+            v.set_game(g)
+            ready(v, v.invoke("DialogBegin", 13))
+            ready(v, v.invoke("DialogClose"))
+            assert v.calls[-1][1] == "RestoreControls"
+
+        yield Case("dialog.restore-covered-panel", close)
+
+        def clipped(v):
+            v.fixture()
+            ready(v, v.invoke("DialogBegin", 9))
+            for x, y, text in [(255, 0, "A" * 78), (70, 253, "END"), (0, 9, "X"), (1, 1, "")]:
+                ptr = v.string_arg(text)
+                ready(v, v.invoke("DialogText", False, x, y, ptr))
+                assert v.read(linear(ptr), len(text) + 1) == bytes([len(text)]) + text.encode()
+            assert [a for _, n, a in v.calls if n == "DrawText"] == [
+                [0, 2, 241, "A" * 71], [0, 72, 305, "E"]
+            ]
+
+        yield Case("dialog.clipping-and-empty", clipped)
+
+        def inputs(v):
+            v.fixture()
+            ready(v, v.invoke("DialogBegin", 9))
+            assert ready(v, v.invoke("DialogInput", 255, 254, 8, False, keys=[8, 65, 8, 66, 13])) == "B"
+            assert ready(v, v.invoke("DialogInput", 52, 253, 2, True, keys=[65, 48, 53])) == "05"
+            assert ready(v, v.invoke("DialogInput", 52, 253, 6, True, keys=[27])) == ""
+
+        yield Case("dialog.edit-name-quantity", inputs)
+
+        def navigation(v):
+            g = v.fixture()
+            cursor = v.alloc(bytes([0]))
+            for scan, step, want in [(72, 9, 0), (75, 9, 0), (77, 9, 9), (77, 9, 9),
+                                     (75, 9, 0), (72, 0, 9), (80, 9, 9), (72, 9, 8),
+                                     (80, 9, 9), (80, 0, 0)]:
+                g.Runtime.LastScan = scan
+                v.set_game(g)
+                ready(v, v.invoke("MenuMove", cursor, 0, 9, step))
+                assert v.read(linear(cursor), 1) == bytes([want])
+
+        yield Case("menu.partial-grid-and-wrap", navigation)
+
+        def choices(v):
+            v.fixture()
+            ready(v, v.invoke("DialogBegin", 9))
+            for i in range(1, 4):
+                ready(v, v.invoke("MenuItem", i, i != 2, v.string_arg(str(i))))
+            for keys, wanted in [([63, (80,), 13], 51), ([50, 49], 49), ([9], 9), ([27], 27)]:
+                assert ready(v, v.invoke("MenuSelect", 1, 0, 2, 3, keys=keys)) == wanted
+            assert ready(v, v.invoke("MenuSelect", 1, 3, 2, 9, keys=[50])) == 0
+            assert ready(v, v.invoke("MenuSelect", 1, 3, 2, 9, keys=[104])) == 104
+            ready(v, v.invoke("DialogBegin", 9))
+            assert ready(v, v.invoke("MenuSelect", 0, 9, 2, 1, keys=[(72,), 13])) == 57
+            assert ready(v, v.invoke("MenuSelect", 0, 9, 2, 1, keys=[48])) == 48
+            ready(v, v.invoke("MenuItem", 1, False, v.string_arg("1")))
+            ready(v, v.invoke("MenuItem", 2, True, v.string_arg("2")))
+            assert ready(v, v.invoke("MenuSelect", 1, 0, 2, 1, keys=[13])) == 50
+            ready(v, v.invoke("DialogBegin", 9))
+            v.scans.extend([80, 28, 1])
+            assert ready(v, v.invoke("MenuSelect", 1, 3, 2, 5)) == 3
+            assert ready(v, v.invoke("MenuSelect", 1, 3, 2, 5)) == 1
+
+        yield Case("menu.keyboard-and-disabled", choices)
+
+        def missing_number(v):
+            v.fixture()
+            ready(v, v.invoke("DialogBegin", 9))
+            for i in (1, 2, 6):
+                ready(v, v.invoke("MenuItem", i, True, v.string_arg(str(i))))
+            assert ready(v, v.invoke("MenuSelect", 1, 0, 2, 1, keys=[51, (72,), 13])) == 54
+
+        yield Case("menu.skip-unavailable-islands", missing_number)
 
     if module == "KBVIEW":
         def fog(v):
@@ -162,6 +295,73 @@ def cases(module):
 
     if module != "KBGFX":
         return
+
+    def video_pool(v):
+        v.fixture()
+        def call(name, *args):
+            return ready(v, v.invoke(name, *args))
+
+        for i, plane in enumerate(v.ega.planes):
+            plane[:28000] = bytes((j + i) % 251 for j in range(28000))
+            plane[28000:29332] = b"B" * 1332
+            plane[32768:60768] = b"P" * 28000
+        before = [bytes(p) for p in v.ega.planes]
+        assert not call("CopyVideo", 0, False, 0)
+        assert not call("CopyVideo", 4, False, 0)
+        assert not call("SaveVideo", 1, 0, 1, 1)
+        call("FreeVideo", 1)
+        for start, w, h in [(79, 2, 1), (27920, 1, 2), (0, 80, 60), (0, 0, 1)]:
+            assert not call("SaveVideo", 4, start, w, h)
+        assert all(p == q for p, q in zip(v.ega.planes, before))
+        # Fill both tails exactly, including the last byte at $FFFF.
+        for slot, start, w, h in [(4, 0, 20, 170), (6, 60, 12, 3), (5, 24, 32, 149)]:
+            assert call("SaveVideo", slot, start, w, h)
+        assert not call("SaveVideo", 7, 0, 1, 1)
+        assert not call("CopyVideo", 7, False, 0)
+        assert not call("CopyVideo", 5, False, 149)
+        for p, q in zip(v.ega.planes, before):
+            assert p[:29332] == q[:29332] and p[32768:60768] == q[32768:60768]
+            assert p[65535] == q[148 * 80 + 55]
+            p[:28000] = bytes(28000)
+        call("FreeVideo", 4)
+        assert not call("CopyVideo", 4, False, 0)
+        assert call("SaveVideo", 7, 0, 20, 170)
+        assert call("CopyVideo", 5, False, 1)
+        assert call("CopyVideo", 6, False, 0)
+        for p, q in zip(v.ega.planes, before):
+            want = bytearray(28000)
+            for y in range(1, 149):
+                start = y * 80 + 24
+                want[start:start + 32] = q[start:start + 32]
+            for y in range(3):
+                start = y * 80 + 60
+                want[start:start + 12] = q[start:start + 12]
+            assert p[:28000] == want
+        assert v.ega.gc[5] == 0
+
+    yield Case("video.allocate-release-and-overflow", video_pool)
+
+    def copy_band(v):
+        v.fixture()
+        start, buf = 212 * 80 + 65, 29332
+        rows = [slice(y, y + 13) for y in range(start, start + 130 * 80, 80)]
+        expected = []
+        for i, plane in enumerate(v.ega.planes):
+            for y, row in enumerate(rows):
+                plane[row] = bytes(range(y + i, y + i + 13))
+            want = bytearray(plane)
+            want[buf:buf + 1690] = b"".join(plane[row] for row in rows)
+            expected.append(want)
+        for store in (True, False):
+            ready(v, v.invoke("CopyBand", start, buf, 13, 130, store))
+            assert v.ega.gc[5] == 0
+            for plane, want in zip(v.ega.planes, expected):
+                assert plane == want
+                if store:
+                    for row in rows:
+                        plane[row] = bytes(13)
+
+    yield Case("panel.copy-band", copy_band)
 
     def adventure_header(v):
         g = v.fixture()

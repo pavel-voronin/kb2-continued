@@ -33,7 +33,7 @@ begin
   if Game.Campaign.Army[ArmyIndex].Count > Limit then Limit := Game.Campaign.Army[ArmyIndex].Count;
   Limit := Limit - Game.Campaign.Army[ArmyIndex].Count;
   Str(Limit, Game.Runtime.TextBuffer);
-  DrawText(false, 54, 280, Game.Runtime.TextBuffer);
+  DialogText(false, 52, 5, Game.Runtime.TextBuffer);
   BuyQuantity(Limit, CreatureDefinitions[Game.Campaign.Army[ArmyIndex].Species].Cost.Price,
     Game.Campaign.Army[ArmyIndex].Count,
     Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].Count);
@@ -51,37 +51,37 @@ begin
     Game.Campaign.Map[Game.Campaign.Island, Game.Campaign.Hero.X, Game.Campaign.Hero.Y], 96);
 
   repeat
-    DrawDialog(8, 230, 488, 320);
-    DrawText(false, 2, 240, CreatureDefinitions[Game.Campaign.Dwellings[Game.Campaign.Island,
+    DialogBegin(DialogMin);
+    DialogText(false, 0, 0, CreatureDefinitions[Game.Campaign.Dwellings[Game.Campaign.Island,
     DwellingIndex].Species].Name);
-    DrawText(false, 42, 240, GoldCaption);
+    DialogText(false, 40, 0, GoldCaption);
     Str(Game.Campaign.Gold, Game.Runtime.TextBuffer);
-    DrawText(false, 51, 240, Game.Runtime.TextBuffer);
-    DrawText(false, 2, 256, StockPriceCaption);
-    DrawText(false, 36, 280, HireCaption);
-    DrawText(false, 2, 280, MovementCaption);
-    DrawText(false, 2, 288, DefenseCaption);
-    DrawText(false, 2, 296, AttackCaption);
-    DrawText(false, 2, 304, FlightCaption);
+    DialogText(false, 49, 0, Game.Runtime.TextBuffer);
+    DialogText(false, 0, 2, StockPriceCaption);
+    DialogText(false, 34, 5, HireCaption);
+    DialogText(false, 0, 5, MovementCaption);
+    DialogText(false, 0, 6, DefenseCaption);
+    DialogText(false, 0, 7, AttackCaption);
+    DialogText(false, 0, 8, FlightCaption);
     Str(Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].Count, Game.Runtime.TextBuffer);
-    DrawText(false, 11, 256, Game.Runtime.TextBuffer);
+    DialogText(false, 9, 2, Game.Runtime.TextBuffer);
     Str(CreatureDefinitions[Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].Species].Cost.Price,
     Game.Runtime.TextBuffer);
-    DrawText(false, 28, 256, Game.Runtime.TextBuffer);
+    DialogText(false, 26, 2, Game.Runtime.TextBuffer);
     Str(CreatureDefinitions[Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].Species].Movement,
     Game.Runtime.TextBuffer);
-    DrawText(false, 12, 280, Game.Runtime.TextBuffer);
+    DialogText(false, 10, 5, Game.Runtime.TextBuffer);
     Str(CreatureDefinitions[Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].Species].Defense,
     Game.Runtime.TextBuffer);
-    DrawText(false, 12, 288, Game.Runtime.TextBuffer);
+    DialogText(false, 10, 6, Game.Runtime.TextBuffer);
     Str(CreatureDefinitions[Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].Species].Attack,
     Game.Runtime.TextBuffer);
-    DrawText(false, 12, 296, Game.Runtime.TextBuffer);
+    DialogText(false, 10, 7, Game.Runtime.TextBuffer);
 
     if CreatureDefinitions[Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].Species].Flags and 128 =
     128 then
-      DrawText(false, 12, 304, YesCaption)
-      else DrawText(false, 12, 304, NoCaption);
+      DialogText(false, 10, 8, YesCaption)
+      else DialogText(false, 10, 8, NoCaption);
     Limit := (Game.Campaign.Leadership + Game.Campaign.LeadershipBonus) div
       CreatureDefinitions[Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].Species].Defense;
     for ArmyIndex := 0 to 9 do
@@ -97,7 +97,7 @@ begin
     goto Finished;
 FreeSlot:
     Str(Limit, Game.Runtime.TextBuffer);
-    DrawText(false, 54, 280, Game.Runtime.TextBuffer);
+    DialogText(false, 52, 5, Game.Runtime.TextBuffer);
     Game.Campaign.Army[ArmyIndex].Count := 0;
     BuyQuantity(Limit, CreatureDefinitions[Game.Campaign.Dwellings[Game.Campaign.Island,
     DwellingIndex].Species].Cost.Price,

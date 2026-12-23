@@ -28,8 +28,8 @@ var
   I: byte;
 
 begin
-  DrawDialog(8, 230, 584, 320);
-  DrawArmyCaption(ReserveState.ReserveMode, 240, ReserveCaption);
+  DialogBegin(DialogMin);
+  DrawArmyCaption(ReserveState.ReserveMode, 0, ReserveCaption);
   ReserveState.Count := 0;
 
   for I := 0 to 4 do
@@ -37,13 +37,12 @@ begin
     begin
       Inc(ReserveState.Count);
       ReserveState.ActiveSlots[ReserveState.Count] := (Game.Runtime.BattleField[0, I] - 112) div 3;
-      Game.Runtime.BattleTextColumn := ReserveState.Count * 8 + 248;
       Str(ReserveState.Count, ReserveState.Text);
       ReserveState.Text := ReserveState.Text + ListSuffix +
         CreatureDefinitions[Combat.Player[ReserveState.ActiveSlots[ReserveState.Count]].Species].Name;
-      DrawText(false, 3, Game.Runtime.BattleTextColumn, ReserveState.Text);
+      DialogText(false, 1, ReserveState.Count + 1, ReserveState.Text);
       Str(Combat.Player[ReserveState.ActiveSlots[ReserveState.Count]].Count, Game.Runtime.TextBuffer);
-      DrawText(false, 16, Game.Runtime.BattleTextColumn, Game.Runtime.TextBuffer);
+      DialogText(false, 14, ReserveState.Count + 1, Game.Runtime.TextBuffer);
     end;
 
   ReserveState.Count := 0;
@@ -52,12 +51,11 @@ begin
     begin
       Inc(ReserveState.Count);
       ReserveState.ReserveSlots[ReserveState.Count] := I;
-      Game.Runtime.BattleTextColumn := ReserveState.Count * 8 + 248;
       Str(ReserveState.Count, ReserveState.Text);
       ReserveState.Text := ReserveState.Text + ListSuffix + CreatureDefinitions[Combat.Player[I].Species].Name;
-      DrawText(false, 42, Game.Runtime.BattleTextColumn, ReserveState.Text);
+      DialogText(false, 40, ReserveState.Count + 1, ReserveState.Text);
       Str(Combat.Player[I].Count, Game.Runtime.TextBuffer);
-      DrawText(false, 55, Game.Runtime.BattleTextColumn, Game.Runtime.TextBuffer);
+      DialogText(false, 53, ReserveState.Count + 1, Game.Runtime.TextBuffer);
     end;
 end;
 
@@ -141,11 +139,11 @@ begin
   HeaderPrompt(24);
 
   repeat
-    Game.Runtime.LastScan := ReadCharCode;
+    Game.Runtime.LastScan := MenuSelect(1, 5, 2, MenuCancel + MenuTab);
     case Game.Runtime.LastScan of
       9: begin
         ReserveState.ReserveMode := not ReserveState.ReserveMode;
-        DrawArmyCaption(ReserveState.ReserveMode, 240, ReserveCaption);
+        DrawArmyCaption(ReserveState.ReserveMode, 0, ReserveCaption);
       end;
 
       49..53: ChangeReserve;

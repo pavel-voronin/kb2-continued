@@ -30,14 +30,14 @@ end;
 
 procedure LoadTitle;
 begin
-  Game.Runtime.PicturePage := 32768;
+  Game.Runtime.PicturePage := BackPage;
   SetVideoPage(0);
   Game.Runtime.PictureFileName := 'TITL.PIC';
   LoadScreenPicture;
   Game.Runtime.PicturePage := 0;
   SetVideoPage(1);
   LoadScreenPicture;
-  Game.Runtime.PicturePage := 32768;
+  Game.Runtime.PicturePage := BackPage;
   LoadResourceFile(Game.Runtime.FontPointer, Game.Runtime.FontFileName);
   LoadResourceFile(Game.Runtime.PictureBanks[12], Game.Runtime.MoneyFileName);
 end;
@@ -102,17 +102,8 @@ begin
 
   for I := 1 to 3 do DrawText(false, 60, I * 10 + 60, Difficulties[I]);
   repeat
-    DrawText(true, 60, MenuChoice * 10 + 60, Difficulties[MenuChoice]);
-    Game.Runtime.LastScan := ReadScanCode;
-    DrawText(false, 60, MenuChoice * 10 + 60, Difficulties[MenuChoice]);
-
-    case Game.Runtime.LastScan of
-      1: Exit;
-      72: if MenuChoice > 0 then Dec(MenuChoice)
-      else MenuChoice := 3;
-      80: if MenuChoice < 3 then Inc(MenuChoice)
-      else MenuChoice := 0;
-    end;
+    PictureChoice(MenuChoice, 0, 3, 60, 6, Difficulties[MenuChoice]);
+    if Game.Runtime.LastScan = 1 then Exit;
   until Game.Runtime.LastScan = 28;
   NewGame := true;
   ResetMenuPage;
@@ -192,16 +183,7 @@ begin
   LoadNamedGame := true;
 
   repeat
-    DrawText(true, 62, MenuChoice * 10 + 30, SaveFileNames[MenuChoice]);
-    Game.Runtime.LastScan := ReadScanCode;
-    DrawText(false, 62, MenuChoice * 10 + 30, SaveFileNames[MenuChoice]);
-
-    case Game.Runtime.LastScan of
-      72: if MenuChoice > 0 then Dec(MenuChoice)
-      else MenuChoice := SaveFileCount;
-      80: if MenuChoice < SaveFileCount then Inc(MenuChoice)
-      else MenuChoice := 0;
-    end;
+    PictureChoice(MenuChoice, 0, SaveFileCount, 62, 3, SaveFileNames[MenuChoice]);
   until Game.Runtime.LastScan = 28;
   ResetMenuPage;
   Game.Runtime.DataFileName := SaveFileNames[MenuChoice] + '.KB2';
@@ -225,16 +207,7 @@ MenuAgain:
   DrawStartupMenu;
 
   repeat
-    DrawText(true, 60, MenuChoice * 10 + 70, MainMenu[MenuChoice]);
-    Game.Runtime.LastScan := ReadScanCode;
-    DrawText(false, 60, MenuChoice * 10 + 70, MainMenu[MenuChoice]);
-
-    case Game.Runtime.LastScan of
-      72: if MenuChoice > FirstChoice then Dec(MenuChoice)
-      else MenuChoice := 2;
-      80: if MenuChoice < 2 then Inc(MenuChoice)
-      else MenuChoice := FirstChoice;
-    end;
+    PictureChoice(MenuChoice, FirstChoice, 2, 60, 7, MainMenu[MenuChoice]);
   until Game.Runtime.LastScan = 28;
 
   case MenuChoice of

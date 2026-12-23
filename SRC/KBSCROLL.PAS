@@ -33,27 +33,26 @@ var
   I: byte;
 
 begin
-  DrawText(false, 8, 240, Title);
-  DrawText(false, 4, 256, Columns);
+  DialogTitle(Title);
+  DialogText(false, 2, 2, Columns);
   Rows := 0;
 
   for I := 1 to 5 do
     if Game.Campaign.Contracts[Game.Campaign.Island, I].Island < 100 then
     begin
-      Game.World.GenerationCount := Rows * 8 + 256;
       Inc(Rows);
-      DrawText(false, 2, Game.World.GenerationCount,
+      DialogText(false, 0, Rows + 2,
     CastleNames[Game.Campaign.Castles[Game.Campaign.Contracts[Game.Campaign.Island, I].Island,
         Game.Campaign.Contracts[Game.Campaign.Island, I].Slot].Name]);
-      DrawIslandName(Game.Campaign.Contracts[Game.Campaign.Island, I].Island, 17, Game.World.GenerationCount);
+      DrawIslandName(Game.Campaign.Contracts[Game.Campaign.Island, I].Island, 15, Rows + 2, false);
       Str(Game.Campaign.Castles[Game.Campaign.Contracts[Game.Campaign.Island, I].Island,
     Game.Campaign.Contracts[Game.Campaign.Island, I].Slot].X: 2,
         Game.Runtime.TextBuffer);
-      DrawText(false, 34, Game.World.GenerationCount, Game.Runtime.TextBuffer);
+      DialogText(false, 32, Rows + 2, Game.Runtime.TextBuffer);
       Str(Game.Campaign.Castles[Game.Campaign.Contracts[Game.Campaign.Island, I].Island,
     Game.Campaign.Contracts[Game.Campaign.Island, I].Slot].Y: 2,
         Game.Runtime.TextBuffer);
-      DrawText(false, 45, Game.World.GenerationCount, Game.Runtime.TextBuffer);
+      DialogText(false, 43, Rows + 2, Game.Runtime.TextBuffer);
     end;
 end;
 
@@ -77,20 +76,20 @@ const
 
 begin
   case Game.Runtime.ActionScratch of
-    1: DrawText(false, 9, 264, SummonWizardMessage);
-    2: DrawText(false, 9, 264, ArmyReducedMessage);
-    3: DrawText(false, 12, 264, ArmyImprovedMessage);
-    4: DrawText(false, 8, 264, ShipSunkMessage);
-    5: DrawText(false, 5, 264, ErasedSpellMessage);
-    6: DrawText(false, 8, 264, DiscoveryLostMessage);
-    7: DrawText(false, 5, 264, GoldLostMessage);
-    8: DrawText(false, 9, 264, GoldDoubledMessage);
-    9: DrawText(false, 11, 264, TeleportMessage);
-    10: DrawText(false, 14, 264, WorkersAddedMessage);
-    11: DrawText(false, 8, 264, WorkersLostMessage);
-    12: DrawText(false, 14, 264, LeadershipAddedMessage);
-    13: DrawText(false, 3, 264, LordInsultedMessage);
-    14: DrawText(false, 4, 264, LordDocumentMessage);
+    1: DialogText(false, DialogCenter, 3, SummonWizardMessage);
+    2: DialogText(false, DialogCenter, 3, ArmyReducedMessage);
+    3: DialogText(false, DialogCenter, 3, ArmyImprovedMessage);
+    4: DialogText(false, DialogCenter, 3, ShipSunkMessage);
+    5: DialogText(false, DialogCenter, 3, ErasedSpellMessage);
+    6: DialogText(false, DialogCenter, 3, DiscoveryLostMessage);
+    7: DialogText(false, DialogCenter, 3, GoldLostMessage);
+    8: DialogText(false, DialogCenter, 3, GoldDoubledMessage);
+    9: DialogText(false, DialogCenter, 3, TeleportMessage);
+    10: DialogText(false, DialogCenter, 3, WorkersAddedMessage);
+    11: DialogText(false, DialogCenter, 3, WorkersLostMessage);
+    12: DialogText(false, DialogCenter, 3, LeadershipAddedMessage);
+    13: DialogText(false, DialogCenter, 3, LordInsultedMessage);
+    14: DialogText(false, DialogCenter, 3, LordDocumentMessage);
   end;
 end;
 
@@ -127,17 +126,17 @@ begin
   EncounterLanding;
   Game.Campaign.Map[Game.Campaign.Island, Game.World.GenerationX, Game.World.GenerationY] := 0;
   DrawAdventureField;
-  DrawDialog(8, 230, 488, 320);
+  DialogBegin(DialogMin);
 
   if Game.Campaign.Flags.PaperChartPresent[Game.Campaign.Island] and (Game.Campaign.Island < 5) then
   begin
-    DrawText(false, 7, 248, ChartFoundCaption);
+    DialogText(false, DialogCenter, 1, ChartFoundCaption);
 
     case Game.Campaign.Island of
-      1: DrawText(false, 26, 264, SwamplandCaption);
-      2: DrawText(false, 27, 264, TaigaCaption);
-      3: DrawText(false, 28, 264, AlpineCaption);
-      4: DrawText(false, 28, 264, DesertCaption);
+      1: DialogText(false, DialogCenter, 3, SwamplandCaption);
+      2: DialogText(false, DialogCenter, 3, TaigaCaption);
+      3: DialogText(false, DialogCenter, 3, AlpineCaption);
+      4: DialogText(false, DialogCenter, 3, DesertCaption);
     end;
 
     if Game.Campaign.UnlockedIslands < Game.Campaign.Island + 1 then Game.Campaign.UnlockedIslands :=

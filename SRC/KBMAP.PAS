@@ -190,7 +190,7 @@ begin
   DrawLine(105, 39, 391, 39, 7);
   DrawLine(105, 239, 391, 239, 7);
   DrawLine(105, 241, 391, 241, 7);
-  DrawIslandName(Island, 26, 28);
+  DrawIslandName(Island, 26, 28, true);
   DrawText(false, 20, 244, XCaption);
   Str(Game.Campaign.Hero.X, Game.Runtime.TextBuffer);
   DrawText(false, 23, 244, Game.Runtime.TextBuffer);

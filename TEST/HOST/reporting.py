@@ -101,5 +101,5 @@ def cases(module):
 
     for island in range(6):
         yield sample(
-            module, "DrawIslandName", f"island-{island}", values=[island, 2, 240]
+            module, "DrawIslandName", f"island-{island}", values=[island, 0, 0, False]
         )

@@ -7,7 +7,7 @@ procedure DrawAdventureField;
 
 implementation
 
-uses KBState, KBGfx;
+uses KBState, KBGfx, KBUI;
 
 var
   Buffered: array[-3..3, -3..3] of integer;
@@ -16,7 +16,6 @@ procedure DrawAdventureField;
 const
   { Wide waves. Each strip contains the keep, dark gray and light gray
     bitmaps. The horizontal strip is also used upside down. }
-  BackPage = 32768;
   Hidden = -1;
   Across = 0;
   LeftFog = Across + 3 * 12 * 8;
@@ -400,6 +399,7 @@ var
   end;
 
 begin
+  DialogClose;
   Game.Runtime.PicturePage := BackPage;
   Island := Game.Campaign.Island;
   { The extra row and column on each side absorb marks beyond the field. }

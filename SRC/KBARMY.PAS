@@ -62,7 +62,7 @@ end;
 procedure ToggleArrangement;
 begin
   Game.Runtime.ArrangementReserve := not Game.Runtime.ArrangementReserve;
-  DrawArmyCaption(Game.Runtime.ArrangementReserve, 240, 'ÅéÖÇéâ êÖáÖêÇ');
+  DrawArmyCaption(Game.Runtime.ArrangementReserve, 0, 'ÅéÖÇéâ êÖáÖêÇ');
 end;
 
 procedure DrawArrangement;
@@ -71,7 +71,7 @@ var
 
 begin
   Game.Runtime.ArrangementCount := 0;
-  DrawDialog(8, 230, 488, 320);
+  DialogBegin(DialogMin);
   DrawText(false, 30, 24, 'ÅéÖÇéâ êÄëóÖí');
   ToggleArrangement;
 
@@ -80,13 +80,12 @@ begin
     begin
       Inc(Game.Runtime.ArrangementCount);
       Game.Runtime.ActiveArmyRows[Game.Runtime.ArrangementCount] := I;
-      Game.Runtime.AuthorityChange := Game.Runtime.ArrangementCount * 8 + 248;
       Str(Game.Runtime.ArrangementCount, Game.Runtime.TextBuffer);
       Game.Runtime.ArrangementText := Game.Runtime.TextBuffer + ') ' +
     CreatureDefinitions[Game.Campaign.Army[I].Species].Name;
-      DrawText(false, 3, Game.Runtime.AuthorityChange, Game.Runtime.ArrangementText);
+      DialogText(false, 1, Game.Runtime.ArrangementCount + 1, Game.Runtime.ArrangementText);
       Str(Game.Campaign.Army[I].Count, Game.Runtime.TextBuffer);
-      DrawText(false, 16, Game.Runtime.AuthorityChange, Game.Runtime.TextBuffer);
+      DialogText(false, 14, Game.Runtime.ArrangementCount + 1, Game.Runtime.TextBuffer);
     end;
 
   Game.Runtime.ArrangementCount := 0;
@@ -95,21 +94,20 @@ begin
     begin
       Inc(Game.Runtime.ArrangementCount);
       Game.Runtime.ReserveArmyRows[Game.Runtime.ArrangementCount] := I;
-      Game.Runtime.AuthorityChange := Game.Runtime.ArrangementCount * 8 + 248;
       Str(Game.Runtime.ArrangementCount, Game.Runtime.TextBuffer);
       Game.Runtime.ArrangementText := Game.Runtime.TextBuffer + ') ' +
     CreatureDefinitions[Game.Campaign.Army[I].Species].Name;
-      DrawText(false, 42, Game.Runtime.AuthorityChange, Game.Runtime.ArrangementText);
+      DialogText(false, 40, Game.Runtime.ArrangementCount + 1, Game.Runtime.ArrangementText);
       Str(Game.Campaign.Army[I].Count, Game.Runtime.TextBuffer);
-      DrawText(false, 55, Game.Runtime.AuthorityChange, Game.Runtime.TextBuffer);
+      DialogText(false, 53, Game.Runtime.ArrangementCount + 1, Game.Runtime.TextBuffer);
     end;
 
   if Game.Runtime.ArrangementOverflow.Species < 100 then
   begin
     Game.Runtime.ArrangementText := '6) ' + CreatureDefinitions[Game.Runtime.ArrangementOverflow.Species].Name;
-    DrawText(false, 42, 296, Game.Runtime.ArrangementText);
+    DialogText(false, 40, 7, Game.Runtime.ArrangementText);
     Str(Game.Runtime.ArrangementOverflow.Count, Game.Runtime.TextBuffer);
-    DrawText(false, 55, 296, Game.Runtime.TextBuffer);
+    DialogText(false, 53, 7, Game.Runtime.TextBuffer);
   end;
 end;
 
@@ -210,7 +208,7 @@ begin
   for I := 0 to 4 do Game.Runtime.ArrangementOriginal[I] := Game.Campaign.Army[I];
   DrawArrangement;
   repeat
-    Game.Runtime.LastScan := ReadCharCode;
+    Game.Runtime.LastScan := MenuSelect(1, 6, 2, MenuCancel + MenuTab);
 
     case Game.Runtime.LastScan of
       9: ToggleArrangement;

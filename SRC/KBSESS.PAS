@@ -20,7 +20,10 @@ implementation
 uses KBHud, KBFiles, KBArt, KBUI, KBInput, KBGfx, KBAdvent, KBSound, Crt, KBState;
 
 procedure SetGraphicsMode(GameMode: byte);
+var
+  Slot: byte;
 begin
+  for Slot := PanelSlot to VideoSlots do FreeVideo(Slot);
   if GameMode <> 0 then
     asm
       mov ax, 16;
@@ -38,6 +41,7 @@ var
   I, Color: byte;
 begin
   Game.Runtime.PicturePage := 0;
+  PanelCovered := 0;
   ClearRectangle(0, 0, 640, 349);
   for I := 0 to 3 do
   begin
@@ -83,19 +87,17 @@ end;
 
 procedure VictoryReport(Slot, Kind: byte);
 begin
-  DrawDialog(8, 230, 584, 320);
-  DrawText(false, 30, 240, 'П О Б Е Д А !');
-  DrawText(false, 2, 264, 'B этой битве Вы заpаботали:');
-  DrawText(false, 2, 274, 'Bаш автоpитет повысился на:');
+  DialogBegin(DialogMin);
+  DialogTitle('П О Б Е Д А !');
 
   if Kind = 2 then Game.Runtime.AuthorityChange := Random(Game.Runtime.BattleValue div 500) +
     Game.Runtime.BattleValue div 1000
   else Game.Runtime.AuthorityChange := Random(Game.Runtime.BattleValue div 500);
   Str(Game.Runtime.BattleValue, Game.Runtime.TextBuffer);
   Game.Runtime.TextBuffer := Game.Runtime.TextBuffer + '$';
-  DrawText(false, 30, 264, Game.Runtime.TextBuffer);
+  DialogValue(3, 'B этой битве Вы заpаботали:', Game.Runtime.TextBuffer);
   Str(Game.Runtime.AuthorityChange, Game.Runtime.TextBuffer);
-  DrawText(false, 30, 274, Game.Runtime.TextBuffer);
+  DialogValue(4, 'Bаш автоpитет повысился на:', Game.Runtime.TextBuffer);
   Inc(Game.Campaign.Gold, Game.Runtime.BattleValue);
   Inc(Game.Campaign.Leadership, Game.Runtime.AuthorityChange);
 
@@ -117,10 +119,9 @@ var
 
 begin
   Game.Campaign.Flags.ArmyAvailable := false;
-  DrawDialog(8, 230, 584, 320);
-  DrawText(false, 26, 240, 'П О Р А Ж Е Н И Е !');
-  DrawText(false, 2, 264, 'Вы пpоигpали в этой битве. И пpотивник загнал Вас неизвестно куда.');
-  DrawText(false, 2, 274, 'Bаш автоpитет уменьшился на:');
+  DialogBegin(DialogMin);
+  DialogTitle('П О Р А Ж Е Н И Е !');
+  DialogText(false, 0, 3, 'Вы пpоигpали в этой битве. И пpотивник загнал Вас неизвестно куда.');
   EncounterLanding;
 
   if Game.Campaign.Flags.ShipOwned then AbandonShip;
@@ -128,7 +129,7 @@ begin
   Game.Runtime.AuthorityChange := Random(Game.Runtime.BattleValue div 400);
   Game.Campaign.EnemyGrace := 40;
   Str(Game.Runtime.AuthorityChange, Game.Runtime.TextBuffer);
-  DrawText(false, 31, 274, Game.Runtime.TextBuffer);
+  DialogValue(4, 'Bаш автоpитет уменьшился на:', Game.Runtime.TextBuffer);
   CopyRecord(0, 5, 2880, Game.Runtime.CalmArmyPicture, Game.Runtime.PictureBanks[0]);
 
   if Game.Runtime.AuthorityChange < Game.Campaign.Leadership then Game.Campaign.Leadership :=
@@ -147,7 +148,7 @@ end;
 
 procedure GameOver;
 begin
-  Game.Runtime.PicturePage := 32768;
+  Game.Runtime.PicturePage := BackPage;
   Game.Runtime.PictureFileName := 'YOULOSE.PIC';
   LoadScreenPicture;
   SetVideoPage(1);

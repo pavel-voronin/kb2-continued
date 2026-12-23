@@ -79,24 +79,24 @@ end;
 
 begin
   repeat
-    DrawDialog(8, 230, 488, 320);
-    DrawText(false, 2, 240, WorkersCaption);
-    DrawText(false, 42, 240, GoldCaption);
+    DialogBegin(DialogMin);
+    DialogText(false, 0, 0, WorkersCaption);
+    DialogText(false, 40, 0, GoldCaption);
     Str(Game.Campaign.Gold, Game.Runtime.TextBuffer);
-    DrawText(false, 51, 240, Game.Runtime.TextBuffer);
-    DrawText(false, 2, 256, CarpentersMenuItem);
+    DialogText(false, 49, 0, Game.Runtime.TextBuffer);
+    MenuItem(1, true, CarpentersMenuItem);
     Str(Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Workers[1], Game.Runtime.TextBuffer);
-    DrawText(false, 22, 256, Game.Runtime.TextBuffer);
-    DrawText(false, 2, 264, WoodcuttersMenuItem);
+    DialogText(false, 20, 2, Game.Runtime.TextBuffer);
+    MenuItem(2, true, WoodcuttersMenuItem);
     Str(Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Workers[2], Game.Runtime.TextBuffer);
-    DrawText(false, 22, 264, Game.Runtime.TextBuffer);
-    DrawText(false, 2, 272, DiggersMenuItem);
+    DialogText(false, 20, 3, Game.Runtime.TextBuffer);
+    MenuItem(3, true, DiggersMenuItem);
     Str(Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Workers[4], Game.Runtime.TextBuffer);
-    DrawText(false, 22, 272, Game.Runtime.TextBuffer);
-    DrawText(false, 2, 280, StonecuttersMenuItem);
+    DialogText(false, 20, 4, Game.Runtime.TextBuffer);
+    MenuItem(4, true, StonecuttersMenuItem);
     Str(Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Workers[3], Game.Runtime.TextBuffer);
-    DrawText(false, 22, 280, Game.Runtime.TextBuffer);
-    Game.Runtime.LastScan := ReadScanCode;
+    DialogText(false, 20, 5, Game.Runtime.TextBuffer);
+    Game.Runtime.LastScan := MenuSelect(1, 4, 2, MenuCancel + MenuScan);
 
     case Game.Runtime.LastScan of
       2: BuyWorkers(Game.Campaign.Carpenters,
@@ -167,9 +167,9 @@ begin
     Inc(Count);
     Game.World.GenerationCount := Game.Campaign.ScrollCapacity - Count;
     Str(Game.World.GenerationCount, Game.Runtime.TextBuffer);
-    DrawDialog(8, 230, 488, 320);
-    DrawText(false, 13, 272, Caption);
-    DrawText(false, 46, 272, Game.Runtime.TextBuffer);
+    DialogBegin(DialogMin);
+    DialogText(false, 11, 4, Caption);
+    DialogText(false, 44, 4, Game.Runtime.TextBuffer);
     Game.Runtime.LastScan := ReadScanCode;
     end;
   end
@@ -217,7 +217,7 @@ begin
     if (Game.Campaign.Cargo[Product] > 0) and (Game.Campaign.CargoMaxPrices[Product] < Price) then
       Game.Campaign.CargoMaxPrices[Product] := Price;
     Str(Game.Runtime.GoodsStock[Product]: 3, Game.Runtime.TextBuffer);
-    DrawText(false, 16,(Product - 1) * 8 + 256, Game.Runtime.TextBuffer);
+    DialogText(false, 14, Product + 1, Game.Runtime.TextBuffer);
   end
   else
   begin
@@ -225,13 +225,13 @@ begin
 
     if Game.Campaign.Cargo[Product] = 0 then Game.Campaign.CargoMaxPrices[Product] := 0;
     Str(Game.Campaign.Cargo[Product]: 3, Game.Runtime.TextBuffer);
-    DrawText(false, 16,(Product - 1) * 8 + 256, Game.Runtime.TextBuffer);
+    DialogText(false, 14, Product + 1, Game.Runtime.TextBuffer);
   end;
 
-  DrawText(false, 52, 240, GoldBlank);
+  DialogText(false, 50, 0, GoldBlank);
   Str(Game.Campaign.Gold, Game.Runtime.TextBuffer);
-  DrawText(false, 52, 240, Game.Runtime.TextBuffer);
-  DrawText(false, 45, 304, QuantityBlank);
+  DialogText(false, 50, 0, Game.Runtime.TextBuffer);
+  DialogText(false, 43, 8, QuantityBlank);
   HeaderPrompt(3);
 end;
 
@@ -241,8 +241,8 @@ const
   BuyCaption = #138#227#175#168#226#236'('#167#160'#1)';
   SellCaption = #143'p'#174#164#160#226#236'('#167#160'#1)';
 begin
-  DrawText(BuySelected, 20, 240, BuyCaption);
-  DrawText(SellSelected, 34, 240, SellCaption);
+  DialogText(BuySelected, 18, 0, BuyCaption);
+  DialogText(SellSelected, 32, 0, SellCaption);
 end;
 
 procedure ToggleGoodsMode;
@@ -258,7 +258,7 @@ begin
     for I := 1 to 7 do
     begin
       Str(Game.Runtime.GoodsStock[I]: 3, Game.Runtime.TextBuffer);
-      DrawText(false, 16,(I - 1) * 8 + 256, Game.Runtime.TextBuffer);
+      DialogText(false, 14, I + 1, Game.Runtime.TextBuffer);
     end;
   end
   else
@@ -268,21 +268,21 @@ begin
     for I := 1 to 7 do
     begin
       Str(Game.Campaign.Cargo[I]: 3, Game.Runtime.TextBuffer);
-      DrawText(false, 16,(I - 1) * 8 + 256, Game.Runtime.TextBuffer);
+      DialogText(false, 14, I + 1, Game.Runtime.TextBuffer);
     end;
   end;
 end;
 
 begin
   BuyMode := true;
-  DrawDialog(8, 230, 488, 320);
+  DialogBegin(DialogMin);
   HeaderPrompt(3);
   GoodsModeCaption(true, false);
   Str(Game.Campaign.Gold, Game.Runtime.TextBuffer);
   Game.Runtime.TextBuffer := '$' + Game.Runtime.TextBuffer;
-  DrawText(false, 51, 240, Game.Runtime.TextBuffer);
+  DialogText(false, 49, 0, Game.Runtime.TextBuffer);
 
-  for Product := 1 to 7 do DrawText(false, 5,(Product - 1) * 8 + 256, GoodsNames[Product]);
+  for Product := 1 to 7 do DialogText(false, 3, Product + 1, GoodsNames[Product]);
   if (Game.Runtime.GoodsMarketTown <> TownState.Slot) or (Game.Runtime.GoodsMarketIsland <> Game.Campaign.Island) or
      (Game.Runtime.GoodsMarketAge > 40) then
     for Product := 1 to 7 do
@@ -301,17 +301,17 @@ begin
   begin
     Str(Product, Game.Runtime.TextBuffer);
     Game.Runtime.TextBuffer := Game.Runtime.TextBuffer + ')';
-    DrawText(false, 2,(Product - 1) * 8 + 256, Game.Runtime.TextBuffer);
+    DialogText(false, 0, Product + 1, Game.Runtime.TextBuffer);
     Str(Game.Runtime.GoodsStock[Product]: 3, Game.Runtime.TextBuffer);
-    DrawText(false, 16,(Product - 1) * 8 + 256, Game.Runtime.TextBuffer);
+    DialogText(false, 14, Product + 1, Game.Runtime.TextBuffer);
     Str(Game.Runtime.GoodsBuyPrices[Product]: 3, Game.Runtime.TextBuffer);
-    DrawText(false, 25,(Product - 1) * 8 + 256, Game.Runtime.TextBuffer);
+    DialogText(false, 23, Product + 1, Game.Runtime.TextBuffer);
     Str(Game.Runtime.GoodsSellPrices[Product]: 3, Game.Runtime.TextBuffer);
-    DrawText(false, 39,(Product - 1) * 8 + 256, Game.Runtime.TextBuffer);
+    DialogText(false, 37, Product + 1, Game.Runtime.TextBuffer);
   end;
 
   repeat
-    Game.Runtime.LastScan := ReadCharCode;
+    Game.Runtime.LastScan := MenuSelect(1, 7, 2, MenuCancel + MenuTab);
     Val(Chr(Game.Runtime.LastScan), Product, Game.World.GenerationCount);
 
     case Game.Runtime.LastScan of
@@ -364,7 +364,7 @@ begin
         end;
     until false;
 Found:
-    DrawText(false, 10, 304, Caption);
+    DialogText(false, DialogCenter, DialogFooter, Caption);
     Game.Runtime.LastScan := ReadScanCode;
 
     if Game.Runtime.LastScan = 21 then
@@ -373,7 +373,7 @@ Found:
       Game.Campaign.ContractSlot := Game.Runtime.CurrentContractOffer;
       Game.Runtime.PicturePage := PanelPage;
       DrawPictureTile(1822, 17);
-      Game.Runtime.PicturePage := 32768;
+      Game.Runtime.PicturePage := BackPage;
       ShowNotice(19);
     end;
   end;
@@ -381,7 +381,7 @@ end;
 
 begin
   Page := Game.Runtime.PicturePage;
-  Game.Runtime.PicturePage := 32768;
+  Game.Runtime.PicturePage := BackPage;
   if not FieldBuffered and Game.Runtime.TownPictureLoaded then TownState.LoadedTownArtwork := false
   else
   begin
@@ -417,28 +417,30 @@ begin
   repeat
     if (Game.Campaign.Island > 1) and (TownState.Slot = 1) then HeaderPrompt(9)
     else HeaderPrompt(2);
-    DrawDialog(8, 230, 488, 320);
-    DrawText(false, 2, 240, TownCaption);
-    DrawText(false, 9, 240, TownNames[Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Name]);
-    DrawText(false, 42, 240, GoldCaption);
+    DialogBegin(DialogMin);
+    DialogText(false, 0, 0, TownCaption);
+    DialogText(false, 7, 0, TownNames[Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Name]);
+    DialogText(false, 40, 0, GoldCaption);
     Str(Game.Campaign.Gold, Game.Runtime.TextBuffer);
-    DrawText(false, 51, 240, Game.Runtime.TextBuffer);
-    DrawText(false, 2, 256, ContractMenuItem);
-    DrawText(false, 2, 264, ShipMenuCaptions[Game.Campaign.Flags.ShipOwned]);
-    DrawText(false, 2, 272, CastleMenuItem);
-    DrawText(false, 2, 280, ScrollMenuPrefix);
+    DialogText(false, 49, 0, Game.Runtime.TextBuffer);
+    MenuItem(1, true, ContractMenuItem);
+    MenuItem(2, true, ShipMenuCaptions[Game.Campaign.Flags.ShipOwned]);
+    MenuItem(3, true, CastleMenuItem);
+    MenuItem(4, true, ScrollMenuPrefix);
     Str(ScrollPrices[Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Scroll], TownState.Caption);
     TownState.Caption := ScrollNames[Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Scroll] +
     PricePrefix + TownState.Caption +
       PriceSuffix;
-    DrawText(false, 5, 280, TownState.Caption);
+    DialogText(false, 3, 5, TownState.Caption);
     if Game.Campaign.Flags.SiegeEngineOwned then
-      DrawText(false, 2, 288, SiegeEngineOwnedMenuItem)
+      MenuItem(5, false, SiegeEngineOwnedMenuItem)
     else
-      DrawText(false, 2, 288, SiegeEngineMenuItem);
-    DrawText(false, 2, 296, WorkersMenuItem);
-    DrawText(false, 2, 304, GoodsMenuItem);
-    Game.Runtime.LastScan := ReadCharCode;
+      MenuItem(5, true, SiegeEngineMenuItem);
+    MenuItem(6, true, WorkersMenuItem);
+    MenuItem(7, true, GoodsMenuItem);
+    if (Game.Campaign.Island > 1) and (TownState.Slot = 1) then
+      Game.Runtime.LastScan := MenuSelect(1, 8, 2, MenuCancel + MenuOnce)
+    else Game.Runtime.LastScan := MenuSelect(1, 7, 2, MenuCancel + MenuOnce);
 
     case Game.Runtime.LastScan of
       72, 104: begin
@@ -460,12 +462,11 @@ begin
       end;
 
       52: BuyScroll(ScrollPrices[Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Scroll]);
-      53: if not Game.Campaign.Flags.SiegeEngineOwned then
-            if not PaymentFailed(3000) then
+      53: if not PaymentFailed(3000) then
       begin
         Game.Runtime.PicturePage := PanelPage;
         DrawPictureTile(6622, 16);
-        Game.Runtime.PicturePage := 32768;
+        Game.Runtime.PicturePage := BackPage;
         Game.Campaign.Flags.SiegeEngineOwned := true;
       end;
 

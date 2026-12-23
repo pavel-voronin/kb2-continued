@@ -2689,7 +2689,12 @@
   "ArmyOverview.matrix.keys-9-27": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.ArrangementText": [
         9,
         53,
@@ -2753,8 +2758,37 @@
         0,
         0
       ],
-      "Runtime.LastScan": 27,
+      "Runtime.ArrangementOriginal": [
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        }
+      ],
       "Runtime.AuthorityChange": 272,
+      "Runtime.ActiveArmyRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -2782,48 +2816,8 @@
         0,
         0,
         0
-      ],
-      "Runtime.ArrangementOverflow.Count": 25700,
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
-      "Runtime.ActiveArmyRows": [
-        0,
-        1,
-        2,
-        3,
-        4
       ]
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBGFX",
@@ -3214,9 +3208,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -3234,7 +3228,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -3244,7 +3238,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -3254,7 +3248,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -3264,7 +3258,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -3274,7 +3268,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -3284,7 +3278,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -3294,7 +3288,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -3304,7 +3298,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -3314,7 +3308,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -3324,7 +3318,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -3334,7 +3328,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -3723,7 +3717,13 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "ArmyOverview.matrix.keys-48-27": {
     "result": 0,
@@ -4609,20 +4609,12 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.ReserveArmyRows": [
-        5,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ArrangementOverflow.Count": 25700,
-      "Runtime.ArrangementOriginal": [
+      "Campaign.Army": [
         {
-          "Species": 20,
+          "Species": 100,
           "Count": 3
         },
         {
@@ -4640,15 +4632,38 @@
         {
           "Species": 22,
           "Count": 3
+        },
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
         }
       ],
-      "Runtime.ActiveArmyRows": [
-        1,
-        2,
-        3,
-        4,
-        4
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
+      "Runtime.ReserveArmyRows": [
+        5,
+        0,
+        0,
+        0,
+        0
       ],
+      "Runtime.ArrangementReserve": 1,
       "Runtime.ArrangementText": [
         11,
         49,
@@ -4712,6 +4727,38 @@
         0,
         0
       ],
+      "Runtime.ArrangementOriginal": [
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        }
+      ],
+      "Runtime.ArrangementCount": 1,
+      "Runtime.AuthorityChange": 212,
+      "Runtime.ActiveArmyRows": [
+        1,
+        2,
+        3,
+        4,
+        4
+      ],
+      "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -4739,61 +4786,8 @@
         0,
         0,
         0
-      ],
-      "Runtime.ArrangementReserve": 1,
-      "Runtime.AuthorityChange": 212,
-      "Runtime.LastScan": 27,
-      "Runtime.ArrangementCount": 1,
-      "Campaign.Army": [
-        {
-          "Species": 100,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        },
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        }
       ]
     },
-    "creature_delta": {},
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBGFX",
@@ -5184,9 +5178,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -5204,7 +5198,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -5214,7 +5208,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -5224,7 +5218,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -5234,7 +5228,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -5244,7 +5238,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -5254,7 +5248,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -5264,7 +5258,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -5274,7 +5268,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -5284,7 +5278,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -5294,7 +5288,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -5304,7 +5298,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -5313,9 +5307,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -5333,7 +5327,7 @@
         "DrawArmyCaption",
         [
           1,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -5343,7 +5337,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -5353,7 +5347,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -5363,7 +5357,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -5373,7 +5367,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -5383,7 +5377,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -5393,7 +5387,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -5403,7 +5397,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -5413,7 +5407,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -5423,7 +5417,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -5433,7 +5427,7 @@
         [
           0,
           55,
-          256,
+          257,
           "3"
         ]
       ],
@@ -5752,45 +5746,23 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "ArmyOverview.matrix.arrange-(9, 9, 49, 27, 27).reserve-False": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.ArrangementOverflow.Count": 25700,
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
-      "Runtime.ActiveArmyRows": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.ArrangementText": [
         9,
         53,
@@ -5854,6 +5826,37 @@
         0,
         0
       ],
+      "Runtime.ArrangementOriginal": [
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        }
+      ],
+      "Runtime.AuthorityChange": 272,
+      "Runtime.ActiveArmyRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -5881,17 +5884,8 @@
         0,
         0,
         0
-      ],
-      "Runtime.AuthorityChange": 272,
-      "Runtime.LastScan": 27
+      ]
     },
-    "creature_delta": {},
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBGFX",
@@ -6282,9 +6276,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -6302,7 +6296,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -6312,7 +6306,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -6322,7 +6316,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -6332,7 +6326,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -6342,7 +6336,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -6352,7 +6346,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -6362,7 +6356,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -6372,7 +6366,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -6382,7 +6376,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -6392,7 +6386,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -6402,7 +6396,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -6410,8 +6404,8 @@
         "KBUI",
         "DrawArmyCaption",
         [
-          1,
-          240,
+          257,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -6427,9 +6421,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -6447,7 +6441,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -6457,7 +6451,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -6467,7 +6461,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -6477,7 +6471,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -6487,7 +6481,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -6497,7 +6491,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -6507,7 +6501,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -6517,7 +6511,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -6527,7 +6521,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -6537,7 +6531,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -6547,7 +6541,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -6936,30 +6930,28 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "ArmyOverview.matrix.arrange-(9, 49, 9, 49, 27, 27).reserve-False": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.ReserveArmyRows": [
-        5,
-        6,
-        0,
-        0,
-        0
-      ],
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ArrangementOverflow.Count": 25700,
-      "Runtime.ArrangementOriginal": [
+      "Campaign.Army": [
         {
-          "Species": 20,
+          "Species": 100,
           "Count": 3
         },
         {
-          "Species": 23,
+          "Species": 100,
           "Count": 3
         },
         {
@@ -6973,15 +6965,38 @@
         {
           "Species": 22,
           "Count": 3
+        },
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
         }
       ],
-      "Runtime.ActiveArmyRows": [
-        2,
-        3,
-        4,
-        4,
-        4
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
+      "Runtime.ReserveArmyRows": [
+        5,
+        6,
+        0,
+        0,
+        0
       ],
+      "Runtime.ArrangementReserve": 1,
       "Runtime.ArrangementText": [
         10,
         50,
@@ -7045,6 +7060,38 @@
         0,
         0
       ],
+      "Runtime.ArrangementOriginal": [
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        }
+      ],
+      "Runtime.ArrangementCount": 2,
+      "Runtime.AuthorityChange": 152,
+      "Runtime.ActiveArmyRows": [
+        2,
+        3,
+        4,
+        4,
+        4
+      ],
+      "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -7072,61 +7119,8 @@
         0,
         0,
         0
-      ],
-      "Runtime.ArrangementReserve": 1,
-      "Runtime.AuthorityChange": 152,
-      "Runtime.LastScan": 27,
-      "Runtime.ArrangementCount": 2,
-      "Campaign.Army": [
-        {
-          "Species": 100,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        },
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        }
       ]
     },
-    "creature_delta": {},
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBGFX",
@@ -7517,9 +7511,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -7537,7 +7531,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -7547,7 +7541,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -7557,7 +7551,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -7567,7 +7561,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -7577,7 +7571,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -7587,7 +7581,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -7597,7 +7591,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -7607,7 +7601,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -7617,7 +7611,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -7627,7 +7621,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -7637,7 +7631,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -7646,9 +7640,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -7666,7 +7660,7 @@
         "DrawArmyCaption",
         [
           1,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -7676,7 +7670,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -7686,7 +7680,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -7696,7 +7690,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -7706,7 +7700,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -7716,7 +7710,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -7726,7 +7720,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -7736,7 +7730,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -7746,7 +7740,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -7756,7 +7750,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -7766,7 +7760,7 @@
         [
           0,
           55,
-          256,
+          257,
           "3"
         ]
       ],
@@ -7774,8 +7768,8 @@
         "KBUI",
         "DrawArmyCaption",
         [
+          256,
           0,
-          240,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -7784,9 +7778,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -7804,7 +7798,7 @@
         "DrawArmyCaption",
         [
           1,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -7814,7 +7808,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -7824,7 +7818,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -7834,7 +7828,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -7844,7 +7838,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -7854,7 +7848,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -7864,7 +7858,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -7874,7 +7868,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -7884,7 +7878,7 @@
         [
           0,
           55,
-          256,
+          257,
           "3"
         ]
       ],
@@ -7894,7 +7888,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -7904,7 +7898,7 @@
         [
           0,
           55,
-          264,
+          265,
           "3"
         ]
       ],
@@ -8153,26 +8147,24 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "ArmyOverview.matrix.arrange-(9, 54, 27, 27).reserve-False": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.ReserveArmyRows": [
-        5,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ArrangementOverflow.Count": 25700,
-      "Runtime.ArrangementOriginal": [
+      "Campaign.Army": [
         {
-          "Species": 20,
+          "Species": 100,
           "Count": 3
         },
         {
@@ -8190,15 +8182,38 @@
         {
           "Species": 22,
           "Count": 3
+        },
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
         }
       ],
-      "Runtime.ActiveArmyRows": [
-        1,
-        2,
-        3,
-        4,
-        4
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
+      "Runtime.ReserveArmyRows": [
+        5,
+        0,
+        0,
+        0,
+        0
       ],
+      "Runtime.ArrangementReserve": 1,
       "Runtime.ArrangementText": [
         11,
         49,
@@ -8262,6 +8277,38 @@
         0,
         0
       ],
+      "Runtime.ArrangementOriginal": [
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        }
+      ],
+      "Runtime.ArrangementCount": 1,
+      "Runtime.AuthorityChange": 212,
+      "Runtime.ActiveArmyRows": [
+        1,
+        2,
+        3,
+        4,
+        4
+      ],
+      "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -8289,61 +8336,8 @@
         0,
         0,
         0
-      ],
-      "Runtime.ArrangementReserve": 1,
-      "Runtime.AuthorityChange": 212,
-      "Runtime.LastScan": 27,
-      "Runtime.ArrangementCount": 1,
-      "Campaign.Army": [
-        {
-          "Species": 100,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        },
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        }
       ]
     },
-    "creature_delta": {},
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBGFX",
@@ -8734,9 +8728,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -8754,7 +8748,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -8764,7 +8758,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -8774,7 +8768,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -8784,7 +8778,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -8794,7 +8788,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -8804,7 +8798,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -8814,7 +8808,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -8824,7 +8818,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -8834,7 +8828,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -8844,7 +8838,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -8854,7 +8848,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -8863,9 +8857,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -8883,7 +8877,7 @@
         "DrawArmyCaption",
         [
           1,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -8893,7 +8887,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -8903,7 +8897,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -8913,7 +8907,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -8923,7 +8917,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -8933,7 +8927,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -8943,7 +8937,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -8953,7 +8947,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -8963,7 +8957,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -8973,7 +8967,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -8983,7 +8977,7 @@
         [
           0,
           55,
-          256,
+          257,
           "3"
         ]
       ],
@@ -9302,7 +9296,13 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "ArmyOverview.matrix.arrange-(9, 49, 27, 27).reserve-True": {
     "result": 0,
@@ -9311,36 +9311,8 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.TextBuffer": [
-        11,
-        135,
-        160,
-        233,
-        168,
-        226,
-        160,
-        58,
-        49,
-        53,
-        48,
-        48,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.ArrangementCount": 5,
-      "Runtime.ArrangementReserve": 1,
+      "Runtime.ArrangementOverflow.Count": 3,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.ReserveArmyRows": [
         5,
         6,
@@ -9348,7 +9320,7 @@
         8,
         9
       ],
-      "Runtime.AuthorityChange": 272,
+      "Runtime.ArrangementReserve": 1,
       "Runtime.ArrangementText": [
         11,
         54,
@@ -9412,16 +9384,6 @@
         0,
         0
       ],
-      "Runtime.ArrangementOverflow.Count": 3,
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.LastScan": 27,
-      "Runtime.ActiveArmyRows": [
-        1,
-        2,
-        3,
-        4,
-        4
-      ],
       "Runtime.ArrangementOriginal": [
         {
           "Species": 20,
@@ -9443,6 +9405,44 @@
           "Species": 22,
           "Count": 3
         }
+      ],
+      "Runtime.ArrangementCount": 5,
+      "Runtime.AuthorityChange": 272,
+      "Runtime.ActiveArmyRows": [
+        1,
+        2,
+        3,
+        4,
+        4
+      ],
+      "Runtime.LastScan": 27,
+      "Runtime.TextBuffer": [
+        11,
+        135,
+        160,
+        233,
+        168,
+        226,
+        160,
+        58,
+        49,
+        53,
+        48,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ]
     },
     "calls_at_entry": [
@@ -9835,9 +9835,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -9855,7 +9855,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -9865,7 +9865,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -9875,7 +9875,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -9885,7 +9885,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -9895,7 +9895,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -9905,7 +9905,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -9915,7 +9915,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -9925,7 +9925,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -9935,7 +9935,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -9945,7 +9945,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -9955,7 +9955,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -9965,7 +9965,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -9975,7 +9975,7 @@
         [
           0,
           55,
-          256,
+          257,
           "0"
         ]
       ],
@@ -9985,7 +9985,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -9995,7 +9995,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -10005,7 +10005,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -10015,7 +10015,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -10025,7 +10025,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -10035,7 +10035,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -10045,7 +10045,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -10055,7 +10055,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -10064,9 +10064,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -10084,7 +10084,7 @@
         "DrawArmyCaption",
         [
           1,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -10094,7 +10094,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -10104,7 +10104,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -10114,7 +10114,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -10124,7 +10124,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -10134,7 +10134,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -10144,7 +10144,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -10154,7 +10154,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -10164,7 +10164,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -10174,7 +10174,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -10184,7 +10184,7 @@
         [
           0,
           55,
-          256,
+          257,
           "0"
         ]
       ],
@@ -10194,7 +10194,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -10204,7 +10204,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -10214,7 +10214,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -10224,7 +10224,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -10234,7 +10234,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -10244,7 +10244,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -10254,7 +10254,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -10264,7 +10264,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -10274,7 +10274,7 @@
         [
           0,
           42,
-          296,
+          297,
           "6) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -10284,7 +10284,7 @@
         [
           0,
           55,
-          296,
+          297,
           "3"
         ]
       ],
@@ -10685,45 +10685,17 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.ReserveArmyRows": [
         5,
         6,
         7,
         8,
         9
-      ],
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ArrangementOverflow.Count": 25700,
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
-      "Runtime.ActiveArmyRows": [
-        0,
-        1,
-        2,
-        3,
-        4
       ],
       "Runtime.ArrangementText": [
         10,
@@ -10788,6 +10760,38 @@
         0,
         0
       ],
+      "Runtime.ArrangementOriginal": [
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        }
+      ],
+      "Runtime.ArrangementCount": 5,
+      "Runtime.AuthorityChange": 272,
+      "Runtime.ActiveArmyRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         11,
         135,
@@ -10815,18 +10819,8 @@
         0,
         0,
         0
-      ],
-      "Runtime.AuthorityChange": 272,
-      "Runtime.LastScan": 27,
-      "Runtime.ArrangementCount": 5
+      ]
     },
-    "creature_delta": {},
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBGFX",
@@ -11217,9 +11211,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -11237,7 +11231,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -11247,7 +11241,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -11257,7 +11251,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -11267,7 +11261,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -11277,7 +11271,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -11287,7 +11281,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -11297,7 +11291,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -11307,7 +11301,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -11317,7 +11311,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -11327,7 +11321,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -11337,7 +11331,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -11347,7 +11341,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -11357,7 +11351,7 @@
         [
           0,
           55,
-          256,
+          257,
           "0"
         ]
       ],
@@ -11367,7 +11361,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -11377,7 +11371,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -11387,7 +11381,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -11397,7 +11391,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -11407,7 +11401,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -11417,7 +11411,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -11427,7 +11421,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -11437,7 +11431,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -11445,8 +11439,8 @@
         "KBUI",
         "DrawArmyCaption",
         [
-          1,
-          240,
+          257,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -11462,9 +11456,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -11482,7 +11476,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -11492,7 +11486,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -11502,7 +11496,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -11512,7 +11506,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -11522,7 +11516,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -11532,7 +11526,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -11542,7 +11536,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -11552,7 +11546,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -11562,7 +11556,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -11572,7 +11566,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -11582,7 +11576,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -11592,7 +11586,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -11602,7 +11596,7 @@
         [
           0,
           55,
-          256,
+          257,
           "0"
         ]
       ],
@@ -11612,7 +11606,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -11622,7 +11616,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -11632,7 +11626,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -11642,7 +11636,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -11652,7 +11646,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -11662,7 +11656,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -11672,7 +11666,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -11682,7 +11676,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -12071,7 +12065,13 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "ArmyOverview.matrix.arrange-(9, 49, 9, 49, 27, 27).reserve-True": {
     "result": 0,
@@ -12080,36 +12080,8 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.TextBuffer": [
-        11,
-        135,
-        160,
-        233,
-        168,
-        226,
-        160,
-        58,
-        49,
-        53,
-        48,
-        48,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.ArrangementCount": 5,
-      "Runtime.ArrangementReserve": 1,
+      "Runtime.ArrangementOverflow.Count": 3,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.ReserveArmyRows": [
         5,
         6,
@@ -12117,7 +12089,7 @@
         8,
         9
       ],
-      "Runtime.AuthorityChange": 272,
+      "Runtime.ArrangementReserve": 1,
       "Runtime.ArrangementText": [
         11,
         54,
@@ -12181,16 +12153,6 @@
         0,
         0
       ],
-      "Runtime.ArrangementOverflow.Count": 3,
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.LastScan": 27,
-      "Runtime.ActiveArmyRows": [
-        1,
-        2,
-        3,
-        4,
-        4
-      ],
       "Runtime.ArrangementOriginal": [
         {
           "Species": 20,
@@ -12212,6 +12174,44 @@
           "Species": 22,
           "Count": 3
         }
+      ],
+      "Runtime.ArrangementCount": 5,
+      "Runtime.AuthorityChange": 272,
+      "Runtime.ActiveArmyRows": [
+        1,
+        2,
+        3,
+        4,
+        4
+      ],
+      "Runtime.LastScan": 27,
+      "Runtime.TextBuffer": [
+        11,
+        135,
+        160,
+        233,
+        168,
+        226,
+        160,
+        58,
+        49,
+        53,
+        48,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ]
     },
     "calls_at_entry": [
@@ -12604,9 +12604,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -12624,7 +12624,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -12634,7 +12634,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -12644,7 +12644,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -12654,7 +12654,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -12664,7 +12664,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -12674,7 +12674,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -12684,7 +12684,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -12694,7 +12694,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -12704,7 +12704,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -12714,7 +12714,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -12724,7 +12724,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -12734,7 +12734,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -12744,7 +12744,7 @@
         [
           0,
           55,
-          256,
+          257,
           "0"
         ]
       ],
@@ -12754,7 +12754,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -12764,7 +12764,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -12774,7 +12774,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -12784,7 +12784,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -12794,7 +12794,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -12804,7 +12804,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -12814,7 +12814,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -12824,7 +12824,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -12833,9 +12833,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -12853,7 +12853,7 @@
         "DrawArmyCaption",
         [
           1,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -12863,7 +12863,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -12873,7 +12873,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -12883,7 +12883,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -12893,7 +12893,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -12903,7 +12903,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -12913,7 +12913,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -12923,7 +12923,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -12933,7 +12933,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -12943,7 +12943,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -12953,7 +12953,7 @@
         [
           0,
           55,
-          256,
+          257,
           "0"
         ]
       ],
@@ -12963,7 +12963,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -12973,7 +12973,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -12983,7 +12983,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -12993,7 +12993,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -13003,7 +13003,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -13013,7 +13013,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -13023,7 +13023,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -13033,7 +13033,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -13043,7 +13043,7 @@
         [
           0,
           42,
-          296,
+          297,
           "6) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -13053,7 +13053,7 @@
         [
           0,
           55,
-          296,
+          297,
           "3"
         ]
       ],
@@ -13061,8 +13061,8 @@
         "KBUI",
         "DrawArmyCaption",
         [
+          256,
           0,
-          240,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -13078,9 +13078,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -13098,7 +13098,7 @@
         "DrawArmyCaption",
         [
           1,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -13108,7 +13108,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -13118,7 +13118,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -13128,7 +13128,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -13138,7 +13138,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -13148,7 +13148,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -13158,7 +13158,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -13168,7 +13168,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -13178,7 +13178,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -13188,7 +13188,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -13198,7 +13198,7 @@
         [
           0,
           55,
-          256,
+          257,
           "0"
         ]
       ],
@@ -13208,7 +13208,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -13218,7 +13218,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -13228,7 +13228,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -13238,7 +13238,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -13248,7 +13248,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -13258,7 +13258,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -13268,7 +13268,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -13278,7 +13278,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -13288,7 +13288,7 @@
         [
           0,
           42,
-          296,
+          297,
           "6) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -13298,7 +13298,7 @@
         [
           0,
           55,
-          296,
+          297,
           "3"
         ]
       ],
@@ -13702,36 +13702,8 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.TextBuffer": [
-        11,
-        135,
-        160,
-        233,
-        168,
-        226,
-        160,
-        58,
-        49,
-        53,
-        48,
-        48,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.ArrangementCount": 5,
-      "Runtime.ArrangementReserve": 1,
+      "Runtime.ArrangementOverflow.Count": 3,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.ReserveArmyRows": [
         5,
         6,
@@ -13739,7 +13711,7 @@
         8,
         9
       ],
-      "Runtime.AuthorityChange": 272,
+      "Runtime.ArrangementReserve": 1,
       "Runtime.ArrangementText": [
         11,
         54,
@@ -13803,16 +13775,6 @@
         0,
         0
       ],
-      "Runtime.ArrangementOverflow.Count": 3,
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.LastScan": 27,
-      "Runtime.ActiveArmyRows": [
-        1,
-        2,
-        3,
-        4,
-        4
-      ],
       "Runtime.ArrangementOriginal": [
         {
           "Species": 20,
@@ -13834,6 +13796,44 @@
           "Species": 22,
           "Count": 3
         }
+      ],
+      "Runtime.ArrangementCount": 5,
+      "Runtime.AuthorityChange": 272,
+      "Runtime.ActiveArmyRows": [
+        1,
+        2,
+        3,
+        4,
+        4
+      ],
+      "Runtime.LastScan": 27,
+      "Runtime.TextBuffer": [
+        11,
+        135,
+        160,
+        233,
+        168,
+        226,
+        160,
+        58,
+        49,
+        53,
+        48,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ]
     },
     "calls_at_entry": [
@@ -14226,9 +14226,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -14246,7 +14246,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -14256,7 +14256,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -14266,7 +14266,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -14276,7 +14276,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -14286,7 +14286,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -14296,7 +14296,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -14306,7 +14306,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -14316,7 +14316,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -14326,7 +14326,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -14336,7 +14336,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -14346,7 +14346,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -14356,7 +14356,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -14366,7 +14366,7 @@
         [
           0,
           55,
-          256,
+          257,
           "0"
         ]
       ],
@@ -14376,7 +14376,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -14386,7 +14386,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -14396,7 +14396,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -14406,7 +14406,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -14416,7 +14416,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -14426,7 +14426,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -14436,7 +14436,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -14446,7 +14446,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -14455,9 +14455,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -14475,7 +14475,7 @@
         "DrawArmyCaption",
         [
           1,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -14485,7 +14485,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -14495,7 +14495,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -14505,7 +14505,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -14515,7 +14515,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -14525,7 +14525,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -14535,7 +14535,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -14545,7 +14545,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -14555,7 +14555,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -14565,7 +14565,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -14575,7 +14575,7 @@
         [
           0,
           55,
-          256,
+          257,
           "0"
         ]
       ],
@@ -14585,7 +14585,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -14595,7 +14595,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -14605,7 +14605,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -14615,7 +14615,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -14625,7 +14625,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -14635,7 +14635,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -14645,7 +14645,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -14655,7 +14655,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -14665,7 +14665,7 @@
         [
           0,
           42,
-          296,
+          297,
           "6) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -14675,7 +14675,7 @@
         [
           0,
           55,
-          296,
+          297,
           "3"
         ]
       ],
@@ -15509,38 +15509,10 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.TextBuffer": [
-        11,
-        135,
-        160,
-        233,
-        168,
-        226,
-        160,
-        58,
-        49,
-        53,
-        48,
-        48,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.AuthorityChange": 272,
-      "Runtime.ArrangementOriginal": [
+      "Campaign.Army": [
         {
           "Species": 20,
           "Count": 3
@@ -15560,7 +15532,36 @@
         {
           "Species": 22,
           "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
         }
+      ],
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
+      "Runtime.ReserveArmyRows": [
+        5,
+        0,
+        0,
+        0,
+        0
       ],
       "Runtime.ArrangementText": [
         9,
@@ -15625,24 +15626,7 @@
         0,
         0
       ],
-      "Runtime.ReserveArmyRows": [
-        5,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.LastScan": 27,
-      "Runtime.ActiveArmyRows": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ArrangementOverflow.Count": 25700,
-      "Campaign.Army": [
+      "Runtime.ArrangementOriginal": [
         {
           "Species": 20,
           "Count": 3
@@ -15662,27 +15646,44 @@
         {
           "Species": 22,
           "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
         }
+      ],
+      "Runtime.AuthorityChange": 272,
+      "Runtime.ActiveArmyRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "Runtime.LastScan": 27,
+      "Runtime.TextBuffer": [
+        11,
+        135,
+        160,
+        233,
+        168,
+        226,
+        160,
+        58,
+        49,
+        53,
+        48,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ]
     },
     "calls_at_entry": [
@@ -16075,9 +16076,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -16095,7 +16096,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -16105,7 +16106,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -16115,7 +16116,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -16125,7 +16126,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -16135,7 +16136,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -16145,7 +16146,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -16155,7 +16156,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -16165,7 +16166,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -16175,7 +16176,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -16185,7 +16186,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -16195,7 +16196,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -16204,9 +16205,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -16224,7 +16225,7 @@
         "DrawArmyCaption",
         [
           1,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -16234,7 +16235,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -16244,7 +16245,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -16254,7 +16255,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -16264,7 +16265,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -16274,7 +16275,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -16284,7 +16285,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -16294,7 +16295,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -16304,7 +16305,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -16314,7 +16315,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -16324,7 +16325,7 @@
         [
           0,
           55,
-          256,
+          257,
           "3"
         ]
       ],
@@ -16333,9 +16334,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -16353,7 +16354,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -16363,7 +16364,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -16373,7 +16374,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -16383,7 +16384,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -16393,7 +16394,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -16403,7 +16404,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -16413,7 +16414,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -16423,7 +16424,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -16433,7 +16434,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -16443,7 +16444,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -16453,7 +16454,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -16848,66 +16849,17 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "ArmyOverview.matrix.reserve-back-transfer.(9, 9, 54, 27, 27).filled-False": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.TextBuffer": [
-        11,
-        135,
-        160,
-        233,
-        168,
-        226,
-        160,
-        58,
-        49,
-        53,
-        48,
-        48,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.AuthorityChange": 272,
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.ArrangementText": [
         9,
         53,
@@ -16971,7 +16923,29 @@
         0,
         0
       ],
-      "Runtime.LastScan": 27,
+      "Runtime.ArrangementOriginal": [
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        }
+      ],
+      "Runtime.AuthorityChange": 272,
       "Runtime.ActiveArmyRows": [
         0,
         1,
@@ -16979,8 +16953,35 @@
         3,
         4
       ],
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ArrangementOverflow.Count": 25700
+      "Runtime.LastScan": 27,
+      "Runtime.TextBuffer": [
+        11,
+        135,
+        160,
+        233,
+        168,
+        226,
+        160,
+        58,
+        49,
+        53,
+        48,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     "calls_at_entry": [
       [
@@ -17372,9 +17373,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -17392,7 +17393,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -17402,7 +17403,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -17412,7 +17413,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -17422,7 +17423,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -17432,7 +17433,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -17442,7 +17443,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -17452,7 +17453,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -17462,7 +17463,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -17472,7 +17473,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -17482,7 +17483,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -17492,7 +17493,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -17500,8 +17501,8 @@
         "KBUI",
         "DrawArmyCaption",
         [
-          1,
-          240,
+          257,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -17517,9 +17518,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -17537,7 +17538,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -17547,7 +17548,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -17557,7 +17558,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -17567,7 +17568,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -17577,7 +17578,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -17587,7 +17588,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -17597,7 +17598,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -17607,7 +17608,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -17617,7 +17618,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -17627,7 +17628,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -17637,7 +17638,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -18032,47 +18033,18 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "ArmyOverview.matrix.reserve-back-transfer.(9, 49, 9, 54, 27, 27).filled-False": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.TextBuffer": [
-        11,
-        135,
-        160,
-        233,
-        168,
-        226,
-        160,
-        58,
-        49,
-        53,
-        48,
-        48,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.AuthorityChange": 212,
-      "Runtime.ArrangementOriginal": [
+      "Campaign.Army": [
         {
-          "Species": 20,
+          "Species": 100,
           "Count": 3
         },
         {
@@ -18090,9 +18062,38 @@
         {
           "Species": 22,
           "Count": 3
+        },
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
         }
       ],
-      "Runtime.ArrangementCount": 1,
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
+      "Runtime.ReserveArmyRows": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Runtime.ArrangementReserve": 1,
       "Runtime.ArrangementText": [
         11,
         49,
@@ -18156,27 +18157,9 @@
         0,
         0
       ],
-      "Runtime.ReserveArmyRows": [
-        5,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.LastScan": 27,
-      "Runtime.ActiveArmyRows": [
-        1,
-        2,
-        3,
-        4,
-        4
-      ],
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ArrangementOverflow.Count": 25700,
-      "Runtime.ArrangementReserve": 1,
-      "Campaign.Army": [
+      "Runtime.ArrangementOriginal": [
         {
-          "Species": 100,
+          "Species": 20,
           "Count": 3
         },
         {
@@ -18194,27 +18177,45 @@
         {
           "Species": 22,
           "Count": 3
-        },
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
         }
+      ],
+      "Runtime.ArrangementCount": 1,
+      "Runtime.AuthorityChange": 212,
+      "Runtime.ActiveArmyRows": [
+        1,
+        2,
+        3,
+        4,
+        4
+      ],
+      "Runtime.LastScan": 27,
+      "Runtime.TextBuffer": [
+        11,
+        135,
+        160,
+        233,
+        168,
+        226,
+        160,
+        58,
+        49,
+        53,
+        48,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ]
     },
     "calls_at_entry": [
@@ -18607,9 +18608,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -18627,7 +18628,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -18637,7 +18638,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -18647,7 +18648,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -18657,7 +18658,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -18667,7 +18668,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -18677,7 +18678,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -18687,7 +18688,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -18697,7 +18698,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -18707,7 +18708,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -18717,7 +18718,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -18727,7 +18728,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -18736,9 +18737,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -18756,7 +18757,7 @@
         "DrawArmyCaption",
         [
           1,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -18766,7 +18767,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -18776,7 +18777,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -18786,7 +18787,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -18796,7 +18797,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -18806,7 +18807,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -18816,7 +18817,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -18826,7 +18827,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -18836,7 +18837,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -18846,7 +18847,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -18856,7 +18857,7 @@
         [
           0,
           55,
-          256,
+          257,
           "3"
         ]
       ],
@@ -18864,8 +18865,8 @@
         "KBUI",
         "DrawArmyCaption",
         [
+          256,
           0,
-          240,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -18881,9 +18882,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -18901,7 +18902,7 @@
         "DrawArmyCaption",
         [
           1,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -18911,7 +18912,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -18921,7 +18922,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -18931,7 +18932,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -18941,7 +18942,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -18951,7 +18952,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -18961,7 +18962,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -18971,7 +18972,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -18981,7 +18982,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -18991,7 +18992,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -19001,7 +19002,7 @@
         [
           0,
           55,
-          256,
+          257,
           "3"
         ]
       ],
@@ -19326,47 +19327,18 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "ArmyOverview.matrix.reserve-back-transfer.(9, 49, 49, 49, 27, 27).filled-False": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.TextBuffer": [
-        11,
-        135,
-        160,
-        233,
-        168,
-        226,
-        160,
-        58,
-        49,
-        53,
-        48,
-        48,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.AuthorityChange": 212,
-      "Runtime.ArrangementOriginal": [
+      "Campaign.Army": [
         {
-          "Species": 20,
+          "Species": 100,
           "Count": 3
         },
         {
@@ -19384,9 +19356,38 @@
         {
           "Species": 22,
           "Count": 3
+        },
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
+        },
+        {
+          "Species": 100,
+          "Count": 0
         }
       ],
-      "Runtime.ArrangementCount": 1,
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
+      "Runtime.ReserveArmyRows": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Runtime.ArrangementReserve": 1,
       "Runtime.ArrangementText": [
         11,
         49,
@@ -19450,27 +19451,9 @@
         0,
         0
       ],
-      "Runtime.ReserveArmyRows": [
-        5,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.LastScan": 27,
-      "Runtime.ActiveArmyRows": [
-        1,
-        2,
-        3,
-        4,
-        4
-      ],
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ArrangementOverflow.Count": 25700,
-      "Runtime.ArrangementReserve": 1,
-      "Campaign.Army": [
+      "Runtime.ArrangementOriginal": [
         {
-          "Species": 100,
+          "Species": 20,
           "Count": 3
         },
         {
@@ -19488,27 +19471,45 @@
         {
           "Species": 22,
           "Count": 3
-        },
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
         }
+      ],
+      "Runtime.ArrangementCount": 1,
+      "Runtime.AuthorityChange": 212,
+      "Runtime.ActiveArmyRows": [
+        1,
+        2,
+        3,
+        4,
+        4
+      ],
+      "Runtime.LastScan": 27,
+      "Runtime.TextBuffer": [
+        11,
+        135,
+        160,
+        233,
+        168,
+        226,
+        160,
+        58,
+        49,
+        53,
+        48,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ]
     },
     "calls_at_entry": [
@@ -19901,9 +19902,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -19921,7 +19922,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -19931,7 +19932,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -19941,7 +19942,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -19951,7 +19952,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -19961,7 +19962,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -19971,7 +19972,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -19981,7 +19982,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -19991,7 +19992,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -20001,7 +20002,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -20011,7 +20012,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -20021,7 +20022,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -20030,9 +20031,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -20050,7 +20051,7 @@
         "DrawArmyCaption",
         [
           1,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -20060,7 +20061,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -20070,7 +20071,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -20080,7 +20081,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -20090,7 +20091,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -20100,7 +20101,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -20110,7 +20111,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -20120,7 +20121,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -20130,7 +20131,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -20140,7 +20141,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -20150,7 +20151,7 @@
         [
           0,
           55,
-          256,
+          257,
           "3"
         ]
       ],
@@ -20159,9 +20160,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -20179,7 +20180,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -20189,7 +20190,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -20199,7 +20200,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -20209,7 +20210,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -20219,7 +20220,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -20229,7 +20230,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -20239,7 +20240,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -20249,7 +20250,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -20259,7 +20260,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -20269,7 +20270,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -20279,7 +20280,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -20288,9 +20289,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -20308,7 +20309,7 @@
         "DrawArmyCaption",
         [
           1,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -20318,7 +20319,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -20328,7 +20329,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -20338,7 +20339,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -20348,7 +20349,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -20358,7 +20359,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -20368,7 +20369,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -20378,7 +20379,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -20388,7 +20389,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -20398,7 +20399,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -20408,7 +20409,7 @@
         [
           0,
           55,
-          256,
+          257,
           "3"
         ]
       ],
@@ -20733,48 +20734,19 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "ArmyOverview.matrix.reserve-back-transfer.(9, 49, 49, 27, 27).filled-True": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.TextBuffer": [
-        11,
-        135,
-        160,
-        233,
-        168,
-        226,
-        160,
-        58,
-        49,
-        53,
-        48,
-        48,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.AuthorityChange": 272,
-      "Runtime.ArrangementOriginal": [
+      "Campaign.Army": [
         {
-          "Species": 20,
-          "Count": 3
+          "Species": 5,
+          "Count": 0
         },
         {
           "Species": 23,
@@ -20791,9 +20763,37 @@
         {
           "Species": 22,
           "Count": 3
+        },
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 6,
+          "Count": 0
+        },
+        {
+          "Species": 7,
+          "Count": 0
+        },
+        {
+          "Species": 8,
+          "Count": 0
+        },
+        {
+          "Species": 9,
+          "Count": 0
         }
       ],
-      "Runtime.ArrangementCount": 5,
+      "Runtime.ArrangementOverflow.Count": 3,
+      "Runtime.ArrangementOverflow.Species": 100,
+      "Runtime.ReserveArmyRows": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
       "Runtime.ArrangementText": [
         10,
         53,
@@ -20857,27 +20857,10 @@
         0,
         0
       ],
-      "Runtime.ReserveArmyRows": [
-        5,
-        6,
-        7,
-        8,
-        9
-      ],
-      "Runtime.LastScan": 27,
-      "Runtime.ActiveArmyRows": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ArrangementOverflow.Count": 3,
-      "Campaign.Army": [
+      "Runtime.ArrangementOriginal": [
         {
-          "Species": 5,
-          "Count": 0
+          "Species": 20,
+          "Count": 3
         },
         {
           "Species": 23,
@@ -20894,27 +20877,45 @@
         {
           "Species": 22,
           "Count": 3
-        },
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 6,
-          "Count": 0
-        },
-        {
-          "Species": 7,
-          "Count": 0
-        },
-        {
-          "Species": 8,
-          "Count": 0
-        },
-        {
-          "Species": 9,
-          "Count": 0
         }
+      ],
+      "Runtime.ArrangementCount": 5,
+      "Runtime.AuthorityChange": 272,
+      "Runtime.ActiveArmyRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "Runtime.LastScan": 27,
+      "Runtime.TextBuffer": [
+        11,
+        135,
+        160,
+        233,
+        168,
+        226,
+        160,
+        58,
+        49,
+        53,
+        48,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ]
     },
     "calls_at_entry": [
@@ -21307,9 +21308,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -21327,7 +21328,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -21337,7 +21338,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -21347,7 +21348,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -21357,7 +21358,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -21367,7 +21368,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -21377,7 +21378,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -21387,7 +21388,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -21397,7 +21398,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -21407,7 +21408,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -21417,7 +21418,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -21427,7 +21428,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -21437,7 +21438,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -21447,7 +21448,7 @@
         [
           0,
           55,
-          256,
+          257,
           "0"
         ]
       ],
@@ -21457,7 +21458,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -21467,7 +21468,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -21477,7 +21478,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -21487,7 +21488,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -21497,7 +21498,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -21507,7 +21508,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -21517,7 +21518,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -21527,7 +21528,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -21536,9 +21537,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -21556,7 +21557,7 @@
         "DrawArmyCaption",
         [
           1,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -21566,7 +21567,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -21576,7 +21577,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -21586,7 +21587,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -21596,7 +21597,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -21606,7 +21607,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -21616,7 +21617,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -21626,7 +21627,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -21636,7 +21637,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -21646,7 +21647,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -21656,7 +21657,7 @@
         [
           0,
           55,
-          256,
+          257,
           "0"
         ]
       ],
@@ -21666,7 +21667,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -21676,7 +21677,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -21686,7 +21687,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -21696,7 +21697,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -21706,7 +21707,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -21716,7 +21717,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -21726,7 +21727,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -21736,7 +21737,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -21746,7 +21747,7 @@
         [
           0,
           42,
-          296,
+          297,
           "6) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -21756,7 +21757,7 @@
         [
           0,
           55,
-          296,
+          297,
           "3"
         ]
       ],
@@ -21765,9 +21766,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -21785,7 +21786,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -21795,7 +21796,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -21805,7 +21806,7 @@
         [
           0,
           16,
-          256,
+          257,
           "0"
         ]
       ],
@@ -21815,7 +21816,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -21825,7 +21826,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -21835,7 +21836,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -21845,7 +21846,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -21855,7 +21856,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -21865,7 +21866,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -21875,7 +21876,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -21885,7 +21886,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -21895,7 +21896,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -21905,7 +21906,7 @@
         [
           0,
           55,
-          256,
+          257,
           "3"
         ]
       ],
@@ -21915,7 +21916,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -21925,7 +21926,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -21935,7 +21936,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -21945,7 +21946,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -21955,7 +21956,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -21965,7 +21966,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -21975,7 +21976,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -21985,7 +21986,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -22398,67 +22399,24 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "ArmyOverview.matrix.reserve-back-transfer.(9, 9, 54, 27, 27).filled-True": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.TextBuffer": [
-        11,
-        135,
-        160,
-        233,
-        168,
-        226,
-        160,
-        58,
-        49,
-        53,
-        48,
-        48,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
+      "Runtime.ArrangementOverflow.Count": 25700,
+      "Runtime.ArrangementOverflow.Species": 100,
+      "Runtime.ReserveArmyRows": [
+        5,
+        6,
+        7,
+        8,
+        9
       ],
-      "Runtime.AuthorityChange": 272,
-      "Runtime.ArrangementOriginal": [
-        {
-          "Species": 20,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        }
-      ],
-      "Runtime.ArrangementCount": 5,
       "Runtime.ArrangementText": [
         10,
         53,
@@ -22522,14 +22480,30 @@
         0,
         0
       ],
-      "Runtime.ReserveArmyRows": [
-        5,
-        6,
-        7,
-        8,
-        9
+      "Runtime.ArrangementOriginal": [
+        {
+          "Species": 20,
+          "Count": 3
+        },
+        {
+          "Species": 23,
+          "Count": 3
+        },
+        {
+          "Species": 17,
+          "Count": 3
+        },
+        {
+          "Species": 18,
+          "Count": 3
+        },
+        {
+          "Species": 22,
+          "Count": 3
+        }
       ],
-      "Runtime.LastScan": 27,
+      "Runtime.ArrangementCount": 5,
+      "Runtime.AuthorityChange": 272,
       "Runtime.ActiveArmyRows": [
         0,
         1,
@@ -22537,8 +22511,35 @@
         3,
         4
       ],
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.ArrangementOverflow.Count": 25700
+      "Runtime.LastScan": 27,
+      "Runtime.TextBuffer": [
+        11,
+        135,
+        160,
+        233,
+        168,
+        226,
+        160,
+        58,
+        49,
+        53,
+        48,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     "calls_at_entry": [
       [
@@ -22930,9 +22931,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -22950,7 +22951,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -22960,7 +22961,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -22970,7 +22971,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -22980,7 +22981,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -22990,7 +22991,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -23000,7 +23001,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -23010,7 +23011,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -23020,7 +23021,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -23030,7 +23031,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -23040,7 +23041,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -23050,7 +23051,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -23060,7 +23061,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -23070,7 +23071,7 @@
         [
           0,
           55,
-          256,
+          257,
           "0"
         ]
       ],
@@ -23080,7 +23081,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -23090,7 +23091,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -23100,7 +23101,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -23110,7 +23111,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -23120,7 +23121,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -23130,7 +23131,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -23140,7 +23141,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -23150,7 +23151,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -23158,8 +23159,8 @@
         "KBUI",
         "DrawArmyCaption",
         [
-          1,
-          240,
+          257,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -23175,9 +23176,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -23195,7 +23196,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -23205,7 +23206,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -23215,7 +23216,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -23225,7 +23226,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -23235,7 +23236,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -23245,7 +23246,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -23255,7 +23256,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -23265,7 +23266,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -23275,7 +23276,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -23285,7 +23286,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -23295,7 +23296,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -23305,7 +23306,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -23315,7 +23316,7 @@
         [
           0,
           55,
-          256,
+          257,
           "0"
         ]
       ],
@@ -23325,7 +23326,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -23335,7 +23336,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -23345,7 +23346,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -23355,7 +23356,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -23365,7 +23366,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -23375,7 +23376,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -23385,7 +23386,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -23395,7 +23396,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -23790,8 +23791,7 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "ArmyOverview.matrix.reserve-back-transfer.(9, 49, 9, 54, 27, 27).filled-True": {
     "result": 0,
@@ -23800,36 +23800,8 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.TextBuffer": [
-        11,
-        135,
-        160,
-        233,
-        168,
-        226,
-        160,
-        58,
-        49,
-        53,
-        48,
-        48,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.ArrangementCount": 5,
-      "Runtime.ArrangementReserve": 1,
+      "Runtime.ArrangementOverflow.Count": 3,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.ReserveArmyRows": [
         5,
         6,
@@ -23837,7 +23809,7 @@
         8,
         9
       ],
-      "Runtime.AuthorityChange": 272,
+      "Runtime.ArrangementReserve": 1,
       "Runtime.ArrangementText": [
         11,
         54,
@@ -23901,16 +23873,6 @@
         0,
         0
       ],
-      "Runtime.ArrangementOverflow.Count": 3,
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.LastScan": 27,
-      "Runtime.ActiveArmyRows": [
-        1,
-        2,
-        3,
-        4,
-        4
-      ],
       "Runtime.ArrangementOriginal": [
         {
           "Species": 20,
@@ -23932,6 +23894,44 @@
           "Species": 22,
           "Count": 3
         }
+      ],
+      "Runtime.ArrangementCount": 5,
+      "Runtime.AuthorityChange": 272,
+      "Runtime.ActiveArmyRows": [
+        1,
+        2,
+        3,
+        4,
+        4
+      ],
+      "Runtime.LastScan": 27,
+      "Runtime.TextBuffer": [
+        11,
+        135,
+        160,
+        233,
+        168,
+        226,
+        160,
+        58,
+        49,
+        53,
+        48,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ]
     },
     "calls_at_entry": [
@@ -24324,9 +24324,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -24344,7 +24344,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -24354,7 +24354,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -24364,7 +24364,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -24374,7 +24374,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -24384,7 +24384,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -24394,7 +24394,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -24404,7 +24404,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -24414,7 +24414,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -24424,7 +24424,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -24434,7 +24434,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -24444,7 +24444,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -24454,7 +24454,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -24464,7 +24464,7 @@
         [
           0,
           55,
-          256,
+          257,
           "0"
         ]
       ],
@@ -24474,7 +24474,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -24484,7 +24484,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -24494,7 +24494,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -24504,7 +24504,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -24514,7 +24514,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -24524,7 +24524,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -24534,7 +24534,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -24544,7 +24544,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -24553,9 +24553,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -24573,7 +24573,7 @@
         "DrawArmyCaption",
         [
           1,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -24583,7 +24583,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -24593,7 +24593,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -24603,7 +24603,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -24613,7 +24613,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -24623,7 +24623,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -24633,7 +24633,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -24643,7 +24643,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -24653,7 +24653,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -24663,7 +24663,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -24673,7 +24673,7 @@
         [
           0,
           55,
-          256,
+          257,
           "0"
         ]
       ],
@@ -24683,7 +24683,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -24693,7 +24693,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -24703,7 +24703,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -24713,7 +24713,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -24723,7 +24723,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -24733,7 +24733,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -24743,7 +24743,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -24753,7 +24753,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -24763,7 +24763,7 @@
         [
           0,
           42,
-          296,
+          297,
           "6) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -24773,7 +24773,7 @@
         [
           0,
           55,
-          296,
+          297,
           "3"
         ]
       ],
@@ -24781,8 +24781,8 @@
         "KBUI",
         "DrawArmyCaption",
         [
+          256,
           0,
-          240,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -24798,9 +24798,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -24818,7 +24818,7 @@
         "DrawArmyCaption",
         [
           1,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -24828,7 +24828,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -24838,7 +24838,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -24848,7 +24848,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -24858,7 +24858,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -24868,7 +24868,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -24878,7 +24878,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -24888,7 +24888,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -24898,7 +24898,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -24908,7 +24908,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -24918,7 +24918,7 @@
         [
           0,
           55,
-          256,
+          257,
           "0"
         ]
       ],
@@ -24928,7 +24928,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -24938,7 +24938,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -24948,7 +24948,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -24958,7 +24958,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -24968,7 +24968,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -24978,7 +24978,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -24988,7 +24988,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -24998,7 +24998,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -25008,7 +25008,7 @@
         [
           0,
           42,
-          296,
+          297,
           "6) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -25018,7 +25018,7 @@
         [
           0,
           55,
-          296,
+          297,
           "3"
         ]
       ],
@@ -25464,36 +25464,7 @@
           "Count": 0
         }
       ],
-      "Runtime.TextBuffer": [
-        11,
-        135,
-        160,
-        233,
-        168,
-        226,
-        160,
-        58,
-        49,
-        53,
-        48,
-        48,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.ArrangementCount": 5,
-      "Runtime.ArrangementReserve": 1,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.ReserveArmyRows": [
         5,
         6,
@@ -25501,7 +25472,7 @@
         8,
         9
       ],
-      "Runtime.AuthorityChange": 272,
+      "Runtime.ArrangementReserve": 1,
       "Runtime.ArrangementText": [
         8,
         54,
@@ -25565,15 +25536,6 @@
         0,
         0
       ],
-      "Runtime.ArrangementOverflow.Species": 100,
-      "Runtime.LastScan": 27,
-      "Runtime.ActiveArmyRows": [
-        1,
-        2,
-        3,
-        4,
-        4
-      ],
       "Runtime.ArrangementOriginal": [
         {
           "Species": 20,
@@ -25595,6 +25557,44 @@
           "Species": 22,
           "Count": 3
         }
+      ],
+      "Runtime.ArrangementCount": 5,
+      "Runtime.AuthorityChange": 272,
+      "Runtime.ActiveArmyRows": [
+        1,
+        2,
+        3,
+        4,
+        4
+      ],
+      "Runtime.LastScan": 27,
+      "Runtime.TextBuffer": [
+        11,
+        135,
+        160,
+        233,
+        168,
+        226,
+        160,
+        58,
+        49,
+        53,
+        48,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ]
     },
     "calls_at_entry": [
@@ -25987,9 +25987,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -26007,7 +26007,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -26017,7 +26017,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -26027,7 +26027,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -26037,7 +26037,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -26047,7 +26047,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -26057,7 +26057,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -26067,7 +26067,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -26077,7 +26077,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -26087,7 +26087,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -26097,7 +26097,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -26107,7 +26107,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -26117,7 +26117,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -26127,7 +26127,7 @@
         [
           0,
           55,
-          256,
+          257,
           "0"
         ]
       ],
@@ -26137,7 +26137,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -26147,7 +26147,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -26157,7 +26157,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -26167,7 +26167,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -26177,7 +26177,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -26187,7 +26187,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -26197,7 +26197,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -26207,7 +26207,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -26216,9 +26216,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -26236,7 +26236,7 @@
         "DrawArmyCaption",
         [
           1,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -26246,7 +26246,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -26256,7 +26256,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -26266,7 +26266,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -26276,7 +26276,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -26286,7 +26286,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -26296,7 +26296,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -26306,7 +26306,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -26316,7 +26316,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -26326,7 +26326,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -26336,7 +26336,7 @@
         [
           0,
           55,
-          256,
+          257,
           "0"
         ]
       ],
@@ -26346,7 +26346,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -26356,7 +26356,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -26366,7 +26366,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -26376,7 +26376,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -26386,7 +26386,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -26396,7 +26396,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -26406,7 +26406,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -26416,7 +26416,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -26426,7 +26426,7 @@
         [
           0,
           42,
-          296,
+          297,
           "6) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -26436,7 +26436,7 @@
         [
           0,
           55,
-          296,
+          297,
           "3"
         ]
       ],
@@ -26445,9 +26445,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -26465,7 +26465,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -26475,7 +26475,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -26485,7 +26485,7 @@
         [
           0,
           16,
-          256,
+          257,
           "0"
         ]
       ],
@@ -26495,7 +26495,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -26505,7 +26505,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -26515,7 +26515,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -26525,7 +26525,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -26535,7 +26535,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -26545,7 +26545,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -26555,7 +26555,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -26565,7 +26565,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -26575,7 +26575,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -26585,7 +26585,7 @@
         [
           0,
           55,
-          256,
+          257,
           "3"
         ]
       ],
@@ -26595,7 +26595,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -26605,7 +26605,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -26615,7 +26615,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -26625,7 +26625,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -26635,7 +26635,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -26645,7 +26645,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -26655,7 +26655,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -26665,7 +26665,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -26674,9 +26674,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -26694,7 +26694,7 @@
         "DrawArmyCaption",
         [
           1,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -26704,7 +26704,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -26714,7 +26714,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -26724,7 +26724,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -26734,7 +26734,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -26744,7 +26744,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -26754,7 +26754,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -26764,7 +26764,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -26774,7 +26774,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -26784,7 +26784,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -26794,7 +26794,7 @@
         [
           0,
           55,
-          256,
+          257,
           "3"
         ]
       ],
@@ -26804,7 +26804,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -26814,7 +26814,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -26824,7 +26824,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -26834,7 +26834,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -26844,7 +26844,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -26854,7 +26854,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -26864,7 +26864,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -26874,7 +26874,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -26884,7 +26884,7 @@
         [
           0,
           42,
-          296,
+          297,
           "6) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -26894,7 +26894,7 @@
         [
           0,
           55,
-          296,
+          297,
           "0"
         ]
       ],
@@ -27749,16 +27749,8 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.ArrangementOverflow.Count": 3,
-      "Runtime.LastScan": 27,
-      "Runtime.ActiveArmyRows": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.ReserveArmyRows": [
         5,
         6,
@@ -27766,36 +27758,6 @@
         8,
         9
       ],
-      "Runtime.TextBuffer": [
-        11,
-        135,
-        160,
-        233,
-        168,
-        226,
-        160,
-        58,
-        49,
-        53,
-        48,
-        48,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.ArrangementCount": 5,
-      "Runtime.AuthorityChange": 272,
       "Runtime.ArrangementText": [
         10,
         53,
@@ -27880,6 +27842,44 @@
           "Species": 22,
           "Count": 3
         }
+      ],
+      "Runtime.ArrangementCount": 5,
+      "Runtime.AuthorityChange": 272,
+      "Runtime.ActiveArmyRows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "Runtime.LastScan": 27,
+      "Runtime.TextBuffer": [
+        11,
+        135,
+        160,
+        233,
+        168,
+        226,
+        160,
+        58,
+        49,
+        53,
+        48,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ]
     },
     "calls_at_entry": [
@@ -28272,9 +28272,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -28292,7 +28292,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -28302,7 +28302,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -28312,7 +28312,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -28322,7 +28322,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -28332,7 +28332,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -28342,7 +28342,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -28352,7 +28352,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -28362,7 +28362,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -28372,7 +28372,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -28382,7 +28382,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -28392,7 +28392,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -28402,7 +28402,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -28412,7 +28412,7 @@
         [
           0,
           55,
-          256,
+          257,
           "0"
         ]
       ],
@@ -28422,7 +28422,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -28432,7 +28432,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -28442,7 +28442,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -28452,7 +28452,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -28462,7 +28462,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -28472,7 +28472,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -28482,7 +28482,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -28492,7 +28492,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -28501,9 +28501,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -28521,7 +28521,7 @@
         "DrawArmyCaption",
         [
           1,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -28531,7 +28531,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -28541,7 +28541,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -28551,7 +28551,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -28561,7 +28561,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -28571,7 +28571,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -28581,7 +28581,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -28591,7 +28591,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -28601,7 +28601,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -28611,7 +28611,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -28621,7 +28621,7 @@
         [
           0,
           55,
-          256,
+          257,
           "0"
         ]
       ],
@@ -28631,7 +28631,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -28641,7 +28641,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -28651,7 +28651,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -28661,7 +28661,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -28671,7 +28671,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -28681,7 +28681,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -28691,7 +28691,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -28701,7 +28701,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -28711,7 +28711,7 @@
         [
           0,
           42,
-          296,
+          297,
           "6) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -28721,7 +28721,7 @@
         [
           0,
           55,
-          296,
+          297,
           "3"
         ]
       ],
@@ -28730,9 +28730,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -28750,7 +28750,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -28760,7 +28760,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -28770,7 +28770,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -28780,7 +28780,7 @@
         [
           0,
           3,
-          264,
+          265,
           "2) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -28790,7 +28790,7 @@
         [
           0,
           16,
-          264,
+          265,
           "3"
         ]
       ],
@@ -28800,7 +28800,7 @@
         [
           0,
           3,
-          272,
+          273,
           "3) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -28810,7 +28810,7 @@
         [
           0,
           16,
-          272,
+          273,
           "3"
         ]
       ],
@@ -28820,7 +28820,7 @@
         [
           0,
           3,
-          280,
+          281,
           "4) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -28830,7 +28830,7 @@
         [
           0,
           16,
-          280,
+          281,
           "3"
         ]
       ],
@@ -28840,7 +28840,7 @@
         [
           0,
           3,
-          288,
+          289,
           "5) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -28850,7 +28850,7 @@
         [
           0,
           16,
-          288,
+          289,
           "3"
         ]
       ],
@@ -28860,7 +28860,7 @@
         [
           0,
           42,
-          256,
+          257,
           "1) \u042d\u041b\u042c\u0424\u042b"
         ]
       ],
@@ -28870,7 +28870,7 @@
         [
           0,
           55,
-          256,
+          257,
           "0"
         ]
       ],
@@ -28880,7 +28880,7 @@
         [
           0,
           42,
-          264,
+          265,
           "2) \u0412\u0418\u0422\u042f\u0417\u0418"
         ]
       ],
@@ -28890,7 +28890,7 @@
         [
           0,
           55,
-          264,
+          265,
           "0"
         ]
       ],
@@ -28900,7 +28900,7 @@
         [
           0,
           42,
-          272,
+          273,
           "3) \u0417\u041e\u041c\u0411\u0418"
         ]
       ],
@@ -28910,7 +28910,7 @@
         [
           0,
           55,
-          272,
+          273,
           "0"
         ]
       ],
@@ -28920,7 +28920,7 @@
         [
           0,
           42,
-          280,
+          281,
           "4) \u0413\u041e\u0420\u0418\u041b\u041b\u042b"
         ]
       ],
@@ -28930,7 +28930,7 @@
         [
           0,
           55,
-          280,
+          281,
           "0"
         ]
       ],
@@ -28940,7 +28940,7 @@
         [
           0,
           42,
-          288,
+          289,
           "5) \u041a\u0410\u0420\u041b\u0418\u041a\u0418"
         ]
       ],
@@ -28950,7 +28950,7 @@
         [
           0,
           55,
-          288,
+          289,
           "0"
         ]
       ],
@@ -29354,45 +29354,8 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.ArrangementOverflow.Count": 25700,
-      "Runtime.LastScan": 27,
-      "Runtime.ActiveArmyRows": [
-        1,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.TextBuffer": [
-        8,
-        135,
-        160,
-        233,
-        168,
-        226,
-        160,
-        58,
-        54,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "Runtime.AuthorityChange": 32,
+      "Runtime.ArrangementOverflow.Species": 100,
       "Runtime.ArrangementText": [
         12,
         49,
@@ -29477,6 +29440,43 @@
           "Species": 100,
           "Count": 0
         }
+      ],
+      "Runtime.AuthorityChange": 32,
+      "Runtime.ActiveArmyRows": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Runtime.LastScan": 27,
+      "Runtime.TextBuffer": [
+        8,
+        135,
+        160,
+        233,
+        168,
+        226,
+        160,
+        58,
+        54,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ]
     },
     "calls_at_entry": [
@@ -29589,9 +29589,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -29609,7 +29609,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -29619,7 +29619,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0420\u0415\u0421\u0422\u042c\u042f\u041d\u0415"
         ]
       ],
@@ -29629,7 +29629,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],
@@ -29637,8 +29637,8 @@
         "KBUI",
         "DrawArmyCaption",
         [
-          1,
-          240,
+          257,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -29654,9 +29654,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -29674,7 +29674,7 @@
         "DrawArmyCaption",
         [
           0,
-          240,
+          0,
           "\u0411\u041e\u0415\u0412\u041e\u0419 \u0420\u0415\u0417\u0415\u0420\u0412"
         ]
       ],
@@ -29684,7 +29684,7 @@
         [
           0,
           3,
-          256,
+          257,
           "1) \u041a\u0420\u0415\u0421\u0422\u042c\u042f\u041d\u0415"
         ]
       ],
@@ -29694,7 +29694,7 @@
         [
           0,
           16,
-          256,
+          257,
           "3"
         ]
       ],

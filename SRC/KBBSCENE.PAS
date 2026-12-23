@@ -157,17 +157,17 @@ const
   FleeHelp = '(F10)  Бежать с поля боя';
 
 begin
-  DrawDialog(8, 230, 488, 320);
+  DialogBegin(DialogMin);
   HeaderPrompt(6);
-  DrawText(false, 2, 240, ReserveHelp);
-  DrawText(false, 2, 248, ShowUnitsHelp);
-  DrawText(false, 2, 256, EndTurnHelp);
-  DrawText(false, 2, 264, FlyHelp);
-  DrawText(false, 2, 272, MoveHelp);
-  DrawText(false, 2, 280, NextUnitHelp);
-  DrawText(false, 2, 288, ShootHelp);
-  DrawText(false, 2, 296, MagicHelp);
-  DrawText(false, 2, 304, FleeHelp);
+  DialogText(false, 0, 0, ReserveHelp);
+  DialogText(false, 0, 1, ShowUnitsHelp);
+  DialogText(false, 0, 2, EndTurnHelp);
+  DialogText(false, 0, 3, FlyHelp);
+  DialogText(false, 0, 4, MoveHelp);
+  DialogText(false, 0, 5, NextUnitHelp);
+  DialogText(false, 0, 6, ShootHelp);
+  DialogText(false, 0, 7, MagicHelp);
+  DialogText(false, 0, 8, FleeHelp);
   Game.Runtime.LastScan := ReadScanCode;
   RedrawLowerRows;
 end;

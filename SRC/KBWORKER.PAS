@@ -104,22 +104,22 @@ begin
 end;
 
 begin
-  DrawDialog(8, 230, 488, 320);
+  DialogBegin(DialogMin);
   HeaderPrompt(29);
-  DrawText(false, 2, 240, '€’ˆŠˆ');
-  DrawText(false, 2, 256, '1) «®â­¨ª¨ :');
+  DialogTitle('€’ˆŠˆ');
+  MenuItem(1, true, '1) «®â­¨ª¨ :');
   Str(Game.Campaign.Carpenters, Number);
-  DrawText(false, 16, 256, Number);
-  DrawText(false, 2, 264, '2) ‹¥á®pã¡ë :');
+  DialogText(false, 14, 2, Number);
+  MenuItem(2, true, '2) ‹¥á®pã¡ë :');
   Str(Game.Campaign.Woodcutters, Number);
-  DrawText(false, 16, 264, Number);
-  DrawText(false, 2, 272, '3) ‡¥¬«¥ª®¯ë:');
+  DialogText(false, 14, 3, Number);
+  MenuItem(3, true, '3) ‡¥¬«¥ª®¯ë:');
   Str(Game.Campaign.Diggers, Number);
-  DrawText(false, 16, 272, Number);
-  DrawText(false, 2, 280, '4) Š ¬­¥â¥áë:');
+  DialogText(false, 14, 4, Number);
+  MenuItem(4, true, '4) Š ¬­¥â¥áë:');
   Str(Game.Campaign.Stonecutters, Number);
-  DrawText(false, 16, 280, Number);
-  Game.Runtime.LastScan := ReadCharCode;
+  DialogText(false, 14, 5, Number);
+  Game.Runtime.LastScan := MenuSelect(1, 4, 2, MenuCancel + MenuOnce);
 
   case Game.Runtime.LastScan of
     49: if Game.Campaign.Carpenters > 0 then EditTerrain(Game.Campaign.Carpenters, 32, 32, 4)

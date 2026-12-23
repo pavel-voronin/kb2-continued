@@ -7,22 +7,22 @@
     "KBBATTLE": "7308cc855d95cda4469b4c21f6d690b16bc5bae20e46c417b6fcb375c8536d64",
     "KBBDMG": "cf2dff2cda7bfe97073329a08d7a64aef4f7978a3b30aa9df61a9f655b551a4c",
     "KBBDRAW": "003a599ea9d1d2dc3a7e189ba2364ad3339066d08bfaaec929d8a6e71e017e7d",
-    "KBBMAGIC": "0bd5a62741860178c31e32aebc17db127ba58f94b28e5547ac1b4c72756ea1fa",
-    "KBBRES": "4d3c32d6e6d11420df82c830fa3b9d692acc1e1491ae7eae2ddd10f45f813c1b",
+    "KBBMAGIC": "c8a381448d5cef6860404cc03e8132a4cc4a097a55ca386dd86cb9cc5463d879",
+    "KBBRES": "9af28ca1a09ee6dee17d0d0b49f6437476b029fd792a83622d50c875c704e53d",
     "KBBTYPE": "a1f683ea51f8f8f7ab4ad6f5f46085c2014391b4bb0c566b368444353ed40030",
-    "KBCAL": "e10bc0cc2a7ad72cd48d4e394ec02029f7fa57231045a733727018174ebf1293",
-    "KBCASTLE": "f0d8ba3875b0506a8fbc22ca4cdce18d52e432fd6fa5656a632f83019a2520ce",
-    "KBEVENTS": "e08566d5899ecb46f0da6d710868c46f1d10406590f0374d8629b650dbb02f23",
+    "KBCAL": "a687dffea6516934d75d20372d560f6a630f0340e1928d8c0209c3fc522b003a",
+    "KBCASTLE": "e3fd35f07e5b9a29d08ab71124e82265cdd608999eed55fe95697fa55b3ed464",
+    "KBEVENTS": "ef3aa1b2fc41107289695f1fbc95fb00e4011f168c2985f7ced7775c234b80d2",
     "KBGEN": "087edf69ac0b2c397ad85cb78b2a2959cc9e0f4e897bef3504742988dd019952",
-    "KBMAGIC": "c4fb26228be3656cd7be75c21ea5931e0fa61a1e33910bb0e6b31edc6a535287",
+    "KBMAGIC": "d24d28f894b0dde0d273241a45966641a52500bc8d80dd5b75f1b2c0b35bc327",
     "KBPLAYER": "47a9a6f8242d1f60d9eaaa4503315aba11e1ddc9fdf098bec97e0dbe2e463414",
-    "KBSCROLL": "f7b81e82782388913d09434093014d77bdfbd9058e4f34aa6cc299236312e588",
-    "KBSTART": "9cb57ff108b41e6ae3c48a1f9a86cbd7fdef607af10a997cd32fc5cab697b30f",
+    "KBSCROLL": "32643c85f624080425e6d1c979e9b7152d8f94a43be35796bcbdf6f008cae1e8",
+    "KBSTART": "55ac9b9afa56dc519bd24a8121bd69b91d42e2f4d931e1a5cba85403713c1e0b",
     "KBSTATE": "0dbf3787fafa84adbd0362e55aca5f4aed979c3f200651576706b1e62cdf8c97",
     "KBTABLES": "efa151754d92b4c0486aec1dd956854fbfa07a04e7790ecb885c92776424ecf0",
-    "KBTOWN": "28f3138d0731e48df74651b81e68314cb97c04084e40ad472e065f4b3bf38bf6",
+    "KBTOWN": "8786e1198772fe550c7b14a3fdc2db54dfb94317d5e9d001f930ccc6f6fb9034",
     "KBTYPES": "2ee1c73d93fb50edeff9dd01985c94f9b04fe0500f1bda3a5cb1972fb512e6cb",
-    "KBWIZARD": "fba7f23e9772050ad113009dd0117f81a958481b0e058eb5e9021c70f8c8a62c",
+    "KBWIZARD": "b7e72055d9886a61b9939da86ed9d180f979614aba5cb9ab6bb831d1d32c9f26",
     "KBWORLD": "d3d192b3130ff17b571c8bbf85bafc016cd51021939afc15d975d3ac0e8eeb94"
   },
   "compiler": {
@@ -554,7 +554,7 @@
       "points": [
         {
           "module": "KBBMAGIC",
-          "local_id": 279,
+          "local_id": 276,
           "line": 247,
           "shape": {
             "routine": "magicmenu",
@@ -636,7 +636,7 @@
       "points": [
         {
           "module": "KBCASTLE",
-          "local_id": 67,
+          "local_id": 64,
           "line": 57,
           "shape": {
             "routine": "castlevisit.audience",
@@ -674,7 +674,7 @@
       "points": [
         {
           "module": "KBCASTLE",
-          "local_id": 390,
+          "local_id": 383,
           "line": 455,
           "shape": {
             "routine": "castlevisit",
@@ -685,13 +685,13 @@
               "of",
               "0",
               ":",
-              "drawtext",
+              "dialogtext",
               "(",
               "false",
               ",",
-              "6",
+              "dialogcenter",
               ",",
-              "264",
+              "3",
               ",",
               "'Деpжись подальше от этого замка, иначе ты покойник !'",
               ")",
@@ -723,13 +723,13 @@
               "of",
               "0",
               ":",
-              "drawtext",
+              "dialogtext",
               "(",
               "false",
               ",",
-              "17",
+              "dialogcenter",
               ",",
-              "272",
+              "4",
               ",",
               "powerlostmessage",
               ")",
@@ -778,7 +778,7 @@
       "points": [
         {
           "module": "KBEVENTS",
-          "local_id": 424,
+          "local_id": 401,
           "line": 506,
           "shape": {
             "routine": "talkingstonevisit.workshop.applyeffect",
@@ -816,7 +816,7 @@
       "points": [
         {
           "module": "KBMAGIC",
-          "local_id": 375,
+          "local_id": 284,
           "line": 356,
           "shape": {
             "routine": "adventuremagic",
@@ -856,7 +856,7 @@
       "points": [
         {
           "module": "KBSCROLL",
-          "local_id": 91,
+          "local_id": 90,
           "line": 136,
           "shape": {
             "routine": "paperscrollvisit",
@@ -871,13 +871,13 @@
               "of",
               "1",
               ":",
-              "drawtext",
+              "dialogtext",
               "(",
               "false",
               ",",
-              "26",
+              "dialogcenter",
               ",",
-              "264"
+              "3"
             ]
           }
         }
@@ -894,7 +894,7 @@
       "points": [
         {
           "module": "KBSTART",
-          "local_id": 221,
+          "local_id": 175,
           "line": 240,
           "shape": {
             "routine": "startupmenu",
@@ -932,7 +932,7 @@
       "points": [
         {
           "module": "KBWIZARD",
-          "local_id": 383,
+          "local_id": 337,
           "line": 373,
           "shape": {
             "routine": "wizardvisit",

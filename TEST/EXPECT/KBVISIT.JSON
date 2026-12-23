@@ -66,17 +66,12 @@
   "WanderingArmyVisit.empty": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
       "Runtime.LastScan": 1
     },
-    "buffers": {},
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "effects": [],
-    "ports": [],
-    "os_events": [],
     "calls_at_entry": [
       [
         "KBREPORT",
@@ -92,8 +87,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -104,22 +99,22 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "WanderingArmyVisit.army": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
       "Runtime.LastScan": 1
     },
-    "buffers": {},
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "effects": [],
-    "ports": [],
-    "os_events": [],
     "calls_at_entry": [
       [
         "KBREPORT",
@@ -135,8 +130,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -147,7 +142,12 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "BoardShip.empty": {
     "result": 0,
@@ -250,17 +250,12 @@
   "RitualGuardianVisit.empty": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
       "Runtime.LastScan": 1
     },
-    "buffers": {},
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "effects": [],
-    "ports": [],
-    "os_events": [],
     "calls_at_entry": [
       [
         "KBREPORT",
@@ -276,8 +271,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -288,22 +283,22 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "RitualGuardianVisit.army": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
       "Runtime.LastScan": 1
     },
-    "buffers": {},
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "effects": [],
-    "ports": [],
-    "os_events": [],
     "calls_at_entry": [
       [
         "KBREPORT",
@@ -319,8 +314,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -331,7 +326,12 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "RegrowMountain.empty": {
     "result": 0,
@@ -372,10 +372,10 @@
   "TreasureVisit.empty": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 1655067934,
+    "output": "",
     "state_delta": {
-      "Campaign.Gold": 100240,
-      "Runtime.LastScan": 49,
-      "Runtime.CueFrequency": 240,
       "Runtime.TextBuffer": [
         1,
         52,
@@ -404,17 +404,12 @@
         0,
         0
       ],
+      "Runtime.CueFrequency": 240,
+      "Runtime.LastScan": 49,
+      "Campaign.Gold": 100240,
       "World.GenerationCount": 240,
       "World.GenerationLimit": 4
     },
-    "buffers": {},
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "effects": [],
-    "ports": [],
-    "os_events": [],
     "calls_at_entry": [
       [
         "KBADVENT",
@@ -431,9 +426,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -442,7 +437,7 @@
         [
           0,
           2,
-          240,
+          241,
           "\u0417\u041e\u041b\u041e\u0422\u041e: $"
         ]
       ],
@@ -452,7 +447,7 @@
         [
           0,
           11,
-          240,
+          241,
           "240"
         ]
       ],
@@ -462,7 +457,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1) \u0423\u0432\u0435\u043b\u0438\u0447\u0438\u0442\u044c \u0437\u043e\u043b\u043e\u0442\u043e\u0439 \u0437\u0430\u043f\u0430\u0441"
         ]
       ],
@@ -472,7 +467,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2) \u0420\u0430\u0437\u0434\u0430\u0442\u044c \u0432\u043e\u0438\u043d\u0430\u043c, \u043f\u043e\u0432\u044b\u0441\u0438\u0432 \u0441\u0432\u043e\u0439 \u0430\u0432\u0442\u043ep\u0438\u0442\u0435\u0442 \u043d\u0430:"
         ]
       ],
@@ -482,7 +477,7 @@
         [
           0,
           48,
-          264,
+          265,
           "4"
         ]
       ],
@@ -500,15 +495,20 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 1655067934
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TreasureVisit.army": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 1655067934,
+    "output": "",
     "state_delta": {
-      "Campaign.Gold": 2000240,
-      "Runtime.LastScan": 49,
-      "Runtime.CueFrequency": 240,
       "Runtime.TextBuffer": [
         1,
         52,
@@ -537,17 +537,12 @@
         0,
         0
       ],
+      "Runtime.CueFrequency": 240,
+      "Runtime.LastScan": 49,
+      "Campaign.Gold": 2000240,
       "World.GenerationCount": 240,
       "World.GenerationLimit": 4
     },
-    "buffers": {},
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "effects": [],
-    "ports": [],
-    "os_events": [],
     "calls_at_entry": [
       [
         "KBADVENT",
@@ -564,9 +559,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -575,7 +570,7 @@
         [
           0,
           2,
-          240,
+          241,
           "\u0417\u041e\u041b\u041e\u0422\u041e: $"
         ]
       ],
@@ -585,7 +580,7 @@
         [
           0,
           11,
-          240,
+          241,
           "240"
         ]
       ],
@@ -595,7 +590,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1) \u0423\u0432\u0435\u043b\u0438\u0447\u0438\u0442\u044c \u0437\u043e\u043b\u043e\u0442\u043e\u0439 \u0437\u0430\u043f\u0430\u0441"
         ]
       ],
@@ -605,7 +600,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2) \u0420\u0430\u0437\u0434\u0430\u0442\u044c \u0432\u043e\u0438\u043d\u0430\u043c, \u043f\u043e\u0432\u044b\u0441\u0438\u0432 \u0441\u0432\u043e\u0439 \u0430\u0432\u0442\u043ep\u0438\u0442\u0435\u0442 \u043d\u0430:"
         ]
       ],
@@ -615,7 +610,7 @@
         [
           0,
           48,
-          264,
+          265,
           "4"
         ]
       ],
@@ -633,7 +628,12 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 1655067934
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "FindWanderingArmy.empty": {
     "result": 0,
@@ -671,17 +671,12 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 49,
       "Campaign.ScrollCapacity": 101
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBADVENT",
@@ -698,9 +693,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -708,30 +703,30 @@
         "DrawText",
         [
           0,
-          5,
-          272,
+          11,
+          273,
           "M\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u043e\u0435 \u043a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e \u0432\u043e\u043b\u0448\u0435\u0431\u0441\u0442\u0432 \u0443\u0432\u0435\u043b\u0438\u0447\u0438\u0432\u0430\u0435\u0442\u0441\u044f \u043d\u0430 1"
         ]
       ]
     ],
     "creature_delta": {},
-    "random_seed": 1
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TreasureVisit.matrix.roll-0.choice-50": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 50,
       "Campaign.ScrollCapacity": 101
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBADVENT",
@@ -748,9 +743,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -758,23 +753,29 @@
         "DrawText",
         [
           0,
-          5,
-          272,
+          11,
+          273,
           "M\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u043e\u0435 \u043a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e \u0432\u043e\u043b\u0448\u0435\u0431\u0441\u0442\u0432 \u0443\u0432\u0435\u043b\u0438\u0447\u0438\u0432\u0430\u0435\u0442\u0441\u044f \u043d\u0430 1"
         ]
       ]
     ],
     "creature_delta": {},
-    "random_seed": 1
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TreasureVisit.matrix.roll-2.choice-49": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 2966606904,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 49,
       "Runtime.ActionScratch": 9,
+      "Runtime.LastScan": 49,
       "Campaign.Scrolls": [
         2,
         2,
@@ -793,12 +794,6 @@
       ],
       "World.GenerationCount": 3
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBADVENT",
@@ -815,9 +810,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -826,7 +821,7 @@
         [
           0,
           19,
-          272,
+          273,
           "\u0412\u043e\u043b\u0448\u0435\u0431\u0441\u0442\u0432\u043e"
         ]
       ],
@@ -836,22 +831,28 @@
         [
           0,
           30,
-          272,
+          273,
           "\u0428\u0410\u0420\u041e\u0412\u0410\u042f \u041c\u041e\u041b\u041d\u0418\u042f"
         ]
       ]
     ],
     "creature_delta": {},
-    "random_seed": 2966606904
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TreasureVisit.matrix.roll-2.choice-50": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 2966606904,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 50,
       "Runtime.ActionScratch": 9,
+      "Runtime.LastScan": 50,
       "Campaign.Scrolls": [
         2,
         2,
@@ -870,12 +871,6 @@
       ],
       "World.GenerationCount": 3
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBADVENT",
@@ -892,9 +887,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -903,7 +898,7 @@
         [
           0,
           19,
-          272,
+          273,
           "\u0412\u043e\u043b\u0448\u0435\u0431\u0441\u0442\u0432\u043e"
         ]
       ],
@@ -913,22 +908,28 @@
         [
           0,
           30,
-          272,
+          273,
           "\u0428\u0410\u0420\u041e\u0412\u0410\u042f \u041c\u041e\u041b\u041d\u0418\u042f"
         ]
       ]
     ],
     "creature_delta": {},
-    "random_seed": 2966606904
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TreasureVisit.matrix.roll-3.choice-49": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 2235038801,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 49,
       "Runtime.ActionScratch": 7,
+      "Runtime.LastScan": 49,
       "Campaign.Scrolls": [
         2,
         2,
@@ -947,12 +948,6 @@
       ],
       "World.GenerationCount": 4
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBADVENT",
@@ -969,9 +964,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -980,7 +975,7 @@
         [
           0,
           19,
-          272,
+          273,
           "\u0412\u043e\u043b\u0448\u0435\u0431\u0441\u0442\u0432\u043e"
         ]
       ],
@@ -990,22 +985,28 @@
         [
           0,
           30,
-          272,
+          273,
           "\u0422\u0415\u041b\u0415\u041f\u041e\u0420\u0422"
         ]
       ]
     ],
     "creature_delta": {},
-    "random_seed": 2235038801
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TreasureVisit.matrix.roll-3.choice-50": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 2235038801,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 50,
       "Runtime.ActionScratch": 7,
+      "Runtime.LastScan": 50,
       "Campaign.Scrolls": [
         2,
         2,
@@ -1024,12 +1025,6 @@
       ],
       "World.GenerationCount": 4
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBADVENT",
@@ -1046,9 +1041,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1057,7 +1052,7 @@
         [
           0,
           19,
-          272,
+          273,
           "\u0412\u043e\u043b\u0448\u0435\u0431\u0441\u0442\u0432\u043e"
         ]
       ],
@@ -1067,21 +1062,26 @@
         [
           0,
           30,
-          272,
+          273,
           "\u0422\u0415\u041b\u0415\u041f\u041e\u0420\u0422"
         ]
       ]
     ],
     "creature_delta": {},
-    "random_seed": 2235038801
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TreasureVisit.matrix.roll-7.choice-49": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 808654879,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 1,
       "Runtime.TextBuffer": [
         3,
         53,
@@ -1110,15 +1110,10 @@
         0,
         0
       ],
+      "Runtime.LastScan": 1,
       "Campaign.Income": 2000,
       "World.GenerationCount": 9
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBADVENT",
@@ -1135,9 +1130,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1145,8 +1140,8 @@
         "DrawText",
         [
           0,
-          7,
-          248,
+          13,
+          249,
           "\u0412\u044b \u043d\u0430\u0448\u043b\u0438 \u0430\u043b\u043c\u0430\u0437\u044b \u0438 \u0412\u0435\u043b\u0438\u043a\u043e\u0434\u0443\u0448\u043d\u044b\u0439 \u041a\u043ep\u043e\u043b\u044c \u0443\u0432\u0435\u043b\u0438\u0447\u0438\u0432\u0430\u0435\u0442"
         ]
       ],
@@ -1156,7 +1151,7 @@
         [
           0,
           17,
-          264,
+          265,
           "\u0412\u0430\u0448\u0435 \u0436\u0430\u043b\u043e\u0432\u0430\u043d\u0438\u0435 \u043d\u0430 ($):"
         ]
       ],
@@ -1166,7 +1161,7 @@
         [
           0,
           38,
-          264,
+          265,
           "500"
         ]
       ],
@@ -1184,15 +1179,20 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 808654879
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TreasureVisit.matrix.roll-7.choice-50": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 808654879,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 1,
       "Runtime.TextBuffer": [
         3,
         53,
@@ -1221,15 +1221,10 @@
         0,
         0
       ],
+      "Runtime.LastScan": 1,
       "Campaign.Income": 2000,
       "World.GenerationCount": 9
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBADVENT",
@@ -1246,9 +1241,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1256,8 +1251,8 @@
         "DrawText",
         [
           0,
-          7,
-          248,
+          13,
+          249,
           "\u0412\u044b \u043d\u0430\u0448\u043b\u0438 \u0430\u043b\u043c\u0430\u0437\u044b \u0438 \u0412\u0435\u043b\u0438\u043a\u043e\u0434\u0443\u0448\u043d\u044b\u0439 \u041a\u043ep\u043e\u043b\u044c \u0443\u0432\u0435\u043b\u0438\u0447\u0438\u0432\u0430\u0435\u0442"
         ]
       ],
@@ -1267,7 +1262,7 @@
         [
           0,
           17,
-          264,
+          265,
           "\u0412\u0430\u0448\u0435 \u0436\u0430\u043b\u043e\u0432\u0430\u043d\u0438\u0435 \u043d\u0430 ($):"
         ]
       ],
@@ -1277,7 +1272,7 @@
         [
           0,
           38,
-          264,
+          265,
           "500"
         ]
       ],
@@ -1295,15 +1290,20 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 808654879
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TreasureVisit.matrix.roll-8.choice-49": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 943430692,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 1,
       "Runtime.TextBuffer": [
         3,
         53,
@@ -1332,15 +1332,10 @@
         0,
         0
       ],
+      "Runtime.LastScan": 1,
       "Campaign.Income": 2000,
       "World.GenerationCount": 10
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBADVENT",
@@ -1357,9 +1352,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1367,8 +1362,8 @@
         "DrawText",
         [
           0,
-          7,
-          248,
+          13,
+          249,
           "\u0412\u044b \u043d\u0430\u0448\u043b\u0438 \u0430\u043b\u043c\u0430\u0437\u044b \u0438 \u0412\u0435\u043b\u0438\u043a\u043e\u0434\u0443\u0448\u043d\u044b\u0439 \u041a\u043ep\u043e\u043b\u044c \u0443\u0432\u0435\u043b\u0438\u0447\u0438\u0432\u0430\u0435\u0442"
         ]
       ],
@@ -1378,7 +1373,7 @@
         [
           0,
           17,
-          264,
+          265,
           "\u0412\u0430\u0448\u0435 \u0436\u0430\u043b\u043e\u0432\u0430\u043d\u0438\u0435 \u043d\u0430 ($):"
         ]
       ],
@@ -1388,7 +1383,7 @@
         [
           0,
           38,
-          264,
+          265,
           "500"
         ]
       ],
@@ -1406,15 +1401,20 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 943430692
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TreasureVisit.matrix.roll-8.choice-50": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 943430692,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 1,
       "Runtime.TextBuffer": [
         3,
         53,
@@ -1443,15 +1443,10 @@
         0,
         0
       ],
+      "Runtime.LastScan": 1,
       "Campaign.Income": 2000,
       "World.GenerationCount": 10
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBADVENT",
@@ -1468,9 +1463,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1478,8 +1473,8 @@
         "DrawText",
         [
           0,
-          7,
-          248,
+          13,
+          249,
           "\u0412\u044b \u043d\u0430\u0448\u043b\u0438 \u0430\u043b\u043c\u0430\u0437\u044b \u0438 \u0412\u0435\u043b\u0438\u043a\u043e\u0434\u0443\u0448\u043d\u044b\u0439 \u041a\u043ep\u043e\u043b\u044c \u0443\u0432\u0435\u043b\u0438\u0447\u0438\u0432\u0430\u0435\u0442"
         ]
       ],
@@ -1489,7 +1484,7 @@
         [
           0,
           17,
-          264,
+          265,
           "\u0412\u0430\u0448\u0435 \u0436\u0430\u043b\u043e\u0432\u0430\u043d\u0438\u0435 \u043d\u0430 ($):"
         ]
       ],
@@ -1499,7 +1494,7 @@
         [
           0,
           38,
-          264,
+          265,
           "500"
         ]
       ],
@@ -1517,15 +1512,20 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 943430692
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TreasureVisit.matrix.roll-14.choice-49": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1518251384,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 49,
       "Runtime.TextBuffer": [
         1,
         52,
@@ -1555,16 +1555,11 @@
         0
       ],
       "Runtime.CueFrequency": 220,
+      "Runtime.LastScan": 49,
       "Campaign.Gold": 2000220,
-      "World.GenerationLimit": 4,
-      "World.GenerationCount": 220
+      "World.GenerationCount": 220,
+      "World.GenerationLimit": 4
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBADVENT",
@@ -1581,9 +1576,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1592,7 +1587,7 @@
         [
           0,
           2,
-          240,
+          241,
           "\u0417\u041e\u041b\u041e\u0422\u041e: $"
         ]
       ],
@@ -1602,7 +1597,7 @@
         [
           0,
           11,
-          240,
+          241,
           "220"
         ]
       ],
@@ -1612,7 +1607,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1) \u0423\u0432\u0435\u043b\u0438\u0447\u0438\u0442\u044c \u0437\u043e\u043b\u043e\u0442\u043e\u0439 \u0437\u0430\u043f\u0430\u0441"
         ]
       ],
@@ -1622,7 +1617,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2) \u0420\u0430\u0437\u0434\u0430\u0442\u044c \u0432\u043e\u0438\u043d\u0430\u043c, \u043f\u043e\u0432\u044b\u0441\u0438\u0432 \u0441\u0432\u043e\u0439 \u0430\u0432\u0442\u043ep\u0438\u0442\u0435\u0442 \u043d\u0430:"
         ]
       ],
@@ -1632,7 +1627,7 @@
         [
           0,
           48,
-          264,
+          265,
           "4"
         ]
       ],
@@ -1650,15 +1645,20 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 1518251384
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TreasureVisit.matrix.roll-14.choice-50": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1518251384,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 50,
       "Runtime.TextBuffer": [
         1,
         52,
@@ -1688,16 +1688,11 @@
         0
       ],
       "Runtime.CueFrequency": 220,
+      "Runtime.LastScan": 50,
       "Campaign.Leadership": 2504,
-      "World.GenerationLimit": 4,
-      "World.GenerationCount": 220
+      "World.GenerationCount": 220,
+      "World.GenerationLimit": 4
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBADVENT",
@@ -1714,9 +1709,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1725,7 +1720,7 @@
         [
           0,
           2,
-          240,
+          241,
           "\u0417\u041e\u041b\u041e\u0422\u041e: $"
         ]
       ],
@@ -1735,7 +1730,7 @@
         [
           0,
           11,
-          240,
+          241,
           "220"
         ]
       ],
@@ -1745,7 +1740,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1) \u0423\u0432\u0435\u043b\u0438\u0447\u0438\u0442\u044c \u0437\u043e\u043b\u043e\u0442\u043e\u0439 \u0437\u0430\u043f\u0430\u0441"
         ]
       ],
@@ -1755,7 +1750,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2) \u0420\u0430\u0437\u0434\u0430\u0442\u044c \u0432\u043e\u0438\u043d\u0430\u043c, \u043f\u043e\u0432\u044b\u0441\u0438\u0432 \u0441\u0432\u043e\u0439 \u0430\u0432\u0442\u043ep\u0438\u0442\u0435\u0442 \u043d\u0430:"
         ]
       ],
@@ -1765,7 +1760,7 @@
         [
           0,
           48,
-          264,
+          265,
           "4"
         ]
       ],
@@ -1778,15 +1773,20 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 1518251384
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TreasureVisit.matrix.roll-15.choice-49": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1617309757,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 49,
       "Runtime.TextBuffer": [
         1,
         52,
@@ -1816,16 +1816,11 @@
         0
       ],
       "Runtime.CueFrequency": 230,
+      "Runtime.LastScan": 49,
       "Campaign.Gold": 2000230,
-      "World.GenerationLimit": 4,
-      "World.GenerationCount": 230
+      "World.GenerationCount": 230,
+      "World.GenerationLimit": 4
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBADVENT",
@@ -1842,9 +1837,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1853,7 +1848,7 @@
         [
           0,
           2,
-          240,
+          241,
           "\u0417\u041e\u041b\u041e\u0422\u041e: $"
         ]
       ],
@@ -1863,7 +1858,7 @@
         [
           0,
           11,
-          240,
+          241,
           "230"
         ]
       ],
@@ -1873,7 +1868,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1) \u0423\u0432\u0435\u043b\u0438\u0447\u0438\u0442\u044c \u0437\u043e\u043b\u043e\u0442\u043e\u0439 \u0437\u0430\u043f\u0430\u0441"
         ]
       ],
@@ -1883,7 +1878,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2) \u0420\u0430\u0437\u0434\u0430\u0442\u044c \u0432\u043e\u0438\u043d\u0430\u043c, \u043f\u043e\u0432\u044b\u0441\u0438\u0432 \u0441\u0432\u043e\u0439 \u0430\u0432\u0442\u043ep\u0438\u0442\u0435\u0442 \u043d\u0430:"
         ]
       ],
@@ -1893,7 +1888,7 @@
         [
           0,
           48,
-          264,
+          265,
           "4"
         ]
       ],
@@ -1911,15 +1906,20 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 1617309757
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TreasureVisit.matrix.roll-15.choice-50": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1617309757,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 50,
       "Runtime.TextBuffer": [
         1,
         52,
@@ -1949,16 +1949,11 @@
         0
       ],
       "Runtime.CueFrequency": 230,
+      "Runtime.LastScan": 50,
       "Campaign.Leadership": 2504,
-      "World.GenerationLimit": 4,
-      "World.GenerationCount": 230
+      "World.GenerationCount": 230,
+      "World.GenerationLimit": 4
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBADVENT",
@@ -1975,9 +1970,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1986,7 +1981,7 @@
         [
           0,
           2,
-          240,
+          241,
           "\u0417\u041e\u041b\u041e\u0422\u041e: $"
         ]
       ],
@@ -1996,7 +1991,7 @@
         [
           0,
           11,
-          240,
+          241,
           "230"
         ]
       ],
@@ -2006,7 +2001,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1) \u0423\u0432\u0435\u043b\u0438\u0447\u0438\u0442\u044c \u0437\u043e\u043b\u043e\u0442\u043e\u0439 \u0437\u0430\u043f\u0430\u0441"
         ]
       ],
@@ -2016,7 +2011,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2) \u0420\u0430\u0437\u0434\u0430\u0442\u044c \u0432\u043e\u0438\u043d\u0430\u043c, \u043f\u043e\u0432\u044b\u0441\u0438\u0432 \u0441\u0432\u043e\u0439 \u0430\u0432\u0442\u043ep\u0438\u0442\u0435\u0442 \u043d\u0430:"
         ]
       ],
@@ -2026,7 +2021,7 @@
         [
           0,
           48,
-          264,
+          265,
           "4"
         ]
       ],
@@ -2039,15 +2034,20 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 1617309757
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TreasureVisit.matrix.roll-39.choice-49": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 4195908924,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 49,
       "Runtime.TextBuffer": [
         2,
         49,
@@ -2077,16 +2077,11 @@
         0
       ],
       "Runtime.CueFrequency": 530,
+      "Runtime.LastScan": 49,
       "Campaign.Gold": 2000530,
-      "World.GenerationLimit": 10,
-      "World.GenerationCount": 530
+      "World.GenerationCount": 530,
+      "World.GenerationLimit": 10
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBADVENT",
@@ -2103,9 +2098,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2114,7 +2109,7 @@
         [
           0,
           2,
-          240,
+          241,
           "\u0417\u041e\u041b\u041e\u0422\u041e: $"
         ]
       ],
@@ -2124,7 +2119,7 @@
         [
           0,
           11,
-          240,
+          241,
           "530"
         ]
       ],
@@ -2134,7 +2129,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1) \u0423\u0432\u0435\u043b\u0438\u0447\u0438\u0442\u044c \u0437\u043e\u043b\u043e\u0442\u043e\u0439 \u0437\u0430\u043f\u0430\u0441"
         ]
       ],
@@ -2144,7 +2139,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2) \u0420\u0430\u0437\u0434\u0430\u0442\u044c \u0432\u043e\u0438\u043d\u0430\u043c, \u043f\u043e\u0432\u044b\u0441\u0438\u0432 \u0441\u0432\u043e\u0439 \u0430\u0432\u0442\u043ep\u0438\u0442\u0435\u0442 \u043d\u0430:"
         ]
       ],
@@ -2154,7 +2149,7 @@
         [
           0,
           48,
-          264,
+          265,
           "10"
         ]
       ],
@@ -2172,15 +2167,20 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 4195908924
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TreasureVisit.matrix.roll-39.choice-50": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 4195908924,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 50,
       "Runtime.TextBuffer": [
         2,
         49,
@@ -2210,16 +2210,11 @@
         0
       ],
       "Runtime.CueFrequency": 530,
+      "Runtime.LastScan": 50,
       "Campaign.Leadership": 2510,
-      "World.GenerationLimit": 10,
-      "World.GenerationCount": 530
+      "World.GenerationCount": 530,
+      "World.GenerationLimit": 10
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBADVENT",
@@ -2236,9 +2231,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2247,7 +2242,7 @@
         [
           0,
           2,
-          240,
+          241,
           "\u0417\u041e\u041b\u041e\u0422\u041e: $"
         ]
       ],
@@ -2257,7 +2252,7 @@
         [
           0,
           11,
-          240,
+          241,
           "530"
         ]
       ],
@@ -2267,7 +2262,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1) \u0423\u0432\u0435\u043b\u0438\u0447\u0438\u0442\u044c \u0437\u043e\u043b\u043e\u0442\u043e\u0439 \u0437\u0430\u043f\u0430\u0441"
         ]
       ],
@@ -2277,7 +2272,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2) \u0420\u0430\u0437\u0434\u0430\u0442\u044c \u0432\u043e\u0438\u043d\u0430\u043c, \u043f\u043e\u0432\u044b\u0441\u0438\u0432 \u0441\u0432\u043e\u0439 \u0430\u0432\u0442\u043ep\u0438\u0442\u0435\u0442 \u043d\u0430:"
         ]
       ],
@@ -2287,7 +2282,7 @@
         [
           0,
           48,
-          264,
+          265,
           "10"
         ]
       ],
@@ -2300,7 +2295,12 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 4195908924
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "SandLanding.matrix.days-0.extra-0": {
     "result": 0,
@@ -2429,16 +2429,11 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 21
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBREPORT",
@@ -2454,8 +2449,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -2471,23 +2466,23 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "RitualGuardianVisit.matrix.army-False.answer-21": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 21,
       "Campaign.HiddenSpellIsland": 100
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBREPORT",
@@ -2503,8 +2498,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -2515,22 +2510,22 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "WanderingArmyVisit.matrix.army-False.answer-49": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 49
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBREPORT",
@@ -2546,8 +2541,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -2558,22 +2553,22 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "RitualGuardianVisit.matrix.army-False.answer-49": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 49
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBREPORT",
@@ -2589,8 +2584,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -2601,23 +2596,23 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
-  },
-  "WanderingArmyVisit.matrix.army-True.answer-21": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "Runtime.LastScan": 21,
-      "Runtime.BattleResult": 1
-    },
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
+    "ports": []
+  },
+  "WanderingArmyVisit.matrix.army-True.answer-21": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.BattleResult": 1,
+      "Runtime.LastScan": 21
+    },
     "calls_at_entry": [
       [
         "KBREPORT",
@@ -2633,8 +2628,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -2667,24 +2662,24 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
-  },
-  "RitualGuardianVisit.matrix.army-True.answer-21": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.BattleResult": 1,
-      "Campaign.HiddenSpellIsland": 100
-    },
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
+    "ports": []
+  },
+  "RitualGuardianVisit.matrix.army-True.answer-21": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.BattleResult": 1,
+      "Runtime.LastScan": 1,
+      "Campaign.HiddenSpellIsland": 100
+    },
     "calls_at_entry": [
       [
         "KBREPORT",
@@ -2700,8 +2695,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -2724,9 +2719,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          584,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2734,8 +2729,8 @@
         "DrawText",
         [
           0,
-          13,
-          264,
+          27,
+          273,
           "\u0412\u044b \u043d\u0430\u0448\u043b\u0438  \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0435."
         ]
       ],
@@ -2756,22 +2751,22 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "WanderingArmyVisit.matrix.army-True.answer-49": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 49
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBREPORT",
@@ -2787,8 +2782,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -2799,22 +2794,22 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "RitualGuardianVisit.matrix.army-True.answer-49": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 49
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBREPORT",
@@ -2830,8 +2825,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -2842,7 +2837,12 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "UndergroundVisit.matrix.entrance-30-30": {
     "result": 0,
@@ -3016,6 +3016,7 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 49
@@ -3035,9 +3036,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -3045,8 +3046,8 @@
         "DrawText",
         [
           0,
-          20,
-          272,
+          28,
+          273,
           "\u0412\u043e\u0439\u0441\u043a\u043e \u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e!"
         ]
       ],
@@ -3055,8 +3056,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -3072,13 +3073,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "WanderingArmyVisit.matrix.reserve-1.power-40": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 49
@@ -3098,8 +3099,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -3115,13 +3116,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "WanderingArmyVisit.matrix.reserve-2.power-0": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 49
@@ -3141,9 +3142,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -3151,8 +3152,8 @@
         "DrawText",
         [
           0,
-          20,
-          272,
+          28,
+          273,
           "\u0412\u043e\u0439\u0441\u043a\u043e \u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e!"
         ]
       ],
@@ -3161,8 +3162,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -3178,13 +3179,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "WanderingArmyVisit.matrix.reserve-2.power-40": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 49
@@ -3204,8 +3205,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -3221,13 +3222,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "WanderingArmyVisit.matrix.reserve-3.power-0": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 49
@@ -3247,9 +3248,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -3257,8 +3258,8 @@
         "DrawText",
         [
           0,
-          20,
-          272,
+          28,
+          273,
           "\u0412\u043e\u0439\u0441\u043a\u043e \u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e!"
         ]
       ],
@@ -3267,8 +3268,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -3284,13 +3285,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "WanderingArmyVisit.matrix.reserve-3.power-40": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 49
@@ -3310,8 +3311,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -3327,13 +3328,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "WanderingArmyVisit.matrix.reserve-4.power-0": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 49
@@ -3353,9 +3354,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -3363,8 +3364,8 @@
         "DrawText",
         [
           0,
-          20,
-          272,
+          28,
+          273,
           "\u0412\u043e\u0439\u0441\u043a\u043e \u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e!"
         ]
       ],
@@ -3373,8 +3374,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -3390,13 +3391,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "WanderingArmyVisit.matrix.reserve-4.power-40": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 49
@@ -3416,8 +3417,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -3433,13 +3434,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "WanderingArmyVisit.matrix.reserve-5.power-0": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 49
@@ -3459,9 +3460,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -3469,8 +3470,8 @@
         "DrawText",
         [
           0,
-          20,
-          272,
+          28,
+          273,
           "\u0412\u043e\u0439\u0441\u043a\u043e \u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e!"
         ]
       ],
@@ -3479,8 +3480,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -3496,13 +3497,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "WanderingArmyVisit.matrix.reserve-5.power-40": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 49
@@ -3522,8 +3523,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -3539,8 +3540,7 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "WanderingArmyVisit.matrix.report-joined": {
     "result": 0,
@@ -3607,6 +3607,7 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 21
@@ -3626,8 +3627,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -3662,13 +3663,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "WanderingArmyVisit.matrix.cannot-decline-standing-on-army": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.BattleResult": 1,
@@ -3689,8 +3690,8 @@
         "DrawText",
         [
           0,
-          7,
-          304,
+          13,
+          305,
           "\u041f\u043e\u043f\u0430\u043b\u0441\u044f! \u0413\u043e\u0442\u043e\u0432\u044c\u0441\u044f \u043a \u0431\u043e\u044e ( \u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u043b\u044e\u0431\u0443\u044e \u043a\u043b\u0430\u0432\u0438\u0448\u0443 )"
         ]
       ],
@@ -3728,17 +3729,17 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "RitualGuardianVisit.matrix.battle-lost": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Campaign.HiddenSpellIsland": 100,
-      "Runtime.LastScan": 21
+      "Runtime.LastScan": 21,
+      "Campaign.HiddenSpellIsland": 100
     },
     "calls_at_entry": [
       [
@@ -3755,8 +3756,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -3786,18 +3787,18 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "RitualGuardianVisit.matrix.second-spell": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Campaign.HiddenSpellIsland": 100,
       "Runtime.BattleResult": 1,
-      "Runtime.LastScan": 1
+      "Runtime.LastScan": 1,
+      "Campaign.HiddenSpellIsland": 100
     },
     "calls_at_entry": [
       [
@@ -3814,8 +3815,8 @@
         "DrawText",
         [
           0,
-          14,
-          304,
+          21,
+          305,
           "\u0414p\u0430\u0442\u044c\u0441\u044f \u0431\u0443\u0434\u0435\u0448\u044c ( Y-\u0434\u0430 / N-\u043d\u0435\u0442 ) ?"
         ]
       ],
@@ -3838,9 +3839,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          584,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -3848,8 +3849,8 @@
         "DrawText",
         [
           0,
-          13,
-          264,
+          27,
+          273,
           "\u0412\u044b \u043d\u0430\u0448\u043b\u0438  \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0435."
         ]
       ],
@@ -3875,8 +3876,7 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "RegrowMountain.matrix.overwrites-tile-0": {
     "result": 0,
@@ -3952,12 +3952,9 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1617309757,
     "output": "",
     "state_delta": {
-      "World.GenerationCount": 230,
-      "World.GenerationLimit": 4,
-      "Campaign.Gold": 2000230,
-      "Runtime.CueFrequency": 230,
       "Runtime.TextBuffer": [
         1,
         52,
@@ -3986,7 +3983,11 @@
         0,
         0
       ],
-      "Runtime.LastScan": 49
+      "Runtime.CueFrequency": 230,
+      "Runtime.LastScan": 49,
+      "Campaign.Gold": 2000230,
+      "World.GenerationCount": 230,
+      "World.GenerationLimit": 4
     },
     "calls_at_entry": [
       [
@@ -4004,9 +4005,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -4015,7 +4016,7 @@
         [
           0,
           2,
-          240,
+          241,
           "\u0417\u041e\u041b\u041e\u0422\u041e: $"
         ]
       ],
@@ -4025,7 +4026,7 @@
         [
           0,
           11,
-          240,
+          241,
           "230"
         ]
       ],
@@ -4035,7 +4036,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1) \u0423\u0432\u0435\u043b\u0438\u0447\u0438\u0442\u044c \u0437\u043e\u043b\u043e\u0442\u043e\u0439 \u0437\u0430\u043f\u0430\u0441"
         ]
       ],
@@ -4045,7 +4046,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2) \u0420\u0430\u0437\u0434\u0430\u0442\u044c \u0432\u043e\u0438\u043d\u0430\u043c, \u043f\u043e\u0432\u044b\u0441\u0438\u0432 \u0441\u0432\u043e\u0439 \u0430\u0432\u0442\u043ep\u0438\u0442\u0435\u0442 \u043d\u0430:"
         ]
       ],
@@ -4055,7 +4056,7 @@
         [
           0,
           48,
-          264,
+          265,
           "4"
         ]
       ],
@@ -4078,8 +4079,7 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1617309757
+    "ports": []
   },
   "FindWanderingArmy.matrix.second-entry": {
     "result": 1,

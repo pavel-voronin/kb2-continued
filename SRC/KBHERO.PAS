@@ -18,8 +18,8 @@ uses KBAdvent, KBRandom, KBSess, KBWorld, KBReport, KBVisit, KBTables, KBUI, KBG
 
 procedure FirstSeriesEnding;
 begin
-  DrawDialog(8, 230, 488, 320);
-  DrawText(false, 23, 272, 'КОНЕЦ ПЕРВОЙ СЕРИИ');
+  DialogBegin(DialogMin);
+  DialogMessage('КОНЕЦ ПЕРВОЙ СЕРИИ');
   Game.Runtime.LastScan := ReadScanCode;
   CleanupGame;
   Halt;
@@ -37,9 +37,9 @@ var
 begin
   Row := 0;
   Count := 0;
-  DrawDialog(8, 230, 488, 320);
+  DialogBegin(DialogMin);
   HeaderPrompt(2);
-  DrawText(false, 17, 240, '- УВОЛЬНЕНИЕ В ЗАПАС -');
+  DialogTitle('- УВОЛЬНЕНИЕ В ЗАПАС -');
 
   for I := 0 to 9 do
     if Game.Campaign.Army[I].Species < 100 then
@@ -48,17 +48,14 @@ begin
       Rows[Row] := I;
       Str(Row, Game.Runtime.TextBuffer);
       Text := Game.Runtime.TextBuffer + ') ' + CreatureDefinitions[Game.Campaign.Army[I].Species].Name;
-      Game.World.GenerationCount := Row mod 5 * 8 + 256;
       Game.World.GenerationLimit := Row div 5 * 20 + 3;
-      DrawText(false, Lo(Game.World.GenerationLimit), Game.World.GenerationCount, Text);
+      DialogText(false, Lo(Game.World.GenerationLimit) - 2, Row mod 5 + 2, Text);
       Inc(Row);
     end;
 
   if Count > 0 then
   begin
-    repeat
-      Game.Runtime.LastScan := ReadCharCode
-    until (Game.Runtime.LastScan in [48..57]) or (Game.Runtime.LastScan = 27);
+    Game.Runtime.LastScan := MenuSelect(0, Count - 1, 2, MenuCancel);
 
     if Game.Runtime.LastScan = 27 then
     begin
@@ -67,16 +64,12 @@ begin
     end;
 
     Val(Chr(Game.Runtime.LastScan), Row, Game.World.GenerationCount);
-    if Game.Campaign.Army[Rows[Row]].Species < 100 then
-    begin
-      Game.Campaign.Army[Rows[Row]].Species := 100;
-
-      if Count = 1 then Game.Campaign.Flags.ArmyAvailable := false;
-    end;
+    Game.Campaign.Army[Rows[Row]].Species := 100;
+    if Count = 1 then Game.Campaign.Flags.ArmyAvailable := false;
   end
   else
   begin
-    DrawText(false, 17, 264, 'А увольнять некого.');
+    DialogMessage('А увольнять некого.');
     Game.Runtime.LastScan := ReadScanCode;
   end;
 
@@ -130,7 +123,7 @@ var
 
 begin
   Page := Game.Runtime.PicturePage;
-  Game.Runtime.PicturePage := 32768;
+  Game.Runtime.PicturePage := BackPage;
   if FieldBuffered or Game.Runtime.TownPictureLoaded then
   begin
     Game.Runtime.PictureFileName := 'STATUS.PIC';
@@ -183,17 +176,17 @@ var
 begin
   if CountRitualSpells > 0 then
   begin
-    DrawDialog(8, 230, 488, 321);
+    DialogBegin(10);
     HeaderPrompt(6);
     Row := 0;
-    DrawText(false, 2, 240, 'ЗАКЛИНАНИЯ');
+    DialogTitle('ЗАКЛИНАНИЯ');
 
     for I := 0 to 7 do
       if Game.Campaign.Flags.SpellAvailable[I] then
       begin
-        DrawText(false, 2, Row * 8 + 256, Game.Runtime.SpellTitles[I]);
+        DialogText(false, 0, Row + 2, Game.Runtime.SpellTitles[I]);
 
-        if Game.Campaign.Flags.SpellUsed[I] then DrawText(false, 15, Row * 8 + 256, SpellEffects[I]);
+        if Game.Campaign.Flags.SpellUsed[I] then DialogText(false, 13, Row + 2, SpellEffects[I]);
         Inc(Row);
       end;
 
@@ -251,20 +244,20 @@ var
   I: byte;
 
 begin
-  DrawDialog(8, 230, 488, 320);
+  DialogBegin(DialogMin);
   HeaderPrompt(6);
-  DrawText(false, 17, 240, '#     Макс.цена(#1)');
+  DialogText(false, 15, 0, '#     Макс.цена(#1)');
 
   for I := 1 to 7 do
   begin
-    DrawText(false, 5,(I - 1) * 8 + 256, GoodsNames[I]);
+    DialogText(false, 3, I + 1, GoodsNames[I]);
     Str(I, Game.Runtime.TextBuffer);
     Game.Runtime.TextBuffer := Game.Runtime.TextBuffer + ')';
-    DrawText(false, 2,(I - 1) * 8 + 256, Game.Runtime.TextBuffer);
+    DialogText(false, 0, I + 1, Game.Runtime.TextBuffer);
     Str(Game.Campaign.Cargo[I]: 3, Game.Runtime.TextBuffer);
-    DrawText(false, 16,(I - 1) * 8 + 256, Game.Runtime.TextBuffer);
+    DialogText(false, 14, I + 1, Game.Runtime.TextBuffer);
     Str(Game.Campaign.CargoMaxPrices[I]: 3, Game.Runtime.TextBuffer);
-    DrawText(false, 28,(I - 1) * 8 + 256, Game.Runtime.TextBuffer);
+    DialogText(false, 26, I + 1, Game.Runtime.TextBuffer);
   end;
 
   Game.Runtime.LastScan := ReadCharCode;
@@ -284,32 +277,28 @@ end;
 
 procedure SeaVoyage;
 label
-  ChooseIsland, Finished;
+  Finished;
 
 var
   X, Y, Island: byte;
 
 begin
-  DrawDialog(8, 230, 488, 320);
-  DrawText(false, 2, 256, '1) Рaвнолесье');
+  DialogBegin(DialogMin);
+  MenuItem(1, true, '1) Рaвнолесье');
 
-  if Game.Campaign.UnlockedIslands > 1 then DrawText(false, 2, 264, '2) Заболотия');
-  if Game.Campaign.UnlockedIslands > 2 then DrawText(false, 2, 272, '3) Тайгания');
-  if Game.Campaign.UnlockedIslands > 3 then DrawText(false, 2, 280, '4) Альпия');
+  if Game.Campaign.UnlockedIslands > 1 then MenuItem(2, true, '2) Заболотия');
+  if Game.Campaign.UnlockedIslands > 2 then MenuItem(3, true, '3) Тайгания');
+  if Game.Campaign.UnlockedIslands > 3 then MenuItem(4, true, '4) Альпия');
 
-  if Game.Campaign.UnlockedIslands > 4 then DrawText(false, 2, 288, '5) Сахаpия');
-  if (Game.Campaign.MapParts > 4) and (Game.Campaign.Difficulty = 3) then DrawText(false, 2, 296, '6) Мальгpимия');
-ChooseIsland:
-  repeat
-    Game.Runtime.LastScan := ReadCharCode
-  until (Game.Runtime.LastScan in [49..54]) or (Game.Runtime.LastScan = 27);
+  if Game.Campaign.UnlockedIslands > 4 then MenuItem(5, true, '5) Сахаpия');
+  if (Game.Campaign.MapParts > 4) and (Game.Campaign.Difficulty = 3) then MenuItem(6, true, '6) Мальгpимия');
+  Game.Runtime.LastScan := MenuSelect(1, 0, 2, MenuCancel);
 
   if Game.Runtime.LastScan = 27 then goto Finished;
   if (Game.Campaign.MapParts > 4) and (Game.Runtime.LastScan = 54) and (Game.Campaign.Difficulty = 3) then
     FirstSeriesEnding;
   Val(Chr(Game.Runtime.LastScan), Island, Game.World.GenerationLimit);
 
-  if Game.Campaign.UnlockedIslands < Island then goto ChooseIsland;
   EnterIsland(Island);
   if Island = 5 then
     for X := 3 to 65 do

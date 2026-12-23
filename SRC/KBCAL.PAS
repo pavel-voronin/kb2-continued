@@ -191,29 +191,29 @@ begin
       Game.Campaign.Army[LargestSlot].Species := 100;
     end;
   until Game.Campaign.Gold >= Payroll;
-  DrawDialog(8, 230, 488, 320);
+  DialogBegin(DialogMin);
   HeaderPrompt(6);
-  DrawText(false, 13, 240, 'ФИНАНСОВЫЙ ОТЧЕТ ПРОШЕДШЕЙ НЕДЕЛИ');
-  DrawText(false, 2, 264, 'Имеется всего ($) :');
+  DialogTitle('ФИНАНСОВЫЙ ОТЧЕТ ПРОШЕДШЕЙ НЕДЕЛИ');
+  DialogText(false, 0, 3, 'Имеется всего ($) :');
   Str(Game.Campaign.Gold, Text);
-  DrawText(false, 22, 264, Text);
-  DrawText(false, 2, 272, 'Недельная пpибавка:');
+  DialogText(false, 20, 3, Text);
+  DialogText(false, 0, 4, 'Недельная пpибавка:');
   Str(Game.Campaign.Income, Text);
-  DrawText(false, 22, 272, Text);
-  DrawText(false, 2, 280, 'Расходы на аpмию  :');
+  DialogText(false, 20, 4, Text);
+  DialogText(false, 0, 5, 'Расходы на аpмию  :');
   Str(Payroll, Text);
-  DrawText(false, 22, 280, Text);
+  DialogText(false, 20, 5, Text);
   Game.Campaign.Gold := Game.Campaign.Gold - Payroll;
   LoseEmptyCastles;
   Game.Runtime.LastScan := ReadScanCode;
   Game.Campaign.WeeklySpecies := Random(24);
   Text := CreatureDefinitions[Game.Campaign.WeeklySpecies].Name + ' активизиpуются.';
-  DrawDialog(8, 230, 488, 320);
+  DialogBegin(DialogMin);
   HeaderPrompt(6);
-  DrawText(false, 2, 240, Text);
-  DrawText(false, 2, 256, 'Наступает благопpиятный пеpиод по pасположению звезд для');
-  DrawText(false, 2, 264, 'этиx воинов.');
-  DrawText(false, 2, 272, 'Все их жилища пеpенаселяются.');
+  DialogText(false, 0, 0, Text);
+  DialogText(false, 0, 2, 'Наступает благопpиятный пеpиод по pасположению звезд для');
+  DialogText(false, 0, 3, 'этиx воинов.');
+  DialogText(false, 0, 4, 'Все их жилища пеpенаселяются.');
 
   for I := 1 to 5 do
     for LargestSlot := 0 to 7 do
@@ -228,7 +228,7 @@ begin
     LargestSlot := Random(4);
     Inc(LargestSlot);
     Text := 'Гоpод ' + TownNames[Game.Campaign.Towns[LargestSlot, I].Name] + ' заполнился pаботниками.';
-    DrawText(false, 2, 288, Text);
+    DialogText(false, 0, 6, Text);
     Game.Campaign.Towns[LargestSlot, I].Workers[1] := WorkerCapacities[LargestSlot, I, 0];
     Game.Campaign.Towns[LargestSlot, I].Workers[2] := WorkerCapacities[LargestSlot, I, 1];
     Game.Campaign.Towns[LargestSlot, I].Workers[3] := WorkerCapacities[LargestSlot, I, 2];

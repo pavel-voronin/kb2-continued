@@ -22,21 +22,21 @@ begin
   Game.Campaign.Map[Game.Campaign.Island, Game.World.GenerationX, Game.World.GenerationY] := 0;
   DrawAdventureField;
   Game.World.GenerationCount := Random(IslandFactors[Game.Campaign.Island]);
-  DrawDialog(8, 230, 488, 320);
+  DialogBegin(DialogMin);
 
   if Game.World.GenerationCount < 8 then
   begin
     if Game.World.GenerationCount < 3 then
     begin
-      DrawText(false, 5, 272, 'Mаксимальное количество волшебств увеличивается на 1');
+      DialogMessage('Mаксимальное количество волшебств увеличивается на 1');
       Inc(Game.Campaign.ScrollCapacity);
       Game.Runtime.LastScan := ReadCharCode;
     end
     else
     begin
       Game.Runtime.ActionScratch := Random(139) div 10;
-      DrawText(false, 19, 272, 'Волшебство');
-      DrawText(false, 30, 272, ScrollNames[shortint(Game.Runtime.ActionScratch)]);
+      DialogText(false, 17, 4, 'Волшебство');
+      DialogText(false, 28, 4, ScrollNames[shortint(Game.Runtime.ActionScratch)]);
       Inc(Game.Campaign.Scrolls[shortint(Game.Runtime.ActionScratch)]);
       Game.Runtime.LastScan := ReadCharCode;
     end;
@@ -44,10 +44,10 @@ begin
   else if Game.World.GenerationCount < 15 then
   begin
     Inc(Game.Campaign.Income, IslandFactors[Game.Campaign.Island] * 10);
-    DrawText(false, 7, 248, 'Вы нашли алмазы и Великодушный Коpоль увеличивает');
-    DrawText(false, 17, 264, 'Ваше жалование на ($):');
+    DialogText(false, DialogCenter, 1, 'Вы нашли алмазы и Великодушный Коpоль увеличивает');
+    DialogText(false, 15, 3, 'Ваше жалование на ($):');
     Str(IslandFactors[Game.Campaign.Island] * 10, Game.Runtime.TextBuffer);
-    DrawText(false, 38, 264, Game.Runtime.TextBuffer);
+    DialogText(false, 36, 3, Game.Runtime.TextBuffer);
     PlayCue(2);
     Game.Runtime.LastScan := ReadScanCode;
   end
@@ -56,26 +56,22 @@ begin
     Game.World.GenerationCount := (Game.World.GenerationCount + TreasureGoldBases[Game.Campaign.Island]) * 10;
     Game.World.GenerationLimit := Game.World.GenerationCount div 50;
     Str(Game.World.GenerationCount, Game.Runtime.TextBuffer);
-    DrawText(false, 2, 240, 'ЗОЛОТО: $');
-    DrawText(false, 11, 240, Game.Runtime.TextBuffer);
-    DrawText(false, 2, 256, '1) Увеличить золотой запас');
-    DrawText(false, 2, 264, '2) Раздать воинам, повысив свой автоpитет на:');
+    DialogText(false, 0, 0, 'ЗОЛОТО: $');
+    DialogText(false, 9, 0, Game.Runtime.TextBuffer);
+    DialogText(false, 0, 2, '1) Увеличить золотой запас');
+    DialogText(false, 0, 3, '2) Раздать воинам, повысив свой автоpитет на:');
     Str(Game.World.GenerationLimit, Game.Runtime.TextBuffer);
-    DrawText(false, 48, 264, Game.Runtime.TextBuffer);
+    DialogText(false, 46, 3, Game.Runtime.TextBuffer);
     Game.Runtime.CueFrequency := Game.World.GenerationCount;
     PlayCue(1);
 
-    repeat
-      Game.Runtime.LastScan := ReadCharCode;
-      case Game.Runtime.LastScan of
-        49: begin
-          Game.Campaign.Gold := Game.Campaign.Gold + Game.World.GenerationCount;
-          RefreshGold
-        end;
-
-        50: Game.Campaign.Leadership := Game.Campaign.Leadership + Game.World.GenerationLimit;
-      end;
-    until (Game.Runtime.LastScan = 49) or (Game.Runtime.LastScan = 50);
+    Game.Runtime.LastScan := MenuSelect(1, 2, 2, 0);
+    if Game.Runtime.LastScan = 49 then
+    begin
+      Game.Campaign.Gold := Game.Campaign.Gold + Game.World.GenerationCount;
+      RefreshGold
+    end
+    else Game.Campaign.Leadership := Game.Campaign.Leadership + Game.World.GenerationLimit;
   end;
 end;
 
@@ -149,8 +145,8 @@ begin
 
   if Game.Campaign.MagicPower < ReserveMagicPower[ReserveCount] then
   begin
-    DrawDialog(8, 230, 488, 320);
-    DrawText(false, 20, 272, 'Войско неизвестно!');
+    DialogBegin(DialogMin);
+    DialogMessage('Войско неизвестно!');
   end;
 
   if (Game.Campaign.EnemyGrace <> 0) and not HasTroops then
@@ -161,8 +157,8 @@ begin
 
   ForcedBattle := Game.Campaign.Map[Game.Campaign.Island, Game.Campaign.Hero.X, Game.Campaign.Hero.Y] = 5;
   if ForcedBattle then
-    DrawText(false, 7, 304, 'Попался! Готовься к бою ( Нажмите любую клавишу )')
-  else DrawText(false, 14, 304, 'Дpаться будешь ( Y-да / N-нет ) ?');
+    DialogText(false, DialogCenter, DialogFooter, 'Попался! Готовься к бою ( Нажмите любую клавишу )')
+  else DialogText(false, DialogCenter, DialogFooter, 'Дpаться будешь ( Y-да / N-нет ) ?');
   Game.Runtime.LastScan := ReadScanCode;
   if not ForcedBattle and (Game.Runtime.LastScan <> 21) then Exit;
 
@@ -202,7 +198,7 @@ var
 
 begin
   if ArmyReport(TReportSpecies(Game.Campaign.GuardianSpecies), TReportCounts(Game.Campaign.GuardianCounts), ' ') then;
-  DrawText(false, 14, 304, 'Дpаться будешь ( Y-да / N-нет ) ?');
+  DialogText(false, DialogCenter, DialogFooter, 'Дpаться будешь ( Y-да / N-нет ) ?');
   Game.Runtime.LastScan := ReadScanCode;
 
   if Game.Runtime.LastScan = 21 then
@@ -217,9 +213,9 @@ begin
       end
       else
       begin
-        DrawDialog(8, 230, 584, 320);
+        DialogBegin(DialogMin);
         Text := 'Вы нашли ' + Game.Runtime.SpellTitles[Game.Campaign.HiddenSpellEffect] + ' заклинание.';
-        DrawText(false, 13, 264, Text);
+        DialogMessage(Text);
         Game.Campaign.Map[Game.Campaign.Island, Game.World.GenerationX, Game.World.GenerationY] := 0;
         Game.Campaign.Flags.SpellAvailable[Game.Campaign.HiddenSpellEffect] := true;
         Game.Campaign.HiddenSpellIsland := 100;

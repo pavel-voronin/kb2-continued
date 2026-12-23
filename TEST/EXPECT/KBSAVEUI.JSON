@@ -2,6 +2,9 @@
   "NamedSaveFailed.empty": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
       "Runtime.DataFileName": [
         0,
@@ -20,23 +23,15 @@
       ],
       "Runtime.LastScan": 27
     },
-    "buffers": {},
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "effects": [],
-    "ports": [],
-    "os_events": [],
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -44,18 +39,26 @@
         "DrawText",
         [
           0,
-          14,
-          256,
+          22,
+          257,
           "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0438\u043c\u044f \u0444\u0430\u0439\u043b\u0430 (8 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432):"
         ]
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "NamedSaveFailed.army": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
       "Runtime.DataFileName": [
         0,
@@ -74,23 +77,15 @@
       ],
       "Runtime.LastScan": 27
     },
-    "buffers": {},
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "effects": [],
-    "ports": [],
-    "os_events": [],
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -98,22 +93,27 @@
         "DrawText",
         [
           0,
-          14,
-          256,
+          22,
+          257,
           "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0438\u043c\u044f \u0444\u0430\u0439\u043b\u0430 (8 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432):"
         ]
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "NamedSaveFailed.matrix.edit-(13,)": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 13,
       "Runtime.DataFileName": [
         0,
         75,
@@ -128,23 +128,18 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.LastScan": 13
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -152,22 +147,27 @@
         "DrawText",
         [
           0,
-          14,
-          256,
+          22,
+          257,
           "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0438\u043c\u044f \u0444\u0430\u0439\u043b\u0430 (8 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432):"
         ]
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "NamedSaveFailed.matrix.edit-(27,)": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 27,
       "Runtime.DataFileName": [
         0,
         75,
@@ -182,23 +182,18 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.LastScan": 27
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -206,22 +201,27 @@
         "DrawText",
         [
           0,
-          14,
-          256,
+          22,
+          257,
           "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0438\u043c\u044f \u0444\u0430\u0439\u043b\u0430 (8 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432):"
         ]
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "NamedSaveFailed.matrix.edit-(8, 13)": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 13,
       "Runtime.DataFileName": [
         0,
         75,
@@ -236,23 +236,18 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.LastScan": 13
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -260,25 +255,30 @@
         "DrawText",
         [
           0,
-          14,
-          256,
+          22,
+          257,
           "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0438\u043c\u044f \u0444\u0430\u0439\u043b\u0430 (8 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432):"
         ]
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "NamedSaveFailed.matrix.edit-(65, 8, 13)": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 13,
       "Runtime.DataFileName": [
         0,
-        65,
+        75,
         66,
         50,
         46,
@@ -290,23 +290,18 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.LastScan": 13
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -314,8 +309,8 @@
         "DrawText",
         [
           0,
-          14,
-          256,
+          22,
+          257,
           "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0438\u043c\u044f \u0444\u0430\u0439\u043b\u0430 (8 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432):"
         ]
       ],
@@ -324,8 +319,8 @@
         "DrawText",
         [
           0,
-          26,
-          272,
+          33,
+          273,
           "A"
         ]
       ],
@@ -334,22 +329,27 @@
         "DrawText",
         [
           0,
-          26,
-          272,
+          33,
+          273,
           " "
         ]
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "NamedSaveFailed.matrix.edit-(65, 66, 8, 67, 13)": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 13,
       "Runtime.DataFileName": [
         6,
         65,
@@ -364,23 +364,18 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.LastScan": 13
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -388,8 +383,8 @@
         "DrawText",
         [
           0,
-          14,
-          256,
+          22,
+          257,
           "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0438\u043c\u044f \u0444\u0430\u0439\u043b\u0430 (8 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432):"
         ]
       ],
@@ -398,8 +393,8 @@
         "DrawText",
         [
           0,
-          26,
-          272,
+          33,
+          273,
           "A"
         ]
       ],
@@ -408,8 +403,8 @@
         "DrawText",
         [
           0,
-          26,
-          272,
+          33,
+          273,
           "AB"
         ]
       ],
@@ -418,8 +413,8 @@
         "DrawText",
         [
           0,
-          27,
-          272,
+          34,
+          273,
           " "
         ]
       ],
@@ -428,8 +423,8 @@
         "DrawText",
         [
           0,
-          26,
-          272,
+          33,
+          273,
           "AC"
         ]
       ],
@@ -447,15 +442,20 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "NamedSaveFailed.matrix.edit-(65, 66, 67, 68, 69, 70, 71, 72)": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 72,
       "Runtime.DataFileName": [
         12,
         65,
@@ -470,23 +470,18 @@
         75,
         66,
         50
-      ]
+      ],
+      "Runtime.LastScan": 72
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -494,8 +489,8 @@
         "DrawText",
         [
           0,
-          14,
-          256,
+          22,
+          257,
           "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0438\u043c\u044f \u0444\u0430\u0439\u043b\u0430 (8 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432):"
         ]
       ],
@@ -504,8 +499,8 @@
         "DrawText",
         [
           0,
-          26,
-          272,
+          33,
+          273,
           "A"
         ]
       ],
@@ -514,8 +509,8 @@
         "DrawText",
         [
           0,
-          26,
-          272,
+          33,
+          273,
           "AB"
         ]
       ],
@@ -524,8 +519,8 @@
         "DrawText",
         [
           0,
-          26,
-          272,
+          33,
+          273,
           "ABC"
         ]
       ],
@@ -534,8 +529,8 @@
         "DrawText",
         [
           0,
-          26,
-          272,
+          33,
+          273,
           "ABCD"
         ]
       ],
@@ -544,8 +539,8 @@
         "DrawText",
         [
           0,
-          26,
-          272,
+          33,
+          273,
           "ABCDE"
         ]
       ],
@@ -554,8 +549,8 @@
         "DrawText",
         [
           0,
-          26,
-          272,
+          33,
+          273,
           "ABCDEF"
         ]
       ],
@@ -564,8 +559,8 @@
         "DrawText",
         [
           0,
-          26,
-          272,
+          33,
+          273,
           "ABCDEFG"
         ]
       ],
@@ -574,8 +569,8 @@
         "DrawText",
         [
           0,
-          26,
-          272,
+          33,
+          273,
           "ABCDEFGH"
         ]
       ],
@@ -593,15 +588,20 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "NamedSaveFailed.matrix.edit-(0, 65, 13)": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 13,
       "Runtime.DataFileName": [
         0,
         75,
@@ -616,23 +616,18 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.LastScan": 13
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -640,22 +635,27 @@
         "DrawText",
         [
           0,
-          14,
-          256,
+          22,
+          257,
           "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0438\u043c\u044f \u0444\u0430\u0439\u043b\u0430 (8 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432):"
         ]
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "NamedSaveFailed.matrix.edit-(47, 48, 13)": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 13,
       "Runtime.DataFileName": [
         5,
         48,
@@ -670,23 +670,18 @@
         0,
         0,
         0
-      ]
+      ],
+      "Runtime.LastScan": 13
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -694,8 +689,8 @@
         "DrawText",
         [
           0,
-          14,
-          256,
+          22,
+          257,
           "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0438\u043c\u044f \u0444\u0430\u0439\u043b\u0430 (8 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432):"
         ]
       ],
@@ -704,8 +699,8 @@
         "DrawText",
         [
           0,
-          26,
-          272,
+          33,
+          273,
           "0"
         ]
       ],
@@ -723,6 +718,11 @@
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   }
 }

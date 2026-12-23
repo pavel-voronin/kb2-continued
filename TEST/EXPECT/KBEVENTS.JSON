@@ -3,28 +3,22 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
-      "World.MageAge": 1,
       "Runtime.LastScan": 1,
-      "Campaign.Gold": 0
+      "Campaign.Gold": 0,
+      "World.MageAge": 1
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -39,8 +33,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -49,8 +43,8 @@
         "DrawText",
         [
           0,
-          22,
-          272,
+          28,
+          273,
           "\u0417\u0430\u0431p\u0430\u043b \u0412\u0430\u0448\u0435 \u0437\u043e\u043b\u043e\u0442\u043e."
         ]
       ],
@@ -81,34 +75,34 @@
         ]
       ]
     ],
-    "random_seed": 1655067934
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "BlackMage.army": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
-      "World.MageAge": 4,
       "Runtime.LastScan": 1,
-      "Campaign.Gold": 0
+      "Campaign.Gold": 0,
+      "World.MageAge": 4
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -123,8 +117,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -133,8 +127,8 @@
         "DrawText",
         [
           0,
-          22,
-          272,
+          28,
+          273,
           "\u0417\u0430\u0431p\u0430\u043b \u0412\u0430\u0448\u0435 \u0437\u043e\u043b\u043e\u0442\u043e."
         ]
       ],
@@ -165,34 +159,34 @@
         ]
       ]
     ],
-    "random_seed": 1655067934
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TalkingStoneVisit.empty": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
-      "Runtime.InstructionCounter": 6,
+      "Runtime.WorldMapRedraw": 30,
       "Runtime.LastScan": 1,
-      "Runtime.WorldMapRedraw": 30
+      "Runtime.InstructionCounter": 6
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -200,8 +194,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -210,8 +204,8 @@
         "DrawText",
         [
           0,
-          27,
-          264,
+          34,
+          265,
           "\u041a\u0443-\u043a\u0443."
         ]
       ],
@@ -235,12 +229,19 @@
         ]
       ]
     ],
-    "random_seed": 1655067934
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TalkingStoneVisit.army": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
       "Runtime.TextBuffer": [
@@ -271,26 +272,19 @@
         0,
         0
       ],
-      "Runtime.InstructionCounter": 8,
+      "Runtime.WorldMapRedraw": 30,
       "Runtime.LastScan": 1,
-      "Runtime.WorldMapRedraw": 30
+      "Runtime.InstructionCounter": 8
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -298,8 +292,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -308,8 +302,8 @@
         "DrawText",
         [
           0,
-          20,
-          256,
+          27,
+          257,
           "\u0417\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0435 \u0441\u043fp\u044f\u0442\u0430\u043d\u043e:"
         ]
       ],
@@ -318,8 +312,8 @@
         "DrawText",
         [
           0,
-          20,
-          272,
+          28,
+          273,
           "\u041a\u043e\u043d\u0442\u0438\u043d\u0435\u043d\u0442    X    Y"
         ]
       ],
@@ -328,8 +322,9 @@
         "DrawIslandName",
         [
           1,
-          20,
-          288
+          18,
+          6,
+          0
         ]
       ],
       [
@@ -338,7 +333,7 @@
         [
           0,
           33,
-          288,
+          289,
           "30"
         ]
       ],
@@ -348,7 +343,7 @@
         [
           0,
           38,
-          288,
+          289,
           "30"
         ]
       ],
@@ -372,34 +367,34 @@
         ]
       ]
     ],
-    "random_seed": 1655067934
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "BlackMage.matrix.event-0.rich-False": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Campaign.MagicPower": 9,
-      "World.MageAge": 1,
-      "Runtime.LastScan": 1
+      "World.MageAge": 1
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -414,8 +409,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -424,8 +419,8 @@
         "DrawText",
         [
           0,
-          17,
-          272,
+          23,
+          273,
           "\u0423\u043c\u0435\u043d\u044c\u0448\u0438\u043b \u0412\u0430\u0448\u0443 \u0432\u043e\u043b\u0448\u0435\u0431\u043d\u0443\u044e \u0441\u0438\u043b\u0443."
         ]
       ],
@@ -451,34 +446,34 @@
         ]
       ]
     ],
-    "random_seed": 1
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "BlackMage.matrix.event-0.rich-True": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Campaign.MagicPower": 39,
-      "World.MageAge": 4,
-      "Runtime.LastScan": 1
+      "World.MageAge": 4
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -493,8 +488,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -503,8 +498,8 @@
         "DrawText",
         [
           0,
-          17,
-          272,
+          23,
+          273,
           "\u0423\u043c\u0435\u043d\u044c\u0448\u0438\u043b \u0412\u0430\u0448\u0443 \u0432\u043e\u043b\u0448\u0435\u0431\u043d\u0443\u044e \u0441\u0438\u043b\u0443."
         ]
       ],
@@ -530,33 +525,33 @@
         ]
       ]
     ],
-    "random_seed": 1
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "BlackMage.matrix.event-1.rich-False": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 404327440,
     "output": "",
     "state_delta": {
-      "World.MageAge": 1,
-      "Runtime.LastScan": 1
+      "Runtime.LastScan": 1,
+      "World.MageAge": 1
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -571,8 +566,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -581,8 +576,8 @@
         "DrawText",
         [
           0,
-          16,
-          272,
+          21,
+          273,
           "\u041f\u0435p\u0435\u043d\u0435\u0441 \u0412\u0430\u0441 \u043d\u0430 \u0434p\u0443\u0433\u043e\u0439 \u043a\u043e\u043d\u0442\u0438\u043d\u0435\u043d\u0442."
         ]
       ],
@@ -620,33 +615,33 @@
         ]
       ]
     ],
-    "random_seed": 404327440
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "BlackMage.matrix.event-1.rich-True": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 404327440,
     "output": "",
     "state_delta": {
-      "World.MageAge": 4,
-      "Runtime.LastScan": 1
+      "Runtime.LastScan": 1,
+      "World.MageAge": 4
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -661,8 +656,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -671,8 +666,8 @@
         "DrawText",
         [
           0,
-          16,
-          272,
+          21,
+          273,
           "\u041f\u0435p\u0435\u043d\u0435\u0441 \u0412\u0430\u0441 \u043d\u0430 \u0434p\u0443\u0433\u043e\u0439 \u043a\u043e\u043d\u0442\u0438\u043d\u0435\u043d\u0442."
         ]
       ],
@@ -710,33 +705,33 @@
         ]
       ]
     ],
-    "random_seed": 404327440
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "BlackMage.matrix.event-2.rich-False": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 808654879,
     "output": "",
     "state_delta": {
-      "World.MageAge": 1,
-      "Runtime.LastScan": 1
+      "Runtime.LastScan": 1,
+      "World.MageAge": 1
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -751,8 +746,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -761,8 +756,8 @@
         "DrawText",
         [
           0,
-          18,
-          272,
+          24,
+          273,
           "\u041f\u0435p\u0435\u043d\u0435\u0441 \u0412\u0430\u0441 \u0432 \u0434p\u0443\u0433\u043e\u0435 \u043c\u0435\u0441\u0442\u043e."
         ]
       ],
@@ -793,33 +788,33 @@
         ]
       ]
     ],
-    "random_seed": 808654879
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "BlackMage.matrix.event-2.rich-True": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 808654879,
     "output": "",
     "state_delta": {
-      "World.MageAge": 4,
-      "Runtime.LastScan": 1
+      "Runtime.LastScan": 1,
+      "World.MageAge": 4
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -834,8 +829,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -844,8 +839,8 @@
         "DrawText",
         [
           0,
-          18,
-          272,
+          24,
+          273,
           "\u041f\u0435p\u0435\u043d\u0435\u0441 \u0412\u0430\u0441 \u0432 \u0434p\u0443\u0433\u043e\u0435 \u043c\u0435\u0441\u0442\u043e."
         ]
       ],
@@ -876,37 +871,37 @@
         ]
       ]
     ],
-    "random_seed": 808654879
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "BlackMage.matrix.event-3.rich-False": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1212982318,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
+      "Campaign.Stonecutters": 0,
       "Campaign.Woodcutters": 0,
       "Campaign.Carpenters": 0,
-      "Campaign.Stonecutters": 0,
       "Campaign.Diggers": 0,
-      "World.MageAge": 1,
-      "Runtime.LastScan": 1
+      "World.MageAge": 1
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -921,8 +916,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -931,8 +926,8 @@
         "DrawText",
         [
           0,
-          20,
-          272,
+          25,
+          273,
           "\u0417\u0430\u0431p\u0430\u043b \u0412\u0430\u0448\u0438\u0445 p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u043e\u0432."
         ]
       ],
@@ -958,37 +953,37 @@
         ]
       ]
     ],
-    "random_seed": 1212982318
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "BlackMage.matrix.event-3.rich-True": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1212982318,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
+      "Campaign.Stonecutters": 0,
       "Campaign.Woodcutters": 0,
       "Campaign.Carpenters": 0,
-      "Campaign.Stonecutters": 0,
       "Campaign.Diggers": 0,
-      "World.MageAge": 4,
-      "Runtime.LastScan": 1
+      "World.MageAge": 4
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1003,8 +998,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -1013,8 +1008,8 @@
         "DrawText",
         [
           0,
-          20,
-          272,
+          25,
+          273,
           "\u0417\u0430\u0431p\u0430\u043b \u0412\u0430\u0448\u0438\u0445 p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u043e\u0432."
         ]
       ],
@@ -1040,34 +1035,34 @@
         ]
       ]
     ],
-    "random_seed": 1212982318
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "BlackMage.matrix.event-4.rich-False": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1482533944,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Campaign.Gold": 0,
-      "World.MageAge": 1,
-      "Runtime.LastScan": 1
+      "World.MageAge": 1
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1082,8 +1077,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -1092,8 +1087,8 @@
         "DrawText",
         [
           0,
-          22,
-          272,
+          28,
+          273,
           "\u0417\u0430\u0431p\u0430\u043b \u0412\u0430\u0448\u0435 \u0437\u043e\u043b\u043e\u0442\u043e."
         ]
       ],
@@ -1124,34 +1119,34 @@
         ]
       ]
     ],
-    "random_seed": 1482533944
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "BlackMage.matrix.event-4.rich-True": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1482533944,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Campaign.Gold": 0,
-      "World.MageAge": 4,
-      "Runtime.LastScan": 1
+      "World.MageAge": 4
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1166,8 +1161,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -1176,8 +1171,8 @@
         "DrawText",
         [
           0,
-          22,
-          272,
+          28,
+          273,
           "\u0417\u0430\u0431p\u0430\u043b \u0412\u0430\u0448\u0435 \u0437\u043e\u043b\u043e\u0442\u043e."
         ]
       ],
@@ -1208,34 +1203,34 @@
         ]
       ]
     ],
-    "random_seed": 1482533944
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "BlackMage.matrix.event-5.rich-False": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 2777724260,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Campaign.Leadership": 646,
-      "World.MageAge": 1,
-      "Runtime.LastScan": 1
+      "World.MageAge": 1
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1250,8 +1245,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -1260,8 +1255,8 @@
         "DrawText",
         [
           0,
-          21,
-          272,
+          26,
+          273,
           "\u0423\u043c\u0435\u043d\u044c\u0448\u0438\u043b \u0412\u0430\u0448 \u0430\u0432\u0442\u043ep\u0438\u0442\u0435\u0442."
         ]
       ],
@@ -1287,34 +1282,34 @@
         ]
       ]
     ],
-    "random_seed": 2777724260
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "BlackMage.matrix.event-5.rich-True": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 2777724260,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Campaign.Leadership": 1616,
-      "World.MageAge": 4,
-      "Runtime.LastScan": 1
+      "World.MageAge": 4
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1329,8 +1324,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -1339,8 +1334,8 @@
         "DrawText",
         [
           0,
-          21,
-          272,
+          26,
+          273,
           "\u0423\u043c\u0435\u043d\u044c\u0448\u0438\u043b \u0412\u0430\u0448 \u0430\u0432\u0442\u043ep\u0438\u0442\u0435\u0442."
         ]
       ],
@@ -1366,33 +1361,33 @@
         ]
       ]
     ],
-    "random_seed": 2777724260
-  },
-  "BlackMage.matrix.event-6.rich-False": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "World.MageAge": 1,
-      "Runtime.LastScan": 1
-    },
+    "creature_delta": {},
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
+    "ports": []
+  },
+  "BlackMage.matrix.event-6.rich-False": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 2291188822,
+    "output": "",
+    "state_delta": {
+      "Runtime.LastScan": 1,
+      "World.MageAge": 1
+    },
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1407,8 +1402,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -1417,8 +1412,8 @@
         "DrawText",
         [
           0,
-          23,
-          272,
+          27,
+          273,
           "\u041f\u043e\u0442\u043e\u043f\u0438\u043b \u0412\u0430\u0448 \u043a\u043ep\u0430\u0431\u043b\u044c."
         ]
       ],
@@ -1444,33 +1439,33 @@
         ]
       ]
     ],
-    "random_seed": 2291188822
-  },
-  "BlackMage.matrix.event-6.rich-True": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "World.MageAge": 4,
-      "Runtime.LastScan": 1
-    },
+    "creature_delta": {},
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
+    "ports": []
+  },
+  "BlackMage.matrix.event-6.rich-True": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 2291188822,
+    "output": "",
+    "state_delta": {
+      "Runtime.LastScan": 1,
+      "World.MageAge": 4
+    },
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1485,8 +1480,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -1495,8 +1490,8 @@
         "DrawText",
         [
           0,
-          23,
-          272,
+          27,
+          273,
           "\u041f\u043e\u0442\u043e\u043f\u0438\u043b \u0412\u0430\u0448 \u043a\u043ep\u0430\u0431\u043b\u044c."
         ]
       ],
@@ -1527,33 +1522,33 @@
         ]
       ]
     ],
-    "random_seed": 2291188822
-  },
-  "BlackMage.matrix.event-7.rich-False": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "World.MageAge": 1,
-      "Runtime.LastScan": 1
-    },
+    "creature_delta": {},
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
+    "ports": []
+  },
+  "BlackMage.matrix.event-7.rich-False": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 2560740448,
+    "output": "",
+    "state_delta": {
+      "Runtime.LastScan": 1,
+      "World.MageAge": 1
+    },
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1568,8 +1563,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -1578,8 +1573,8 @@
         "DrawText",
         [
           0,
-          23,
-          272,
+          28,
+          273,
           "\u0417\u0430\u0431p\u0430\u043b \u043a\u0430p\u0442\u0443 \u0417\u0435\u043c\u043b\u0438."
         ]
       ],
@@ -1605,14 +1600,22 @@
         ]
       ]
     ],
-    "random_seed": 2560740448
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "BlackMage.matrix.event-7.rich-True": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 2560740448,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Campaign.Flags.LocalMapOwned": [
         0,
         1,
@@ -1620,25 +1623,17 @@
         1,
         1
       ],
-      "World.MageAge": 4,
-      "Runtime.LastScan": 1
+      "World.MageAge": 4
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1653,8 +1648,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -1663,8 +1658,8 @@
         "DrawText",
         [
           0,
-          23,
-          272,
+          28,
+          273,
           "\u0417\u0430\u0431p\u0430\u043b \u043a\u0430p\u0442\u0443 \u0417\u0435\u043c\u043b\u0438."
         ]
       ],
@@ -1690,33 +1685,33 @@
         ]
       ]
     ],
-    "random_seed": 2560740448
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "BlackMage.matrix.event-8.rich-False": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 2965067887,
     "output": "",
     "state_delta": {
-      "World.MageAge": 1,
-      "Runtime.LastScan": 1
+      "Runtime.LastScan": 1,
+      "World.MageAge": 1
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1731,8 +1726,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -1741,8 +1736,8 @@
         "DrawText",
         [
           0,
-          21,
-          272,
+          25,
+          273,
           "\u0417\u0430\u0441\u0442\u0430\u0432\u0438\u043b \u0412\u0430\u0441 \u0432\u0441\u0435 \u0437\u0430\u0431\u044b\u0442\u044c."
         ]
       ],
@@ -1773,33 +1768,33 @@
         ]
       ]
     ],
-    "random_seed": 2965067887
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "BlackMage.matrix.event-8.rich-True": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 2965067887,
     "output": "",
     "state_delta": {
-      "World.MageAge": 4,
-      "Runtime.LastScan": 1
+      "Runtime.LastScan": 1,
+      "World.MageAge": 4
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1814,8 +1809,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -1824,8 +1819,8 @@
         "DrawText",
         [
           0,
-          21,
-          272,
+          25,
+          273,
           "\u0417\u0430\u0441\u0442\u0430\u0432\u0438\u043b \u0412\u0430\u0441 \u0432\u0441\u0435 \u0437\u0430\u0431\u044b\u0442\u044c."
         ]
       ],
@@ -1856,34 +1851,34 @@
         ]
       ]
     ],
-    "random_seed": 2965067887
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "BlackMage.matrix.event-9.rich-False": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 3320409719,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Campaign.Weeks": 92,
-      "World.MageAge": 1,
-      "Runtime.LastScan": 1
+      "World.MageAge": 1
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1898,8 +1893,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -1908,8 +1903,8 @@
         "DrawText",
         [
           0,
-          20,
-          272,
+          22,
+          273,
           "\u0423\u043c\u0435\u043d\u044c\u0448\u0438\u043b \u043e\u0442\u0432\u0435\u0434\u0435\u043d\u043d\u043e\u0435 \u0412\u0430\u043c \u0432p\u0435\u043c\u044f."
         ]
       ],
@@ -1935,34 +1930,34 @@
         ]
       ]
     ],
-    "random_seed": 3320409719
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "BlackMage.matrix.event-9.rich-True": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 3320409719,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Campaign.Weeks": 92,
-      "World.MageAge": 4,
-      "Runtime.LastScan": 1
+      "World.MageAge": 4
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1977,8 +1972,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -1987,8 +1982,8 @@
         "DrawText",
         [
           0,
-          20,
-          272,
+          22,
+          273,
           "\u0423\u043c\u0435\u043d\u044c\u0448\u0438\u043b \u043e\u0442\u0432\u0435\u0434\u0435\u043d\u043d\u043e\u0435 \u0412\u0430\u043c \u0432p\u0435\u043c\u044f."
         ]
       ],
@@ -2014,33 +2009,33 @@
         ]
       ]
     ],
-    "random_seed": 3320409719
-  },
-  "BlackMage.matrix.event-10.rich-False": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "World.MageAge": 1,
-      "Runtime.LastScan": 1
-    },
+    "creature_delta": {},
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
+    "ports": []
+  },
+  "BlackMage.matrix.event-10.rich-False": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 3638946952,
+    "output": "",
+    "state_delta": {
+      "Runtime.LastScan": 1,
+      "World.MageAge": 1
+    },
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2055,8 +2050,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -2065,8 +2060,8 @@
         "DrawText",
         [
           0,
-          23,
-          272,
+          26,
+          273,
           "\u0417\u0430\u0431p\u0430\u043b \u0412\u0430\u0448\u0438 \u0432\u043e\u043b\u0448\u0435\u0431\u0441\u0442\u0432\u0430."
         ]
       ],
@@ -2092,14 +2087,22 @@
         ]
       ]
     ],
-    "random_seed": 3638946952
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "BlackMage.matrix.event-10.rich-True": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 3638946952,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Campaign.Scrolls": [
         0,
         0,
@@ -2116,25 +2119,17 @@
         0,
         0
       ],
-      "World.MageAge": 4,
-      "Runtime.LastScan": 1
+      "World.MageAge": 4
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2149,8 +2144,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -2159,8 +2154,8 @@
         "DrawText",
         [
           0,
-          23,
-          272,
+          26,
+          273,
           "\u0417\u0430\u0431p\u0430\u043b \u0412\u0430\u0448\u0438 \u0432\u043e\u043b\u0448\u0435\u0431\u0441\u0442\u0432\u0430."
         ]
       ],
@@ -2186,33 +2181,33 @@
         ]
       ]
     ],
-    "random_seed": 3638946952
-  },
-  "BlackMage.matrix.event-11.rich-False": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "World.MageAge": 1,
-      "Runtime.LastScan": 1
-    },
+    "creature_delta": {},
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
+    "ports": []
+  },
+  "BlackMage.matrix.event-11.rich-False": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 4043274391,
+    "output": "",
+    "state_delta": {
+      "Runtime.LastScan": 1,
+      "World.MageAge": 1
+    },
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2227,8 +2222,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -2237,8 +2232,8 @@
         "DrawText",
         [
           0,
-          25,
-          272,
+          28,
+          273,
           "\u0417\u0430\u0431p\u0430\u043b \u0412\u0430\u0448\u0443 \u0430p\u043c\u0438\u044e."
         ]
       ],
@@ -2264,14 +2259,22 @@
         ]
       ]
     ],
-    "random_seed": 4043274391
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "BlackMage.matrix.event-11.rich-True": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 4043274391,
     "output": "",
     "state_delta": {
+      "Runtime.LastScan": 1,
       "Campaign.Army": [
         {
           "Species": 100,
@@ -2315,25 +2318,17 @@
         }
       ],
       "Campaign.Flags.ArmyAvailable": 0,
-      "World.MageAge": 4,
-      "Runtime.LastScan": 1
+      "World.MageAge": 4
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2348,8 +2343,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -2358,8 +2353,8 @@
         "DrawText",
         [
           0,
-          25,
-          272,
+          28,
+          273,
           "\u0417\u0430\u0431p\u0430\u043b \u0412\u0430\u0448\u0443 \u0430p\u043c\u0438\u044e."
         ]
       ],
@@ -2385,33 +2380,33 @@
         ]
       ]
     ],
-    "random_seed": 4043274391
-  },
-  "TalkingStoneVisit.matrix.cached-hint-0": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.WorldMapRedraw": 30
-    },
+    "creature_delta": {},
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
+    "ports": []
+  },
+  "TalkingStoneVisit.matrix.cached-hint-0": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1
+    },
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2419,8 +2414,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -2429,8 +2424,8 @@
         "DrawText",
         [
           0,
-          19,
-          264,
+          27,
+          265,
           "\u0417\u0434\u0435\u0448\u043d\u0438\u0435 \u0433\u043ep\u043e\u0434\u0430 \u043f\u0443\u0441\u0442\u044b."
         ]
       ],
@@ -2454,33 +2449,33 @@
         ]
       ]
     ],
-    "random_seed": 12345
-  },
-  "TalkingStoneVisit.matrix.cached-hint-1": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.WorldMapRedraw": 30
-    },
+    "creature_delta": {},
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
+    "ports": []
+  },
+  "TalkingStoneVisit.matrix.cached-hint-1": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1
+    },
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2488,8 +2483,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -2498,8 +2493,8 @@
         "DrawText",
         [
           0,
-          19,
-          264,
+          26,
+          265,
           "\u0417\u0434\u0435\u0441\u044c \u0431\u0443\u0434\u0435\u0442 \u0433\u043ep\u043e\u0434-\u0441\u0430\u0434!"
         ]
       ],
@@ -2523,33 +2518,33 @@
         ]
       ]
     ],
-    "random_seed": 12345
-  },
-  "TalkingStoneVisit.matrix.cached-hint-2": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.WorldMapRedraw": 30
-    },
+    "creature_delta": {},
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
+    "ports": []
+  },
+  "TalkingStoneVisit.matrix.cached-hint-2": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1
+    },
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2557,8 +2552,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -2567,8 +2562,8 @@
         "DrawText",
         [
           0,
-          19,
-          264,
+          27,
+          265,
           "\u0417\u0434\u0435\u0448\u043d\u0438\u0435 \u0433\u043ep\u043e\u0434\u0430 \u043f\u0443\u0441\u0442\u044b."
         ]
       ],
@@ -2592,33 +2587,33 @@
         ]
       ]
     ],
-    "random_seed": 12345
-  },
-  "TalkingStoneVisit.matrix.cached-hint-3": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.WorldMapRedraw": 30
-    },
+    "creature_delta": {},
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
+    "ports": []
+  },
+  "TalkingStoneVisit.matrix.cached-hint-3": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1
+    },
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2626,8 +2621,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -2636,8 +2631,8 @@
         "DrawText",
         [
           0,
-          18,
-          264,
+          25,
+          265,
           "\u041fp\u0438\u0441\u044f\u0434\u044c, \u0420\u044b\u0446\u0430p\u044c, \u043e\u0442\u0434\u043e\u0445\u043d\u0438."
         ]
       ],
@@ -2661,33 +2656,33 @@
         ]
       ]
     ],
-    "random_seed": 12345
-  },
-  "TalkingStoneVisit.matrix.cached-hint-4": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.WorldMapRedraw": 30
-    },
+    "creature_delta": {},
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
+    "ports": []
+  },
+  "TalkingStoneVisit.matrix.cached-hint-4": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1
+    },
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2695,8 +2690,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -2705,8 +2700,8 @@
         "DrawText",
         [
           0,
-          19,
-          264,
+          27,
+          265,
           "\u0417\u0434\u0435\u0448\u043d\u0438\u0435 \u0433\u043ep\u043e\u0434\u0430 \u043f\u0443\u0441\u0442\u044b."
         ]
       ],
@@ -2730,33 +2725,33 @@
         ]
       ]
     ],
-    "random_seed": 12345
-  },
-  "TalkingStoneVisit.matrix.cached-hint-5": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.WorldMapRedraw": 30
-    },
+    "creature_delta": {},
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
+    "ports": []
+  },
+  "TalkingStoneVisit.matrix.cached-hint-5": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1
+    },
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2764,8 +2759,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -2774,8 +2769,8 @@
         "DrawText",
         [
           0,
-          20,
-          264,
+          27,
+          265,
           "\u041d\u0430\u0434\u043f\u0438\u0441\u044c \u043d\u0435p\u0430\u0437\u0431\u043ep\u0447\u0438\u0432\u0430."
         ]
       ],
@@ -2799,16 +2794,21 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TalkingStoneVisit.matrix.cached-hint-6": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.InstructionCounter": 8,
       "Runtime.TextBuffer": [
         2,
         51,
@@ -2837,24 +2837,19 @@
         0,
         0
       ],
-      "Runtime.WorldMapRedraw": 30
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1,
+      "Runtime.InstructionCounter": 8
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2862,8 +2857,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -2872,8 +2867,8 @@
         "DrawText",
         [
           0,
-          20,
-          256,
+          27,
+          257,
           "\u0417\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0435 \u0441\u043fp\u044f\u0442\u0430\u043d\u043e:"
         ]
       ],
@@ -2882,8 +2877,8 @@
         "DrawText",
         [
           0,
-          20,
-          272,
+          28,
+          273,
           "\u041a\u043e\u043d\u0442\u0438\u043d\u0435\u043d\u0442    X    Y"
         ]
       ],
@@ -2892,8 +2887,9 @@
         "DrawIslandName",
         [
           1,
-          20,
-          288
+          18,
+          6,
+          0
         ]
       ],
       [
@@ -2902,7 +2898,7 @@
         [
           0,
           33,
-          288,
+          289,
           "30"
         ]
       ],
@@ -2912,7 +2908,7 @@
         [
           0,
           38,
-          288,
+          289,
           "30"
         ]
       ],
@@ -2936,16 +2932,21 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TalkingStoneVisit.matrix.cached-hint-7": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.InstructionCounter": 9,
       "Runtime.TextBuffer": [
         2,
         51,
@@ -2974,24 +2975,19 @@
         0,
         0
       ],
-      "Runtime.WorldMapRedraw": 30
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1,
+      "Runtime.InstructionCounter": 9
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2999,8 +2995,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -3009,8 +3005,8 @@
         "DrawText",
         [
           0,
-          20,
-          256,
+          27,
+          257,
           "\u0417\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0435 \u0441\u043fp\u044f\u0442\u0430\u043d\u043e:"
         ]
       ],
@@ -3019,8 +3015,8 @@
         "DrawText",
         [
           0,
-          20,
-          272,
+          28,
+          273,
           "\u041a\u043e\u043d\u0442\u0438\u043d\u0435\u043d\u0442    X    Y"
         ]
       ],
@@ -3029,8 +3025,9 @@
         "DrawIslandName",
         [
           1,
-          20,
-          288
+          18,
+          6,
+          0
         ]
       ],
       [
@@ -3039,7 +3036,7 @@
         [
           0,
           33,
-          288,
+          289,
           "30"
         ]
       ],
@@ -3049,7 +3046,7 @@
         [
           0,
           38,
-          288,
+          289,
           "30"
         ]
       ],
@@ -3073,33 +3070,33 @@
         ]
       ]
     ],
-    "random_seed": 12345
-  },
-  "TalkingStoneVisit.matrix.cached-hint-8": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.WorldMapRedraw": 30
-    },
+    "creature_delta": {},
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
+    "ports": []
+  },
+  "TalkingStoneVisit.matrix.cached-hint-8": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1
+    },
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -3107,8 +3104,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -3117,8 +3114,8 @@
         "DrawText",
         [
           0,
-          15,
-          264,
+          20,
+          265,
           "\u041e\u0442\u043f\u0443\u0441\u0442\u0438 \u0436\u0438\u0432\u043e\u0442\u043d\u044b\u0445 \u0438\u0437 \u0441\u0432\u043e\u0435\u0433\u043e \u0432\u043e\u0439\u0441\u043a\u0430."
         ]
       ],
@@ -3142,33 +3139,33 @@
         ]
       ]
     ],
-    "random_seed": 12345
-  },
-  "TalkingStoneVisit.matrix.cached-hint-9": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.WorldMapRedraw": 30
-    },
+    "creature_delta": {},
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
+    "ports": []
+  },
+  "TalkingStoneVisit.matrix.cached-hint-9": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1
+    },
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -3176,8 +3173,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -3186,8 +3183,8 @@
         "DrawText",
         [
           0,
-          21,
-          264,
+          29,
+          265,
           "\u042d\u0442\u043e \u0433\u0438\u0431\u043b\u043e\u0435 \u043c\u0435\u0441\u0442\u043e."
         ]
       ],
@@ -3211,16 +3208,21 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TalkingStoneVisit.matrix.cached-hint-10": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.InstructionCounter": 12,
       "Runtime.TextBuffer": [
         2,
         51,
@@ -3249,24 +3251,19 @@
         0,
         0
       ],
-      "Runtime.WorldMapRedraw": 30
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1,
+      "Runtime.InstructionCounter": 12
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -3274,8 +3271,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -3284,8 +3281,8 @@
         "DrawText",
         [
           0,
-          20,
-          256,
+          27,
+          257,
           "\u0417\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0435 \u0441\u043fp\u044f\u0442\u0430\u043d\u043e:"
         ]
       ],
@@ -3294,8 +3291,8 @@
         "DrawText",
         [
           0,
-          20,
-          272,
+          28,
+          273,
           "\u041a\u043e\u043d\u0442\u0438\u043d\u0435\u043d\u0442    X    Y"
         ]
       ],
@@ -3304,8 +3301,9 @@
         "DrawIslandName",
         [
           1,
-          20,
-          288
+          18,
+          6,
+          0
         ]
       ],
       [
@@ -3314,7 +3312,7 @@
         [
           0,
           33,
-          288,
+          289,
           "30"
         ]
       ],
@@ -3324,7 +3322,7 @@
         [
           0,
           38,
-          288,
+          289,
           "30"
         ]
       ],
@@ -3348,33 +3346,33 @@
         ]
       ]
     ],
-    "random_seed": 12345
-  },
-  "TalkingStoneVisit.matrix.cached-hint-11": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.WorldMapRedraw": 30
-    },
+    "creature_delta": {},
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
+    "ports": []
+  },
+  "TalkingStoneVisit.matrix.cached-hint-11": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1
+    },
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -3382,8 +3380,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -3392,8 +3390,8 @@
         "DrawText",
         [
           0,
-          14,
-          264,
+          20,
+          265,
           "\u0417\u0434\u0435\u0441\u044c \u043f\u043e\u043a\u043e\u0438\u0442\u0441\u044f \u0422\u0432\u043e\u0439 \u043fp\u0435\u0434\u0448\u0435\u0441\u0442\u0432\u0435\u043d\u043d\u0438\u043a."
         ]
       ],
@@ -3417,33 +3415,33 @@
         ]
       ]
     ],
-    "random_seed": 12345
-  },
-  "TalkingStoneVisit.matrix.cached-hint-12": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.WorldMapRedraw": 30
-    },
+    "creature_delta": {},
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
+    "ports": []
+  },
+  "TalkingStoneVisit.matrix.cached-hint-12": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1
+    },
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -3451,8 +3449,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -3461,8 +3459,8 @@
         "DrawText",
         [
           0,
-          5,
-          264,
+          11,
+          265,
           "\u0412\u044b \u043c\u043e\u0436\u0435\u0442\u0435 \u0436\u0438\u0442\u044c \u043d\u0430 \u043fp\u043e\u0446\u0435\u043d\u0442\u044b: \u0410\u041b\u041b\u0415\u0413\u0420\u041e \u0431\u044b\u0441\u0442p\u0435\u0435 \u0438\u043d\u0444\u043b\u044f\u0446\u0438\u0438."
         ]
       ],
@@ -3486,33 +3484,33 @@
         ]
       ]
     ],
-    "random_seed": 12345
-  },
-  "TalkingStoneVisit.matrix.cached-hint-13": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.WorldMapRedraw": 30
-    },
+    "creature_delta": {},
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
+    "ports": []
+  },
+  "TalkingStoneVisit.matrix.cached-hint-13": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1
+    },
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -3520,8 +3518,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -3530,8 +3528,8 @@
         "DrawText",
         [
           0,
-          18,
-          264,
+          25,
+          265,
           "\u041d\u0430\u0439\u0434\u0438 p\u0438\u0442\u0443\u0430\u043b\u044c\u043d\u044b\u0439 \u043a\u0430\u043c\u0435\u043d\u044c."
         ]
       ],
@@ -3555,33 +3553,33 @@
         ]
       ]
     ],
-    "random_seed": 12345
-  },
-  "TalkingStoneVisit.matrix.cached-hint-14": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.WorldMapRedraw": 30
-    },
+    "creature_delta": {},
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
+    "ports": []
+  },
+  "TalkingStoneVisit.matrix.cached-hint-14": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1
+    },
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -3589,8 +3587,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -3599,8 +3597,8 @@
         "DrawText",
         [
           0,
-          20,
-          264,
+          28,
+          265,
           "I am a fine statue!"
         ]
       ],
@@ -3624,33 +3622,33 @@
         ]
       ]
     ],
-    "random_seed": 12345
-  },
-  "TalkingStoneVisit.matrix.cached-hint-15": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.WorldMapRedraw": 30
-    },
+    "creature_delta": {},
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
+    "ports": []
+  },
+  "TalkingStoneVisit.matrix.cached-hint-15": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1
+    },
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -3658,8 +3656,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -3668,8 +3666,8 @@
         "DrawText",
         [
           0,
-          22,
-          264,
+          30,
+          265,
           "\u0417\u0430\u0439\u0434\u0438\u0442\u0435 \u0437\u0430\u0432\u0442p\u0430."
         ]
       ],
@@ -3693,33 +3691,33 @@
         ]
       ]
     ],
-    "random_seed": 12345
-  },
-  "TalkingStoneVisit.matrix.hint-0-1-3-1": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.WorldMapRedraw": 30
-    },
+    "creature_delta": {},
     "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
+    "ports": []
+  },
+  "TalkingStoneVisit.matrix.hint-0-1-3-1": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1
+    },
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -3727,8 +3725,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -3737,8 +3735,8 @@
         "DrawText",
         [
           0,
-          13,
-          264,
+          18,
+          265,
           "\u0422\u044b \u043d\u0435 \u043c\u043e\u0436\u0435\u0448\u044c \u0435\u0449\u0435 \u0432\u043b\u0430\u0434\u0435\u0442\u044c \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u044f\u043c\u0438."
         ]
       ],
@@ -3762,33 +3760,33 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TalkingStoneVisit.matrix.hint-10-100-3-1": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.WorldMapRedraw": 30
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -3796,8 +3794,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -3806,8 +3804,8 @@
         "DrawText",
         [
           0,
-          27,
-          264,
+          34,
+          265,
           "\u041a\u0443-\u043a\u0443."
         ]
       ],
@@ -3831,33 +3829,33 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TalkingStoneVisit.matrix.hint-10-1-4-1": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.WorldMapRedraw": 30
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -3865,8 +3863,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -3875,8 +3873,8 @@
         "DrawText",
         [
           0,
-          27,
-          264,
+          34,
+          265,
           "\u041a\u0443-\u043a\u0443."
         ]
       ],
@@ -3900,16 +3898,21 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TalkingStoneVisit.matrix.hint-10-1-3-2": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.InstructionCounter": 8,
       "Runtime.TextBuffer": [
         2,
         51,
@@ -3938,24 +3941,19 @@
         0,
         0
       ],
-      "Runtime.WorldMapRedraw": 30
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1,
+      "Runtime.InstructionCounter": 8
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -3963,8 +3961,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -3973,8 +3971,8 @@
         "DrawText",
         [
           0,
-          20,
-          256,
+          27,
+          257,
           "\u0417\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0435 \u0441\u043fp\u044f\u0442\u0430\u043d\u043e:"
         ]
       ],
@@ -3983,8 +3981,8 @@
         "DrawText",
         [
           0,
-          20,
-          272,
+          28,
+          273,
           "\u041a\u043e\u043d\u0442\u0438\u043d\u0435\u043d\u0442    X    Y"
         ]
       ],
@@ -3993,8 +3991,9 @@
         "DrawIslandName",
         [
           1,
-          20,
-          288
+          18,
+          6,
+          0
         ]
       ],
       [
@@ -4003,7 +4002,7 @@
         [
           0,
           33,
-          288,
+          289,
           "30"
         ]
       ],
@@ -4013,7 +4012,7 @@
         [
           0,
           38,
-          288,
+          289,
           "30"
         ]
       ],
@@ -4037,12 +4036,19 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TalkingStoneVisit.matrix.spirit-ritual": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 1,
@@ -4056,25 +4062,18 @@
         0
       ],
       "Campaign.RitualStoneIsland": 5,
-      "Campaign.RitualStonePosition.Y": 30,
-      "Campaign.RitualStonePosition.X": 30
+      "Campaign.RitualStonePosition.X": 30,
+      "Campaign.RitualStonePosition.Y": 30
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -4082,8 +4081,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -4092,8 +4091,8 @@
         "DrawText",
         [
           0,
-          17,
-          264,
+          23,
+          265,
           "\u0414\u0443\u0445 \u0420\u0418\u0422\u0423\u0410\u041b\u042c\u041d\u041e\u0413\u041e \u041a\u0410\u041c\u041d\u042f \u0432\u044b\u0437\u0432\u0430\u043d."
         ]
       ],
@@ -4110,7 +4109,13 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "TalkingStoneVisit.matrix.workshop.effect-0": {
     "result": 0,
@@ -14241,7 +14246,7 @@
           0,
           5,
           232,
-          "МУРЛАНТЫ1"
+          "\u041c\u0423\u0420\u041b\u0410\u041d\u0422\u042b1"
         ]
       ],
       [
@@ -14251,7 +14256,7 @@
           0,
           2,
           8,
-          "Выбеpите заклинание и нажмите Enter  Esc-выход"
+          "\u0412\u044b\u0431\u0435p\u0438\u0442\u0435 \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0435 \u0438 \u043d\u0430\u0436\u043c\u0438\u0442\u0435 Enter  Esc-\u0432\u044b\u0445\u043e\u0434"
         ]
       ],
       [
@@ -14326,7 +14331,7 @@
           0,
           2,
           8,
-          "Выбеpите воина и нажмите Enter       Esc-выход"
+          "\u0412\u044b\u0431\u0435p\u0438\u0442\u0435 \u0432\u043e\u0438\u043d\u0430 \u0438 \u043d\u0430\u0436\u043c\u0438\u0442\u0435 Enter       Esc-\u0432\u044b\u0445\u043e\u0434"
         ]
       ],
       [
@@ -14354,7 +14359,7 @@
           0,
           43,
           232,
-          "КЕНТАВРЫ"
+          "\u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
       [
@@ -14414,7 +14419,7 @@
           0,
           57,
           298,
-          "Нет"
+          "\u041d\u0435\u0442"
         ]
       ],
       [
@@ -14467,7 +14472,7 @@
           0,
           2,
           8,
-          "Выбеpите заклинание и нажмите Enter  Esc-выход"
+          "\u0412\u044b\u0431\u0435p\u0438\u0442\u0435 \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0435 \u0438 \u043d\u0430\u0436\u043c\u0438\u0442\u0435 Enter  Esc-\u0432\u044b\u0445\u043e\u0434"
         ]
       ],
       [
@@ -14903,7 +14908,7 @@
           0,
           5,
           232,
-          "МУРЛАНТЫ1"
+          "\u041c\u0423\u0420\u041b\u0410\u041d\u0422\u042b1"
         ]
       ],
       [
@@ -14913,7 +14918,7 @@
           0,
           2,
           8,
-          "Выбеpите заклинание и нажмите Enter  Esc-выход"
+          "\u0412\u044b\u0431\u0435p\u0438\u0442\u0435 \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0435 \u0438 \u043d\u0430\u0436\u043c\u0438\u0442\u0435 Enter  Esc-\u0432\u044b\u0445\u043e\u0434"
         ]
       ],
       [
@@ -14988,7 +14993,7 @@
           0,
           2,
           8,
-          "Выбеpите воина и нажмите Enter       Esc-выход"
+          "\u0412\u044b\u0431\u0435p\u0438\u0442\u0435 \u0432\u043e\u0438\u043d\u0430 \u0438 \u043d\u0430\u0436\u043c\u0438\u0442\u0435 Enter       Esc-\u0432\u044b\u0445\u043e\u0434"
         ]
       ],
       [
@@ -15016,7 +15021,7 @@
           0,
           43,
           232,
-          "КЕНТАВРЫ"
+          "\u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
       [
@@ -15076,7 +15081,7 @@
           0,
           57,
           298,
-          "Нет"
+          "\u041d\u0435\u0442"
         ]
       ],
       [
@@ -15129,7 +15134,7 @@
           0,
           2,
           8,
-          "Выбеpите заклинание и нажмите Enter  Esc-выход"
+          "\u0412\u044b\u0431\u0435p\u0438\u0442\u0435 \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0435 \u0438 \u043d\u0430\u0436\u043c\u0438\u0442\u0435 Enter  Esc-\u0432\u044b\u0445\u043e\u0434"
         ]
       ],
       [
@@ -19390,10 +19395,11 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1,
     "output": "",
     "state_delta": {
-      "World.MageAge": 4,
-      "Runtime.LastScan": 1
+      "Runtime.LastScan": 1,
+      "World.MageAge": 4
     },
     "calls_at_entry": [
       [
@@ -19401,9 +19407,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -19418,8 +19424,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -19428,8 +19434,8 @@
         "DrawText",
         [
           0,
-          17,
-          272,
+          23,
+          273,
           "\u0423\u043c\u0435\u043d\u044c\u0448\u0438\u043b \u0412\u0430\u0448\u0443 \u0432\u043e\u043b\u0448\u0435\u0431\u043d\u0443\u044e \u0441\u0438\u043b\u0443."
         ]
       ],
@@ -19466,18 +19472,18 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1
+    "ports": []
   },
   "BlackMage.matrix.edge-event-5": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 2777724260,
     "output": "",
     "state_delta": {
-      "World.MageAge": 4,
       "Runtime.LastScan": 1,
-      "Campaign.Leadership": 42384
+      "Campaign.Leadership": 42384,
+      "World.MageAge": 4
     },
     "calls_at_entry": [
       [
@@ -19485,9 +19491,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -19502,8 +19508,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -19512,8 +19518,8 @@
         "DrawText",
         [
           0,
-          21,
-          272,
+          26,
+          273,
           "\u0423\u043c\u0435\u043d\u044c\u0448\u0438\u043b \u0412\u0430\u0448 \u0430\u0432\u0442\u043ep\u0438\u0442\u0435\u0442."
         ]
       ],
@@ -19550,17 +19556,17 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 2777724260
+    "ports": []
   },
   "BlackMage.matrix.edge-event-9": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 3320409719,
     "output": "",
     "state_delta": {
-      "World.MageAge": 4,
-      "Runtime.LastScan": 1
+      "Runtime.LastScan": 1,
+      "World.MageAge": 4
     },
     "calls_at_entry": [
       [
@@ -19568,9 +19574,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -19585,8 +19591,8 @@
         "DrawText",
         [
           0,
-          23,
-          240,
+          31,
+          241,
           "\u0427\u0415\u0420\u041d\u042b\u0419 \u041a\u041e\u041b\u0414\u0423\u041d"
         ]
       ],
@@ -19595,8 +19601,8 @@
         "DrawText",
         [
           0,
-          20,
-          272,
+          22,
+          273,
           "\u0423\u043c\u0435\u043d\u044c\u0448\u0438\u043b \u043e\u0442\u0432\u0435\u0434\u0435\u043d\u043d\u043e\u0435 \u0412\u0430\u043c \u0432p\u0435\u043c\u044f."
         ]
       ],
@@ -19633,17 +19639,17 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 3320409719
+    "ports": []
   },
   "TalkingStoneVisit.matrix.town-hint-second-island": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.WorldMapRedraw": 30
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1
     },
     "calls_at_entry": [
       [
@@ -19651,9 +19657,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -19661,8 +19667,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -19671,8 +19677,8 @@
         "DrawText",
         [
           0,
-          17,
-          264,
+          24,
+          265,
           "\u041d\u0443\u0436\u043d\u043e \u043d\u0430\u0439\u0442\u0438 \u0433\u043ep\u043e\u0434 \u0411\u041e\u0420\u041c\u0410\u0428\u041e\u0412"
         ]
       ],
@@ -19702,17 +19708,17 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "TalkingStoneVisit.matrix.cached-event-out-of-range": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 1,
-      "Runtime.WorldMapRedraw": 30
+      "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1
     },
     "calls_at_entry": [
       [
@@ -19720,9 +19726,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -19730,8 +19736,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -19761,16 +19767,15 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "TalkingStoneVisit.matrix.ritual-stone-wrong-side": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 1655067934,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 1,
       "Runtime.TextBuffer": [
         2,
         51,
@@ -19800,6 +19805,7 @@
         0
       ],
       "Runtime.WorldMapRedraw": 30,
+      "Runtime.LastScan": 1,
       "Runtime.InstructionCounter": 8
     },
     "calls_at_entry": [
@@ -19808,9 +19814,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -19818,8 +19824,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0413\u041e\u0412\u041e\u0420\u042f\u0429\u0418\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -19828,8 +19834,8 @@
         "DrawText",
         [
           0,
-          20,
-          256,
+          27,
+          257,
           "\u0417\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0435 \u0441\u043fp\u044f\u0442\u0430\u043d\u043e:"
         ]
       ],
@@ -19838,8 +19844,8 @@
         "DrawText",
         [
           0,
-          20,
-          272,
+          28,
+          273,
           "\u041a\u043e\u043d\u0442\u0438\u043d\u0435\u043d\u0442    X    Y"
         ]
       ],
@@ -19848,8 +19854,9 @@
         "DrawIslandName",
         [
           1,
-          20,
-          288
+          18,
+          6,
+          0
         ]
       ],
       [
@@ -19858,7 +19865,7 @@
         [
           0,
           33,
-          288,
+          289,
           "30"
         ]
       ],
@@ -19868,7 +19875,7 @@
         [
           0,
           38,
-          288,
+          289,
           "30"
         ]
       ],
@@ -19898,13 +19905,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 1655067934
+    "ports": []
   },
   "TalkingStoneVisit.matrix.workshop-insufficient-skill": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 1
@@ -19915,9 +19922,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -19925,8 +19932,8 @@
         "DrawText",
         [
           0,
-          22,
-          240,
+          29,
+          241,
           "\u0420\u0418\u0422\u0423\u0410\u041b\u042c\u041d\u042b\u0419 \u041a\u0410\u041c\u0415\u041d\u042c"
         ]
       ],
@@ -19935,8 +19942,8 @@
         "DrawText",
         [
           0,
-          6,
-          256,
+          10,
+          257,
           "\u0421\u0442\u0430\u0432 \u0431\u043e\u043b\u0435\u0435 \u0438\u0441\u043a\u0443\u0441\u043d\u044b\u043c \u041c\u0430\u0433\u043e\u043c, \u0422\u044b \u043e\u0431p\u0435\u0442\u0435\u0448\u044c \u043d\u043e\u0432\u043e\u0435 \u043a\u0430\u0447\u0435\u0441\u0442\u0432\u043e."
         ]
       ],
@@ -19959,8 +19966,7 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "TalkingStoneVisit.matrix.workshop-donor-forward-wrap": {
     "result": 0,

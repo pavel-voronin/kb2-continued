@@ -10,6 +10,11 @@
     },
     "calls_at_entry": [
       [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
+      [
         "KBGFX",
         "ClearRectangle",
         [
@@ -1325,6 +1330,11 @@
       "Runtime.PicturePage": 802
     },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",
@@ -2642,6 +2652,11 @@
     },
     "calls_at_entry": [
       [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
+      [
         "KBGFX",
         "ClearRectangle",
         [
@@ -3957,6 +3972,11 @@
       "Runtime.PicturePage": 802
     },
     "calls_at_entry": [
+      [
+        "KBUI",
+        "DialogClose",
+        []
+      ],
       [
         "KBGFX",
         "ClearRectangle",

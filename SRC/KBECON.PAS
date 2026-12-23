@@ -37,34 +37,11 @@ function ReadQuantity(var Quantity: longint): boolean;
 
 const
   Caption = 'C'#170#174#171#236#170#174'?';
-  Blank = ' ';
-
-var
-  Digits: byte;
 
 begin
   HeaderPrompt(7);
-  Game.Runtime.QuantityText := '';
-  Digits := 0;
-  DrawText(false, 45, 304, Caption);
-
-  repeat
-    Game.Runtime.LastScan := ReadCharCode;
-    case Game.Runtime.LastScan of
-      8: if Digits > 0 then
-      begin
-        Delete(Game.Runtime.QuantityText, Digits, 1);
-        DrawText(false, Digits + 53, 304, Blank);
-        Dec(Digits);
-      end;
-
-      48..57: begin
-        Game.Runtime.QuantityText := Concat(Game.Runtime.QuantityText, Chr(Game.Runtime.LastScan));
-        Inc(Digits);
-        DrawText(false, 54, 304, Game.Runtime.QuantityText);
-      end;
-    end;
-  until (Game.Runtime.LastScan = 13) or (Game.Runtime.LastScan = 27) or (Digits > 5);
+  DialogText(false, 43, DialogFooter, Caption);
+  Game.Runtime.QuantityText := DialogInput(52, DialogFooter, 6, true);
   ReadQuantity := Game.Runtime.LastScan <> 27;
   Val(Game.Runtime.QuantityText, Quantity, Game.World.GenerationCount);
 end;

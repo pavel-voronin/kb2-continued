@@ -48,25 +48,23 @@ begin
 end;
 
 begin
-  DrawDialog(8, 230, 488, 320);
-  DrawText(false, 2, 240, HireWorkersCaption);
-  DrawText(false, 42, 240, GoldCaption);
+  DialogBegin(DialogMin);
+  DialogText(false, 0, 0, HireWorkersCaption);
+  DialogText(false, 40, 0, GoldCaption);
   Str(Game.Campaign.Gold, Game.Runtime.TextBuffer);
-  DrawText(false, 51, 240, Game.Runtime.TextBuffer);
-  DrawText(false, 2, 256, CarpentersMenuItem);
-  DrawText(false, 2, 264, WoodcuttersMenuItem);
-  DrawText(false, 2, 272, DiggersMenuItem);
-  DrawText(false, 2, 280, StonecuttersMenuItem);
+  DialogText(false, 49, 0, Game.Runtime.TextBuffer);
+  MenuItem(1, true, CarpentersMenuItem);
+  MenuItem(2, true, WoodcuttersMenuItem);
+  MenuItem(3, true, DiggersMenuItem);
+  MenuItem(4, true, StonecuttersMenuItem);
 
-  repeat
-    Game.Runtime.LastScan := ReadCharCode;
-    case Game.Runtime.LastScan of
-      49: Hire(Game.Campaign.Carpenters, 500);
-      50: Hire(Game.Campaign.Woodcutters, 1000);
-      51: Hire(Game.Campaign.Diggers, 500);
-      52: Hire(Game.Campaign.Stonecutters, 2000);
-    end;
-  until (Game.Runtime.LastScan in [49..52]) or (Game.Runtime.LastScan = 27);
+  Game.Runtime.LastScan := MenuSelect(1, 4, 2, MenuCancel);
+  case Game.Runtime.LastScan of
+    49: Hire(Game.Campaign.Carpenters, 500);
+    50: Hire(Game.Campaign.Woodcutters, 1000);
+    51: Hire(Game.Campaign.Diggers, 500);
+    52: Hire(Game.Campaign.Stonecutters, 2000);
+  end;
 end;
 
 procedure WizardContractBoard;
@@ -81,22 +79,22 @@ begin
   if Game.Campaign.ContractIsland < 6 then
   begin
     if PaymentFailed(1000) then Exit;
-    DrawDialog(8, 230, 488, 320);
-    DrawText(false, 2, 240, ContractCaption);
-    DrawText(false, 2, 256, IslandCaption);
-    DrawText(false, 2, 272, XCaption);
-    DrawText(false, 2, 280, YCaption);
-    DrawIslandName(Game.Campaign.Contracts[Game.Campaign.ContractIsland, Game.Campaign.ContractSlot].Island, 13, 256);
+    DialogBegin(DialogMin);
+    DialogText(false, 0, 0, ContractCaption);
+    DialogText(false, 0, 2, IslandCaption);
+    DialogText(false, 0, 4, XCaption);
+    DialogText(false, 0, 5, YCaption);
+    DrawIslandName(Game.Campaign.Contracts[Game.Campaign.ContractIsland, Game.Campaign.ContractSlot].Island, 11, 2, false);
     Str(Game.Campaign.Castles[Game.Campaign.Contracts[Game.Campaign.ContractIsland,
     Game.Campaign.ContractSlot].Island,
       Game.Campaign.Contracts[Game.Campaign.ContractIsland, Game.Campaign.ContractSlot].Slot].X: 2,
     Game.Runtime.TextBuffer);
-    DrawText(false, 19, 272, Game.Runtime.TextBuffer);
+    DialogText(false, 17, 4, Game.Runtime.TextBuffer);
     Str(Game.Campaign.Castles[Game.Campaign.Contracts[Game.Campaign.ContractIsland,
     Game.Campaign.ContractSlot].Island,
       Game.Campaign.Contracts[Game.Campaign.ContractIsland, Game.Campaign.ContractSlot].Slot].Y: 2,
     Game.Runtime.TextBuffer);
-    DrawText(false, 19, 280, Game.Runtime.TextBuffer);
+    DialogText(false, 17, 5, Game.Runtime.TextBuffer);
     HeaderPrompt(5);
 
     repeat
@@ -107,9 +105,6 @@ begin
 end;
 
 procedure IslandTravel;
-label
-  Retry;
-
 const
   WizardCaption = 'ВОЛШЕБНИК';
   PlainsMenuItem = '1) Рaвнолесье';
@@ -122,22 +117,18 @@ var
   Island: byte;
 
 begin
-  DrawDialog(8, 230, 488, 320);
-  DrawText(false, 2, 240, WizardCaption);
-  DrawText(false, 2, 256, PlainsMenuItem);
-  DrawText(false, 2, 264, SwamplandMenuItem);
+  DialogBegin(DialogMin);
+  DialogTitle(WizardCaption);
+  MenuItem(1, true, PlainsMenuItem);
+  MenuItem(2, true, SwamplandMenuItem);
 
-  if Game.Campaign.UnlockedIslands > 1 then DrawText(false, 2, 272, TaigaMenuItem);
-  if Game.Campaign.UnlockedIslands > 2 then DrawText(false, 2, 280, AlpineMenuItem);
-  if Game.Campaign.UnlockedIslands > 3 then DrawText(false, 2, 288, DesertMenuItem);
-Retry:
-  repeat
-    Game.Runtime.LastScan := ReadCharCode
-  until (Game.Runtime.LastScan in [49..53]) or (Game.Runtime.LastScan = 27);
+  if Game.Campaign.UnlockedIslands > 1 then MenuItem(3, true, TaigaMenuItem);
+  if Game.Campaign.UnlockedIslands > 2 then MenuItem(4, true, AlpineMenuItem);
+  if Game.Campaign.UnlockedIslands > 3 then MenuItem(5, true, DesertMenuItem);
+  Game.Runtime.LastScan := MenuSelect(1, 0, 2, MenuCancel);
 
   if Game.Runtime.LastScan = 27 then Exit;
   Val(Chr(Game.Runtime.LastScan), Island, Game.World.GenerationLimit);
-  if Game.Campaign.UnlockedIslands + 1 < Island then goto Retry;
   if PaymentFailed(5000) then Exit;
   if Game.Campaign.Flags.ShipOwned then Game.Campaign.ShipIsland := Game.Campaign.Island;
   EnterIsland(Island);
@@ -166,29 +157,29 @@ var
   Title: string[25];
 
 begin
-  DrawDialog(8, 210, 488, 320);
+  DialogBegin(12);
   HeaderPrompt(5);
   Title := Game.Runtime.SpellTitles[Spell] + SpellCaption;
-  DrawText(false, 20, 216, Title);
+  DialogTitle(Title);
   Game.Campaign.Flags.SpellUsed[Spell] := true;
-  DrawText(false, 2, 230, SpellEffects[Spell]);
+  DialogText(false, 0, 2, SpellEffects[Spell]);
 
   if Spell < 7 then
   begin
-    DrawText(false, 2, 248, RitualEntryLine1);
-    DrawText(false, 2, 258, RitualEntryLine2);
-    DrawText(false, 2, 268, RitualEntryLine3);
-    DrawText(false, 2, 278, RitualEntryLine4);
-    DrawText(false, 2, 296, RequiredPowerCaption);
+    DialogText(false, 0, 4, RitualEntryLine1);
+    DialogText(false, 0, 5, RitualEntryLine2);
+    DialogText(false, 0, 7, RitualEntryLine3);
+    DialogText(false, 0, 8, RitualEntryLine4);
+    DialogText(false, 0, 10, RequiredPowerCaption);
     Str(RitualCosts[Spell], Title);
-    DrawText(false, 30, 296, Title);
+    DialogText(false, 28, 10, Title);
   end
   else
   begin
-    DrawText(false, 4, 248, SpiritSummoningLine1);
-    DrawText(false, 4, 258, SpiritSummoningLine2);
-    DrawText(false, 4, 268, SpiritSummoningLine3);
-    DrawText(false, 4, 278, SpiritSummoningLine4);
+    DialogText(false, 2, 4, SpiritSummoningLine1);
+    DialogText(false, 2, 5, SpiritSummoningLine2);
+    DialogText(false, 2, 7, SpiritSummoningLine3);
+    DialogText(false, 2, 8, SpiritSummoningLine4);
   end;
 
   repeat
@@ -223,37 +214,37 @@ const
   MutantCreationLine10 = 'недель, в течение котоpого эти воины жизнеспособны.';
 
 begin
-  DrawDialog(8, 210, 488, 320);
+  DialogBegin(12);
   HeaderPrompt(5);
   Game.Campaign.Flags.InstructionsShown := true;
 
   if Basic then
   begin
-    DrawText(false, 2, 216, WizardGreetingLine1);
-    DrawText(false, 2, 224, WizardGreetingLine2);
-    DrawText(false, 2, 232, WizardGreetingLine3);
-    DrawText(false, 2, 240, WizardGreetingLine4);
-    DrawText(false, 2, 248, WizardGreetingLine5);
-    DrawText(false, 2, 256, WizardGreetingLine6);
-    DrawText(false, 2, 264, WizardGreetingLine7);
-    DrawText(false, 2, 272, WorkshopIntroLine1);
-    DrawText(false, 2, 280, WorkshopIntroLine2);
-    DrawText(false, 2, 288, WorkshopIntroLine3);
-    DrawText(false, 2, 296, WorkshopIntroLine4);
-    DrawText(false, 2, 304, WorkshopIntroLine5);
+    DialogText(false, 0, 0, WizardGreetingLine1);
+    DialogText(false, 0, 1, WizardGreetingLine2);
+    DialogText(false, 0, 2, WizardGreetingLine3);
+    DialogText(false, 0, 3, WizardGreetingLine4);
+    DialogText(false, 0, 4, WizardGreetingLine5);
+    DialogText(false, 0, 5, WizardGreetingLine6);
+    DialogText(false, 0, 6, WizardGreetingLine7);
+    DialogText(false, 0, 7, WorkshopIntroLine1);
+    DialogText(false, 0, 8, WorkshopIntroLine2);
+    DialogText(false, 0, 9, WorkshopIntroLine3);
+    DialogText(false, 0, 10, WorkshopIntroLine4);
+    DialogText(false, 0, 11, WorkshopIntroLine5);
   end
   else
   begin
-    DrawText(false, 2, 224, MutantCreationLine1);
-    DrawText(false, 2, 232, MutantCreationLine2);
-    DrawText(false, 2, 240, MutantCreationLine3);
-    DrawText(false, 2, 248, MutantCreationLine4);
-    DrawText(false, 2, 256, MutantCreationLine5);
-    DrawText(false, 2, 264, MutantCreationLine6);
-    DrawText(false, 2, 272, MutantCreationLine7);
-    DrawText(false, 2, 280, MutantCreationLine8);
-    DrawText(false, 2, 288, MutantCreationLine9);
-    DrawText(false, 2, 296, MutantCreationLine10);
+    DialogText(false, 0, 1, MutantCreationLine1);
+    DialogText(false, 0, 2, MutantCreationLine2);
+    DialogText(false, 0, 3, MutantCreationLine3);
+    DialogText(false, 0, 4, MutantCreationLine4);
+    DialogText(false, 0, 5, MutantCreationLine5);
+    DialogText(false, 0, 6, MutantCreationLine6);
+    DialogText(false, 0, 7, MutantCreationLine7);
+    DialogText(false, 0, 8, MutantCreationLine8);
+    DialogText(false, 0, 9, MutantCreationLine9);
+    DialogText(false, 0, 10, MutantCreationLine10);
   end;
 
   repeat
@@ -290,26 +281,26 @@ ShowPages:
 end;
 
 begin
-  DrawDialog(8, 230, 488, 320);
+  DialogBegin(DialogMin);
   HeaderPrompt(29);
-  DrawText(false, 2, 240, WizardCaption);
-  DrawText(false, 42, 240, GoldCaption);
+  DialogText(false, 0, 0, WizardCaption);
+  DialogText(false, 40, 0, GoldCaption);
   Str(Game.Campaign.Gold, Game.Runtime.TextBuffer);
-  DrawText(false, 51, 240, Game.Runtime.TextBuffer);
-  DrawText(false, 2, 256, WorkersMenuItem);
+  DialogText(false, 49, 0, Game.Runtime.TextBuffer);
+  MenuItem(1, true, WorkersMenuItem);
 
   if Game.Campaign.WizardRelations[Game.Campaign.Island] > 0 then
     if Game.Campaign.MagicPower = 255 then
-      DrawText(false, 2, 264, '*) Волшебная сила достигла максимума')
-    else DrawText(false, 2, 264, MagicPowerMenuItem);
-  if Game.Campaign.WizardRelations[Game.Campaign.Island] > 1 then DrawText(false, 2, 272, IslandTravelMenuItem);
+      MenuItem(2, false, '*) Волшебная сила достигла максимума')
+    else MenuItem(2, true, MagicPowerMenuItem);
+  if Game.Campaign.WizardRelations[Game.Campaign.Island] > 1 then MenuItem(3, true, IslandTravelMenuItem);
   if Game.Campaign.WizardRelations[Game.Campaign.Island] > 2 then
-    if Game.Campaign.MagicPower < 10 then DrawText(false, 2, 280, CastleHintMenuItem)
-    else DrawText(false, 2, 280, SpellHintMenuItem);
+    if Game.Campaign.MagicPower < 10 then MenuItem(4, true, CastleHintMenuItem)
+    else MenuItem(4, true, SpellHintMenuItem);
   if Game.Campaign.WizardRelations[Game.Campaign.Island] > 3 then
     if Game.Campaign.TornadoCharges = 255 then
-      DrawText(false, 2, 288, '*) Запас смерчей достиг максимума')
-    else DrawText(false, 2, 288, TornadoMenuItem);
+      MenuItem(5, false, '*) Запас смерчей достиг максимума')
+    else MenuItem(5, true, TornadoMenuItem);
 
   if Game.Campaign.WizardRelations[Game.Campaign.Island] > 4 then
   begin
@@ -332,44 +323,32 @@ begin
           WeeklyDwellingCapacities[Game.Campaign.Dwellings[Game.Campaign.Island, I].Species] then
           DwellingsNeeded := true;
     if (Offer = 2) and (Game.Campaign.WizardVisited[Game.Campaign.Island] and 2 <> 0) then
-      DrawText(false, 2, 296, '*) Часть древней карты уже получена')
+      MenuItem(6, false, '*) Часть древней карты уже получена')
     else if (Offer = 3) and not WorkersNeeded then
-      DrawText(false, 2, 296, '*) Работников во всех городах достаточно')
+      MenuItem(6, false, '*) Работников во всех городах достаточно')
     else if (Offer = 4) and not DwellingsNeeded then
-      DrawText(false, 2, 296, '*) Воинов во всех жилищах достаточно')
+      MenuItem(6, false, '*) Воинов во всех жилищах достаточно')
     else if (Offer = 5) and (Game.Campaign.MagicPower < 2) then
-      DrawText(false, 2, 296, '*) Для изменения воинов нужна волшебная сила 2')
+      MenuItem(6, false, '*) Для изменения воинов нужна волшебная сила 2')
     else if (Offer = 6) and (Game.Campaign.DamageBonus = 65535) then
-      DrawText(false, 2, 296, '*) Усиление воинов достигло максимума')
-    else DrawText(false, 2, 296, WizardNames[Offer]);
+      MenuItem(6, false, '*) Усиление воинов достигло максимума')
+    else MenuItem(6, true, WizardNames[Offer]);
   end;
 
-  Game.Runtime.LastScan := ReadCharCode;
+  Game.Runtime.LastScan := MenuSelect(1, 0, 2, MenuCancel + MenuOnce);
   case Game.Runtime.LastScan of
     49: HireWorkers;
-    50: if Game.Campaign.WizardRelations[Game.Campaign.Island] > 0 then
-      if Game.Campaign.MagicPower < 255 then
-      if not PaymentFailed(5000) then
-      begin
-        Inc(Game.Campaign.MagicPower);
-        RefreshMagic;
-        RefreshDwellings;
-      end;
-    51: if Game.Campaign.WizardRelations[Game.Campaign.Island] > 1 then IslandTravel;
-    52: if Game.Campaign.WizardRelations[Game.Campaign.Island] > 2 then
-      if Game.Campaign.MagicPower < 10 then
-        WizardContractBoard
+    50: if not PaymentFailed(5000) then
+    begin
+      Inc(Game.Campaign.MagicPower);
+      RefreshMagic;
+      RefreshDwellings;
+    end;
+    51: IslandTravel;
+    52: if Game.Campaign.MagicPower < 10 then WizardContractBoard
       else InstructionBook;
-    53: if Game.Campaign.WizardRelations[Game.Campaign.Island] > 3 then
-      if Game.Campaign.TornadoCharges < 255 then
-      if not PaymentFailed(10000) then Inc(Game.Campaign.TornadoCharges);
-    54: if Game.Campaign.WizardRelations[Game.Campaign.Island] > 4 then
-      if (Offer <> 2) or (Game.Campaign.WizardVisited[Game.Campaign.Island] and 2 = 0) then
-        if (Offer <> 5) or (Game.Campaign.MagicPower > 1) then
-          if (Offer <> 3) or WorkersNeeded then
-            if (Offer <> 4) or DwellingsNeeded then
-              if (Offer <> 6) or (Game.Campaign.DamageBonus < 65535) then
-                if not PaymentFailed(WizardPrices[Offer]) then
+    53: if not PaymentFailed(10000) then Inc(Game.Campaign.TornadoCharges);
+    54: if not PaymentFailed(WizardPrices[Offer]) then
         case Offer of
           1: for I := 1 to 5 do Game.Campaign.Towns[Game.Campaign.Island, I].Scroll := Random(13);
           2: begin

@@ -143,6 +143,16 @@ class UnitVM(VM):
         if entry and entry[0] == "KBINPUT" and entry[1]["name"] == "ReadCharCode":
             # Let the original routine consume the bytes supplied by ReadKey.
             return
+        if entry and entry[0] == "KBUI" and entry[1]["name"] in (
+            "DialogBegin", "DialogText", "DialogTitle", "DialogMessage", "DialogValue",
+            "DialogInput", "MenuItem", "MenuMove", "MenuSelect", "MenuBrowse", "PictureChoice"
+        ):
+            # Execute layout and navigation with the caller's page and keyboard.
+            return
+        if entry and entry[0] == "KBGFX" and entry[1]["name"] in (
+            "CopyVideo", "SaveVideo", "FreeVideo", "FindVideo", "CopyBand"
+        ):
+            return
         if entry and entry[0] == "KBRANDOM" and entry[1]["name"] == "RandomLong":
             # Run this pure helper with the caller's actual RandSeed.
             return
@@ -288,6 +298,9 @@ class UnitVM(VM):
                 trace.append(self.read(address + 1, size).decode("cp866"))
             else:
                 trace.append(value)
+        # TP passes a Boolean in the low byte of a stack word.
+        if name == "DrawText":
+            trace[0] &= 255
         self.calls.append((self.pending["owner"], name, trace))
         answer = self.responses.get(name, 0)
         if name not in self.responses:

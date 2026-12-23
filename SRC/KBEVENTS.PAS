@@ -46,24 +46,24 @@ var
   Temporary: word;
 
 begin
-  DrawDialog(8, 230, 488, 320);
+  DialogBegin(DialogMin);
   HeaderPrompt(5);
-  DrawText(false, 23, 240, MageCaption);
+  DialogTitle(MageCaption);
   Event := Random(119) div 10;
 
   case Event of
-    0: DrawText(false, 17, 272, PowerLostMessage);
-    1: DrawText(false, 16, 272, IslandTravelMessage);
-    2: DrawText(false, 18, 272, TeleportMessage);
-    3: DrawText(false, 20, 272, WorkersLostMessage);
-    4: DrawText(false, 22, 272, GoldLostMessage);
-    5: DrawText(false, 21, 272, LeadershipLostMessage);
-    6: DrawText(false, 23, 272, ShipSunkMessage);
-    7: DrawText(false, 23, 272, ChartLostMessage);
-    8: DrawText(false, 21, 272, DiscoveryLostMessage);
-    9: DrawText(false, 20, 272, TimeLostMessage);
-    10: DrawText(false, 23, 272, ScrollsLostMessage);
-    11: DrawText(false, 25, 272, ArmyLostMessage);
+    0: DialogText(false, DialogCenter, 4, PowerLostMessage);
+    1: DialogText(false, DialogCenter, 4, IslandTravelMessage);
+    2: DialogText(false, DialogCenter, 4, TeleportMessage);
+    3: DialogText(false, DialogCenter, 4, WorkersLostMessage);
+    4: DialogText(false, DialogCenter, 4, GoldLostMessage);
+    5: DialogText(false, DialogCenter, 4, LeadershipLostMessage);
+    6: DialogText(false, DialogCenter, 4, ShipSunkMessage);
+    7: DialogText(false, DialogCenter, 4, ChartLostMessage);
+    8: DialogText(false, DialogCenter, 4, DiscoveryLostMessage);
+    9: DialogText(false, DialogCenter, 4, TimeLostMessage);
+    10: DialogText(false, DialogCenter, 4, ScrollsLostMessage);
+    11: DialogText(false, DialogCenter, 4, ArmyLostMessage);
   end;
 
   case Event of
@@ -134,9 +134,9 @@ begin
   if Game.Campaign.Island > 1 then
   begin
     Text := TownHintPrefix + TownNames[Game.Campaign.Towns[Game.Campaign.Island, 1].Name];
-    DrawText(false, 17, 264, Text);
+    DialogText(false, DialogCenter, 3, Text);
   end
-  else DrawText(false, 19, 264, EmptyTownsMessage);
+  else DialogText(false, DialogCenter, 3, EmptyTownsMessage);
 end;
 
 procedure HiddenSpellHint;
@@ -150,21 +150,21 @@ const
 begin
   if Game.Campaign.Difficulty = 3 then
   begin
-    if Game.Campaign.MagicPower < 10 then DrawText(false, 13, 264, SpellUnavailableMessage)
+    if Game.Campaign.MagicPower < 10 then DialogText(false, DialogCenter, 3, SpellUnavailableMessage)
     else if Game.Campaign.HiddenSpellIsland < 100 then
     begin
-      DrawText(false, 20, 256, SpellLocationCaption);
-      DrawText(false, 20, 272, SpellCoordinatesCaption);
-      DrawIslandName(Game.Campaign.HiddenSpellIsland, 20, 288);
+      DialogText(false, DialogCenter, 2, SpellLocationCaption);
+      DialogText(false, DialogCenter, 4, SpellCoordinatesCaption);
+      DrawIslandName(Game.Campaign.HiddenSpellIsland, 18, 6, false);
       Inc(Game.Runtime.InstructionCounter, 2);
       Str(Game.Campaign.HiddenSpellPosition.X, Game.Runtime.TextBuffer);
-      DrawText(false, 33, 288, Game.Runtime.TextBuffer);
+      DialogText(false, 31, 6, Game.Runtime.TextBuffer);
       Str(Game.Campaign.HiddenSpellPosition.Y, Game.Runtime.TextBuffer);
-      DrawText(false, 38, 288, Game.Runtime.TextBuffer);
+      DialogText(false, 36, 6, Game.Runtime.TextBuffer);
     end
-    else DrawText(false, 27, 264, CuckooMessage);
+    else DialogText(false, DialogCenter, 3, CuckooMessage);
   end
-  else DrawText(false, 27, 264, CuckooMessage);
+  else DialogText(false, DialogCenter, 3, CuckooMessage);
 end;
 
 procedure StoneReport;
@@ -184,14 +184,14 @@ const
   ComeTomorrowMessage = 'Зайдите завтpа.';
 
 begin
-  DrawDialog(8, 230, 488, 320);
-  DrawText(false, 22, 240, StoneCaption);
+  DialogBegin(DialogMin);
+  DialogTitle(StoneCaption);
 
   if (Game.Campaign.Island = 5) and (Game.Runtime.SpiritStonePosition.X = Game.World.GenerationX) and
     (Game.Runtime.SpiritStonePosition.Y = Game.World.GenerationY) and Game.Campaign.Flags.SpellAvailable[7] and
     (Game.Campaign.Cargo[7] > 99) then
   begin
-    DrawText(false, 17, 264, RitualSpiritMessage);
+    DialogText(false, DialogCenter, 3, RitualSpiritMessage);
     Game.Campaign.RitualStoneIsland := 5;
     Game.Campaign.RitualStonePosition.X := Game.World.GenerationX;
     Game.Campaign.RitualStonePosition.Y := Game.World.GenerationY;
@@ -207,21 +207,21 @@ begin
 
     case Event of
       0: TownHint;
-      1: DrawText(false, 19, 264, GardenMessage);
+      1: DialogText(false, DialogCenter, 3, GardenMessage);
       2: TownHint;
-      3: DrawText(false, 18, 264, RestMessage);
+      3: DialogText(false, DialogCenter, 3, RestMessage);
       4: TownHint;
-      5: DrawText(false, 20, 264, UnreadableMessage);
+      5: DialogText(false, DialogCenter, 3, UnreadableMessage);
       6: HiddenSpellHint;
       7: HiddenSpellHint;
-      8: DrawText(false, 15, 264, ReleaseAnimalsMessage);
-      9: DrawText(false, 21, 264, DoomedPlaceMessage);
+      8: DialogText(false, DialogCenter, 3, ReleaseAnimalsMessage);
+      9: DialogText(false, DialogCenter, 3, DoomedPlaceMessage);
       10: HiddenSpellHint;
-      11: DrawText(false, 14, 264, PredecessorMessage);
-      12: DrawText(false, 5, 264, AllegroMessage);
-      13: DrawText(false, 18, 264, FindRitualStoneMessage);
-      14: DrawText(false, 20, 264, StatueMessage);
-      15: DrawText(false, 22, 264, ComeTomorrowMessage);
+      11: DialogText(false, DialogCenter, 3, PredecessorMessage);
+      12: DialogText(false, DialogCenter, 3, AllegroMessage);
+      13: DialogText(false, DialogCenter, 3, FindRitualStoneMessage);
+      14: DialogText(false, DialogCenter, 3, StatueMessage);
+      15: DialogText(false, DialogCenter, 3, ComeTomorrowMessage);
     end;
 
     HeaderPrompt(6);
@@ -314,19 +314,8 @@ begin
     Game.Runtime.LastScan := ReadScanCode;
     EffectRow(WorkshopState.Spells[WorkshopState.Cursor], false);
 
-    case Game.Runtime.LastScan of
-      72: if WorkshopState.Cursor > 0 then
-      begin
-        Dec(WorkshopState.Row, 10);
-        Dec(WorkshopState.Cursor)
-      end;
-
-      80: if WorkshopState.Cursor < WorkshopState.LastEffect then
-      begin
-        Inc(WorkshopState.Row, 10);
-        Inc(WorkshopState.Cursor)
-      end;
-    end;
+    MenuMove(WorkshopState.Cursor, 0, WorkshopState.LastEffect, 8);
+    WorkshopState.Row := 44 + WorkshopState.Cursor * 10;
   until (Game.Runtime.LastScan = 28) or (Game.Runtime.LastScan = 1);
   EffectRow(WorkshopState.Spells[WorkshopState.Cursor], true);
   WorkshopState.Spell := WorkshopState.Cursor;
@@ -411,10 +400,7 @@ begin
       Game.Runtime.LastScan := ReadScanCode;
       ClearPicturePlanes(WorkshopArmyPositions[WorkshopState.DonorCursor], 8);
 
-      case Game.Runtime.LastScan of
-        72: if WorkshopState.DonorCursor > 0 then Dec(WorkshopState.DonorCursor);
-        80: if WorkshopState.DonorCursor < 4 then Inc(WorkshopState.DonorCursor);
-      end;
+      MenuMove(WorkshopState.DonorCursor, 0, 4, 5);
     until (Game.Runtime.LastScan = 28) or (Game.Runtime.LastScan = 1);
 
     if Game.Runtime.LastScan = 1 then Game.Runtime.LastScan := 2;
@@ -532,7 +518,7 @@ begin
     FillChar(WorkshopState.MutantUsed, 5, 0);
     WorkshopState.DonorSpecies := 100;
     Page := Game.Runtime.PicturePage;
-    Game.Runtime.PicturePage := 32768;
+    Game.Runtime.PicturePage := BackPage;
     Game.Runtime.PictureFileName := 'CHARM.PIC';
     LoadScreenPicture;
     SetVideoPage(1);
@@ -586,9 +572,9 @@ begin
   end
   else
   begin
-    DrawDialog(8, 230, 488, 320);
-    DrawText(false, 22, 240, 'РИТУАЛЬНЫЙ КАМЕНЬ');
-    DrawText(false, 6, 256, 'Став более искусным Магом, Ты обpетешь новое качество.');
+    DialogBegin(DialogMin);
+    DialogTitle('РИТУАЛЬНЫЙ КАМЕНЬ');
+    DialogText(false, DialogCenter, 2, 'Став более искусным Магом, Ты обpетешь новое качество.');
     Game.Runtime.LastScan := ReadScanCode;
   end;
 end;

@@ -805,15 +805,15 @@ def cases(module):
                     if label == "temporary":
                         texts = [args for _, name, args in v.calls if name == "DrawText"]
                         rows = [(y, text[:2]) for _, x, y, text in texts if x == 42]
-                        expected_rows = [(256 + row * 8, f"{row})") for row in range(1, 6)]
-                        assert rows == expected_rows + expected_rows + [(304, "6)")], rows
+                        expected_rows = [(257 + row * 8, f"{row})") for row in range(1, 6)]
+                        assert rows == expected_rows + expected_rows + [(305, "6)")], rows
                         counts = [(y, text) for _, x, y, text in texts if x == 55]
-                        expected_counts = [(256 + row * 8, str(24 + row)) for row in range(1, 6)]
-                        assert counts == expected_counts + expected_counts + [(304, "11")], counts
+                        expected_counts = [(257 + row * 8, str(24 + row)) for row in range(1, 6)]
+                        assert counts == expected_counts + expected_counts + [(305, "11")], counts
                         guard_captions = [(highlight, y) for highlight, x, y, _ in texts if x == 44]
-                        assert guard_captions == [(1, 248), (0, 248), (1, 248)], guard_captions
+                        assert guard_captions == [(1, 249), (0, 249), (1, 249)], guard_captions
                         army_captions = [(highlight, y) for highlight, x, y, _ in texts if x == 5]
-                        assert army_captions == [(0, 256), (1, 256), (0, 256)], army_captions
+                        assert army_captions == [(0, 249), (1, 249), (0, 249)], army_captions
 
                     after = v.game().Campaign
                     assert (after.Army[0].Species, after.Army[0].Count) == (0, 10)
@@ -826,18 +826,18 @@ def cases(module):
                 yield Case(f"garrison-exit.{label}", exit_garrison)
     if module == "KBUI":
 
-        for label, notice, column, message in (
-            ("ruler-reward.full-army-notice", 26, 13, "Отряд полон. Выберите другую награду."),
-            ("garrison-transfer.full-army-notice", 27, 25, "Отряд полон."),
-            ("town-ship-sale.disembark-notice", 28, 15, "Придется сначала сойти с корабля"),
+        for label, notice, message in (
+            ("ruler-reward.full-army-notice", 26, "Отряд полон. Выберите другую награду."),
+            ("garrison-transfer.full-army-notice", 27, "Отряд полон."),
+            ("town-ship-sale.disembark-notice", 28, "Придется сначала сойти с корабля"),
         ):
 
-            def show_notice(v, notice=notice, column=column, message=message):
+            def show_notice(v, notice=notice, message=message):
                 v.fixture()
                 v.scans.append(57)
                 ready(v, v.invoke("ShowNotice", notice))
-                assert v.calls[0][1:] == ("ClearRectangle", [8, 230, 488, 320])
-                assert v.calls[-2][1:] == ("DrawText", [0, column, 272, message]), v.calls[-2]
+                assert v.calls[0][1:] == ("ClearRectangle", [8, 232, 592, 321])
+                assert v.calls[-2][1:] == ("DrawText", [0, (75 - len(message)) // 2, 273, message]), v.calls[-2]
                 assert v.calls[-1][1] == "ReadScanCode"
                 assert v.game().Runtime.LastScan == 57
 
@@ -1044,9 +1044,9 @@ def cases(module):
                     rows = []
                     cleared = False
                     for _, name, args in calls:
-                        if name == "DrawDialog" and list(args) == [8, 230, 488, 320]:
+                        if name == "DrawDialog" and list(args) == [8, 232, 592, 321]:
                             cleared = True
-                        if name == "DrawText" and list(args[:3]) == [0, 2, 288]:
+                        if name == "DrawText" and list(args[:3]) == [0, 2, 289]:
                             assert cleared, "Menu must be cleared before drawing the row"
                             rows.append(args[3])
                             cleared = False

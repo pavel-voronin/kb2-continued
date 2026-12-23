@@ -2,27 +2,21 @@
   "FirstSeriesEnding.empty": {
     "result": 0,
     "phase": "exit",
+    "exit_code": 0,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
       "Runtime.LastScan": 1
     },
-    "buffers": {},
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "effects": [],
-    "exit_code": 0,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -30,8 +24,8 @@
         "DrawText",
         [
           0,
-          23,
-          272,
+          28,
+          273,
           "\u041a\u041e\u041d\u0415\u0426 \u041f\u0415\u0420\u0412\u041e\u0419 \u0421\u0415\u0420\u0418\u0418"
         ]
       ],
@@ -46,32 +40,32 @@
         []
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "FirstSeriesEnding.army": {
     "result": 0,
     "phase": "exit",
+    "exit_code": 0,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
       "Runtime.LastScan": 1
     },
-    "buffers": {},
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "effects": [],
-    "exit_code": 0,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -79,8 +73,8 @@
         "DrawText",
         [
           0,
-          23,
-          272,
+          28,
+          273,
           "\u041a\u041e\u041d\u0415\u0426 \u041f\u0415\u0420\u0412\u041e\u0419 \u0421\u0415\u0420\u0418\u0418"
         ]
       ],
@@ -95,32 +89,32 @@
         []
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "DismissArmy.empty": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
       "Runtime.LastScan": 1
     },
-    "buffers": {},
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "effects": [],
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -135,8 +129,8 @@
         "DrawText",
         [
           0,
-          17,
-          240,
+          26,
+          241,
           "- \u0423\u0412\u041e\u041b\u042c\u041d\u0415\u041d\u0418\u0415 \u0412 \u0417\u0410\u041f\u0410\u0421 -"
         ]
       ],
@@ -145,8 +139,8 @@
         "DrawText",
         [
           0,
-          17,
-          264,
+          28,
+          273,
           "\u0410 \u0443\u0432\u043e\u043b\u044c\u043d\u044f\u0442\u044c \u043d\u0435\u043a\u043e\u0433\u043e."
         ]
       ],
@@ -163,12 +157,22 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "DismissArmy.army": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
+      "World.GenerationLimit": 3,
       "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         1,
@@ -197,28 +201,17 @@
         0,
         0,
         0
-      ],
-      "World.GenerationLimit": 3,
-      "World.GenerationCount": 288
+      ]
     },
-    "buffers": {},
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "effects": [],
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -233,8 +226,8 @@
         "DrawText",
         [
           0,
-          17,
-          240,
+          26,
+          241,
           "- \u0423\u0412\u041e\u041b\u042c\u041d\u0415\u041d\u0418\u0415 \u0412 \u0417\u0410\u041f\u0410\u0421 -"
         ]
       ],
@@ -244,7 +237,7 @@
         [
           0,
           3,
-          256,
+          257,
           "0) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -254,7 +247,7 @@
         [
           0,
           3,
-          264,
+          265,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -264,7 +257,7 @@
         [
           0,
           3,
-          272,
+          273,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -274,7 +267,7 @@
         [
           0,
           3,
-          280,
+          281,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -284,7 +277,7 @@
         [
           0,
           3,
-          288,
+          289,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -296,7 +289,13 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "SearchRitualSpell.empty": {
     "result": 0,
@@ -801,6 +800,9 @@
   "CargoReport.empty": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
       "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
@@ -832,24 +834,15 @@
         0
       ]
     },
-    "buffers": {},
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "effects": [],
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -865,7 +858,7 @@
         [
           0,
           17,
-          240,
+          241,
           "#     \u041c\u0430\u043a\u0441.\u0446\u0435\u043d\u0430(#1)"
         ]
       ],
@@ -875,7 +868,7 @@
         [
           0,
           5,
-          256,
+          257,
           "\u0424\u0420\u0423\u041a\u0422\u042b"
         ]
       ],
@@ -885,7 +878,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1)"
         ]
       ],
@@ -895,7 +888,7 @@
         [
           0,
           16,
-          256,
+          257,
           "  0"
         ]
       ],
@@ -905,7 +898,7 @@
         [
           0,
           28,
-          256,
+          257,
           "  0"
         ]
       ],
@@ -915,7 +908,7 @@
         [
           0,
           5,
-          264,
+          265,
           "\u0421\u041b\u0410\u0414\u041e\u0421\u0422\u0418"
         ]
       ],
@@ -925,7 +918,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2)"
         ]
       ],
@@ -935,7 +928,7 @@
         [
           0,
           16,
-          264,
+          265,
           "  0"
         ]
       ],
@@ -945,7 +938,7 @@
         [
           0,
           28,
-          264,
+          265,
           "  0"
         ]
       ],
@@ -955,7 +948,7 @@
         [
           0,
           5,
-          272,
+          273,
           "\u0412\u0418\u041d\u041e"
         ]
       ],
@@ -965,7 +958,7 @@
         [
           0,
           2,
-          272,
+          273,
           "3)"
         ]
       ],
@@ -975,7 +968,7 @@
         [
           0,
           16,
-          272,
+          273,
           "  0"
         ]
       ],
@@ -985,7 +978,7 @@
         [
           0,
           28,
-          272,
+          273,
           "  0"
         ]
       ],
@@ -995,7 +988,7 @@
         [
           0,
           5,
-          280,
+          281,
           "\u0411\u0410\u0420\u0425\u0410\u0422"
         ]
       ],
@@ -1005,7 +998,7 @@
         [
           0,
           2,
-          280,
+          281,
           "4)"
         ]
       ],
@@ -1015,7 +1008,7 @@
         [
           0,
           16,
-          280,
+          281,
           "  0"
         ]
       ],
@@ -1025,7 +1018,7 @@
         [
           0,
           28,
-          280,
+          281,
           "  0"
         ]
       ],
@@ -1035,7 +1028,7 @@
         [
           0,
           5,
-          288,
+          289,
           "\u0423\u041a\u0420\u0410\u0428\u0415\u041d\u0418\u042f"
         ]
       ],
@@ -1045,7 +1038,7 @@
         [
           0,
           2,
-          288,
+          289,
           "5)"
         ]
       ],
@@ -1055,7 +1048,7 @@
         [
           0,
           16,
-          288,
+          289,
           "  0"
         ]
       ],
@@ -1065,7 +1058,7 @@
         [
           0,
           28,
-          288,
+          289,
           "  0"
         ]
       ],
@@ -1075,7 +1068,7 @@
         [
           0,
           5,
-          296,
+          297,
           "\u041e\u0420\u0423\u0416\u0418\u0415"
         ]
       ],
@@ -1085,7 +1078,7 @@
         [
           0,
           2,
-          296,
+          297,
           "6)"
         ]
       ],
@@ -1095,7 +1088,7 @@
         [
           0,
           16,
-          296,
+          297,
           "  0"
         ]
       ],
@@ -1105,7 +1098,7 @@
         [
           0,
           28,
-          296,
+          297,
           "  0"
         ]
       ],
@@ -1115,7 +1108,7 @@
         [
           0,
           5,
-          304,
+          305,
           "\u0416\u0415\u041c\u0427\u0423\u0413"
         ]
       ],
@@ -1125,7 +1118,7 @@
         [
           0,
           2,
-          304,
+          305,
           "7)"
         ]
       ],
@@ -1135,7 +1128,7 @@
         [
           0,
           16,
-          304,
+          305,
           "  0"
         ]
       ],
@@ -1145,7 +1138,7 @@
         [
           0,
           28,
-          304,
+          305,
           "  0"
         ]
       ],
@@ -1157,11 +1150,20 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "CargoReport.army": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
       "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
@@ -1193,24 +1195,15 @@
         0
       ]
     },
-    "buffers": {},
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "effects": [],
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1226,7 +1219,7 @@
         [
           0,
           17,
-          240,
+          241,
           "#     \u041c\u0430\u043a\u0441.\u0446\u0435\u043d\u0430(#1)"
         ]
       ],
@@ -1236,7 +1229,7 @@
         [
           0,
           5,
-          256,
+          257,
           "\u0424\u0420\u0423\u041a\u0422\u042b"
         ]
       ],
@@ -1246,7 +1239,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1)"
         ]
       ],
@@ -1256,7 +1249,7 @@
         [
           0,
           16,
-          256,
+          257,
           "  0"
         ]
       ],
@@ -1266,7 +1259,7 @@
         [
           0,
           28,
-          256,
+          257,
           "  0"
         ]
       ],
@@ -1276,7 +1269,7 @@
         [
           0,
           5,
-          264,
+          265,
           "\u0421\u041b\u0410\u0414\u041e\u0421\u0422\u0418"
         ]
       ],
@@ -1286,7 +1279,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2)"
         ]
       ],
@@ -1296,7 +1289,7 @@
         [
           0,
           16,
-          264,
+          265,
           "  0"
         ]
       ],
@@ -1306,7 +1299,7 @@
         [
           0,
           28,
-          264,
+          265,
           "  0"
         ]
       ],
@@ -1316,7 +1309,7 @@
         [
           0,
           5,
-          272,
+          273,
           "\u0412\u0418\u041d\u041e"
         ]
       ],
@@ -1326,7 +1319,7 @@
         [
           0,
           2,
-          272,
+          273,
           "3)"
         ]
       ],
@@ -1336,7 +1329,7 @@
         [
           0,
           16,
-          272,
+          273,
           "  0"
         ]
       ],
@@ -1346,7 +1339,7 @@
         [
           0,
           28,
-          272,
+          273,
           "  0"
         ]
       ],
@@ -1356,7 +1349,7 @@
         [
           0,
           5,
-          280,
+          281,
           "\u0411\u0410\u0420\u0425\u0410\u0422"
         ]
       ],
@@ -1366,7 +1359,7 @@
         [
           0,
           2,
-          280,
+          281,
           "4)"
         ]
       ],
@@ -1376,7 +1369,7 @@
         [
           0,
           16,
-          280,
+          281,
           "  0"
         ]
       ],
@@ -1386,7 +1379,7 @@
         [
           0,
           28,
-          280,
+          281,
           "  0"
         ]
       ],
@@ -1396,7 +1389,7 @@
         [
           0,
           5,
-          288,
+          289,
           "\u0423\u041a\u0420\u0410\u0428\u0415\u041d\u0418\u042f"
         ]
       ],
@@ -1406,7 +1399,7 @@
         [
           0,
           2,
-          288,
+          289,
           "5)"
         ]
       ],
@@ -1416,7 +1409,7 @@
         [
           0,
           16,
-          288,
+          289,
           "  0"
         ]
       ],
@@ -1426,7 +1419,7 @@
         [
           0,
           28,
-          288,
+          289,
           "  0"
         ]
       ],
@@ -1436,7 +1429,7 @@
         [
           0,
           5,
-          296,
+          297,
           "\u041e\u0420\u0423\u0416\u0418\u0415"
         ]
       ],
@@ -1446,7 +1439,7 @@
         [
           0,
           2,
-          296,
+          297,
           "6)"
         ]
       ],
@@ -1456,7 +1449,7 @@
         [
           0,
           16,
-          296,
+          297,
           "  0"
         ]
       ],
@@ -1466,7 +1459,7 @@
         [
           0,
           28,
-          296,
+          297,
           "  0"
         ]
       ],
@@ -1476,7 +1469,7 @@
         [
           0,
           5,
-          304,
+          305,
           "\u0416\u0415\u041c\u0427\u0423\u0413"
         ]
       ],
@@ -1486,7 +1479,7 @@
         [
           0,
           2,
-          304,
+          305,
           "7)"
         ]
       ],
@@ -1496,7 +1489,7 @@
         [
           0,
           16,
-          304,
+          305,
           "  0"
         ]
       ],
@@ -1506,7 +1499,7 @@
         [
           0,
           28,
-          304,
+          305,
           "  0"
         ]
       ],
@@ -1518,7 +1511,13 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "CurrentContract.empty": {
     "result": 0,
@@ -1577,27 +1576,21 @@
   "SeaVoyage.empty": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
       "Runtime.LastScan": 27
     },
-    "buffers": {},
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "effects": [],
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1606,7 +1599,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1) \u0420a\u0432\u043d\u043e\u043b\u0435\u0441\u044c\u0435"
         ]
       ],
@@ -1616,7 +1609,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2) \u0417\u0430\u0431\u043e\u043b\u043e\u0442\u0438\u044f"
         ]
       ],
@@ -1626,7 +1619,7 @@
         [
           0,
           2,
-          272,
+          273,
           "3) \u0422\u0430\u0439\u0433\u0430\u043d\u0438\u044f"
         ]
       ],
@@ -1636,7 +1629,7 @@
         [
           0,
           2,
-          280,
+          281,
           "4) \u0410\u043b\u044c\u043f\u0438\u044f"
         ]
       ],
@@ -1646,37 +1639,37 @@
         [
           0,
           2,
-          288,
+          289,
           "5) \u0421\u0430\u0445\u0430p\u0438\u044f"
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "SeaVoyage.army": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
       "Runtime.LastScan": 27
     },
-    "buffers": {},
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "effects": [],
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1685,7 +1678,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1) \u0420a\u0432\u043d\u043e\u043b\u0435\u0441\u044c\u0435"
         ]
       ],
@@ -1695,7 +1688,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2) \u0417\u0430\u0431\u043e\u043b\u043e\u0442\u0438\u044f"
         ]
       ],
@@ -1705,7 +1698,7 @@
         [
           0,
           2,
-          272,
+          273,
           "3) \u0422\u0430\u0439\u0433\u0430\u043d\u0438\u044f"
         ]
       ],
@@ -1715,7 +1708,7 @@
         [
           0,
           2,
-          280,
+          281,
           "4) \u0410\u043b\u044c\u043f\u0438\u044f"
         ]
       ],
@@ -1725,7 +1718,7 @@
         [
           0,
           2,
-          288,
+          289,
           "5) \u0421\u0430\u0445\u0430p\u0438\u044f"
         ]
       ],
@@ -1735,40 +1728,40 @@
         [
           0,
           2,
-          296,
+          297,
           "6) \u041c\u0430\u043b\u044c\u0433p\u0438\u043c\u0438\u044f"
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "SeaVoyage.matrix.island-menu-1": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
       "Campaign.Hero.X": 3,
       "Campaign.Hero.Y": 3,
       "Campaign.Days": 1,
       "Runtime.LastScan": 49
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1777,7 +1770,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1) \u0420a\u0432\u043d\u043e\u043b\u0435\u0441\u044c\u0435"
         ]
       ],
@@ -1787,7 +1780,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2) \u0417\u0430\u0431\u043e\u043b\u043e\u0442\u0438\u044f"
         ]
       ],
@@ -1797,7 +1790,7 @@
         [
           0,
           2,
-          272,
+          273,
           "3) \u0422\u0430\u0439\u0433\u0430\u043d\u0438\u044f"
         ]
       ],
@@ -1807,7 +1800,7 @@
         [
           0,
           2,
-          280,
+          281,
           "4) \u0410\u043b\u044c\u043f\u0438\u044f"
         ]
       ],
@@ -1817,7 +1810,7 @@
         [
           0,
           2,
-          288,
+          289,
           "5) \u0421\u0430\u0445\u0430p\u0438\u044f"
         ]
       ],
@@ -1827,7 +1820,7 @@
         [
           0,
           2,
-          296,
+          297,
           "6) \u041c\u0430\u043b\u044c\u0433p\u0438\u043c\u0438\u044f"
         ]
       ],
@@ -1839,35 +1832,35 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "SeaVoyage.matrix.island-menu-2": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
       "Campaign.Hero.X": 3,
       "Campaign.Hero.Y": 3,
       "Campaign.Days": 1,
       "Runtime.LastScan": 50
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1876,7 +1869,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1) \u0420a\u0432\u043d\u043e\u043b\u0435\u0441\u044c\u0435"
         ]
       ],
@@ -1886,7 +1879,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2) \u0417\u0430\u0431\u043e\u043b\u043e\u0442\u0438\u044f"
         ]
       ],
@@ -1896,7 +1889,7 @@
         [
           0,
           2,
-          272,
+          273,
           "3) \u0422\u0430\u0439\u0433\u0430\u043d\u0438\u044f"
         ]
       ],
@@ -1906,7 +1899,7 @@
         [
           0,
           2,
-          280,
+          281,
           "4) \u0410\u043b\u044c\u043f\u0438\u044f"
         ]
       ],
@@ -1916,7 +1909,7 @@
         [
           0,
           2,
-          288,
+          289,
           "5) \u0421\u0430\u0445\u0430p\u0438\u044f"
         ]
       ],
@@ -1926,7 +1919,7 @@
         [
           0,
           2,
-          296,
+          297,
           "6) \u041c\u0430\u043b\u044c\u0433p\u0438\u043c\u0438\u044f"
         ]
       ],
@@ -1938,35 +1931,35 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "SeaVoyage.matrix.island-menu-3": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
       "Campaign.Hero.X": 3,
       "Campaign.Hero.Y": 3,
       "Campaign.Days": 1,
       "Runtime.LastScan": 51
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -1975,7 +1968,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1) \u0420a\u0432\u043d\u043e\u043b\u0435\u0441\u044c\u0435"
         ]
       ],
@@ -1985,7 +1978,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2) \u0417\u0430\u0431\u043e\u043b\u043e\u0442\u0438\u044f"
         ]
       ],
@@ -1995,7 +1988,7 @@
         [
           0,
           2,
-          272,
+          273,
           "3) \u0422\u0430\u0439\u0433\u0430\u043d\u0438\u044f"
         ]
       ],
@@ -2005,7 +1998,7 @@
         [
           0,
           2,
-          280,
+          281,
           "4) \u0410\u043b\u044c\u043f\u0438\u044f"
         ]
       ],
@@ -2015,7 +2008,7 @@
         [
           0,
           2,
-          288,
+          289,
           "5) \u0421\u0430\u0445\u0430p\u0438\u044f"
         ]
       ],
@@ -2025,7 +2018,7 @@
         [
           0,
           2,
-          296,
+          297,
           "6) \u041c\u0430\u043b\u044c\u0433p\u0438\u043c\u0438\u044f"
         ]
       ],
@@ -2037,35 +2030,35 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "SeaVoyage.matrix.island-menu-4": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
       "Campaign.Hero.X": 3,
       "Campaign.Hero.Y": 3,
       "Campaign.Days": 1,
       "Runtime.LastScan": 52
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2074,7 +2067,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1) \u0420a\u0432\u043d\u043e\u043b\u0435\u0441\u044c\u0435"
         ]
       ],
@@ -2084,7 +2077,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2) \u0417\u0430\u0431\u043e\u043b\u043e\u0442\u0438\u044f"
         ]
       ],
@@ -2094,7 +2087,7 @@
         [
           0,
           2,
-          272,
+          273,
           "3) \u0422\u0430\u0439\u0433\u0430\u043d\u0438\u044f"
         ]
       ],
@@ -2104,7 +2097,7 @@
         [
           0,
           2,
-          280,
+          281,
           "4) \u0410\u043b\u044c\u043f\u0438\u044f"
         ]
       ],
@@ -2114,7 +2107,7 @@
         [
           0,
           2,
-          288,
+          289,
           "5) \u0421\u0430\u0445\u0430p\u0438\u044f"
         ]
       ],
@@ -2124,7 +2117,7 @@
         [
           0,
           2,
-          296,
+          297,
           "6) \u041c\u0430\u043b\u044c\u0433p\u0438\u043c\u0438\u044f"
         ]
       ],
@@ -2136,35 +2129,35 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "SeaVoyage.matrix.island-menu-5": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
       "Campaign.Hero.X": 3,
       "Campaign.Hero.Y": 3,
       "Campaign.Days": 1,
       "Runtime.LastScan": 53
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2173,7 +2166,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1) \u0420a\u0432\u043d\u043e\u043b\u0435\u0441\u044c\u0435"
         ]
       ],
@@ -2183,7 +2176,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2) \u0417\u0430\u0431\u043e\u043b\u043e\u0442\u0438\u044f"
         ]
       ],
@@ -2193,7 +2186,7 @@
         [
           0,
           2,
-          272,
+          273,
           "3) \u0422\u0430\u0439\u0433\u0430\u043d\u0438\u044f"
         ]
       ],
@@ -2203,7 +2196,7 @@
         [
           0,
           2,
-          280,
+          281,
           "4) \u0410\u043b\u044c\u043f\u0438\u044f"
         ]
       ],
@@ -2213,7 +2206,7 @@
         [
           0,
           2,
-          288,
+          289,
           "5) \u0421\u0430\u0445\u0430p\u0438\u044f"
         ]
       ],
@@ -2223,7 +2216,7 @@
         [
           0,
           2,
-          296,
+          297,
           "6) \u041c\u0430\u043b\u044c\u0433p\u0438\u043c\u0438\u044f"
         ]
       ],
@@ -2235,32 +2228,32 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "SeaVoyage.matrix.island-menu-6": {
     "result": 0,
     "phase": "exit",
+    "exit_code": 0,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
       "Runtime.LastScan": 1
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": 0,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2269,7 +2262,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1) \u0420a\u0432\u043d\u043e\u043b\u0435\u0441\u044c\u0435"
         ]
       ],
@@ -2279,7 +2272,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2) \u0417\u0430\u0431\u043e\u043b\u043e\u0442\u0438\u044f"
         ]
       ],
@@ -2289,7 +2282,7 @@
         [
           0,
           2,
-          272,
+          273,
           "3) \u0422\u0430\u0439\u0433\u0430\u043d\u0438\u044f"
         ]
       ],
@@ -2299,7 +2292,7 @@
         [
           0,
           2,
-          280,
+          281,
           "4) \u0410\u043b\u044c\u043f\u0438\u044f"
         ]
       ],
@@ -2309,7 +2302,7 @@
         [
           0,
           2,
-          288,
+          289,
           "5) \u0421\u0430\u0445\u0430p\u0438\u044f"
         ]
       ],
@@ -2319,7 +2312,7 @@
         [
           0,
           2,
-          296,
+          297,
           "6) \u041c\u0430\u043b\u044c\u0433p\u0438\u043c\u0438\u044f"
         ]
       ],
@@ -2328,9 +2321,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2338,8 +2331,8 @@
         "DrawText",
         [
           0,
-          23,
-          272,
+          28,
+          273,
           "\u041a\u041e\u041d\u0415\u0426 \u041f\u0415\u0420\u0412\u041e\u0419 \u0421\u0415\u0420\u0418\u0418"
         ]
       ],
@@ -2354,12 +2347,22 @@
         []
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "DismissArmy.matrix.row-0": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
+      "World.GenerationLimit": 3,
       "Campaign.Army": [
         {
           "Species": 100,
@@ -2402,7 +2405,6 @@
           "Count": 0
         }
       ],
-      "World.GenerationLimit": 3,
       "Runtime.LastScan": 48,
       "Runtime.TextBuffer": [
         1,
@@ -2433,24 +2435,15 @@
         0
       ]
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2465,8 +2458,8 @@
         "DrawText",
         [
           0,
-          17,
-          240,
+          26,
+          241,
           "- \u0423\u0412\u041e\u041b\u042c\u041d\u0415\u041d\u0418\u0415 \u0412 \u0417\u0410\u041f\u0410\u0421 -"
         ]
       ],
@@ -2476,7 +2469,7 @@
         [
           0,
           3,
-          256,
+          257,
           "0) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -2486,7 +2479,7 @@
         [
           0,
           3,
-          264,
+          265,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -2496,7 +2489,7 @@
         [
           0,
           3,
-          272,
+          273,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -2506,7 +2499,7 @@
         [
           0,
           3,
-          280,
+          281,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -2516,7 +2509,7 @@
         [
           0,
           3,
-          288,
+          289,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -2528,12 +2521,22 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "DismissArmy.matrix.row-1": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
+      "World.GenerationLimit": 3,
       "Campaign.Army": [
         {
           "Species": 20,
@@ -2576,7 +2579,6 @@
           "Count": 0
         }
       ],
-      "World.GenerationLimit": 3,
       "Runtime.LastScan": 49,
       "Runtime.TextBuffer": [
         1,
@@ -2607,24 +2609,15 @@
         0
       ]
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2639,8 +2632,8 @@
         "DrawText",
         [
           0,
-          17,
-          240,
+          26,
+          241,
           "- \u0423\u0412\u041e\u041b\u042c\u041d\u0415\u041d\u0418\u0415 \u0412 \u0417\u0410\u041f\u0410\u0421 -"
         ]
       ],
@@ -2650,7 +2643,7 @@
         [
           0,
           3,
-          256,
+          257,
           "0) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -2660,7 +2653,7 @@
         [
           0,
           3,
-          264,
+          265,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -2670,7 +2663,7 @@
         [
           0,
           3,
-          272,
+          273,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -2680,7 +2673,7 @@
         [
           0,
           3,
-          280,
+          281,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -2690,7 +2683,7 @@
         [
           0,
           3,
-          288,
+          289,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -2702,12 +2695,22 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "DismissArmy.matrix.row-2": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
+      "World.GenerationLimit": 3,
       "Campaign.Army": [
         {
           "Species": 20,
@@ -2750,7 +2753,6 @@
           "Count": 0
         }
       ],
-      "World.GenerationLimit": 3,
       "Runtime.LastScan": 50,
       "Runtime.TextBuffer": [
         1,
@@ -2781,24 +2783,15 @@
         0
       ]
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2813,8 +2806,8 @@
         "DrawText",
         [
           0,
-          17,
-          240,
+          26,
+          241,
           "- \u0423\u0412\u041e\u041b\u042c\u041d\u0415\u041d\u0418\u0415 \u0412 \u0417\u0410\u041f\u0410\u0421 -"
         ]
       ],
@@ -2824,7 +2817,7 @@
         [
           0,
           3,
-          256,
+          257,
           "0) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -2834,7 +2827,7 @@
         [
           0,
           3,
-          264,
+          265,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -2844,7 +2837,7 @@
         [
           0,
           3,
-          272,
+          273,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -2854,7 +2847,7 @@
         [
           0,
           3,
-          280,
+          281,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -2864,7 +2857,7 @@
         [
           0,
           3,
-          288,
+          289,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -2876,12 +2869,22 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "DismissArmy.matrix.row-3": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
+      "World.GenerationLimit": 3,
       "Campaign.Army": [
         {
           "Species": 20,
@@ -2924,7 +2927,6 @@
           "Count": 0
         }
       ],
-      "World.GenerationLimit": 3,
       "Runtime.LastScan": 51,
       "Runtime.TextBuffer": [
         1,
@@ -2955,24 +2957,15 @@
         0
       ]
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -2987,8 +2980,8 @@
         "DrawText",
         [
           0,
-          17,
-          240,
+          26,
+          241,
           "- \u0423\u0412\u041e\u041b\u042c\u041d\u0415\u041d\u0418\u0415 \u0412 \u0417\u0410\u041f\u0410\u0421 -"
         ]
       ],
@@ -2998,7 +2991,7 @@
         [
           0,
           3,
-          256,
+          257,
           "0) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -3008,7 +3001,7 @@
         [
           0,
           3,
-          264,
+          265,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -3018,7 +3011,7 @@
         [
           0,
           3,
-          272,
+          273,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -3028,7 +3021,7 @@
         [
           0,
           3,
-          280,
+          281,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -3038,7 +3031,7 @@
         [
           0,
           3,
-          288,
+          289,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -3050,12 +3043,22 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "DismissArmy.matrix.row-4": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
+      "World.GenerationLimit": 3,
       "Campaign.Army": [
         {
           "Species": 20,
@@ -3098,7 +3101,6 @@
           "Count": 0
         }
       ],
-      "World.GenerationLimit": 3,
       "Runtime.LastScan": 52,
       "Runtime.TextBuffer": [
         1,
@@ -3129,24 +3131,15 @@
         0
       ]
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -3161,8 +3154,8 @@
         "DrawText",
         [
           0,
-          17,
-          240,
+          26,
+          241,
           "- \u0423\u0412\u041e\u041b\u042c\u041d\u0415\u041d\u0418\u0415 \u0412 \u0417\u0410\u041f\u0410\u0421 -"
         ]
       ],
@@ -3172,7 +3165,7 @@
         [
           0,
           3,
-          256,
+          257,
           "0) \u041a\u0415\u041d\u0422\u0410\u0412\u0420\u042b"
         ]
       ],
@@ -3182,7 +3175,7 @@
         [
           0,
           3,
-          264,
+          265,
           "1) \u0414\u0420\u0410\u041a\u041e\u041d\u042b"
         ]
       ],
@@ -3192,7 +3185,7 @@
         [
           0,
           3,
-          272,
+          273,
           "2) \u0412\u0410\u041c\u041f\u0418\u0420\u042b"
         ]
       ],
@@ -3202,7 +3195,7 @@
         [
           0,
           3,
-          280,
+          281,
           "3) \u0413\u0418\u0413\u0410\u041d\u0422\u042b"
         ]
       ],
@@ -3212,7 +3205,7 @@
         [
           0,
           3,
-          288,
+          289,
           "4) \u0414\u0415\u041c\u041e\u041d\u042b"
         ]
       ],
@@ -3224,32 +3217,32 @@
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "SeaVoyage.matrix.locked": {
     "result": 0,
     "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
     "state_delta": {
       "Runtime.LastScan": 27
     },
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "exit_code": null,
-    "output": "",
-    "ports": [],
-    "os_events": [],
-    "creature_delta": {},
     "calls_at_entry": [
       [
         "KBUI",
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -3258,7 +3251,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1) \u0420a\u0432\u043d\u043e\u043b\u0435\u0441\u044c\u0435"
         ]
       ],
@@ -3268,7 +3261,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2) \u0417\u0430\u0431\u043e\u043b\u043e\u0442\u0438\u044f"
         ]
       ],
@@ -3278,7 +3271,7 @@
         [
           0,
           2,
-          272,
+          273,
           "3) \u0422\u0430\u0439\u0433\u0430\u043d\u0438\u044f"
         ]
       ],
@@ -3288,7 +3281,7 @@
         [
           0,
           2,
-          280,
+          281,
           "4) \u0410\u043b\u044c\u043f\u0438\u044f"
         ]
       ],
@@ -3298,12 +3291,18 @@
         [
           0,
           2,
-          288,
+          289,
           "5) \u0421\u0430\u0445\u0430p\u0438\u044f"
         ]
       ]
     ],
-    "random_seed": 12345
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "CastTornado.matrix.army-and-mage": {
     "result": 0,
@@ -4263,6 +4262,7 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 1
@@ -4278,8 +4278,8 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
+          224,
+          592,
           321
         ]
       ],
@@ -4295,89 +4295,9 @@
         "DrawText",
         [
           0,
-          2,
-          240,
+          32,
+          233,
           "\u0417\u0410\u041a\u041b\u0418\u041d\u0410\u041d\u0418\u042f"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          256,
-          ""
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          264,
-          ""
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          272,
-          ""
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          280,
-          ""
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          288,
-          ""
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          296,
-          ""
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          304,
-          ""
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          2,
-          312,
-          ""
         ]
       ],
       [
@@ -4392,13 +4312,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "RitualSpellReport.matrix.spells-used-True": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 1
@@ -4414,8 +4334,8 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
+          224,
+          592,
           321
         ]
       ],
@@ -4431,8 +4351,8 @@
         "DrawText",
         [
           0,
-          2,
-          240,
+          32,
+          233,
           "\u0417\u0410\u041a\u041b\u0418\u041d\u0410\u041d\u0418\u042f"
         ]
       ],
@@ -4441,18 +4361,8 @@
         "DrawText",
         [
           0,
-          2,
-          256,
-          ""
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
           15,
-          256,
+          249,
           "\u041f\u0435p\u0435\u0434\u0430\u0435\u0442 \u0442\u0435\u043b\u0430 \u0441\u043e\u0437\u0434\u0430\u0432\u0430\u0435\u043c\u044b\u043c \u0432\u043e\u0438\u043d\u0430\u043c"
         ]
       ],
@@ -4461,18 +4371,8 @@
         "DrawText",
         [
           0,
-          2,
-          264,
-          ""
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
           15,
-          264,
+          257,
           "\u041f\u0435p\u0435\u0434\u0430\u0435\u0442 \u043a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e \u0448\u0430\u0433\u043e\u0432 \u0432\u043e\u0438\u043d\u043e\u0432"
         ]
       ],
@@ -4481,18 +4381,8 @@
         "DrawText",
         [
           0,
-          2,
-          272,
-          ""
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
           15,
-          272,
+          265,
           "\u041f\u0435p\u0435\u0434\u0430\u0435\u0442 \u043e\u0431\u0449\u0443\u044e \u0441\u0438\u043b\u0443 \u0443\u0434\u0430p\u0430"
         ]
       ],
@@ -4501,18 +4391,8 @@
         "DrawText",
         [
           0,
-          2,
-          280,
-          ""
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
           15,
-          280,
+          273,
           "\u041f\u0435p\u0435\u0434\u0430\u0435\u0442 \u043e\u0431\u0449\u0443\u044e \u0432\u0435\u043b\u0438\u0447\u0438\u043d\u0443 \u0437\u0430\u0449\u0438\u0442\u044b"
         ]
       ],
@@ -4521,18 +4401,8 @@
         "DrawText",
         [
           0,
-          2,
-          288,
-          ""
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
           15,
-          288,
+          281,
           "\u041f\u0435p\u0435\u0434\u0430\u0435\u0442 \u043a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e \u043e\u0442\u0432\u0435\u0442\u043d\u044b\u0445 \u0443\u0434\u0430p\u043e\u0432"
         ]
       ],
@@ -4541,18 +4411,8 @@
         "DrawText",
         [
           0,
-          2,
-          296,
-          ""
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
           15,
-          296,
+          289,
           "\u041f\u0435p\u0435\u0434\u0430\u0435\u0442 \u0441\u043f\u043e\u0441\u043e\u0431\u043d\u043e\u0441\u0442\u044c \u043b\u0435\u0442\u0430\u0442\u044c"
         ]
       ],
@@ -4561,18 +4421,8 @@
         "DrawText",
         [
           0,
-          2,
-          304,
-          ""
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
           15,
-          304,
+          297,
           "\u041f\u0435p\u0435\u0434\u0430\u0435\u0442 \u0441\u043f\u043e\u0441\u043e\u0431\u043d\u043e\u0441\u0442\u044c \u0441\u0442p\u0435\u043b\u044f\u0442\u044c"
         ]
       ],
@@ -4581,18 +4431,8 @@
         "DrawText",
         [
           0,
-          2,
-          312,
-          ""
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
           15,
-          312,
+          305,
           "B\u044b\u0437\u044b\u0432\u0430\u0435\u0442 \u0414\u0443\u0445 \u0420\u0418\u0422\u0423\u0410\u041b\u042c\u041d\u041e\u0413\u041e \u041a\u0410\u041c\u041d\u042f"
         ]
       ],
@@ -4608,8 +4448,7 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "SearchRitualSpell.matrix.leadership-0": {
     "result": 0,
@@ -5148,13 +4987,14 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 53,
-      "Runtime.ShoreTile": 32,
       "Campaign.Map.sha256": "6b010884faf54c3abc4138500412974f88645784581a818c55353a94b06b6c04",
+      "Campaign.Hero.X": 3,
       "Campaign.Hero.Y": 3,
-      "Campaign.Hero.X": 3
+      "Runtime.ShoreTile": 32,
+      "Runtime.LastScan": 53
     },
     "calls_at_entry": [
       [
@@ -5162,9 +5002,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -5173,7 +5013,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1) \u0420a\u0432\u043d\u043e\u043b\u0435\u0441\u044c\u0435"
         ]
       ],
@@ -5183,7 +5023,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2) \u0417\u0430\u0431\u043e\u043b\u043e\u0442\u0438\u044f"
         ]
       ],
@@ -5193,7 +5033,7 @@
         [
           0,
           2,
-          272,
+          273,
           "3) \u0422\u0430\u0439\u0433\u0430\u043d\u0438\u044f"
         ]
       ],
@@ -5203,7 +5043,7 @@
         [
           0,
           2,
-          280,
+          281,
           "4) \u0410\u043b\u044c\u043f\u0438\u044f"
         ]
       ],
@@ -5213,7 +5053,7 @@
         [
           0,
           2,
-          288,
+          289,
           "5) \u0421\u0430\u0445\u0430p\u0438\u044f"
         ]
       ],
@@ -5223,7 +5063,7 @@
         [
           0,
           2,
-          296,
+          297,
           "6) \u041c\u0430\u043b\u044c\u0433p\u0438\u043c\u0438\u044f"
         ]
       ],
@@ -5241,20 +5081,20 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "SeaVoyage.matrix.island-five.road.shore-True": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 53,
-      "Runtime.ShoreTile": 47,
       "Campaign.Map.sha256": "bd7b5f1ac0abb256d89fea078911d6e698317466a0434dc0ae820f838cf0bcd6",
+      "Campaign.Hero.X": 3,
       "Campaign.Hero.Y": 3,
-      "Campaign.Hero.X": 3
+      "Runtime.ShoreTile": 47,
+      "Runtime.LastScan": 53
     },
     "calls_at_entry": [
       [
@@ -5262,9 +5102,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -5273,7 +5113,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1) \u0420a\u0432\u043d\u043e\u043b\u0435\u0441\u044c\u0435"
         ]
       ],
@@ -5283,7 +5123,7 @@
         [
           0,
           2,
-          264,
+          265,
           "2) \u0417\u0430\u0431\u043e\u043b\u043e\u0442\u0438\u044f"
         ]
       ],
@@ -5293,7 +5133,7 @@
         [
           0,
           2,
-          272,
+          273,
           "3) \u0422\u0430\u0439\u0433\u0430\u043d\u0438\u044f"
         ]
       ],
@@ -5303,7 +5143,7 @@
         [
           0,
           2,
-          280,
+          281,
           "4) \u0410\u043b\u044c\u043f\u0438\u044f"
         ]
       ],
@@ -5313,7 +5153,7 @@
         [
           0,
           2,
-          288,
+          289,
           "5) \u0421\u0430\u0445\u0430p\u0438\u044f"
         ]
       ],
@@ -5323,7 +5163,7 @@
         [
           0,
           2,
-          296,
+          297,
           "6) \u041c\u0430\u043b\u044c\u0433p\u0438\u043c\u0438\u044f"
         ]
       ],
@@ -5341,44 +5181,16 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "DismissArmy.matrix.last-stack": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Runtime.LastScan": 48,
-      "Runtime.TextBuffer": [
-        1,
-        48,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
+      "World.GenerationLimit": 3,
       "Campaign.Army": [
         {
           "Species": 100,
@@ -5421,70 +5233,7 @@
           "Count": 0
         }
       ],
-      "World.GenerationLimit": 3
-    },
-    "calls_at_entry": [
-      [
-        "KBUI",
-        "DrawDialog",
-        [
-          8,
-          230,
-          488,
-          320
-        ]
-      ],
-      [
-        "KBUI",
-        "HeaderPrompt",
-        [
-          2
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          17,
-          240,
-          "- \u0423\u0412\u041e\u041b\u042c\u041d\u0415\u041d\u0418\u0415 \u0412 \u0417\u0410\u041f\u0410\u0421 -"
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          3,
-          256,
-          "0) \u041a\u0420\u0415\u0421\u0422\u042c\u042f\u041d\u0415"
-        ]
-      ],
-      [
-        "KBUI",
-        "HeaderPrompt",
-        [
-          0
-        ]
-      ]
-    ],
-    "creature_delta": {},
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
-  },
-  "DismissArmy.matrix.unpopulated-row": {
-    "result": 0,
-    "phase": "ready",
-    "exit_code": null,
-    "output": "",
-    "state_delta": {
-      "Runtime.LastScan": 57,
+      "Runtime.LastScan": 48,
       "Runtime.TextBuffer": [
         1,
         48,
@@ -5512,12 +5261,74 @@
         0,
         0,
         0
+      ]
+    },
+    "calls_at_entry": [
+      [
+        "KBUI",
+        "DrawDialog",
+        [
+          8,
+          232,
+          592,
+          321
+        ]
       ],
-      "World.TownNamePool": [
-        0,
-        100,
-        0,
-        0,
+      [
+        "KBUI",
+        "HeaderPrompt",
+        [
+          2
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          26,
+          241,
+          "- \u0423\u0412\u041e\u041b\u042c\u041d\u0415\u041d\u0418\u0415 \u0412 \u0417\u0410\u041f\u0410\u0421 -"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          3,
+          257,
+          "0) \u041a\u0420\u0415\u0421\u0422\u042c\u042f\u041d\u0415"
+        ]
+      ],
+      [
+        "KBUI",
+        "HeaderPrompt",
+        [
+          0
+        ]
+      ]
+    ],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "DismissArmy.matrix.unpopulated-row": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "World.GenerationLimit": 3,
+      "Runtime.LastScan": 27,
+      "Runtime.TextBuffer": [
+        1,
+        48,
         0,
         0,
         0,
@@ -5542,8 +5353,7 @@
         0,
         0,
         0
-      ],
-      "World.GenerationLimit": 3
+      ]
     },
     "calls_at_entry": [
       [
@@ -5551,9 +5361,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -5568,8 +5378,8 @@
         "DrawText",
         [
           0,
-          17,
-          240,
+          26,
+          241,
           "- \u0423\u0412\u041e\u041b\u042c\u041d\u0415\u041d\u0418\u0415 \u0412 \u0417\u0410\u041f\u0410\u0421 -"
         ]
       ],
@@ -5579,8 +5389,28 @@
         [
           0,
           3,
-          256,
+          257,
           "0) \u041a\u0420\u0415\u0421\u0422\u042c\u042f\u041d\u0415"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          20,
+          257,
+          " "
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          1,
+          20,
+          257,
+          "<"
         ]
       ],
       [
@@ -5597,13 +5427,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "RitualSpellReport.matrix.partly-known-spells": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 1
@@ -5619,8 +5449,8 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
+          224,
+          592,
           321
         ]
       ],
@@ -5636,8 +5466,8 @@
         "DrawText",
         [
           0,
-          2,
-          240,
+          32,
+          233,
           "\u0417\u0410\u041a\u041b\u0418\u041d\u0410\u041d\u0418\u042f"
         ]
       ],
@@ -5646,18 +5476,8 @@
         "DrawText",
         [
           0,
-          2,
-          256,
-          ""
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
           15,
-          256,
+          249,
           "\u041f\u0435p\u0435\u0434\u0430\u0435\u0442 \u0442\u0435\u043b\u0430 \u0441\u043e\u0437\u0434\u0430\u0432\u0430\u0435\u043c\u044b\u043c \u0432\u043e\u0438\u043d\u0430\u043c"
         ]
       ],
@@ -5673,13 +5493,13 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   },
   "SeaVoyage.matrix.unrecognised-key-and-locked-menu": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 27
@@ -5690,9 +5510,9 @@
         "DrawDialog",
         [
           8,
-          230,
-          488,
-          320
+          232,
+          592,
+          321
         ]
       ],
       [
@@ -5701,7 +5521,7 @@
         [
           0,
           2,
-          256,
+          257,
           "1) \u0420a\u0432\u043d\u043e\u043b\u0435\u0441\u044c\u0435"
         ]
       ],
@@ -5711,8 +5531,28 @@
         [
           0,
           2,
-          296,
+          297,
           "6) \u041c\u0430\u043b\u044c\u0433p\u0438\u043c\u0438\u044f"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          72,
+          257,
+          " "
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          1,
+          72,
+          297,
+          "<"
         ]
       ]
     ],
@@ -5722,7 +5562,6 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
   }
 }

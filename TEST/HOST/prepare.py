@@ -103,7 +103,7 @@ def signature(header):
         if not group.strip():
             continue
         mode = "var" if group.strip().lower().startswith("var ") else "value"
-        group = re.sub(r"^\s*var\s+", "", group, flags=re.I)
+        group = re.sub(r"^\s*(?:var|const)\s+", "", group, flags=re.I)
         names, typ = group.split(":", 1) if ":" in group else (group, "byte")
         args.extend(
             dict(name=n.strip(), type=typ.strip(), mode=mode) for n in names.split(",")
@@ -298,6 +298,9 @@ def prepare():
             )
         parser = Pascal(original, path.name).parse()
         transformed = instrument(parser, path.stem)
+        if path.stem == "KBGFX":
+            # Exercise the optional cache counters in the instrumented unit.
+            transformed = "{$DEFINE VRAMTRACE}\n" + transformed
         points.extend(parser.points)
         body, entries = dispatch(parser.routines)
         data_types = {

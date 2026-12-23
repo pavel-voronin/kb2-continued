@@ -48,12 +48,12 @@ var
 begin
   Count := 0;
   Cursor := 0;
-  DrawDialog(8, 230, 488, 320);
+  DialogBegin(DialogMin);
   HeaderPrompt(12);
 
   while (Game.Campaign.VisitedCastles[Count].Island > 0) and (Count < 26) do
   begin
-    DrawText(false, Count div 9 * 11 + 2, Count mod 9 * 8 + 240,
+    DialogText(false, Count div 9 * 11, Count mod 9,
       CastleNames[Game.Campaign.Castles[Game.Campaign.VisitedCastles[Count].Island,
     Game.Campaign.VisitedCastles[Count].Slot].Name]);
     Inc(Count);
@@ -66,20 +66,10 @@ begin
   end
   else Dec(Count);
     repeat
-      DrawText(true, Cursor div 9 * 11 + 2, Cursor mod 9 * 8 + 240,
-        CastleNames[Game.Campaign.Castles[Game.Campaign.VisitedCastles[Cursor].Island,
+      MenuBrowse(Cursor, Count, 11, CastleNames[Game.Campaign.Castles[Game.Campaign.VisitedCastles[Cursor].Island,
     Game.Campaign.VisitedCastles[Cursor].Slot].Name]);
-      Game.Runtime.LastScan := ReadScanCode;
-      DrawText(false, Cursor div 9 * 11 + 2, Cursor mod 9 * 8 + 240,
-        CastleNames[Game.Campaign.Castles[Game.Campaign.VisitedCastles[Cursor].Island,
-    Game.Campaign.VisitedCastles[Cursor].Slot].Name]);
-
-      case Game.Runtime.LastScan of
-        72: if Cursor > 0 then Dec(Cursor);
-        75: if Cursor > 8 then Dec(Cursor, 9);
-        77: if Cursor + 8 < Count then Inc(Cursor, 9);
-        80: if Cursor < Count then Inc(Cursor);
-        28: begin
+      if Game.Runtime.LastScan = 28 then
+      begin
           Dec(Game.Campaign.Scrolls[2]);
           Game.Runtime.MagicCastSucceeded := true;
           EnterIsland(Game.Campaign.VisitedCastles[Cursor].Island);
@@ -87,7 +77,6 @@ begin
     Game.Campaign.VisitedCastles[Cursor].Slot].X;
           Game.Campaign.Hero.Y := Game.Campaign.Castles[Game.Campaign.VisitedCastles[Cursor].Island,
     Game.Campaign.VisitedCastles[Cursor].Slot].Y + 1;
-        end;
       end;
     until (Game.Runtime.LastScan = 1) or (Game.Runtime.LastScan = 28);
 Finished:
@@ -105,12 +94,12 @@ var
 begin
   Count := 0;
   Cursor := 0;
-  DrawDialog(8, 230, 488, 320);
+  DialogBegin(DialogMin);
   HeaderPrompt(13);
 
   while (Game.Campaign.VisitedTowns[Count].Island > 0) and (Count < 26) do
   begin
-    DrawText(false, Count div 9 * 11 + 2, Count mod 9 * 8 + 240,
+    DialogText(false, Count div 9 * 11, Count mod 9,
       TownNames[Game.Campaign.Towns[Game.Campaign.VisitedTowns[Count].Island,
     Game.Campaign.VisitedTowns[Count].Slot].Name]);
     Inc(Count);
@@ -123,20 +112,10 @@ begin
   end
   else Dec(Count);
     repeat
-      DrawText(true, Cursor div 9 * 11 + 2, Cursor mod 9 * 8 + 240,
-        TownNames[Game.Campaign.Towns[Game.Campaign.VisitedTowns[Cursor].Island,
+      MenuBrowse(Cursor, Count, 11, TownNames[Game.Campaign.Towns[Game.Campaign.VisitedTowns[Cursor].Island,
     Game.Campaign.VisitedTowns[Cursor].Slot].Name]);
-      Game.Runtime.LastScan := ReadScanCode;
-      DrawText(false, Cursor div 9 * 11 + 2, Cursor mod 9 * 8 + 240,
-        TownNames[Game.Campaign.Towns[Game.Campaign.VisitedTowns[Cursor].Island,
-    Game.Campaign.VisitedTowns[Cursor].Slot].Name]);
-
-      case Game.Runtime.LastScan of
-        72: if Cursor > 0 then Dec(Cursor);
-        75: if Cursor > 8 then Dec(Cursor, 9);
-        77: if Cursor + 8 < Count then Inc(Cursor, 9);
-        80: if Cursor < Count then Inc(Cursor);
-        28: begin
+      if Game.Runtime.LastScan = 28 then
+      begin
           Dec(Game.Campaign.Scrolls[3]);
           Game.Runtime.MagicCastSucceeded := true;
           EnterIsland(Game.Campaign.VisitedTowns[Cursor].Island);
@@ -152,7 +131,6 @@ begin
 LandingFound:
           Game.Campaign.Hero.X := Game.World.GenerationX + DX;
           Game.Campaign.Hero.Y := Game.World.GenerationY + DY;
-        end;
       end;
     until (Game.Runtime.LastScan = 1) or (Game.Runtime.LastScan = 28);
 Finished:
@@ -164,38 +142,31 @@ label
   Finished;
 
 var
-  Cursor, Slot: shortint;
+  Cursor: byte;
+  Slot: shortint;
   UnknownLocal, Quantity: word;
 
 begin
-  DrawDialog(8, 230, 488, 320);
+  DialogBegin(DialogMin);
   HeaderPrompt(14);
-  DrawText(false, 50, 240, 'Š®«¨ç¥áâ¢®');
+  DialogText(false, 48, 0, 'Š®«¨ç¥áâ¢®');
 
   for Cursor := 0 to SummoningSpeciesLimits[Game.Campaign.Island] do
   begin
-    DrawText(false, Cursor div 9 * 11 + 2, Cursor mod 9 * 8 + 240, CreatureDefinitions[Cursor].Name);
+    DialogText(false, Cursor div 9 * 11, Cursor mod 9, CreatureDefinitions[Cursor].Name);
   end;
 
   Cursor := 0;
   repeat
-    DrawText(true, Cursor div 9 * 11 + 2, Cursor mod 9 * 8 + 240, CreatureDefinitions[Cursor].Name);
-
     if Game.Campaign.MapParts < 4 then Quantity := Game.Campaign.MagicPower * 30 div
     CreatureDefinitions[Cursor].Defense
     else Quantity := Game.Campaign.MagicPower * 70 div CreatureDefinitions[Cursor].Defense;
     Str(Quantity, Game.Runtime.TextBuffer);
-    DrawText(false, 53, 248, Game.Runtime.TextBuffer);
-    Game.Runtime.LastScan := ReadScanCode;
-    DrawText(false, Cursor div 9 * 11 + 2, Cursor mod 9 * 8 + 240, CreatureDefinitions[Cursor].Name);
-    DrawText(false, 53, 248, '    ');
-
-    case Game.Runtime.LastScan of
-      72: if Cursor > 0 then Dec(Cursor);
-      75: if Cursor > 8 then Dec(Cursor, 9);
-      77: if Cursor + 8 < SummoningSpeciesLimits[Game.Campaign.Island] then Inc(Cursor, 9);
-      80: if Cursor < SummoningSpeciesLimits[Game.Campaign.Island] then Inc(Cursor);
-      28: begin
+    DialogText(false, 51, 1, Game.Runtime.TextBuffer);
+    MenuBrowse(Cursor, SummoningSpeciesLimits[Game.Campaign.Island], 11, CreatureDefinitions[Cursor].Name);
+    DialogText(false, 51, 1, '    ');
+    if Game.Runtime.LastScan = 28 then
+    begin
         if Quantity = 0 then goto Finished;
         Slot := -1;
 
@@ -235,7 +206,6 @@ begin
         Dec(Game.Campaign.Scrolls[4]);
         Game.Runtime.MagicCastSucceeded := true;
       end;
-    end;
   until (Game.Runtime.LastScan = 1) or (Game.Runtime.LastScan = 28);
 Finished:
   HeaderPrompt(0);
@@ -246,31 +216,23 @@ var
   Cursor: byte;
 
 begin
-  DrawDialog(8, 230, 488, 320);
+  DialogBegin(DialogMin);
   HeaderPrompt(15);
 
   for Cursor := 0 to 13 do
   begin
-    DrawText(false, Cursor div 9 * 26 + 2, Cursor mod 9 * 8 + 240, ScrollNames[Cursor]);
+    DialogText(false, Cursor div 9 * 26, Cursor mod 9, ScrollNames[Cursor]);
   end;
 
   Cursor := 0;
   repeat
-    DrawText(true, Cursor div 9 * 26 + 2, Cursor mod 9 * 8 + 240, ScrollNames[Cursor]);
-    Game.Runtime.LastScan := ReadScanCode;
-    DrawText(false, Cursor div 9 * 26 + 2, Cursor mod 9 * 8 + 240, ScrollNames[Cursor]);
-
-    case Game.Runtime.LastScan of
-      72: if Cursor > 0 then Dec(Cursor);
-      75: if Cursor > 8 then Dec(Cursor, 9);
-      77: if Cursor + 8 < 13 then Inc(Cursor, 9);
-      80: if Cursor < 13 then Inc(Cursor);
-      28: begin
+    MenuBrowse(Cursor, 13, 26, ScrollNames[Cursor]);
+    if Game.Runtime.LastScan = 28 then
+    begin
         Dec(Game.Campaign.Scrolls[6]);
         Inc(Game.Campaign.Scrolls[Cursor]);
         Game.Runtime.MagicCastSucceeded := true;
       end;
-    end;
   until (Game.Runtime.LastScan = 1) or (Game.Runtime.LastScan = 28);
   HeaderPrompt(0);
 end;
@@ -311,21 +273,21 @@ begin
     goto Finished
   end;
 
-  DrawDialog(8, 230, 488, 320);
+  DialogBegin(DialogMin);
   HeaderPrompt(2);
   OldIsland := Game.Campaign.Island;
   Game.Runtime.MagicCastSucceeded := false;
   Total := 0;
-  DrawText(false, 8, 240, 'Ž‹ŠŽ‚Ž„…–    -     C’€ˆŠ');
-  DrawText(false, 6, 256, '’…‹…Ž’       (1) Ž‘’€Ž‚Š€ ‚…Œ…ˆ');
-  DrawText(false, 6, 264, '€‡ŒŽ†…ˆ…    (2) CMˆ-ˆ-ˆŽ!');
-  DrawText(false, 6, 272, '˜€Ž‚€Ÿ ŒŽ‹ˆŸ (3) ……•Ž„ Š ‡€ŒŠ“');
-  DrawText(false, 6, 280, 'ŒŽŽ‡          (4) ……•Ž„ Š ƒŽŽ„“');
-  DrawText(false, 6, 288, '„“ˆŠ€        (5) „€’œ €Œˆž');
-  DrawText(false, 6, 296, '‚Ž‘Š…˜…ˆ…    (6) Š‚€‡ˆ €‚’Žˆ’…’');
-  DrawText(false, 6, 304, 'ˆ”…Š–ˆŸ       (7) „€’œ ‚Ž‹˜…‘’‚Ž');
-  DrawText(true, 50, 240, 'Ž¡é¥¥');
-  DrawText(true, 48, 248, 'ª®«¨ç¥áâ¢®');
+  DialogText(false, 6, 0, 'Ž‹ŠŽ‚Ž„…–    -     C’€ˆŠ');
+  DialogText(false, 4, 2, '’…‹…Ž’       (1) Ž‘’€Ž‚Š€ ‚…Œ…ˆ');
+  DialogText(false, 4, 3, '€‡ŒŽ†…ˆ…    (2) CMˆ-ˆ-ˆŽ!');
+  DialogText(false, 4, 4, '˜€Ž‚€Ÿ ŒŽ‹ˆŸ (3) ……•Ž„ Š ‡€ŒŠ“');
+  DialogText(false, 4, 5, 'ŒŽŽ‡          (4) ……•Ž„ Š ƒŽŽ„“');
+  DialogText(false, 4, 6, '„“ˆŠ€        (5) „€’œ €Œˆž');
+  DialogText(false, 4, 7, '‚Ž‘Š…˜…ˆ…    (6) Š‚€‡ˆ €‚’Žˆ’…’');
+  DialogText(false, 4, 8, 'ˆ”…Š–ˆŸ       (7) „€’œ ‚Ž‹˜…‘’‚Ž');
+  DialogText(true, 48, 0, 'Ž¡é¥¥');
+  DialogText(true, 46, 1, 'ª®«¨ç¥áâ¢®');
 
   for I := 0 to 13 do
   begin
@@ -335,22 +297,20 @@ begin
     if I < 7 then
     begin
       X := 43;
-      Y := I * 8
+      Y := I
     end
     else
     begin
       X := 2;
-      Y := (I - 7) * 8
+      Y := (I - 7)
     end;
 
-    DrawText(false, X, Y + 256, Game.Runtime.TextBuffer);
+    DialogText(false, X - 2, Y + 2, Game.Runtime.TextBuffer);
   end;
 
   Str(Total, Game.Runtime.TextBuffer);
-  DrawText(true, 52, 264, Game.Runtime.TextBuffer);
-  repeat
-    Game.Runtime.LastScan := ReadScanCode
-  until (Game.Runtime.LastScan = 1) or (Game.Runtime.LastScan in [2..8]);
+  DialogText(true, 50, 3, Game.Runtime.TextBuffer);
+  Game.Runtime.LastScan := MenuSelect(1, 7, 2, MenuCancel + MenuScan);
 
   if Game.Runtime.LastScan = 1 then goto RestoreHeader;
   case Game.Runtime.LastScan of

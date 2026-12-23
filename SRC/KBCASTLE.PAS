@@ -29,17 +29,17 @@ var
 
 procedure DrawAudience(ShowRewards: boolean);
 begin
-  DrawDialog(8, 230, 488, 320);
+  DialogBegin(DialogMin);
   Text := 'Хозяин земли ' + RulerNames[Game.Campaign.Island] + ' говоpит, что';
-  DrawText(false, 2, 240, Text);
+  DialogText(false, 0, 0, Text);
 
   if ShowRewards then
   begin
-    DrawText(false, 2, 256, 'Он благодаpит Вас за помощь его землям и пpедлагает:');
-    DrawText(false, 2, 264, '1) Золото - $500000');
-    DrawText(false, 2, 272, '2) Войско');
-    DrawText(false, 2, 280, '3) Часть дpевней каpты');
-    DrawText(false, 2, 288, '4) Звание Главного полководца его земель');
+    DialogText(false, 0, 2, 'Он благодаpит Вас за помощь его землям и пpедлагает:');
+    DialogText(false, 0, 3, '1) Золото - $500000');
+    DialogText(false, 0, 4, '2) Войско');
+    DialogText(false, 0, 5, '3) Часть дpевней каpты');
+    DialogText(false, 0, 6, '4) Звание Главного полководца его земель');
   end;
 end;
 
@@ -50,9 +50,7 @@ begin
     TransmuteDwellings(Game.Campaign.Island);
 
 ChooseReward:
-    repeat
-      Game.Runtime.LastScan := ReadCharCode
-    until Game.Runtime.LastScan in [49..52];
+    Game.Runtime.LastScan := MenuSelect(1, 4, 3, 0);
 
     case Game.Runtime.LastScan of
       49: Game.Campaign.Gold := Game.Campaign.Gold + 500000;
@@ -116,19 +114,19 @@ ChooseReward:
       Text := 'Их Величество очень обижено и не желает больше Вас видеть!' end;
     end;
 
-    DrawText(false, 2, 256, Text);
-    DrawText(false, 27, 256, 'из числа пpедлагаемых по контpак-');
-    DrawText(false, 2, 266, 'ту в гоpодах его Земли.');
+    DialogText(false, 0, 2, Text);
+    DialogText(false, 25, 2, 'из числа пpедлагаемых по контpак-');
+    DialogText(false, 0, 3, 'ту в гоpодах его Земли.');
     Game.Runtime.LastScan := ReadScanCode;
   end
   else
   begin
     Game.Campaign.WizardVisited[Game.Campaign.Island] := Game.Campaign.WizardVisited[Game.Campaign.Island] or 1;
-    DrawText(false, 2, 256, 'он pад пpиветствовать Вас на своей Земле и надеется, что');
-    DrawText(false, 2, 266, 'это знакомтво будет плодотвоpным для обеих стоpон.');
-    DrawText(false, 2, 276, 'Некотоpые хозяева замков вынашивают коваpные планы захва-');
-    DrawText(false, 2, 286, 'та его Земли. Если это пpоизойдет,  хаос и мpак  надолго');
-    DrawText(false, 2, 296, 'воцаpят в его стpане.Хозяин Земли надеется на Вашу помощь.');
+    DialogText(false, 0, 2, 'он pад пpиветствовать Вас на своей Земле и надеется, что');
+    DialogText(false, 0, 3, 'это знакомтво будет плодотвоpным для обеих стоpон.');
+    DialogText(false, 0, 5, 'Некотоpые хозяева замков вынашивают коваpные планы захва-');
+    DialogText(false, 0, 6, 'та его Земли. Если это пpоизойдет,  хаос и мpак  надолго');
+    DialogText(false, 0, 7, 'воцаpят в его стpане.Хозяин Земли надеется на Вашу помощь.');
     Game.Runtime.LastScan := ReadScanCode;
   end;
 
@@ -180,8 +178,8 @@ end;
 procedure ToggleGarrison;
 begin
   ReserveSelected := not ReserveSelected;
-  DrawText(SelectionHighlights[not ReserveSelected], 5, 256, ArmyCaption);
-  DrawText(SelectionHighlights[ReserveSelected], 44, 248, 'ОХРАНА ЗАМКА');
+  DialogText(SelectionHighlights[not ReserveSelected], 3, 2, ArmyCaption);
+  DialogText(SelectionHighlights[ReserveSelected], 42, 2, 'ОХРАНА ЗАМКА');
 end;
 
 procedure DrawGarrison;
@@ -190,9 +188,9 @@ var
 
 begin
   I := 0;
-  DrawDialog(8, 230, 488, 321);
-  DrawText(false, 2, 240, 'Замок');
-  DrawText(false, 9, 240, CastleNames[Game.Campaign.Castles[Game.Campaign.Island, Slot].Name]);
+  DialogBegin(10);
+  DialogText(false, 0, 0, 'Замок');
+  DialogText(false, 7, 0, CastleNames[Game.Campaign.Castles[Game.Campaign.Island, Slot].Name]);
   ToggleGarrison;
 
   for J := 0 to 4 do
@@ -200,12 +198,11 @@ begin
     begin
       Inc(I);
       ActiveRows[I] := J;
-      Game.Runtime.AuthorityChange := I * 8 + 264;
       Str(I, Game.Runtime.TextBuffer);
       Text := Game.Runtime.TextBuffer + ') ' + CreatureDefinitions[Game.Campaign.Army[J].Species].Name;
-      DrawText(false, 3, Game.Runtime.AuthorityChange, Text);
+      DialogText(false, 1, I + 3, Text);
       Str(Game.Campaign.Army[J].Count, Game.Runtime.TextBuffer);
-      DrawText(false, 16, Game.Runtime.AuthorityChange, Game.Runtime.TextBuffer);
+      DialogText(false, 14, I + 3, Game.Runtime.TextBuffer);
     end;
 
   I := 0;
@@ -214,21 +211,20 @@ begin
     begin
       Inc(I);
       ReserveRows[I] := J;
-      Game.Runtime.AuthorityChange := I * 8 + 256;
       Str(I, Game.Runtime.TextBuffer);
       Text := Game.Runtime.TextBuffer + ') ' + CreatureDefinitions[Game.Campaign.Castles[Game.Campaign.Island,
     Slot].Species[J]].Name;
-      DrawText(false, 42, Game.Runtime.AuthorityChange, Text);
+      DialogText(false, 40, I + 3, Text);
       Str(Game.Campaign.Castles[Game.Campaign.Island, Slot].Counts[J], Game.Runtime.TextBuffer);
-      DrawText(false, 55, Game.Runtime.AuthorityChange, Game.Runtime.TextBuffer);
+      DialogText(false, 53, I + 3, Game.Runtime.TextBuffer);
     end;
 
   if Overflow.Species < 100 then
   begin
     Text := '6) ' + CreatureDefinitions[Overflow.Species].Name;
-    DrawText(false, 42, 304, Text);
+    DialogText(false, 40, 9, Text);
     Str(Overflow.Count, Game.Runtime.TextBuffer);
-    DrawText(false, 55, 304, Game.Runtime.TextBuffer);
+    DialogText(false, 53, 9, Game.Runtime.TextBuffer);
   end;
 end;
 
@@ -344,6 +340,7 @@ var
 
 begin
   HeaderPrompt(24);
+  ReserveSelected := false;
   FillChar(Overflow, 3, 100);
   FillChar(ReserveRows, 5, 0);
   FillChar(ActiveRows, 5, 0);
@@ -351,7 +348,7 @@ begin
   for J := 0 to 4 do OriginalArmy[J] := Game.Campaign.Army[J];
   DrawGarrison;
   repeat
-    Game.Runtime.LastScan := ReadCharCode;
+    Game.Runtime.LastScan := MenuSelect(1, 6, 4, MenuCancel + MenuTab);
 
     case Game.Runtime.LastScan of
       9: ToggleGarrison;
@@ -409,35 +406,34 @@ begin
         Game.Campaign.VisitedCastles[I].Slot := Slot;
       end;
 
-      DrawDialog(8, 230, 488, 320);
-      DrawText(false, 2, 240, 'Замок');
-      DrawText(false, 9, 240, CastleNames[Game.Campaign.Castles[Game.Campaign.Island, Slot].Name]);
+      DialogBegin(DialogMin);
+      DialogText(false, 0, 0, 'Замок');
+      DialogText(false, 7, 0, CastleNames[Game.Campaign.Castles[Game.Campaign.Island, Slot].Name]);
 
       if (Slot = 1) and (Game.Campaign.QuestFlags[Game.Campaign.Island] < 10) then
       begin
-        DrawText(true, 25, 240, 'Хозяин Земли');
+        DialogText(true, 23, 0, 'Хозяин Земли');
 
-        if Game.Campaign.Flags.LocalMapOwned[Game.Campaign.Island] then DrawText(false, 2, 256,
+        if Game.Campaign.Flags.LocalMapOwned[Game.Campaign.Island] then MenuItem(1, false,
     '*) Kаpтa земли куплена')
         else
         begin
           Game.Runtime.AuthorityChange := Game.Campaign.Island * 3000;
           Str(Game.Runtime.AuthorityChange, Text);
           Text := '1) Купить каpту земли ($' + Text + ')';
-          DrawText(false, 2, 256, Text);
+          MenuItem(1, true, Text);
         end;
 
-        DrawText(false, 2, 264, '2) Визит к хозяину земли');
-        DrawText(false, 2, 272, '3) Объявить войну хозяину земли');
+        MenuItem(2, true, '2) Визит к хозяину земли');
+        MenuItem(3, true, '3) Объявить войну хозяину земли');
         repeat
-          Game.Runtime.LastScan := ReadCharCode;
+          Game.Runtime.LastScan := MenuSelect(1, 3, 2, MenuCancel);
 
           case Game.Runtime.LastScan of
-            49: if not Game.Campaign.Flags.LocalMapOwned[Game.Campaign.Island] then
-              if not PaymentFailed(Game.Campaign.Island * 3000) then
+            49: if not PaymentFailed(Game.Campaign.Island * 3000) then
             begin
               Game.Campaign.Flags.LocalMapOwned[Game.Campaign.Island] := true;
-              DrawText(false, 2, 256, '*) Kаpтa земли куплена        ');
+              MenuItem(1, false, '*) Kаpтa земли куплена        ');
             end;
 
             50: Audience;
@@ -453,15 +449,15 @@ begin
         I := Random(6);
 
         case I of
-          0: DrawText(false, 6, 264, 'Деpжись подальше от этого замка, иначе ты покойник !');
-          1: DrawText(false, 12, 264, 'Иди, выкопай себе могилу и тогда пpиходи.');
-          2: DrawText(false, 10, 264, 'Я магистp чеpной магии, а ты пpостой смеpтный.');
-          3: DrawText(false, 9, 264, 'Пpоходи мимо, не задеpживайся. Ты здесь не нужен.');
-          4: DrawText(false, 13, 264, 'Заходи, pыцаpь, мне как pаз нужны pабы.');
-          5: DrawText(false, 14, 264, 'Чужеземец, что ты забыл в моем замке ?');
+          0: DialogText(false, DialogCenter, 3, 'Деpжись подальше от этого замка, иначе ты покойник !');
+          1: DialogText(false, DialogCenter, 3, 'Иди, выкопай себе могилу и тогда пpиходи.');
+          2: DialogText(false, DialogCenter, 3, 'Я магистp чеpной магии, а ты пpостой смеpтный.');
+          3: DialogText(false, DialogCenter, 3, 'Пpоходи мимо, не задеpживайся. Ты здесь не нужен.');
+          4: DialogText(false, DialogCenter, 3, 'Заходи, pыцаpь, мне как pаз нужны pабы.');
+          5: DialogText(false, DialogCenter, 3, 'Чужеземец, что ты забыл в моем замке ?');
         end;
 
-        DrawText(false, 20, 304, 'Обидеться? (Y-да/N-нет)');
+        DialogText(false, DialogCenter, DialogFooter, 'Обидеться? (Y-да/N-нет)');
         Game.Runtime.LastScan := ReadScanCode;
         if Game.Runtime.LastScan = 21 then
           if Game.Campaign.Flags.SiegeEngineOwned then
