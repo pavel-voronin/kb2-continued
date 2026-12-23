@@ -848,6 +848,7 @@ def cases(module):
             def recruit_without_purchase(v, wanted=wanted):
                 g = preset(v)
                 g.Campaign.Dwellings[0][0].Count = 10
+                g.Runtime.PicturePage = 10 * 80 + 2
                 g.Campaign.EnemyGrace = 7
                 v.set_game(g)
 
@@ -866,6 +867,8 @@ def cases(module):
                 finally:
                     v.functions.update(economy)
 
+                portrait = next(args for _, name, args in v.calls if name == "DrawTile")
+                assert portrait[0] == 152 * 80 + 216 // 8, portrait
                 after = v.game().Campaign
                 assert after.Army[0].Species == 100, after.Army[0].Species
                 assert after.Army[0].Count == 0

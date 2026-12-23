@@ -34,16 +34,31 @@ begin
 end;
 
 procedure RestoreControls;
+var
+  I, Color: byte;
 begin
-  DrawLine(491, 20, 491, 323, 15);
-  DrawLine(492, 20, 492, 323, 15);
-  DrawLine(488, 20, 488, 323, 7);
-  DrawLine(489, 20, 489, 323, 7);
-  DrawLine(490, 20, 490, 323, 7);
-  DrawLine(493, 20, 493, 323, 7);
-  DrawLine(494, 20, 494, 323, 7);
-  DrawLine(495, 20, 495, 323, 7);
+  Game.Runtime.PicturePage := 0;
+  ClearRectangle(0, 0, 640, 349);
+  for I := 0 to 3 do
+  begin
+    if I < 2 then Color := 15 else Color := 7;
+    DrawLine(4 + I, 3 + I, 627 - I, 3 + I, Color);
+    DrawLine(4 + I, 345 - I, 627 - I, 345 - I, Color);
+    DrawLine(4 + I, 3 + I, 4 + I, 345 - I, Color);
+    DrawLine(627 - I, 3 + I, 627 - I, 345 - I, Color);
+    DrawLine(8, 16 + I, 623, 16 + I, 7);
+    DrawLine(520 + I, 20, 520 + I, 343, 7);
+    DrawLine(524 + I, 20, 524 + I, 343, 7);
+  end;
+  DrawLine(8, 20, 623, 20, 7);
+  DrawLine(9, 21, 623, 21, 7);
+  DrawLine(626, 5, 626, 343, 7);
+  DrawLine(6, 18, 626, 18, 15);
+  DrawLine(6, 19, 626, 19, 15);
+  DrawLine(523, 20, 523, 343, 15);
+  DrawLine(524, 20, 524, 343, 15);
 
+  Game.Runtime.PicturePage := PanelPage;
   if Game.Campaign.ContractIsland >= 6 then
   begin
     ClearPicturePlanes(1822, 6);
@@ -58,6 +73,7 @@ begin
     DrawPicturePlanes(6622, 16, 8);
   end;
 
+  Game.Runtime.PicturePage := FieldPage;
   HeaderPrompt(0);
   RefreshMagic;
   RefreshMapParts;

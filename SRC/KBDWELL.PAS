@@ -47,8 +47,8 @@ begin
     (Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].Y = Game.World.GenerationY);
   if Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].Species <> Game.Runtime.CachedCreatureId then
     LoadCreatureArt(Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].Species);
-  DrawTile(BattleCellOffsets[14], Game.Campaign.Map[Game.Campaign.Island, Game.Campaign.Hero.X,
-    Game.Campaign.Hero.Y], 96);
+  DrawTile(BattleCellOffsets[14] + Game.Runtime.PicturePage,
+    Game.Campaign.Map[Game.Campaign.Island, Game.Campaign.Hero.X, Game.Campaign.Hero.Y], 96);
 
   repeat
     DrawDialog(8, 230, 488, 320);

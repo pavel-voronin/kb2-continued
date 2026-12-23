@@ -8,6 +8,25 @@ import struct
 def cases(module):
     if module != "KBGFX":
         return
+
+    def adventure_header(v):
+        g = v.fixture()
+        g.Runtime.Font[65][:] = bytes([255]) * 8
+        for page, y, offset in [(802, 8, 0), (802, 240, 802), (32768, 8, 32768)]:
+            g.Runtime.PicturePage = page
+            v.set_game(g)
+            ready(v, v.invoke("DrawText", False, 2, y, v.string_arg("AA")))
+            at = 80 * y + 2 + offset
+            assert v.ega.planes[0][at] == 255, (y, at)
+            ready(v, v.invoke("ClearRectangle", 16, y, 32, y + 7))
+            assert v.ega.planes[0][at] == 0
+
+        g.Runtime.PicturePage = 802
+        v.set_game(g)
+        ready(v, v.invoke("DrawText", False, 64, 8, v.string_arg("AA")))
+        assert v.ega.planes[0][8 * 80 + 68] == 255
+
+    yield Case("adventure.fixed-header-and-centered-dialog", adventure_header)
     for raw in (False, True):
 
         def screen(v, raw=raw):

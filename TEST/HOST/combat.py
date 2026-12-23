@@ -269,6 +269,7 @@ def cases(module):
             def flight_magic_gate(v, commands=commands, expected=expected):
                 g = preset(v, True)
                 g.Campaign.Army[0].Species = 23
+                g.Runtime.PicturePage = 802
                 v.set_game(g)
                 # The starting initiative roll is 15, so the player acts first.
                 v.cpu.mem_write(v.addresses[2][0], struct.pack("<I", 16))
@@ -288,6 +289,8 @@ def cases(module):
                 enemies = v.alloc(bytes([0, 100, 100, 100, 100]))
                 counts = v.alloc(struct.pack("<5H", 20, 0, 0, 0, 0))
                 ready(v, v.invoke("Battle", enemies, counts, 0))
+                assert v.game().Runtime.PicturePage == 0
+                assert any(n == "ClearRectangle" and a == [0, 0, 640, 349] for _, n, a in v.calls)
                 observed = []
                 for _, routine, args in v.calls:
                     if routine == "SelectSpellTarget":

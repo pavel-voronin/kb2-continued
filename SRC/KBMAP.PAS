@@ -42,6 +42,7 @@ begin
     test byte ptr [bp+$14], $ff
     jne @Paint
     mov di, $c8f
+    add di, word ptr Game.Runtime.PicturePage
     mov al, byte ptr [bp+$12]
     shr al, 1
     xor ah, ah

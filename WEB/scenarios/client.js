@@ -61,7 +61,7 @@ window.kb2LocalScenarios=new class {
   frameBytes(bytes,masks=[]){
     if(!masks.length)return bytes;
     if(bytes.length!==640*350*3)throw Error('Неожиданный размер изображения эмулятора.');
-    const rectangles={magic:[496,142,96,60],wealth:[496,202,96,60]},copy=new Uint8Array(bytes);
+    const rectangles={magic:[528,152,96,60],wealth:[528,212,96,60]},copy=new Uint8Array(bytes);
     for(const name of masks){const rect=rectangles[name];if(!rect)throw Error('Неизвестная анимация снимка.');const [x,y,w,h]=rect;for(let row=y;row<y+h;row++)copy.fill(0,(row*640+x)*3,(row*640+x+w)*3);}
     return copy;
   }

@@ -23,7 +23,7 @@ begin
   for I := 0 to 4 do
     if Game.Campaign.Army[I].Species < 100 then
     begin
-      DrawTile(BattleCellOffsets[Row * 6], 0, I * 3 + 112);
+      DrawTile(BattleCellOffsets[Row * 6] + Game.Runtime.PicturePage, 0, I * 3 + 112);
       Str(Game.Campaign.Army[I].Count, Game.Runtime.TextBuffer);
       Game.Runtime.AuthorityChange := Row * 60 + 32;
       DrawLine(104, Row * 60 + 81, 487, Row * 60 + 81, 15);

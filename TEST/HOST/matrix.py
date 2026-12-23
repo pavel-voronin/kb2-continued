@@ -1186,6 +1186,7 @@ def cases(module):
                 },
             )
     if module == "KBUI":
+        yield sample(module, "HeaderPrompt", "field", values=[7], changes={"Runtime.PicturePage": 802})
         for notice in (24, 255):
             yield sample(
                 module, "ShowNotice", f"boundary-{notice}", values=[notice], scans=[28]
@@ -1210,6 +1211,16 @@ def cases(module):
             "DrawAdventureField",
             "aboard-ship",
             changes={"Runtime.HeroOnShip": True},
+        )
+        yield sample(
+            module,
+            "DrawAdventureField",
+            "explored-edges",
+            changes={
+                f"Campaign.Flags.Discovery.0.{x}.{y}": True
+                for x in (27, 30, 33)
+                for y in (27, 30, 33)
+            },
         )
     if module == "KBSOUND":
         for cue in range(9):

@@ -116,7 +116,7 @@ async function capture(file,base,specFile){
         const grid=run.field('Runtime.BattleField');
         return grid.some(n=>n>=32&&n<=44)&&grid.some(n=>n>=112&&n<=124)&&
           grid.some((_,i)=>frame.blackBattleCursor(run.rgb,{x:Math.floor(i/5),y:i%5}));
-      },'player battle cursor');
+      },'player battle cursor',60000);
       trace('battle initialized');
       if(spec.battle&&Object.keys(spec.battle).some(k=>k!=='enemies'))await require('./combat.cjs').configure(run,spec.battle,press);
     }
@@ -131,6 +131,8 @@ async function capture(file,base,specFile){
     const idle=run.byte('Runtime.IdleCounter');await sleep(80);
     assert.equal(run.byte('Runtime.IdleCounter'),idle,'Requested encounter must remain open, not return to the world input loop');
   }else if(plan.view.kind==='report'){await press(run,semantic.reports[plan.view.report]);await sleep(80);}
+  // The input loop can start before the EGA scan reaches the new header.
+  if(['world','near'].includes(plan.view.kind))await sleep(80);
   const expected=run.summary(),bytes=await run.save();
   // The host's previous RGB update can precede the native save by part of a
   // frame (animated HUD/cursor). Fingerprint the saved image through the same

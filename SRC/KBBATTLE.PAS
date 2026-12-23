@@ -19,6 +19,11 @@ var
 
 begin
   { Тип 100 означает пустой отряд. }
+  if Game.Runtime.PicturePage = FieldPage then
+  begin
+    Game.Runtime.PicturePage := 0;
+    ClearRectangle(0, 0, 640, 349);
+  end;
   FillChar(Game.Runtime.BattleField, 30, 0);
   FillChar(Game.Runtime.BattleDistances, 60, 0);
   FillChar(Combat.CanMove, 5, 0);

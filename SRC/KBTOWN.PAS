@@ -55,6 +55,7 @@ const
 
 var
   TownState: TTownVisitState;
+  Page: word;
 
 procedure WorkerMarket;
 
@@ -370,7 +371,7 @@ Found:
     begin
       Game.Campaign.ContractIsland := Game.Campaign.Island;
       Game.Campaign.ContractSlot := Game.Runtime.CurrentContractOffer;
-      Game.Runtime.PicturePage := 0;
+      Game.Runtime.PicturePage := PanelPage;
       DrawPictureTile(1822, 17);
       Game.Runtime.PicturePage := 32768;
       ShowNotice(19);
@@ -379,6 +380,7 @@ Found:
 end;
 
 begin
+  Page := Game.Runtime.PicturePage;
   Game.Runtime.PicturePage := 32768;
   if Game.Runtime.TownPictureLoaded then TownState.LoadedTownArtwork := false
   else
@@ -461,7 +463,7 @@ begin
       53: if not Game.Campaign.Flags.SiegeEngineOwned then
             if not PaymentFailed(3000) then
       begin
-        Game.Runtime.PicturePage := 0;
+        Game.Runtime.PicturePage := PanelPage;
         DrawPictureTile(6622, 16);
         Game.Runtime.PicturePage := 32768;
         Game.Campaign.Flags.SiegeEngineOwned := true;
@@ -486,7 +488,7 @@ begin
     LoadResourceFile(Game.Runtime.PictureBanks[5], Game.Runtime.ChartPictureFileName);
   end;
 
-  Game.Runtime.PicturePage := 0;
+  Game.Runtime.PicturePage := Page;
   Game.Runtime.LastScan := 48;
   HeaderPrompt(0);
   RefreshGold;

@@ -4,7 +4,7 @@
   "modules": {
     "KBADVENT": "9f47e3bf29975bc9e2ec7be69d2466a0aeb1fe7495622da2a1c164bfd0307600",
     "KBBAI": "f758cc8d06d6aa4d0469ff5e75ba0796ac7515da926706ae265c19803170f15d",
-    "KBBATTLE": "baa3999883b1e27b56ecc86870d7a03b3859ab1402508c0caf0bb4fae008970f",
+    "KBBATTLE": "7308cc855d95cda4469b4c21f6d690b16bc5bae20e46c417b6fcb375c8536d64",
     "KBBDMG": "cf2dff2cda7bfe97073329a08d7a64aef4f7978a3b30aa9df61a9f655b551a4c",
     "KBBDRAW": "003a599ea9d1d2dc3a7e189ba2364ad3339066d08bfaaec929d8a6e71e017e7d",
     "KBBMAGIC": "bbf775f7463e4e7479069abdd161d8396d60bd4ae6b4a1be3a2998e4a1db280f",
@@ -12,15 +12,15 @@
     "KBBTYPE": "a1f683ea51f8f8f7ab4ad6f5f46085c2014391b4bb0c566b368444353ed40030",
     "KBCAL": "e10bc0cc2a7ad72cd48d4e394ec02029f7fa57231045a733727018174ebf1293",
     "KBCASTLE": "f0d8ba3875b0506a8fbc22ca4cdce18d52e432fd6fa5656a632f83019a2520ce",
-    "KBEVENTS": "2e33f075b5051031dd5b812e5b5246b463dfe543d4f449aaf5a6db779467ef07",
+    "KBEVENTS": "e08566d5899ecb46f0da6d710868c46f1d10406590f0374d8629b650dbb02f23",
     "KBGEN": "087edf69ac0b2c397ad85cb78b2a2959cc9e0f4e897bef3504742988dd019952",
-    "KBMAGIC": "4690255aa428da1eab4489e90c1eb0fd21099d256ca6c632f7514dc3ff1d0b8c",
+    "KBMAGIC": "c4fb26228be3656cd7be75c21ea5931e0fa61a1e33910bb0e6b31edc6a535287",
     "KBPLAYER": "47a9a6f8242d1f60d9eaaa4503315aba11e1ddc9fdf098bec97e0dbe2e463414",
     "KBSCROLL": "f7b81e82782388913d09434093014d77bdfbd9058e4f34aa6cc299236312e588",
     "KBSTART": "9cb57ff108b41e6ae3c48a1f9a86cbd7fdef607af10a997cd32fc5cab697b30f",
     "KBSTATE": "0dbf3787fafa84adbd0362e55aca5f4aed979c3f200651576706b1e62cdf8c97",
     "KBTABLES": "efa151754d92b4c0486aec1dd956854fbfa07a04e7790ecb885c92776424ecf0",
-    "KBTOWN": "3f9496dbaad0499b26b60378fa9719d36f368d46f793c5e9423df997026043a9",
+    "KBTOWN": "0e30aaa299084a010806f0ae32cb8e11eaa1a760b5a2724ad4847f5be71bd3de",
     "KBTYPES": "2ee1c73d93fb50edeff9dd01985c94f9b04fe0500f1bda3a5cb1972fb512e6cb",
     "KBWIZARD": "fba7f23e9772050ad113009dd0117f81a958481b0e058eb5e9021c70f8c8a62c",
     "KBWORLD": "d3d192b3130ff17b571c8bbf85bafc016cd51021939afc15d975d3ac0e8eeb94"
@@ -327,7 +327,7 @@
         {
           "module": "KBTOWN",
           "local_id": 261,
-          "line": 351,
+          "line": 352,
           "shape": {
             "routine": "townvisit.offercontract",
             "kind": "branch-true",
@@ -516,8 +516,8 @@
       "points": [
         {
           "module": "KBBATTLE",
-          "local_id": 238,
-          "line": 223,
+          "local_id": 243,
+          "line": 228,
           "shape": {
             "routine": "battle",
             "kind": "loop-exit",
@@ -779,7 +779,7 @@
         {
           "module": "KBEVENTS",
           "local_id": 424,
-          "line": 505,
+          "line": 506,
           "shape": {
             "routine": "talkingstonevisit.workshop.applyeffect",
             "kind": "case-unmatched",

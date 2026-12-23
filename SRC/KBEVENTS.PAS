@@ -232,6 +232,7 @@ end;
 procedure Workshop;
 var
   WorkshopState: TWorkshopState;
+  Page: word;
 
 procedure EffectRow(Effect: byte; Selected: boolean);
 var
@@ -530,6 +531,7 @@ begin
   begin
     FillChar(WorkshopState.MutantUsed, 5, 0);
     WorkshopState.DonorSpecies := 100;
+    Page := Game.Runtime.PicturePage;
     Game.Runtime.PicturePage := 32768;
     Game.Runtime.PictureFileName := 'CHARM.PIC';
     LoadScreenPicture;
@@ -580,7 +582,7 @@ begin
     LoadScreenPicture;
     LoadResourceFile(Game.Runtime.PictureBanks[4], Game.Runtime.IslandPictureFileName);
     Game.Runtime.TownPictureLoaded := false;
-    Game.Runtime.PicturePage := 0;
+    Game.Runtime.PicturePage := Page;
   end
   else
   begin

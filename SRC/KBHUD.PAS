@@ -12,7 +12,11 @@ implementation
 uses KBAdvent, KBGfx, Crt, KBState;
 
 procedure RefreshMagic;
+var
+  Page: word;
 begin
+  Page := Game.Runtime.PicturePage;
+  Game.Runtime.PicturePage := PanelPage;
   if (Game.Campaign.MagicPower > 9) and (Game.Campaign.HiddenSpellIsland = 100) then PlaceHiddenSpell;
   case Game.Campaign.MagicPower of
     0: begin
@@ -71,10 +75,15 @@ begin
     end;
   else DrawPictureTile(11422, 19);
   end;
+  Game.Runtime.PicturePage := Page;
 end;
 
 procedure RefreshGold;
+var
+  Page: word;
 begin
+  Page := Game.Runtime.PicturePage;
+  Game.Runtime.PicturePage := PanelPage;
   if Game.Campaign.Gold < 2000 then
   begin
     ClearPicturePlanes(16222, 7);
@@ -131,10 +140,15 @@ begin
     DrawPicturePlanes(16222, 21, 14)
   end
   else DrawPictureTile(16222, 21);
+  Game.Runtime.PicturePage := Page;
 end;
 
 procedure RefreshMapParts;
+var
+  Page: word;
 begin
+  Page := Game.Runtime.PicturePage;
+  Game.Runtime.PicturePage := PanelPage;
   case Game.Campaign.MapParts of
     0: begin
       ClearPicturePlanes(21022, 7);
@@ -162,5 +176,6 @@ begin
     end;
   else DrawPictureTile(21022, 20);
   end;
+  Game.Runtime.PicturePage := Page;
 end;
 end.

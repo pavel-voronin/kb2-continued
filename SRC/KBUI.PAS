@@ -54,7 +54,8 @@ end;
 
 procedure HeaderPrompt(Prompt: byte);
 begin
-  ClearRectangle(16, 8, 560, 15);
+  if Game.Runtime.PicturePage = FieldPage then ClearRectangle(16, 8, 544, 15)
+  else ClearRectangle(16, 8, 560, 15);
   case Prompt of
     0: begin
       DrawText(false, 2, 8, 'O-список нажимающихся клавиш   F10-выход');

@@ -126,8 +126,10 @@ var
   I: byte;
   Reloaded: boolean;
   Payroll, Cost: longint;
+  Page: word;
 
 begin
+  Page := Game.Runtime.PicturePage;
   Game.Runtime.PicturePage := 32768;
   if Game.Runtime.TownPictureLoaded then
   begin
@@ -171,7 +173,7 @@ begin
   SetVideoPage(0);
 
   if Reloaded then LoadResourceFile(Game.Runtime.PictureBanks[4], Game.Runtime.IslandPictureFileName);
-  Game.Runtime.PicturePage := 0;
+  Game.Runtime.PicturePage := Page;
 end;
 
 procedure RitualSpellReport;
@@ -215,8 +217,8 @@ begin
     repeat
       for X := X0 to X0 + 4 do
         for Y := Y0 to Y0 + 4 do
-          DrawMaskedTile(BattleCellOffsets[(Y - Y0) * 6 + (X - X0)], Game.Campaign.Map[Game.Campaign.Island, X, Y],
-    Mask);
+          DrawMaskedTile(BattleCellOffsets[(Y - Y0) * 6 + (X - X0)] + Game.Runtime.PicturePage,
+            Game.Campaign.Map[Game.Campaign.Island, X, Y], Mask);
       Mask := Mask shl 1;
     until Mask = 16;
 

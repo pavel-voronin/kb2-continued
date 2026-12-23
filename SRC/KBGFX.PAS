@@ -3,6 +3,11 @@ unit KBGfx;
 
 interface
 
+const
+  { The field extends 16 pixels to each side and 10 rows above and below. }
+  FieldPage = 10 * 80 + 2;
+  PanelPage = 10 * 80 + 4;
+
 procedure SetVideoPage(Page: byte);
 
 procedure LoadScreenPicture;
@@ -147,7 +152,17 @@ begin
     xor dh, dh
     mov di, dx
     add di, ax
-    add di, word ptr Game.Runtime.PicturePage
+    mov dx, word ptr Game.Runtime.PicturePage
+    cmp word ptr [bp + $a], 8
+    jne @TextPage
+    cmp dx, FieldPage
+    jne @TextPage
+    xor dx, dx
+    cmp byte ptr [bp + $c], 64
+    jb @TextPage
+    mov dx, 4
+  @TextPage:
+    add di, dx
     mov cl, byte ptr ss:[bx]
     xor ch, ch
     mov dx, $3c4
@@ -236,7 +251,14 @@ begin
     dec cl
     shr di, cl
     add di, ax
-    add di, word ptr Game.Runtime.PicturePage
+    mov dx, word ptr Game.Runtime.PicturePage
+    cmp word ptr [bp + $a], 8
+    jne @ClearPage
+    cmp dx, FieldPage
+    jne @ClearPage
+    xor dx, dx
+  @ClearPage:
+    add di, dx
     mov bx, word ptr [bp + 6]
     sub bx, word ptr [bp + $a]
     inc bx

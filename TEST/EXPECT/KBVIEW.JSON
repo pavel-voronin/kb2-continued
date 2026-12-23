@@ -2,21 +2,98 @@
   "DrawAdventureField.empty": {
     "result": 0,
     "phase": "ready",
-    "state_delta": {},
-    "buffers": {},
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
-    "effects": [],
-    "ports": [],
-    "os_events": [],
+    "state_delta": {
+      "Runtime.PicturePage": 802
+    },
     "calls_at_entry": [
       [
         "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          22,
+          24,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          24,
+          22,
+          120,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          120,
+          22,
+          216,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          216,
+          22,
+          312,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          312,
+          22,
+          408,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          408,
+          22,
+          504,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          22,
+          520,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          32,
+          24,
+          91
+        ]
+      ],
+      [
+        "KBGFX",
         "DrawPictureTile",
         [
-          1761,
+          2563,
           0
         ]
       ],
@@ -24,7 +101,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1773,
+          2575,
           0
         ]
       ],
@@ -32,7 +109,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1785,
+          2587,
           0
         ]
       ],
@@ -40,7 +117,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1797,
+          2599,
           0
         ]
       ],
@@ -48,7 +125,35 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1809,
+          2611,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          32,
+          520,
+          91
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          92,
+          24,
+          151
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          7363,
           0
         ]
       ],
@@ -56,7 +161,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6561,
+          7375,
           0
         ]
       ],
@@ -64,7 +169,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6573,
+          7387,
           0
         ]
       ],
@@ -72,7 +177,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6585,
+          7399,
           0
         ]
       ],
@@ -80,7 +185,35 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6597,
+          7411,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          92,
+          520,
+          151
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          152,
+          24,
+          211
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          12163,
           0
         ]
       ],
@@ -88,23 +221,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6609,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11373,
+          12175,
           0
         ]
       ],
@@ -112,7 +229,7 @@
         "KBGFX",
         "DrawTile",
         [
-          11385,
+          12187,
           0,
           6
         ]
@@ -121,7 +238,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          11397,
+          12199,
           0
         ]
       ],
@@ -129,7 +246,35 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          11409,
+          12211,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          152,
+          520,
+          211
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          212,
+          24,
+          271
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16963,
           0
         ]
       ],
@@ -137,7 +282,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16161,
+          16975,
           0
         ]
       ],
@@ -145,7 +290,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16173,
+          16987,
           0
         ]
       ],
@@ -153,7 +298,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16185,
+          16999,
           0
         ]
       ],
@@ -161,7 +306,35 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16197,
+          17011,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          212,
+          520,
+          271
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          272,
+          24,
+          331
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          21763,
           0
         ]
       ],
@@ -169,7 +342,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16209,
+          21775,
           0
         ]
       ],
@@ -177,7 +350,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          20961,
+          21787,
           0
         ]
       ],
@@ -185,7 +358,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          20973,
+          21799,
           0
         ]
       ],
@@ -193,48 +366,194 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          20985,
+          21811,
           0
         ]
       ],
       [
         "KBGFX",
-        "DrawPictureTile",
+        "ClearRectangle",
         [
-          20997,
-          0
+          504,
+          272,
+          520,
+          331
         ]
       ],
       [
         "KBGFX",
-        "DrawPictureTile",
+        "ClearRectangle",
         [
-          21009,
-          0
+          8,
+          332,
+          24,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          24,
+          332,
+          120,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          120,
+          332,
+          216,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          216,
+          332,
+          312,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          312,
+          332,
+          408,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          408,
+          332,
+          504,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          332,
+          520,
+          341
         ]
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "DrawAdventureField.army": {
     "result": 0,
     "phase": "ready",
-    "state_delta": {},
-    "buffers": {},
-    "disk": {},
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
-    "effects": [],
-    "ports": [],
-    "os_events": [],
+    "state_delta": {
+      "Runtime.PicturePage": 802
+    },
     "calls_at_entry": [
       [
         "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          22,
+          24,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          24,
+          22,
+          120,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          120,
+          22,
+          216,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          216,
+          22,
+          312,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          312,
+          22,
+          408,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          408,
+          22,
+          504,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          22,
+          520,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          32,
+          24,
+          91
+        ]
+      ],
+      [
+        "KBGFX",
         "DrawPictureTile",
         [
-          1761,
+          2563,
           0
         ]
       ],
@@ -242,7 +561,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1773,
+          2575,
           0
         ]
       ],
@@ -250,7 +569,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1785,
+          2587,
           0
         ]
       ],
@@ -258,7 +577,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1797,
+          2599,
           0
         ]
       ],
@@ -266,7 +585,35 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1809,
+          2611,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          32,
+          520,
+          91
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          92,
+          24,
+          151
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          7363,
           0
         ]
       ],
@@ -274,7 +621,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6561,
+          7375,
           0
         ]
       ],
@@ -282,7 +629,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6573,
+          7387,
           0
         ]
       ],
@@ -290,7 +637,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6585,
+          7399,
           0
         ]
       ],
@@ -298,7 +645,35 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6597,
+          7411,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          92,
+          520,
+          151
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          152,
+          24,
+          211
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          12163,
           0
         ]
       ],
@@ -306,23 +681,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6609,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11373,
+          12175,
           0
         ]
       ],
@@ -330,7 +689,7 @@
         "KBGFX",
         "DrawTile",
         [
-          11385,
+          12187,
           0,
           6
         ]
@@ -339,7 +698,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          11397,
+          12199,
           0
         ]
       ],
@@ -347,7 +706,35 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          11409,
+          12211,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          152,
+          520,
+          211
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          212,
+          24,
+          271
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16963,
           0
         ]
       ],
@@ -355,7 +742,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16161,
+          16975,
           0
         ]
       ],
@@ -363,7 +750,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16173,
+          16987,
           0
         ]
       ],
@@ -371,7 +758,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16185,
+          16999,
           0
         ]
       ],
@@ -379,7 +766,35 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16197,
+          17011,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          212,
+          520,
+          271
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          272,
+          24,
+          331
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          21763,
           0
         ]
       ],
@@ -387,7 +802,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16209,
+          21775,
           0
         ]
       ],
@@ -395,7 +810,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          20961,
+          21787,
           0
         ]
       ],
@@ -403,7 +818,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          20973,
+          21799,
           0
         ]
       ],
@@ -411,42 +826,194 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          20985,
+          21811,
           0
         ]
       ],
       [
         "KBGFX",
-        "DrawPictureTile",
+        "ClearRectangle",
         [
-          20997,
-          0
+          504,
+          272,
+          520,
+          331
         ]
       ],
       [
         "KBGFX",
-        "DrawPictureTile",
+        "ClearRectangle",
         [
-          21009,
-          0
+          8,
+          332,
+          24,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          24,
+          332,
+          120,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          120,
+          332,
+          216,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          216,
+          332,
+          312,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          312,
+          332,
+          408,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          408,
+          332,
+          504,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          332,
+          520,
+          341
         ]
       ]
     ],
     "creature_delta": {},
-    "random_seed": 12345
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   },
   "DrawAdventureField.matrix.aboard-ship": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
+    "random_seed": 12345,
     "output": "",
-    "state_delta": {},
+    "state_delta": {
+      "Runtime.PicturePage": 802
+    },
     "calls_at_entry": [
       [
         "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          22,
+          24,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          24,
+          22,
+          120,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          120,
+          22,
+          216,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          216,
+          22,
+          312,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          312,
+          22,
+          408,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          408,
+          22,
+          504,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          22,
+          520,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          32,
+          24,
+          91
+        ]
+      ],
+      [
+        "KBGFX",
         "DrawPictureTile",
         [
-          1761,
+          2563,
           0
         ]
       ],
@@ -454,7 +1021,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1773,
+          2575,
           0
         ]
       ],
@@ -462,7 +1029,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1785,
+          2587,
           0
         ]
       ],
@@ -470,7 +1037,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1797,
+          2599,
           0
         ]
       ],
@@ -478,7 +1045,35 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          1809,
+          2611,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          32,
+          520,
+          91
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          92,
+          24,
+          151
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          7363,
           0
         ]
       ],
@@ -486,7 +1081,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6561,
+          7375,
           0
         ]
       ],
@@ -494,7 +1089,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6573,
+          7387,
           0
         ]
       ],
@@ -502,7 +1097,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6585,
+          7399,
           0
         ]
       ],
@@ -510,7 +1105,35 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6597,
+          7411,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          92,
+          520,
+          151
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          152,
+          24,
+          211
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          12163,
           0
         ]
       ],
@@ -518,23 +1141,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          6609,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11361,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawPictureTile",
-        [
-          11373,
+          12175,
           0
         ]
       ],
@@ -542,7 +1149,7 @@
         "KBGFX",
         "DrawTile",
         [
-          11385,
+          12187,
           0,
           15
         ]
@@ -551,7 +1158,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          11397,
+          12199,
           0
         ]
       ],
@@ -559,7 +1166,35 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          11409,
+          12211,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          152,
+          520,
+          211
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          212,
+          24,
+          271
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16963,
           0
         ]
       ],
@@ -567,7 +1202,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16161,
+          16975,
           0
         ]
       ],
@@ -575,7 +1210,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16173,
+          16987,
           0
         ]
       ],
@@ -583,7 +1218,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16185,
+          16999,
           0
         ]
       ],
@@ -591,7 +1226,35 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16197,
+          17011,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          212,
+          520,
+          271
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          272,
+          24,
+          331
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          21763,
           0
         ]
       ],
@@ -599,7 +1262,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          16209,
+          21775,
           0
         ]
       ],
@@ -607,7 +1270,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          20961,
+          21787,
           0
         ]
       ],
@@ -615,7 +1278,7 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          20973,
+          21799,
           0
         ]
       ],
@@ -623,24 +1286,88 @@
         "KBGFX",
         "DrawPictureTile",
         [
-          20985,
+          21811,
           0
         ]
       ],
       [
         "KBGFX",
-        "DrawPictureTile",
+        "ClearRectangle",
         [
-          20997,
-          0
+          504,
+          272,
+          520,
+          331
         ]
       ],
       [
         "KBGFX",
-        "DrawPictureTile",
+        "ClearRectangle",
         [
-          21009,
-          0
+          8,
+          332,
+          24,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          24,
+          332,
+          120,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          120,
+          332,
+          216,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          216,
+          332,
+          312,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          312,
+          332,
+          408,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          408,
+          332,
+          504,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          332,
+          520,
+          341
         ]
       ]
     ],
@@ -650,7 +1377,547 @@
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": [],
-    "random_seed": 12345
+    "ports": []
+  },
+  "DrawAdventureField.matrix.explored-edges": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.PicturePage": 802
+    },
+    "calls_at_entry": [
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          24,
+          22,
+          120,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          120,
+          22,
+          216,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          312,
+          22,
+          408,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          408,
+          22,
+          504,
+          31
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          32,
+          24,
+          91
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          2563,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          2575,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          2587,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          2599,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          2611,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          32,
+          520,
+          91
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          92,
+          24,
+          151
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          7363,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          7375,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          7387,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          7399,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          7411,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          92,
+          520,
+          151
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          12163,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          12175,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawTile",
+        [
+          12187,
+          0,
+          6
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          12199,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          12211,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          212,
+          24,
+          271
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16963,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16975,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16987,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          16999,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          17011,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          212,
+          520,
+          271
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          8,
+          272,
+          24,
+          331
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          21763,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          21775,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          21787,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          21799,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawPictureTile",
+        [
+          21811,
+          0
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          504,
+          272,
+          520,
+          331
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          24,
+          332,
+          120,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          120,
+          332,
+          216,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          312,
+          332,
+          408,
+          341
+        ]
+      ],
+      [
+        "KBGFX",
+        "ClearRectangle",
+        [
+          408,
+          332,
+          504,
+          341
+        ]
+      ]
+    ],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": [
+      [
+        964,
+        2,
+        2050
+      ],
+      [
+        964,
+        2,
+        1026
+      ],
+      [
+        964,
+        2,
+        514
+      ],
+      [
+        964,
+        2,
+        258
+      ],
+      [
+        964,
+        2,
+        2050
+      ],
+      [
+        964,
+        2,
+        1026
+      ],
+      [
+        964,
+        2,
+        514
+      ],
+      [
+        964,
+        2,
+        258
+      ],
+      [
+        964,
+        2,
+        2050
+      ],
+      [
+        964,
+        2,
+        1026
+      ],
+      [
+        964,
+        2,
+        514
+      ],
+      [
+        964,
+        2,
+        258
+      ],
+      [
+        964,
+        2,
+        2050
+      ],
+      [
+        964,
+        2,
+        1026
+      ],
+      [
+        964,
+        2,
+        514
+      ],
+      [
+        964,
+        2,
+        258
+      ],
+      [
+        964,
+        2,
+        2050
+      ],
+      [
+        964,
+        2,
+        1026
+      ],
+      [
+        964,
+        2,
+        514
+      ],
+      [
+        964,
+        2,
+        258
+      ],
+      [
+        964,
+        2,
+        2050
+      ],
+      [
+        964,
+        2,
+        1026
+      ],
+      [
+        964,
+        2,
+        514
+      ],
+      [
+        964,
+        2,
+        258
+      ],
+      [
+        964,
+        2,
+        2050
+      ],
+      [
+        964,
+        2,
+        1026
+      ],
+      [
+        964,
+        2,
+        514
+      ],
+      [
+        964,
+        2,
+        258
+      ],
+      [
+        964,
+        2,
+        2050
+      ],
+      [
+        964,
+        2,
+        1026
+      ],
+      [
+        964,
+        2,
+        514
+      ],
+      [
+        964,
+        2,
+        258
+      ]
+    ]
   }
 }

@@ -14,7 +14,10 @@ uses KBMotion, KBArmy, KBCastle, KBDwell, KBHelp, KBHero, KBHud, KBLoad, KBMagic
 procedure WaitForCommand;
 label
   InputReady;
+var
+  Page: word;
 begin
+  Page := Game.Runtime.PicturePage;
   Game.Runtime.ActionScratch := Game.Campaign.MagicPower;
 
   while not KeyPressed do
@@ -22,7 +25,9 @@ begin
     if Game.Campaign.Gold > 999999 then
     begin
       Game.Runtime.WealthPicture := Random(39) div 10 + 128;
+      Game.Runtime.PicturePage := PanelPage;
       DrawPictureTile(16222, Game.Runtime.WealthPicture);
+      Game.Runtime.PicturePage := Page;
     end;
 
     if Game.Runtime.IdlePowerPhase > 0 then
