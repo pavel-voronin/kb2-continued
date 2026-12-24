@@ -53,7 +53,7 @@ type
     Uncontrolled: array[0..4] of boolean;
     UnknownAfterControlFlags: byte;
     CanMove: array[0..4] of boolean;
-    UnknownAfterMoveFlags: byte;
+    ReserveSpent: byte; { Биты 0..4 - отряды резерва, уже ходившие в этом раунде. }
     MutantResists: array[25..29] of byte;
     UnknownAfterMutantResists: byte;
     DragonResists, CyclopsResists: byte;

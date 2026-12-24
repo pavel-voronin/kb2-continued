@@ -6,7 +6,7 @@ interface
 uses KBBType;
 
 procedure AnimateImpact(X, Y: byte);
-procedure RelocateUnit(var X, Y: byte; NewX, NewY: byte);
+procedure RelocateUnit(var Combat: TBattleState; var X, Y: byte; NewX, NewY: byte);
 function ApplyDamage(Species: byte; Damage: longint; var HitPoints: longint): word;
 function ResolveStrike(var Combat: TBattleState; Attacker, Defender: byte; var AttackerHitPoints,
     DefenderHitPoints: longint; AttackerIsPlayer: boolean): word;
@@ -31,7 +31,7 @@ begin
   DrawTile(BattleCellOffsets[Y * 6 + X], 0, Game.Runtime.BattleField[X, Y]);
 end;
 
-procedure RemoveFallenUnit(X, Y: byte);
+procedure RemoveFallenUnit(var Combat: TBattleState; X, Y: byte);
 var
   I, DeltaOffset, DeltaX, StopX, Steps: shortint;
   Destination: word;
@@ -74,7 +74,7 @@ begin
     else
     begin
       DrawTile(BattleCellOffsets[I + Y * 6], 0, Game.Runtime.BattleField[I, Y]);
-      DrawCellCount(I, Y);
+      DrawCellCount(Combat, I, Y);
     end;
     end;
 
@@ -101,14 +101,14 @@ begin
   DrawTile(BattleCellOffsets[Y * 6 + X], 0, Game.Runtime.BattleField[X, Y]);
 end;
 
-procedure RelocateUnit(var X, Y: byte; NewX, NewY: byte);
+procedure RelocateUnit(var Combat: TBattleState; var X, Y: byte; NewX, NewY: byte);
 begin
   DrawPictureTile(BattleCellOffsets[X + Y * 6], 0);
   Game.Runtime.BattleDistances[NewX, NewY] := Game.Runtime.BattleDistances[X, Y];
   Game.Runtime.BattleField[NewX, NewY] := Game.Runtime.BattleField[X, Y];
   DrawTile(BattleCellOffsets[NewX + NewY * 6], 0, Game.Runtime.BattleField[NewX, NewY]);
 
-  if Game.Runtime.BattleField[NewX, NewY] > 0 then DrawCellCount(NewX, NewY);
+  if Game.Runtime.BattleField[NewX, NewY] > 0 then DrawCellCount(Combat, NewX, NewY);
   if (X <> NewX) or (Y <> NewY) then
   begin
     Game.Runtime.BattleField[X, Y] := 0;
@@ -226,7 +226,7 @@ procedure ReportEnemyLoss(var Combat: TBattleState; Slot, X, Y: byte);
 begin
   if Game.Runtime.BattleDistances[X, Y] <= Game.Runtime.BattleTextColumn then
   begin
-    RemoveFallenUnit(X, Y);
+    RemoveFallenUnit(Combat, X, Y);
     Combat.Enemy[Slot].Species := 100;
     Dec(Combat.EnemyCount);
     DrawPictureTile(BattleCellOffsets[Y * 6 + X], 0);
@@ -240,7 +240,7 @@ begin
     Combat.Enemy[Slot].AttackPower := LongInt(CreatureDefinitions[Combat.Enemy[Slot].Species].Attack) *
       Game.Runtime.BattleDistances[X, Y];
     DrawTile(BattleCellOffsets[X + Y * 6], 0, Game.Runtime.BattleField[X, Y]);
-    DrawCellCount(X, Y);
+    DrawCellCount(Combat, X, Y);
   end;
 end;
 
@@ -298,7 +298,7 @@ begin
     if Attacker.HitPoints mod HitPointsPerUnit > 0 then Inc(Attacker.Count);
     Attacker.AttackPower := LongInt(CreatureDefinitions[Attacker.Species].Attack) * Attacker.Count;
     Game.Runtime.BattleDistances[AttackerX, AttackerY] := Attacker.Count;
-    DrawCellCount(AttackerX, AttackerY);
+    DrawCellCount(Combat, AttackerX, AttackerY);
   end;
 
   if Killed > 0 then
@@ -307,8 +307,11 @@ begin
     begin
       if Game.Runtime.BattleField[DefenderX, DefenderY] > 111 then
       begin
-        Dec(Combat.PlayerCount);
-        Dec(Combat.ReadyPlayerCount);
+        if not Combat.Uncontrolled[DefenderSlot] then
+        begin
+          Dec(Combat.PlayerCount);
+          Dec(Combat.ReadyPlayerCount);
+        end;
 
         { Погибший отряд записывается в Combat.Player в конце процедуры. }
         PlayerSlot := 0;
@@ -324,7 +327,7 @@ begin
       end;
 
       Defender.Species := 100;
-      RemoveFallenUnit(DefenderX, DefenderY);
+      RemoveFallenUnit(Combat, DefenderX, DefenderY);
     end
     else
     begin
@@ -338,7 +341,7 @@ begin
   if Game.Runtime.BattleResult < 1 then
   begin
     DrawTile(BattleCellOffsets[DefenderX + DefenderY * 6], 0, Game.Runtime.BattleField[DefenderX, DefenderY]);
-    DrawCellCount(DefenderX, DefenderY);
+    DrawCellCount(Combat, DefenderX, DefenderY);
   end;
 
   if AttackerIsPlayer then Combat.Player[AttackerSlot] := Attacker

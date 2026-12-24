@@ -29,7 +29,7 @@ def adjacent(v, args):
 
 
 def relocate(v, args):
-    px, py, tx, ty = args
+    _, px, py, tx, ty = args
     x = v.read(linear(px), 1)[0]
     y = v.read(linear(py), 1)[0]
     g = v.game()
@@ -247,7 +247,7 @@ def cases(module):
                     b = Battle.from_buffer_copy(vm.read(address, C.sizeof(Battle)))
                     assert (b.TeleportX, b.TeleportY) == (0, 1)
                     if not cancel:
-                        relocate(vm, [args[0] + Battle.TeleportX.offset,
+                        relocate(vm, [args[0], args[0] + Battle.TeleportX.offset,
                                       args[0] + Battle.TeleportY.offset, 3, 2])
                     return 0
 
@@ -529,6 +529,15 @@ def cases(module):
 
             yield Case(f"battle.victory.leadership-{leadership}", victory)
     elif module == "KBBAI":
+        def reserve_new_round(v):
+            phase = trial(module, "EnemyPhase", "reserve-reset",
+                units=[("Player", 0, 6, 1, 0, 0), ("Player", 5, 5, 10, -1, -1),
+                       ("Enemy", 0, 0, 5, 5, 4)],
+                changes={"Combat.ReserveSpent": 1, "Combat.CanMove.0": False})
+            b = Battle.from_buffer_copy(bytes.fromhex(phase.run(v)["buffers"]["combat"]))
+            assert b.ReserveSpent == 0 and b.CanMove[0]
+        yield Case("reserve.new-round", reserve_new_round)
+
         yield trial(
             module,
             "EnemyPhase",
@@ -873,7 +882,7 @@ def cases(module):
                 g.Runtime.BattleDistances[2][1] = 7
                 v.set_game(g)
 
-                ready(v, v.invoke("RemoveFallenUnit", 2, 1))
+                ready(v, v.invoke("RemoveFallenUnit", v.alloc(bytes(Battle())), 2, 1))
                 expected = [] if muted else [
                     *(("PlayTone", [10, i * 10]) for i in range(1, 10)), ("EndTone", [])
                 ]
@@ -1061,7 +1070,9 @@ def cases(module):
         )
 
         def last_uncontrolled_defeat(v):
-            last_uncontrolled.run(v)
+            result = last_uncontrolled.run(v)
+            after = Battle.from_buffer_copy(bytes.fromhex(result["buffers"]["combat"]))
+            assert (after.PlayerCount, after.ReadyPlayerCount) == (0, 0)
             runtime = v.game().Runtime
             assert runtime.BattleField[1][1] == 0
             assert runtime.BattleResult == 2, runtime.BattleResult
@@ -1085,7 +1096,7 @@ def cases(module):
                 x = v.alloc(b"\x00")
                 y = v.alloc(b"\x00")
                 tx = 0 if same else 1
-                ready(v, v.invoke("RelocateUnit", x, y, tx, 0))
+                ready(v, v.invoke("RelocateUnit", v.alloc(bytes(Battle())), x, y, tx, 0))
                 after = v.game().Runtime
                 assert (
                     after.BattleField[tx][0] == 112
@@ -1247,7 +1258,7 @@ def cases(module):
                 for row in range(240, 346):
                     start = row * 80
                     plane[start:start + 80] = bytes(80)
-            ready(v, v.invoke("RedrawLowerRows"))
+            ready(v, v.invoke("RedrawLowerRows", v.alloc(bytes(Battle()))))
             # KBGfx tile calls are mocked. Only the original rim is restored.
             for plane, original in zip(v.ega.planes, before):
                 expected = bytearray(original)
@@ -1590,6 +1601,7 @@ def cases(module):
                 def leadership(vm, species=species, count=count):
                     g = vm.fixture()
                     g.Campaign.Leadership = 100
+                    g.Runtime.BattleField[0][0] = 112
                     vm.set_game(g)
                     b = battle(vm)
                     b.Player[0].Species = species
@@ -1612,22 +1624,87 @@ def cases(module):
                     assert out.PlayerCount == int(controlled) and out.Uncontrolled[
                         0
                     ] == (not controlled)
+                    if not controlled:
+                        g.Campaign.Leadership = count * definition.Defense
+                        vm.set_game(g)
+                        ready(vm, vm.invoke("CheckLeadership", p))
+                        assert not Battle.from_buffer_copy(vm.read(linear(p), C.sizeof(b))).Uncontrolled[0]
 
                 yield Case(f"leadership.species-{species}.count-{count}", leadership)
+        def uncontrolled_survivor(v):
+            for keys in ([27], [50, 27]):
+                units = [("Player", 0, 23, 5, 0, 0)]
+                if len(keys) > 1:
+                    units.append(("Player", 1, 0, 1, 0, 1))
+                visit = trial(module, "ReserveMenu", "survivor", keys=keys, units=units,
+                    changes={"Campaign.Leadership": 100, "Combat.PlayerCount": len(units) - 1,
+                             "Combat.Uncontrolled.0": True, "Combat.CanMove.0": False})
+                b = Battle.from_buffer_copy(bytes.fromhex(visit.run(v)["buffers"]["combat"]))
+                assert v.game().Runtime.BattleResult == 0, keys
+                assert b.PlayerCount == 0 and b.Player[0].Count == 5 and not b.CanMove[0]
+        yield Case("reserve.uncontrolled-survivor", uncontrolled_survivor)
+
+        def reserve_after_growth(v):
+            visit = trial(module, "ReserveMenu", "growth", keys=[49, 27],
+                units=[("Player", 0, 0, 65, 2, 0), ("Player", 1, 1, 1, 0, 1),
+                       ("Player", 2, 5, 1, 0, 2)],
+                changes={"Campaign.Leadership": 100, "Combat.CanMove.1": False,
+                         "Combat.ReadyPlayerCount": 1})
+            b = Battle.from_buffer_copy(bytes.fromhex(visit.run(v)["buffers"]["combat"]))
+            assert b.Uncontrolled[0] and not b.CanMove[0]
+            assert b.CanMove[2] and b.PlayerCount == 1 and b.ReadyPlayerCount == 0
+        yield Case("reserve.after-growth", reserve_after_growth)
 
         def reserve_leadership(v):
             for leadership, bonus, count in leadership_cases:
-                g = v.fixture()
-                g.Campaign.Leadership, g.Campaign.LeadershipBonus = leadership, bonus
-                v.set_game(g)
-                b = battle(v)
-                b.Player[0].Species, b.Player[0].Count = 0, count
-                p = v.alloc(bytes(b))
-                ready(v, v.invoke("CheckLeadership", p))
-                out = Battle.from_buffer_copy(v.read(linear(p), C.sizeof(b)))
-                assert out.Uncontrolled[0] == (count * 2 > leadership + bonus), (leadership, bonus, count)
+                visit = trial(module, "ReserveMenu", "wide-leadership", keys=[49, 9, 49, 27],
+                    units=[("Player", 0, 5, 10, 0, 0), ("Player", 1, 6, 10, 0, 1),
+                           ("Player", 5, 0, count, -1, -1)],
+                    changes={"Campaign.Leadership": leadership, "Campaign.LeadershipBonus": bonus})
+                b = Battle.from_buffer_copy(bytes.fromhex(visit.run(v)["buffers"]["combat"]))
+                controlled = count * 2 <= leadership + bonus
+                assert b.Player[0].Species == 0 and b.Player[0].Count == count
+                assert b.Uncontrolled[0] == (not controlled), (leadership, bonus, count)
+                assert b.CanMove[0] == controlled and b.CanMove[1]
+                assert (b.PlayerCount, b.ReadyPlayerCount) == (1 + controlled, 0)
         yield Case("reserve.wide-leadership", reserve_leadership)
 
+        def reserve_turn(v):
+            for first_ready in (True, False):
+                for keys in ([49, 27], [49, 49, 50, 27]):
+                    visit = trial(module, "ReserveMenu", "turn", keys=keys,
+                        units=[("Player", 0, 0, 5, 0, 0), ("Player", 1, 5, 10, 0, 1)],
+                        changes={"Combat.CanMove.0": first_ready, "Combat.CanMove.1": not first_ready,
+                                 "Combat.ReadyPlayerCount": 1})
+                    b = Battle.from_buffer_copy(bytes.fromhex(visit.run(v)["buffers"]["combat"]))
+                    slot = 1 if len(keys) == 2 else 0
+                    assert b.Player[slot].Species == 5 and b.Player[5].Species == 0
+                    assert b.CanMove[slot] == (not first_ready), (keys, first_ready, b.CanMove[slot])
+                    assert (b.PlayerCount, b.ReadyPlayerCount) == (1, int(first_ready))
+                    assert b.ReserveSpent == int(not first_ready)
+        yield Case("reserve.turn-follows-stack", reserve_turn)
+
+        def reserve_reopen(v):
+            visit = trial(module, "ReserveMenu", "reopen", keys=[9, 49, 27],
+                units=[("Player", 0, 6, 1, 0, 0), ("Player", 9, 5, 10, -1, -1)],
+                changes={"Combat.ReserveSpent": 16, "Combat.CanMove.1": True})
+            b = Battle.from_buffer_copy(bytes.fromhex(visit.run(v)["buffers"]["combat"]))
+            assert b.Player[1].Species == 5 and not b.CanMove[1] and b.ReserveSpent == 0
+            assert (b.PlayerCount, b.ReadyPlayerCount) == (2, 1)
+        yield Case("reserve.reopen-spent-stack", reserve_reopen)
+
+        def reserve_control(v):
+            for count, lost in ((2, False), (5000, True)):
+                swap = trial(module, "ReserveMenu", "control", keys=[49, 9, 49, 27],
+                    field=[(0, 4, 64)],
+                    units=[("Player", 0, 0, 5000, 0, 0), ("Player", 1, 1, 1, 0, 1),
+                           ("Player", 5, 5, count, -1, -1)],
+                    changes={"Combat.Uncontrolled.0": not lost,
+                             "Combat.CanMove.0": lost, "Campaign.Leadership": 100})
+                b = Battle.from_buffer_copy(bytes.fromhex(swap.run(v)["buffers"]["combat"]))
+                assert b.Player[0].Species == 5 and b.CanMove[0] == (not lost)
+                assert b.Uncontrolled[0] == lost and b.PlayerCount == 2 - lost
+        yield Case("reserve.control-on-replacement", reserve_control)
         for keys in ((49, 27), (9, 49, 27), (49, 9, 49, 27), (9, 27)):
             for occupied in (False, True):
                 units = [("Player", 0, 0, 20, 0, 0), ("Player", 5, 1, 10, -1, -1)]

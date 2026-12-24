@@ -6,7 +6,7 @@ interface
 uses KBBType;
 
 procedure PaintBattleTerrain(var Combat: TBattleState; TerrainDensity: byte);
-procedure BattleHelp;
+procedure BattleHelp(var Combat: TBattleState);
 
 implementation
 
@@ -132,7 +132,7 @@ begin
   end;
 end;
 
-procedure BattleHelp;
+procedure BattleHelp(var Combat: TBattleState);
 
 const
   ReserveHelp = '(A)  ‚¢®¤ p¥§¥p¢ ';
@@ -158,7 +158,7 @@ begin
   DialogText(false, 0, 7, MagicHelp);
   DialogText(false, 0, 8, FleeHelp);
   Game.Runtime.LastScan := ReadScanCode;
-  RedrawLowerRows;
+  RedrawLowerRows(Combat);
 end;
 
 end.

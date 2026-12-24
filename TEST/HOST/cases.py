@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 import ctypes as C
 import struct
-from runtime import linear, Creature, INDEX
+from runtime import linear, Creature, Battle, INDEX
 
 
 @dataclass
@@ -500,6 +500,17 @@ def cases(module):
             ready(v, v.invoke("DrawMarkedText", 2, 8, v.string_arg("A~BB")))
             assert [a for _, n, a in v.calls[-2:]] == [[2, 0, 15, "A"], [2, 1, 11, "B"]]
         yield Case("dialog.color-markers", marked)
+    if module == "KBBDRAW":
+        def uncontrolled(v):
+            g = v.fixture()
+            g.Runtime.BattleField[0][0] = 112
+            g.Runtime.BattleDistances[0][0] = 150
+            v.set_game(g)
+            combat = Battle()
+            combat.Uncontrolled[0] = True
+            ready(v, v.invoke("DrawCellCount", v.alloc(bytes(combat)), 0, 0))
+            assert v.calls[-1][1:] == ("DrawColorText", [10, 74, 79, "150"])
+        yield Case("cell.uncontrolled", uncontrolled)
     if module == "KBRANDOM":
 
         def initialization(v):

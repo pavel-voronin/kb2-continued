@@ -183,7 +183,7 @@ begin
     if Game.Runtime.LastScan in [71..81] then
       case Game.Runtime.BattleField[Combat.Cell, Combat.TargetY] of
         0: begin
-          RelocateUnit(Combat.CursorX, Combat.CursorY, Combat.Cell, Combat.TargetY);
+          RelocateUnit(Combat, Combat.CursorX, Combat.CursorY, Combat.Cell, Combat.TargetY);
           Dec(Movement);
         end;
 

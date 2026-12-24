@@ -66,6 +66,46 @@ async function checkBattleRepaint(run,file){
   for(let x=1;x<=4;x++){run.key(77);await cursor(x);}
   assert.ok(initial.equals(enemyTile()),'Enemy tile differs before and after cursor redraw');
 }
+async function reserveBattle(run,snapshot){
+  const {wait}=require('../TOOLS/scenarios/headless.cjs');
+  await run.load(snapshot);
+  const {base}=require('../TOOLS/scenarios/combat.cjs').bind(run);
+  const combat=()=>new S.State({...layout,campaign:layout.battle},Buffer.from(run.mod.HEAPU8.buffer,base,layout.battle.size));
+  async function key(scan,ascii=0){
+    const tick=run.frames;
+    run.key(scan,ascii);
+    await wait(()=>run.keyboardEmpty()&&run.frames>tick,'battle input '+scan);
+  }
+  return {combat,key,wait};
+}
+async function checkReserveTurn(run,file){
+  const {combat,key,wait}=await reserveBattle(run,fs.readFileSync(file));
+  const shots=combat().get('Enemy.0.Shots');
+  await key(31,115);
+  for(let i=0;i<5;i++)await key(77);
+  for(let i=0;i<3;i++)await key(80);
+  await key(28,13);
+  const cursor=()=>frame.blackBattleCursor(run.rgb,{x:0,y:0});
+  await wait(()=>!combat().get('CanMove.1')&&cursor(),'druid fired');
+  await key(30,97);await key(2,49);await key(2,49);await key(3,50);await key(1,27);
+  await wait(()=>combat().get('Player.0.Species')===10&&cursor(),'druid back on field');
+  assert.equal(combat().get('Enemy.0.Shots'),shots-1,'enemy must act before the druid shoots again');
+}
+async function checkReserveShot(run,file){
+  const snapshot=fs.readFileSync(file),turns=[];
+  for(const move of [false,true]){
+    const {combat,key,wait}=await reserveBattle(run,snapshot);
+    await key(30,97);await key(15,9);await key(2,49);await key(1,27);
+    await wait(()=>combat().get('Uncontrolled.2')&&frame.blackBattleCursor(run.rgb,{x:0,y:0}),'uncontrolled reserve');
+    if(move)await key(50,109);
+    await key(31,115);await key(80);await key(80);await key(28,13);
+    const cursor=y=>frame.blackBattleCursor(run.rgb,{x:0,y});
+    await wait(()=>combat().get('Player.2.Species')===100&&(cursor(0)||cursor(1)),'cursor after shot');
+    const after=combat();
+    turns.push([after.get('PlayerCount'),after.get('ReadyPlayerCount'),after.get('CanMove.1'),cursor(1)]);
+  }
+  assert.deepEqual(turns,[[2,1,1,true],[2,1,1,true]],'S and M S must leave the second stack ready');
+}
 async function testNative(){
   const ix=process.argv.indexOf('--base'),nativeBase=process.argv[ix+1];if(ix<0||!nativeBase)throw Error('Native checks need --base <cached campaign>');
   const campaign=new S.State(layout,S.decode(layout,fs.readFileSync(nativeBase)));
@@ -79,6 +119,15 @@ async function testNative(){
   const worldExit=grass(campaign.get('Island'),heroX,heroY<64?heroY+1:heroY-1);
   const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'kb2-semantic-'));
   const cases=[
+    {id:'reserve-turn',title:'Право хода при перестановке через резерв',seed:36,
+      hero:{leadership:1000},army:{active:[{species:6,count:5},{species:10,count:1}],reserve:[]},
+      world:{map:{1:{6:{19:'guardian'}}}},view:{kind:'battle',target:'guardian'},
+      battle:{enemies:[{species:5,count:2}],cursor:{x:0,y:1}}},
+    {id:'reserve-shot',title:'Выстрел по неподконтрольному резерву',seed:36,
+      hero:{leadership:1000,leadershipBonus:0},army:{active:[{species:25,count:10},{species:6,count:1}],reserve:[{species:0,count:501}],
+        mutants:{25:{name:'МУРЛАНТЫ',weeks:7,appearance:5,shots:2,defense:18,attack:400,movement:2}}},
+      world:{map:{1:{6:{19:'guardian'}}}},view:{kind:'battle',target:'guardian'},
+      battle:{enemies:[{species:0,count:250}],terrain:{'0,2':'clear'},cursor:{x:0,y:0}}},
     {id:'empty-cursor',title:'Курсор на пустой клетке после ухода драконов',seed:36,
       hero:{leadership:100},army:{active:[{species:'ДРАКОНЫ',count:5}],reserve:[]},
       world:{map:{1:{6:{19:'guardian'}}}},view:{kind:'battle',target:'guardian'},
@@ -120,9 +169,11 @@ async function testNative(){
       const failure=results.find(result=>result.status==='rejected');
       if(failure)throw failure.reason;
     }
-    if(selected.includes('repaint')||selected.includes('empty-cursor')){
+    if(['repaint','empty-cursor','reserve-shot','reserve-turn'].some(id=>selected.includes(id))){
       const {Headless,wait}=require('../TOOLS/scenarios/headless.cjs');
       const run=await Headless.start(require('../TOOLS/scenarios/assemble.cjs').game());
+      if(selected.includes('reserve-turn'))await checkReserveTurn(run,path.join(temporary,'reserve-turn.sav'));
+      if(selected.includes('reserve-shot'))await checkReserveShot(run,path.join(temporary,'reserve-shot.sav'));
       if(selected.includes('repaint'))await checkBattleRepaint(run,path.join(temporary,'repaint.sav'));
       if(selected.includes('empty-cursor')){
         await run.load(fs.readFileSync(path.join(temporary,'empty-cursor.sav')));

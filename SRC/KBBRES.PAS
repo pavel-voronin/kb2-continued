@@ -66,7 +66,7 @@ label
   Finished;
 
 var
-  Y, Slot: byte;
+  Y, Slot, Bit: byte;
 
 begin
   Val(Chr(Game.Runtime.LastScan), ReserveState.Count, Game.Runtime.BattleTextColumn);
@@ -80,11 +80,13 @@ begin
 
           while (Y < 5) and (Game.Runtime.BattleField[0, Y] > 0) do Inc(Y);
           if Y = 5 then goto Finished;
+          Bit := 1 shl (ReserveState.ReserveSlots[ReserveState.Count] - 5);
+          Combat.CanMove[Slot] := Combat.ReserveSpent and Bit = 0;
+          Combat.ReserveSpent := Combat.ReserveSpent and not Bit;
           Combat.Player[Slot] := Combat.Player[ReserveState.ReserveSlots[ReserveState.Count]];
           Game.Runtime.BattleField[0, Y] := Slot * 3 + 112;
           Game.Runtime.BattleDistances[0, Y] := Combat.Player[Slot].Count;
           Combat.Player[ReserveState.ReserveSlots[ReserveState.Count]].Species := 100;
-          Inc(Combat.PlayerCount);
           Changed := true;
           goto Finished;
         end;
@@ -98,9 +100,11 @@ begin
           FindUnitCell(ReserveState.ActiveSlots[ReserveState.Count], 112, ReserveState.FieldX, Y);
           Game.Runtime.BattleField[ReserveState.FieldX, Y] := 0;
           Game.Runtime.BattleDistances[ReserveState.FieldX, Y] := 0;
+          if not Combat.CanMove[ReserveState.ActiveSlots[ReserveState.Count]] then
+            Combat.ReserveSpent := Combat.ReserveSpent or (1 shl (Slot - 5));
           Combat.Player[Slot] := Combat.Player[ReserveState.ActiveSlots[ReserveState.Count]];
           Combat.Player[ReserveState.ActiveSlots[ReserveState.Count]].Species := 100;
-          Dec(Combat.PlayerCount);
+          Combat.Uncontrolled[ReserveState.ActiveSlots[ReserveState.Count]] := false;
           Changed := true;
           goto Finished;
         end;
@@ -112,29 +116,30 @@ end;
 
 procedure RebuildReserve;
 var
-  X, Y: byte;
-
+  Slot, Y: byte;
 begin
-  Combat.PlayerCount := 0;
-  for X := 0 to 5 do
+  if Changed then
+  begin
+    CheckLeadership(Combat);
     for Y := 0 to 4 do
-      if Game.Runtime.BattleField[X, Y] > 111 then
+      if Game.Runtime.BattleField[0, Y] > 111 then
       begin
-        Inc(Combat.PlayerCount);
-
-        if Changed and (X = 0) then
-        begin
-          ReserveState.Selected := (Game.Runtime.BattleField[X, Y] - 112) div 3;
-          LoadCreatureArt(Combat.Player[ReserveState.Selected].Species);
-          CopyRecord(0, ReserveState.Selected, 8640, Game.Runtime.PictureBanks[11], Game.Runtime.PictureBanks[10]);
-          DrawTile(BattleCellOffsets[Y * 6 + 0], 0, Game.Runtime.BattleField[0, Y]);
-          DrawCellCount(0, Y);
-        end;
+        ReserveState.Selected := (Game.Runtime.BattleField[0, Y] - 112) div 3;
+        LoadCreatureArt(Combat.Player[ReserveState.Selected].Species);
+        CopyRecord(0, ReserveState.Selected, 8640, Game.Runtime.PictureBanks[11], Game.Runtime.PictureBanks[10]);
+        DrawTile(BattleCellOffsets[Y * 6], 0, Game.Runtime.BattleField[0, Y]);
+        DrawCellCount(Combat, 0, Y);
       end
-      else
-        if Changed and (X = 0) and (Game.Runtime.BattleField[0, Y] = 0) then
-          DrawPictureTile(BattleCellOffsets[Y * 6], 0);
-  if Combat.PlayerCount = 0 then Game.Runtime.BattleResult := 2;
+      else if Game.Runtime.BattleField[0, Y] = 0 then
+        DrawPictureTile(BattleCellOffsets[Y * 6], 0);
+  end;
+  { Отряды без контроля остаются на поле. }
+  if Combat.PlayerCount = 0 then
+  begin
+    for Slot := 0 to 4 do
+      if Combat.Player[Slot].Species < 100 then Exit;
+    Game.Runtime.BattleResult := 2;
+  end;
 end;
 
 begin
@@ -156,7 +161,7 @@ begin
   until Game.Runtime.LastScan = 27;
   Game.Runtime.LastScan := 49;
   RebuildReserve;
-  RedrawLowerRows;
+  RedrawLowerRows(Combat);
 end;
 
 function ControlledCount(Species: byte): word;
@@ -170,30 +175,33 @@ begin
 end;
 
 procedure CheckLeadership(var Combat: TBattleState);
-label
-  Next;
-
 var
-  Slot: byte;
-
+  Slot, X, Y: byte;
+  Lost: boolean;
 begin
   Combat.PlayerCount := 0;
+  Combat.ReadyPlayerCount := 0;
   for Slot := 0 to 4 do
     if Combat.Player[Slot].Species < 100 then
     begin
+      Lost := false;
       if Combat.Player[Slot].Species < 25 then
       begin
         Combat.LeadershipLimit := ControlledCount(Combat.Player[Slot].Species);
-        if Combat.Player[Slot].Count > Combat.LeadershipLimit then
-        begin
-          Combat.Uncontrolled[Slot] := true;
-          goto Next;
-        end;
+        Lost := Combat.Player[Slot].Count > Combat.LeadershipLimit;
       end;
-
-      Combat.Uncontrolled[Slot] := false;
-      Inc(Combat.PlayerCount);
-Next:
+      if Lost then Combat.CanMove[Slot] := false
+      else
+      begin
+        Inc(Combat.PlayerCount);
+        if not Combat.CanMove[Slot] then Inc(Combat.ReadyPlayerCount);
+      end;
+      if Lost <> Combat.Uncontrolled[Slot] then
+      begin
+        Combat.Uncontrolled[Slot] := Lost;
+        FindUnitCell(Slot, 112, X, Y);
+        DrawCellCount(Combat, X, Y);
+      end;
     end;
 end;
 
@@ -245,7 +253,7 @@ Move:
           Dec(Movement);
 
           for I := 1 to 6 do PulseCell(X, Y, I);
-          RelocateUnit(X, Y, TX, TY);
+          RelocateUnit(Combat, X, Y, TX, TY);
         if Movement > 0 then goto Step
         else goto Next;
     end

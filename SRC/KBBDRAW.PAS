@@ -5,9 +5,9 @@ interface
 
 uses KBBType;
 
-procedure DrawCellCount(X, Y: byte);
+procedure DrawCellCount(var Combat: TBattleState; X, Y: byte);
 procedure PulseCell(X, Y, Color: byte);
-procedure HighlightCell(X, Y: byte);
+procedure HighlightCell(var Combat: TBattleState; X, Y: byte);
 procedure FindUnitCell(Side, Slot: byte; var X, Y: byte);
 procedure AwaitCellKey(var Combat: TBattleState; X, Y, Color, Movement: byte);
 
@@ -15,7 +15,9 @@ implementation
 
 uses KBState, KBTables, KBUI, KBGfx, KBInput, Crt, KBMusic;
 
-procedure DrawCellCount(X, Y: byte);
+procedure DrawCellCount(var Combat: TBattleState; X, Y: byte);
+var
+  Tile: byte;
 begin
   if Game.Runtime.BattleDistances[X, Y] > 0 then
   begin
@@ -23,7 +25,11 @@ begin
     Game.Runtime.BattleTextColumn := Length(Game.Runtime.TextBuffer);
     Game.Runtime.BattleTextColumn := 5 - Game.Runtime.BattleTextColumn + 8 + X * 12;
     Game.World.GenerationLimit := Y * 60 + 74;
-    DrawText(false, Lo(Game.Runtime.BattleTextColumn), Game.World.GenerationLimit, Game.Runtime.TextBuffer);
+    Tile := Game.Runtime.BattleField[X, Y];
+    if (Tile >= 112) and Combat.Uncontrolled[(Tile - 112) div 3] then
+      DrawColorText(Lo(Game.Runtime.BattleTextColumn), Game.World.GenerationLimit,
+        $0F or WarningBack, Game.Runtime.TextBuffer)
+    else DrawText(false, Lo(Game.Runtime.BattleTextColumn), Game.World.GenerationLimit, Game.Runtime.TextBuffer);
   end;
 end;
 
@@ -74,14 +80,14 @@ begin
   end;
 end;
 
-procedure HighlightCell(X, Y: byte);
+procedure HighlightCell(var Combat: TBattleState; X, Y: byte);
 var
   I: byte;
 
 begin
   for I := 1 to 2 do PulseCell(X, Y, 5);
   DrawTile(BattleCellOffsets[X + Y * 6], 0, Game.Runtime.BattleField[X, Y]);
-  DrawCellCount(X, Y);
+  DrawCellCount(Combat, X, Y);
 end;
 
 procedure FindUnitCell(Side, Slot: byte; var X, Y: byte);
@@ -163,7 +169,7 @@ begin
   else
   begin
     DrawTile(BattleCellOffsets[X + Y * 6], 0, Game.Runtime.BattleField[X, Y]);
-    DrawCellCount(X, Y);
+    DrawCellCount(Combat, X, Y);
   end;
   end;
 end;

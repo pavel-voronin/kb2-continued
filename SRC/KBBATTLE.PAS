@@ -27,6 +27,7 @@ begin
   FillChar(Game.Runtime.BattleField, 30, 0);
   FillChar(Game.Runtime.BattleDistances, 60, 0);
   FillChar(Combat.CanMove, 5, 0);
+  Combat.ReserveSpent := 0;
   FillChar(Combat.Poison, 5, 0);
   FillChar(Combat.Enemy, 10, 100);
   FillChar(Combat.Player, 10, 100);
@@ -39,6 +40,7 @@ begin
   Game.Runtime.BattleValue := 0;
   Combat.FrozenEnemySlot := 100;
   Combat.EnemyPhaseFinished := true;
+  FillChar(Combat.Uncontrolled, SizeOf(Combat.Uncontrolled), 0);
   Game.Runtime.BattleResult := 0;
   Combat.CyclopsResists := 0;
   Combat.DragonResists := 0;
@@ -55,7 +57,7 @@ begin
       CopyRecord(0, Combat.MainI, 8640, Game.Runtime.PictureBanks[11], Game.Runtime.PictureBanks[2]);
       MirrorTileArt(Combat.MainI * 3 + 32);
       DrawTile(BattleCellOffsets[(4 - Combat.EnemyCount) * 6 + 5], 0, Combat.MainI * 3 + 32);
-      DrawCellCount(5, 4 - Combat.EnemyCount);
+      DrawCellCount(Combat, 5, 4 - Combat.EnemyCount);
       Game.Runtime.BattlePriceTemporary := CreatureDefinitions[PEnemySpecies(EnemyTypes)^[Combat.MainI]].Cost.Price
     shr 1;
       Game.Runtime.BattleValue := PEnemyCounts(EnemyCounts)^[Combat.MainI] * Game.Runtime.BattlePriceTemporary +
@@ -88,7 +90,7 @@ begin
         Game.Runtime.BattleField[0, Combat.PlayerCount] := Combat.MainI * 3 + 112;
         Game.Runtime.BattleDistances[0, Combat.PlayerCount] := Game.Campaign.Army[Combat.MainI].Count;
         DrawTile(BattleCellOffsets[Combat.PlayerCount * 6], 0, Game.Runtime.BattleField[0, Combat.PlayerCount]);
-        DrawCellCount(0, Combat.PlayerCount);
+        DrawCellCount(Combat, 0, Combat.PlayerCount);
         Inc(Combat.PlayerCount);
       end;
 
@@ -168,7 +170,7 @@ begin
         Inc(Combat.CursorY)
       end;
 
-      24: BattleHelp;
+      24: BattleHelp(Combat);
       30: ReserveMenu(Combat);
       48: MarkPlayerUnits(Combat);
       18: Combat.ReadyPlayerCount := Combat.PlayerCount;

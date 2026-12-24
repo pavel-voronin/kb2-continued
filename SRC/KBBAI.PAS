@@ -188,7 +188,7 @@ begin
     Inc(Radius);
   until false;
 Found:
-  RelocateUnit(EnemyAI.EnemyX, EnemyAI.EnemyY, EnemyAI.BestX, EnemyAI.BestY);
+  RelocateUnit(Combat, EnemyAI.EnemyX, EnemyAI.EnemyY, EnemyAI.BestX, EnemyAI.BestY);
 end;
 
 procedure FrozenEnemy(Slot: byte);
@@ -198,7 +198,7 @@ var
 begin
   HeaderPrompt(28);
   FindUnitCell(Slot, 32, EnemyAI.EnemyX, EnemyAI.EnemyY);
-  HighlightCell(EnemyAI.EnemyX, EnemyAI.EnemyY);
+  HighlightCell(Combat, EnemyAI.EnemyX, EnemyAI.EnemyY);
   Combat.FrozenEnemySlot := 100;
 end;
 
@@ -209,7 +209,7 @@ var
 begin
   HeaderPrompt(22);
   FindUnitCell(Slot, 32, EnemyAI.EnemyX, EnemyAI.EnemyY);
-  HighlightCell(EnemyAI.EnemyX, EnemyAI.EnemyY);
+  HighlightCell(Combat, EnemyAI.EnemyX, EnemyAI.EnemyY);
   Game.Runtime.BattleTextColumn := ApplyDamage(Combat.Enemy[Slot].Species, Game.Campaign.MagicPower *
     DamageFactor,
     Combat.Enemy[Slot].HitPoints);
@@ -254,7 +254,7 @@ Retry:
     NearY := EnemyAI.EnemyY;
 
     if FindAdjacent(NearX, NearY, 111) then goto SeekEscape;
-      HighlightCell(EnemyAI.EnemyX, EnemyAI.EnemyY);
+      HighlightCell(Combat, EnemyAI.EnemyX, EnemyAI.EnemyY);
       AttackUnit(Combat, EnemyAI.EnemyX, EnemyAI.EnemyY, EnemyAI.TargetX, EnemyAI.TargetY);
       Dec(Combat.Enemy[EnemyAI.EnemySlot].Shots);
       ShooterTurn := Game.Runtime.BattleResult;
@@ -308,8 +308,8 @@ Escape:
 
         if Game.Runtime.BattleField[NearX, NearY] = 0 then
         begin
-          HighlightCell(EnemyAI.EnemyX, EnemyAI.EnemyY);
-          RelocateUnit(EnemyAI.EnemyX, EnemyAI.EnemyY, NearX, NearY);
+          HighlightCell(Combat, EnemyAI.EnemyX, EnemyAI.EnemyY);
+          RelocateUnit(Combat, EnemyAI.EnemyX, EnemyAI.EnemyY, NearX, NearY);
         end
         else
         begin
@@ -484,7 +484,7 @@ SameFound:
 AttackRun:
     EnemyAI.StepsLeft := CreatureDefinitions[Combat.Enemy[EnemyAI.EnemySlot].Species].Movement;
     repeat
-      HighlightCell(EnemyAI.EnemyX, EnemyAI.EnemyY);
+      HighlightCell(Combat, EnemyAI.EnemyX, EnemyAI.EnemyY);
       EnemyAI.PreviousRank := Abs(EnemyAI.TargetX - EnemyAI.EnemyX) + Abs(EnemyAI.TargetY - EnemyAI.EnemyY);
 
       if ChooseStep(true, EnemyAI.EnemyX, EnemyAI.EnemyY) then
@@ -505,7 +505,7 @@ AttackRun:
 
         EnemyAI.StepsLeft := 1;
       end
-      else RelocateUnit(EnemyAI.EnemyX, EnemyAI.EnemyY, EnemyAI.BestX, EnemyAI.BestY);
+      else RelocateUnit(Combat, EnemyAI.EnemyX, EnemyAI.EnemyY, EnemyAI.BestX, EnemyAI.BestY);
       Dec(EnemyAI.StepsLeft);
     until EnemyAI.StepsLeft = 0;
 NextEnemy:
@@ -520,6 +520,7 @@ NextEnemy:
       Combat.Retaliations[EnemyAI.ScanIndex] := Combat.Retaliations[EnemyAI.ScanIndex] and 3;
     end;
 
+  Combat.ReserveSpent := 0;
   Combat.ReadyPlayerCount := 0;
   Combat.EnemyPhaseFinished := true;
   Combat.RoundMagicReady := true;

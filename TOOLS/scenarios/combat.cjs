@@ -51,7 +51,13 @@ async function configure(run,spec,press){
   for(let i=0;i<grid.length;i++)if(grid[i]>=112&&grid[i]<=124||grid[i]>=32&&grid[i]<=44){grid[i]=0;counts.writeUInt16LE(0,i*2);}
   if(spec.terrain){for(const [position,terrain]of Object.entries(spec.terrain)){const match=/^([0-5]),([0-4])$/.exec(position),tile={clear:0,swamp:48,forest:64,mountain:80}[terrain];if(!match||tile===undefined)throw Error('Invalid battle terrain '+position);grid[+match[1]*5+(+match[2])]=tile;}}
   const occupied=new Set();for(const [prefix,[x,y]]of Object.entries(positions)){const at=x*5+y;if(occupied.has(at)||grid[at]!==0)throw Error('Battle unit/terrain collision');occupied.add(at);const [side,slot]=prefix.split('.');grid[at]=(side==='Player'?112:32)+Number(slot)*3;counts.writeUInt16LE(state.get(prefix+'.Count'),at*2);}
-  state.put('ReadyPlayerCount',Array.from({length:5},(_,i)=>positions['Player.'+i]&&!state.get('CanMove.'+i)?1:0).reduce((a,b)=>a+b));
+  let controlled=0,spent=0;
+  for(let i=0;i<5;i++)if(positions['Player.'+i]){
+    if(state.get('Uncontrolled.'+i))state.put('CanMove.'+i,false);
+    else{controlled++;if(!state.get('CanMove.'+i))spent++;}
+  }
+  state.put('PlayerCount',Math.max(1,controlled)); // Keep the round open during repaint.
+  state.put('ReadyPlayerCount',spent);
   const desired=spec.cursor||{x:state.get('CursorX'),y:state.get('CursorY')};
   if(!Number.isInteger(desired.x)||desired.x<0||desired.x>5||!Number.isInteger(desired.y)||desired.y<0||desired.y>4)throw Error('Invalid battle cursor');
   // Keep the native loop at a real AwaitCellKey boundary. Repaint each changed
@@ -63,6 +69,7 @@ async function configure(run,spec,press){
   async function go(tx,ty){while(x!==tx){const dx=x<tx?1:-1;await press(run,dx>0?77:75);x+=dx;}while(y!==ty){const dy=y<ty?1:-1;await press(run,dy>0?80:72);y+=dy;}}
   await go(0,0);for(let row=0;row<5;row++){await go(row%2?0:5,row);if(row<4)await go(row%2?0:5,row+1);}await go(desired.x,desired.y);
   const live=Buffer.from(run.mod.HEAPU8.buffer,base,state.bytes.length);live[state.node('RoundMagicReady').offset]=magic;live[state.node('ReadyPlayerCount').offset]=ready;
+  live[state.node('PlayerCount').offset]=controlled;
   await wait(()=>run.keyboardEmpty(),'combat repaint complete');return {base,size:state.bytes.length};
 }
 module.exports={bind,configure,allowed,units};

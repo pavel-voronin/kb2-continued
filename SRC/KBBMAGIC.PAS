@@ -6,7 +6,7 @@ interface
 uses KBBType;
 
 procedure CopyBattleBorder(Save: boolean);
-procedure RedrawLowerRows;
+procedure RedrawLowerRows(var Combat: TBattleState);
 procedure SelectSpellTarget(var Combat: TBattleState; Spell: byte; ConsumeScroll: boolean);
 procedure MagicMenu(var Combat: TBattleState);
 
@@ -14,7 +14,7 @@ implementation
 
 uses KBState, KBTables, KBUI, KBGfx, KBInput, Crt, KBBDmg, KBBDraw;
 
-procedure RedrawLowerRows;
+procedure RedrawLowerRows(var Combat: TBattleState);
 var
   Y, X: byte;
 
@@ -24,7 +24,7 @@ begin
       case Game.Runtime.BattleField[X, Y] of
         32..44, 112..124: begin
           DrawTile(BattleCellOffsets[Y * 6 + X], 0, Game.Runtime.BattleField[X, Y]);
-          DrawCellCount(X, Y);
+          DrawCellCount(Combat, X, Y);
         end;
       else DrawPictureTile(BattleCellOffsets[Y * 6 + X], Game.Runtime.BattleField[X, Y]);
       end;
@@ -48,7 +48,7 @@ begin
     else Game.Runtime.LastScan := 48;
     end
   else if Game.Runtime.BattleField[X, Y] = 0 then
-    RelocateUnit(Combat.TeleportX, Combat.TeleportY, X, Y)
+    RelocateUnit(Combat, Combat.TeleportX, Combat.TeleportY, X, Y)
   else
   begin
     Combat.TeleportSelected := not ConsumeScroll;
@@ -79,7 +79,7 @@ begin
   Combat.Player[Slot].Count := Game.Runtime.BattleTextColumn;
   Combat.Player[Slot].AttackPower :=
     LongInt(CreatureDefinitions[Combat.Player[Slot].Species].Attack) * Combat.Player[Slot].Count;
-  DrawCellCount(X, Y);
+  DrawCellCount(Combat, X, Y);
   if ConsumeScroll and (Game.Campaign.Scrolls[Spell] > 0) then Dec(Game.Campaign.Scrolls[Spell]);
 end;
 
@@ -126,7 +126,7 @@ begin
 
   Combat.Player[Slot].AttackPower :=
     LongInt(CreatureDefinitions[Combat.Player[Slot].Species].Attack) * Combat.Player[Slot].Count;
-  DrawCellCount(X, Y);
+  DrawCellCount(Combat, X, Y);
   if ConsumeScroll and (Game.Campaign.Scrolls[Spell] > 0) then Dec(Game.Campaign.Scrolls[Spell]);
 end;
 
@@ -240,7 +240,7 @@ begin
 
     if Game.Runtime.LastScan <> 1 then
     begin
-      RedrawLowerRows;
+      RedrawLowerRows(Combat);
 
       case Game.Runtime.LastScan of
         2: if Game.Campaign.Scrolls[7] > 0 then SelectSpellTarget(Combat, 7, true)
@@ -260,7 +260,7 @@ begin
       end;
     end;
 
-    RedrawLowerRows;
+    RedrawLowerRows(Combat);
     HeaderPrompt(0);
   end;
 end;
