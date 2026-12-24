@@ -154,6 +154,8 @@ class UnitVM(VM):
             "CopyVideo", "SaveVideo", "FreeVideo", "FindVideo", "CopyBand"
         ):
             return
+        if entry and entry[0] == "KBBRES" and entry[1]["name"] == "ControlledCount":
+            return
         if entry and entry[0] == "KBRANDOM" and entry[1]["name"] == "RandomLong":
             # Run this pure helper with the caller's actual RandSeed.
             return

@@ -18106,5 +18106,37 @@
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
     "ports": []
+  },
+  "ControlledCount.empty": {
+    "result": 500,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {},
+    "calls_at_entry": [],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "ControlledCount.army": {
+    "result": 1250,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {},
+    "calls_at_entry": [],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   }
 }

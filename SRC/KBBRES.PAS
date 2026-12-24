@@ -6,6 +6,7 @@ interface
 uses KBBType;
 
 procedure ReserveMenu(var Combat: TBattleState);
+function ControlledCount(Species: byte): word;
 procedure CheckLeadership(var Combat: TBattleState);
 procedure UncontrolledTurn(var Combat: TBattleState);
 procedure MarkPlayerUnits(var Combat: TBattleState);
@@ -158,6 +159,16 @@ begin
   RedrawLowerRows;
 end;
 
+function ControlledCount(Species: byte): word;
+var
+  Limit: longint;
+begin
+  Limit := (Game.Campaign.Leadership + Game.Campaign.LeadershipBonus) div
+    CreatureDefinitions[Species].Defense;
+  if Limit > 65535 then Limit := 65535;
+  ControlledCount := Limit;
+end;
+
 procedure CheckLeadership(var Combat: TBattleState);
 label
   Next;
@@ -172,8 +183,7 @@ begin
     begin
       if Combat.Player[Slot].Species < 25 then
       begin
-        Combat.LeadershipLimit := (Game.Campaign.Leadership + Game.Campaign.LeadershipBonus) div
-          CreatureDefinitions[Combat.Player[Slot].Species].Defense;
+        Combat.LeadershipLimit := ControlledCount(Combat.Player[Slot].Species);
         if Combat.Player[Slot].Count > Combat.LeadershipLimit then
         begin
           Combat.Uncontrolled[Slot] := true;

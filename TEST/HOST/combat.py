@@ -227,6 +227,9 @@ def trial(
 
 
 def cases(module):
+    # Peasants have 2 HP. Check both the real control limit and the 16-bit boundary.
+    leadership_cases = ((9999, 0, 5000), (10000, 0, 5000), (131071, 0, 65535),
+                        (131072, 0, 5000), (130000, 10000, 5000), (140000, 0, 65535))
     if module == "KBBATTLE":
         for cancel in (False, True):
             def flight_cursor(v, cancel=cancel):
@@ -470,6 +473,35 @@ def cases(module):
                 )
 
             yield Case(f"battle.command-{command}", battle_command)
+
+        def won(v, args):
+            state = v.game()
+            state.Runtime.BattleResult = 1
+            state.Runtime.LastScan = 1
+            v.set_game(state)
+            return 0
+
+        def victory_leadership(vm):
+            for leadership, bonus, count in leadership_cases:
+                g = preset(vm, True)
+                g.Campaign.Leadership, g.Campaign.LeadershipBonus = leadership, bonus
+                for unit in g.Campaign.Army:
+                    unit.Species = 100
+                g.Campaign.Army[0].Species, g.Campaign.Army[0].Count = 0, count
+                vm.set_game(g)
+                types, counts = vm.alloc(bytes([100]) * 5), vm.alloc(bytes(10))
+                ready(vm, vm.invoke("Battle", types, counts, 0, responses={"AwaitCellKey": won}))
+                after = vm.game()
+                kept = count * 2 <= leadership + bonus
+                assert after.Runtime.BattleResult == 1
+                assert after.Campaign.Army[0].Species == (0 if kept else 100), (leadership, bonus, count)
+                assert vm.read(linear(types), 1)[0] == (100 if kept else 0)
+                if kept:
+                    assert after.Campaign.Army[0].Count == count
+                else:
+                    assert int.from_bytes(vm.read(linear(counts), 2), "little") == count
+        yield Case("battle.victory-wide-leadership", victory_leadership)
+
         for leadership in (0, 2500):
 
             def victory(vm, leadership=leadership):
@@ -478,13 +510,6 @@ def cases(module):
                 vm.set_game(g)
                 types = vm.alloc(bytes([100]) * 5)
                 counts = vm.alloc(bytes(10))
-
-                def won(v, args):
-                    state = v.game()
-                    state.Runtime.BattleResult = 1
-                    state.Runtime.LastScan = 1
-                    v.set_game(state)
-                    return 0
 
                 vm.responses["AwaitCellKey"] = won
                 before = tree(vm.game())
@@ -1589,6 +1614,20 @@ def cases(module):
                     ] == (not controlled)
 
                 yield Case(f"leadership.species-{species}.count-{count}", leadership)
+
+        def reserve_leadership(v):
+            for leadership, bonus, count in leadership_cases:
+                g = v.fixture()
+                g.Campaign.Leadership, g.Campaign.LeadershipBonus = leadership, bonus
+                v.set_game(g)
+                b = battle(v)
+                b.Player[0].Species, b.Player[0].Count = 0, count
+                p = v.alloc(bytes(b))
+                ready(v, v.invoke("CheckLeadership", p))
+                out = Battle.from_buffer_copy(v.read(linear(p), C.sizeof(b)))
+                assert out.Uncontrolled[0] == (count * 2 > leadership + bonus), (leadership, bonus, count)
+        yield Case("reserve.wide-leadership", reserve_leadership)
+
         for keys in ((49, 27), (9, 49, 27), (49, 9, 49, 27), (9, 27)):
             for occupied in (False, True):
                 units = [("Player", 0, 0, 20, 0, 0), ("Player", 5, 1, 10, -1, -1)]

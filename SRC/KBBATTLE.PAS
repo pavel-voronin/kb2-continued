@@ -226,8 +226,7 @@ Finished:
       if Combat.Player[Combat.MainI].Species < 100 then
       begin
         Game.Campaign.Army[Combat.MainI].Count := Combat.Player[Combat.MainI].Count;
-        Combat.LeadershipLimit := (Game.Campaign.Leadership + Game.Campaign.LeadershipBonus) div
-          CreatureDefinitions[Combat.Player[Combat.MainI].Species].Defense;
+        Combat.LeadershipLimit := ControlledCount(Combat.Player[Combat.MainI].Species);
         if Combat.Player[Combat.MainI].Count > Combat.LeadershipLimit then
         begin
           Game.Campaign.Army[Combat.MainI].Species := 100;
