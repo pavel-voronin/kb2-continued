@@ -436,6 +436,8 @@ begin
 end;
 
 procedure GenerateWorld(Level: byte);
+var
+  WorldSeed: longint;
 
 procedure GenerateCastles;
 label
@@ -844,6 +846,11 @@ begin
   end;
 
   GenerateContracts;
+  { Preserve the original hero position and subsequent random events. }
+  WorldSeed := RandSeed;
+  if Random(2) = 0 then Game.Veterans.Castles[4, Random(5) + 1] := 1 shl Random(5);
+  Game.Veterans.Castles[5, Random(5) + 1] := 1 shl Random(5);
+  RandSeed := WorldSeed;
 end;
 
 procedure PlaceInitialHero(Level: byte);

@@ -86,8 +86,14 @@ echo OK>..\\DONE.OK
         files = [data / f"{prefix}{level}.DAT" for level in range(4) for prefix in "LR"]
         for level in range(4):
             original, loaded = (data / f"{p}{level}.DAT" for p in "LR")
-            if original.read_bytes() != loaded.read_bytes() or original.stat().st_size != 27729:
+            if original.read_bytes() != loaded.read_bytes() or original.stat().st_size != 27729 + 34:
                 raise AssertionError("Campaign did not survive save/load: " + str(level))
+            extension = loaded.read_bytes()[27729:]
+            assert extension[:6] == b"KB2V\x01\x05"
+            assert not any(extension[6:24])
+            assert sum(b.bit_count() for b in extension[24:29]) <= 1
+            assert sum(b.bit_count() for b in extension[29:34]) == 1
+            assert max(extension[6:]) <= 31
         log = data / "REGRESS.LOG"
         if "PASS" not in log.read_text():
             raise AssertionError("World scenario did not finish")

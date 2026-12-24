@@ -150,7 +150,7 @@ async function testNative(){
   const ix=process.argv.indexOf('--base'),nativeBase=process.argv[ix+1];if(ix<0||!nativeBase)throw Error('Native checks need --base <cached campaign>');
   const native=fs.readFileSync(nativeBase),decoded=S.decode(layout,native);
   assert.deepEqual(S.encode(layout,decoded.bytes,decoded.veterans),native);
-  assert.equal(decoded.veterans,undefined);
+  assert.equal(decoded.veterans.subarray(-5).filter(Boolean).length,1,'One veteran castle on island 5');
   const campaign=new S.State(layout,decoded);
   // Scenarios that test an encounter or continued movement own one open tile.
   const grass=(island,x,y)=>({map:{[island]:{[x]:{[y]:'grass'}}}});

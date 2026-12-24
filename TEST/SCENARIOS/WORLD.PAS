@@ -96,7 +96,7 @@ begin
     Assign(CopyFile, 'R' + Name + '.DAT');
     Reset(SourceFile, 1);
     Reset(CopyFile, 1);
-    if (FileSize(SourceFile) <> 27729) or
+    if (FileSize(SourceFile) <> LegacySaveBytes + VeteranBytes) or
        (FileSize(CopyFile) <> FileSize(SourceFile)) then Halt(2);
     repeat
       BlockRead(SourceFile, First, SizeOf(First), ReadFirst);
@@ -109,7 +109,7 @@ begin
     until ReadFirst = 0;
     Close(SourceFile);
     Close(CopyFile);
-    WriteLn(TestLog, 'Level ', Level, ': 27729 bytes, save/load OK');
+    WriteLn(TestLog, 'Level ', Level, ': ', LegacySaveBytes + VeteranBytes, ' bytes, save/load OK');
     if ParamStr(1) <> '/KEEP' then
     begin
       Erase(SourceFile);
