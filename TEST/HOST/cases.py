@@ -468,6 +468,56 @@ def music_cases():
 
 
 def cases(module):
+    if module == "KBVET":
+        def training(v):
+            g = v.fixture()
+            for i in (0, 4, 9):
+                g.Campaign.Army[i].Species = i
+                g.Campaign.Army[i].Count = 2
+            v.set_game(g)
+            assert ready(v, v.invoke("Recruits")) == 529
+            assert {ready(v, v.invoke("TrainVeterans")) for _ in range(3)} == {0, 4, 9}
+            assert ready(v, v.invoke("TrainVeterans")) == 100
+            ready(v, v.invoke("MoveVeteran", 9, 8))
+            assert v.game().Veterans.Player == 273
+            assert ready(v, v.invoke("VeteranDamage", 506)) == 607
+            ready(v, v.invoke("SetVeteran", v.alloc(bytes(1)), 3, 1))
+        yield Case("training.once-per-slot", training)
+    if module == "KBARMY":
+        def overview(v):
+            g = v.fixture()
+            g.Campaign.Flags.ArmyAvailable = True
+            g.Campaign.Army[0].Species = 10
+            g.Campaign.Army[0].Count = 23
+            g.Veterans.Player = 1
+            v.set_game(g)
+            ready(v, v.invoke("ArmyOverview", keys=[27]))
+            assert [args[2:] for _, n, args in v.calls if n == "DrawColorText"] == [[11, "ДРУИДЫ"], [11, "Ветераны"], [11, "Удаp  :607"]]
+        yield Case("veteran.attack-and-caption", overview)
+
+        def arrange(v):
+            g = v.fixture()
+            g.Campaign.Flags.ArmyAvailable = True
+            g.Veterans.Player = 1
+            for i in (0, 1):
+                g.Campaign.Army[i].Species = i
+                g.Campaign.Army[i].Count = 5
+            v.set_game(g)
+            ready(v, v.invoke("ArmyOverview", keys=[9, 49, 27, 27]))
+            assert v.game().Campaign.Army[5].Species == 0
+            assert v.game().Veterans.Player == 32
+        yield Case("veteran.reserve", arrange)
+    if module == "KBHERO":
+        def dismiss(v):
+            g = v.fixture()
+            g.Veterans.Player = 1
+            g.Campaign.Army[0].Species = 10
+            g.Campaign.Army[0].Count = 5
+            v.set_game(g)
+            ready(v, v.invoke("DismissArmy", keys=[49]))
+            assert not v.game().Veterans.Player
+            assert any(n == "DrawColorText" and a[2:] == [11, "ДРУИДЫ"] for _, n, a in v.calls)
+        yield Case("veteran.dismiss", dismiss)
     if module == "KBUI":
         def marked(v):
             v.fixture()
@@ -501,16 +551,25 @@ def cases(module):
             assert [a for _, n, a in v.calls[-2:]] == [[2, 0, 15, "A"], [2, 1, 11, "B"]]
         yield Case("dialog.color-markers", marked)
     if module == "KBBDRAW":
-        def uncontrolled(v):
-            g = v.fixture()
-            g.Runtime.BattleField[0][0] = 112
-            g.Runtime.BattleDistances[0][0] = 150
-            v.set_game(g)
-            combat = Battle()
-            combat.Uncontrolled[0] = True
-            ready(v, v.invoke("DrawCellCount", v.alloc(bytes(combat)), 0, 0))
-            assert v.calls[-1][1:] == ("DrawColorText", [10, 74, 79, "150"])
-        yield Case("cell.uncontrolled", uncontrolled)
+        for tile in (112, 32):
+            for mask in (0, 1):
+                for lost in (0, 1):
+                    def numbers(v, tile=tile, mask=mask, lost=lost):
+                        g = v.fixture()
+                        g.Runtime.BattleField[0][0] = tile
+                        g.Runtime.BattleDistances[0][0] = 150
+                        g.Veterans.Player = mask
+                        v.set_game(g)
+                        v.cpu.mem_write(v.addresses[8][0], bytes([mask]))
+                        combat = Battle()
+                        combat.Uncontrolled[0] = lost
+                        ready(v, v.invoke("DrawCellCount", v.alloc(bytes(combat)), 0, 0))
+                        attr = (11 if mask else 15) | (64 if tile == 112 and lost else 0)
+                        if attr == 15:
+                            assert v.calls[-1][1:] == ("DrawText", [0, 10, 74, "150"])
+                        else:
+                            assert v.calls[-1][1:] == ("DrawColorText", [10, 74, attr, "150"])
+                    yield Case(f"cell.veteran.{tile}.{mask}.{lost}", numbers)
     if module == "KBRANDOM":
 
         def initialization(v):
@@ -637,7 +696,7 @@ def cases(module):
             "TBattleState": 360,
         },
         "KBSTATE": {
-            "TGameState": 50592,
+            "TGameState": 50620,
             "TCampaignState": 46816,
             "TCampaignFlags": 21814,
         },

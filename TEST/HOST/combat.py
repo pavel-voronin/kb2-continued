@@ -64,6 +64,7 @@ def trial(
     outcomes=None,
     flush_keyboard=False,
     entry_probe=None,
+    enemy_mask=0,
 ):
     spec = dict(
         module=module,
@@ -85,6 +86,8 @@ def trial(
     )
     if spends_scroll is not None:
         spec["spends_scroll"] = spends_scroll
+    if enemy_mask:
+        spec["enemy_mask"] = enemy_mask
     if entry_probe is not None:
         spec["entry_probe"] = entry_probe.__name__
 
@@ -207,8 +210,10 @@ def trial(
                     )
             pa = vm.alloc(struct.pack("<i", hpa))
             pd = vm.alloc(struct.pack("<i", hpd))
-            values.extend((attacker, defender, pa, pd, True))
+            values.extend((attacker, defender, pa, pd, False))
             watch.extend((("attacker_hp", pa, 4), ("defender_hp", pd, 4)))
+        if enemy_mask:
+            vm.cpu.mem_write(vm.addresses[8][0], bytes([enemy_mask]))
         before = tree(vm.game())
         disk = vm.disk.copy()
         before_creatures = vm.read(vm.addresses[1][0], 540)
@@ -309,6 +314,27 @@ def cases(module):
 
             yield Case(f"battle.flight-magic-gate.spent-{spent}", flight_magic_gate)
 
+        def deserter(v):
+            g = preset(v, True)
+            g.Veterans.Player = 1
+            g.Campaign.Leadership = 0
+            v.set_game(g)
+            def win(vm, args):
+                b = Battle.from_buffer_copy(vm.read(linear(args[0]), C.sizeof(Battle)))
+                b.EnemyCount = 0
+                for unit in b.Enemy:
+                    unit.Species = 100
+                vm.cpu.mem_write(linear(args[0]), bytes(b))
+                state = vm.game()
+                state.Runtime.BattleResult = 1
+                vm.set_game(state)
+                return 0
+            v.responses["EnemyPhase"] = win
+            ready(v, v.invoke("Battle", v.alloc(bytes([0,100,100,100,100])),
+                              v.alloc(struct.pack("<5H", 20,0,0,0,0)), 0))
+            assert v.game().Veterans.Player == 0
+            assert v.read(v.addresses[8][0], 1) == bytes([1])
+        yield Case("veteran.deserter", deserter)
         scripts = [
             (f"boundary-{scan}.{x}-{y}", [scan, 68], x, y, 0, 0, 0)
             for scan in (71, 72, 73, 75, 77, 79, 80, 81)
@@ -488,6 +514,7 @@ def cases(module):
                 for unit in g.Campaign.Army:
                     unit.Species = 100
                 g.Campaign.Army[0].Species, g.Campaign.Army[0].Count = 0, count
+                g.Veterans.Player = 1
                 vm.set_game(g)
                 types, counts = vm.alloc(bytes([100]) * 5), vm.alloc(bytes(10))
                 ready(vm, vm.invoke("Battle", types, counts, 0, responses={"AwaitCellKey": won}))
@@ -495,6 +522,7 @@ def cases(module):
                 kept = count * 2 <= leadership + bonus
                 assert after.Runtime.BattleResult == 1
                 assert after.Campaign.Army[0].Species == (0 if kept else 100), (leadership, bonus, count)
+                assert after.Veterans.Player == int(kept)
                 assert vm.read(linear(types), 1)[0] == (100 if kept else 0)
                 if kept:
                     assert after.Campaign.Army[0].Count == count
@@ -626,6 +654,19 @@ def cases(module):
             assert v.game().Runtime.BattleResult == 0
 
         yield Case("B030.living-target-without-attack-power", living_target_without_attack_power)
+
+        def veteran_target(v):
+            for shooters, enemy in ((2, 10), (2, 6), (0, 6)):
+                for mask, row in ((0, 1), (1, 0)):
+                    attack = trial(module, "EnemyPhase", "veteran-target",
+                        units=[("Player", 0, 5, 50, 0, 0), ("Player", 1, 10, 15, 0, 1),
+                               ("Enemy", 0, enemy, 5, 5, 4)],
+                        changes={"Veterans.Player": mask, "Combat.Player.0.Shots": shooters,
+                                 "Combat.Player.1.Shots": shooters})
+                    attack.run(v)
+                    hits = [a[1:] for _, n, a in v.calls if n == "AttackUnit"]
+                    assert hits == [[5, 4, 0, row]], (shooters, enemy, mask, hits)
+        yield Case("veterans.target-priority", veteran_target)
 
         for label, first, second, expected_row in (
             ("strongest-first", (6, 8193), (0, 25), 0),
@@ -894,17 +935,42 @@ def cases(module):
 
             yield Case(f"fallen-unit.sound.muted-{muted}", fallen_unit_sound)
 
+        def special_strikes(v):
+            for species, count, normal, trained in ((0,1,1,1), (15,10,4500,4500), (19,1,450,450),
+                                                     (22,1,22500,22500), (23,1,750,900)):
+                for mask, expected in enumerate((normal, trained)):
+                    hit = trial(module, "AttackUnit", "special", args=[0,0,1,0], seed=20,
+                        units=[("Player",0,species,count,0,0), ("Enemy",0,21,100,1,0)],
+                        changes={"Campaign.WeeklySpecies":species, "Veterans.Player":mask})
+                    b = Battle.from_buffer_copy(bytes.fromhex(hit.run(v)["buffers"]["combat"]))
+                    assert 45000 - b.Enemy[0].HitPoints == expected, (species, mask, b.Enemy[0].HitPoints)
+        yield Case("veterans.special-strikes", special_strikes)
+
         for side, target in (("Player", "Enemy"), ("Enemy", "Player")):
+            for species, hp, attack in ((21, 450, 200), (23, 1000, 750), (12, 70, 15), (17, 110, 40)):
+                strike = trial(module, "AttackUnit", f"veteran.{side}.{species}",
+                    units=[(side, 0, species, 10, 0, 0), (target, 0, 6, 1000, 1, 0)],
+                    args=[0, 0, 1, 0], enemy_mask=int(side == "Enemy"),
+                    changes={"Campaign.WeeklySpecies": species, "Veterans.Player": int(side == "Player")})
+                def enhanced(v, strike=strike, target=target, side=side, attack=attack, species=species):
+                    result = strike.run(v)
+                    state = Battle.from_buffer_copy(bytes.fromhex(result["buffers"]["combat"]))
+                    assert 25000 - getattr(state, target)[0].HitPoints == attack * 12
+                    if species == 12:
+                        assert getattr(state, side)[0].HitPoints == 850
+                    if species == 17:
+                        assert getattr(state, side)[0].HitPoints == 1100
+                yield Case(strike.name, enhanced, strike.identity)
             for week, base_damage in ((0, 177), (5, 300)):
-                for bonus in (0, 1000):
+                for bonus in (0, 1, 2):
                     strike = trial(
                         module, "AttackUnit", f"campaign-bonus.{side}.{week}.{bonus}",
                         units=[(side, 0, 5, 50, 0, 0), (target, 0, 6, 1000, 1, 0)],
                         args=[0, 0, 1, 0],
                         seed=12345,
-                        changes={"Campaign.WeeklySpecies": week, "Campaign.DamageBonus": bonus},
+                        changes={"Campaign.WeeklySpecies": week, "Veterans.Player": bonus},
                     )
-                    expected_damage = base_damage + (bonus if side == "Player" else 0)
+                    expected_damage = base_damage + (base_damage // 5 if side == "Player" and bonus == 1 else 0)
 
                     def campaign_bonus(v, strike=strike, target=target, expected=expected_damage):
                         result = strike.run(v)
@@ -926,7 +992,7 @@ def cases(module):
                 args=[species, 0, count * defense, 131070],
                 seed=seed,
                 changes={"Campaign.WeeklySpecies": species if weekly else 100,
-                         "Campaign.DamageBonus": 0},
+                         "Veterans.Player": 0},
             )
             power = count * attack
             if weekly:
@@ -951,7 +1017,7 @@ def cases(module):
                     module, "AttackUnit", f"attack-power.{side}.{count}",
                     units=[(side, 0, 6, count, 0, 0), (other, 0, 5, 5, 5, 4)],
                     args=[5, 4, 0, 0],
-                    changes={"Campaign.WeeklySpecies": 5, "Campaign.DamageBonus": 0},
+                    changes={"Campaign.WeeklySpecies": 5, "Veterans.Player": 0},
                 )
                 losses.append((hit, side))
             magic = trial(
@@ -993,7 +1059,7 @@ def cases(module):
                 args=[0, 0, 1, 0],
                 changes={
                     "Campaign.WeeklySpecies": species,
-                    "Campaign.DamageBonus": 0,
+                    "Veterans.Player": 0,
                     "Combat.Player.0.HitPoints": health,
                     "Combat.Player.0.InitialCount": initial_count,
                 },
@@ -1309,6 +1375,7 @@ def cases(module):
                 scans=[3, *scans],
                 units=[("Player", 0, species, count, 0, 0)],
                 changes={
+                    "Veterans.Player": 1,
                     "Campaign.MagicPower": 1,
                     "Campaign.Scrolls.8": 1,
                     "Combat.Player.0.HitPoints": health,
@@ -1320,6 +1387,7 @@ def cases(module):
                 combat = Battle.from_buffer_copy(bytes.fromhex(result["buffers"]["combat"]))
                 unit = combat.Player[0]
                 game = v.game()
+                assert game.Veterans.Player == 1
                 actual = unit.Count, unit.HitPoints, game.Campaign.Scrolls[8]
                 assert actual == expected, (actual, expected)
                 assert unit.AttackPower == expected[0] * attack, unit.AttackPower
@@ -1367,6 +1435,7 @@ def cases(module):
                 scans=[7, *scans],
                 units=[("Player", 0, species, count, 0, 0)],
                 changes={
+                    "Veterans.Player": 1,
                     "Campaign.MagicPower": power,
                     "Campaign.Scrolls.12": 1,
                     "Combat.Player.0.InitialCount": initial,
@@ -1379,6 +1448,7 @@ def cases(module):
                 combat = Battle.from_buffer_copy(bytes.fromhex(result["buffers"]["combat"]))
                 unit = combat.Player[0]
                 game = v.game()
+                assert game.Veterans.Player == 1
                 actual = unit.Count, unit.HitPoints, game.Campaign.Scrolls[12]
                 assert actual == expected, (actual, expected)
                 assert unit.AttackPower == expected[0] * attack, unit.AttackPower
@@ -1675,10 +1745,11 @@ def cases(module):
                     visit = trial(module, "ReserveMenu", "turn", keys=keys,
                         units=[("Player", 0, 0, 5, 0, 0), ("Player", 1, 5, 10, 0, 1)],
                         changes={"Combat.CanMove.0": first_ready, "Combat.CanMove.1": not first_ready,
-                                 "Combat.ReadyPlayerCount": 1})
+                                 "Combat.ReadyPlayerCount": 1, "Veterans.Player": 2})
                     b = Battle.from_buffer_copy(bytes.fromhex(visit.run(v)["buffers"]["combat"]))
                     slot = 1 if len(keys) == 2 else 0
                     assert b.Player[slot].Species == 5 and b.Player[5].Species == 0
+                    assert v.game().Veterans.Player == 1 << slot
                     assert b.CanMove[slot] == (not first_ready), (keys, first_ready, b.CanMove[slot])
                     assert (b.PlayerCount, b.ReadyPlayerCount) == (1, int(first_ready))
                     assert b.ReserveSpent == int(not first_ready)
@@ -1699,12 +1770,21 @@ def cases(module):
                     field=[(0, 4, 64)],
                     units=[("Player", 0, 0, 5000, 0, 0), ("Player", 1, 1, 1, 0, 1),
                            ("Player", 5, 5, count, -1, -1)],
-                    changes={"Combat.Uncontrolled.0": not lost,
+                    changes={"Veterans.Player": 32, "Combat.Uncontrolled.0": not lost,
                              "Combat.CanMove.0": lost, "Campaign.Leadership": 100})
                 b = Battle.from_buffer_copy(bytes.fromhex(swap.run(v)["buffers"]["combat"]))
                 assert b.Player[0].Species == 5 and b.CanMove[0] == (not lost)
                 assert b.Uncontrolled[0] == lost and b.PlayerCount == 2 - lost
+                assert v.game().Veterans.Player == 1
         yield Case("reserve.control-on-replacement", reserve_control)
+
+        def reserve_veteran(v):
+            move = trial(module, "ReserveMenu", "veteran", keys=[49, 27],
+                         units=[("Player", 0, 0, 20, 0, 0), ("Player", 1, 1, 10, 0, 1)],
+                         changes={"Veterans.Player": 1})
+            move.run(v)
+            assert v.game().Veterans.Player == 32
+        yield Case("reserve.veteran", reserve_veteran)
         for keys in ((49, 27), (9, 49, 27), (49, 9, 49, 27), (9, 27)):
             for occupied in (False, True):
                 units = [("Player", 0, 0, 20, 0, 0), ("Player", 5, 1, 10, -1, -1)]

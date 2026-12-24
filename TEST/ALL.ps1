@@ -135,7 +135,7 @@ for module in (capstone, unicorn):
                 Write-TestResult $unitResult (Get-FileHash -LiteralPath $campaign).Hash
             }
 
-            $nativeInputs = @('BUILD.BAT', 'SRC', 'PASCAL', 'TEST/HOST/state.py', 'TEST/HOST/dos.ps1', 'TEST/SEMANTIC.cjs',
+            $nativeInputs = @('BUILD.BAT', 'SRC', 'PASCAL', 'TEST/HOST/state.py', 'TEST/HOST/dos.ps1', 'TEST/SEMANTIC.cjs', 'WEB/save-files.js',
                 'RELEASE/dosbox-x.json', 'TOOLS', 'WEB/dev-game.ps1', 'WEB/game-bundle.cjs', 'WEB/assets/classic.jsdos',
                 'WEB/package.json', 'WEB/package-lock.json', 'WEB/runtime/vendor')
             $nativeRuntime = $runtimeKey + @((Get-FileHash -LiteralPath $node).Hash, $env:NODE_OPTIONS, $env:NODE_PATH,

@@ -82,6 +82,7 @@ begin
   Game.Campaign.HiddenSpellIsland := 100;
   Game.Campaign.RitualStoneIsland := 100;
   Game.Campaign.DamageBonus := 0;
+  FillChar(Game.Veterans, SizeOf(Game.Veterans), 0);
   Game.Campaign.LeadershipBonus := 0;
 
   case Level of

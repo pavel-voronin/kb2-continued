@@ -13,11 +13,15 @@ procedure AwaitCellKey(var Combat: TBattleState; X, Y, Color, Movement: byte);
 
 implementation
 
-uses KBState, KBTables, KBUI, KBGfx, KBInput, Crt, KBMusic;
+uses KBVet, KBState, KBTables, KBUI, KBGfx, KBInput, Crt, KBMusic;
 
 procedure DrawCellCount(var Combat: TBattleState; X, Y: byte);
+const
+  CountColor: array[boolean, boolean] of byte = (
+    ($0F, $0F or WarningBack), (VeteranInk, VeteranInk or WarningBack));
 var
-  Tile: byte;
+  Tile, Slot: byte;
+  Trained, Alert: boolean;
 begin
   if Game.Runtime.BattleDistances[X, Y] > 0 then
   begin
@@ -26,9 +30,16 @@ begin
     Game.Runtime.BattleTextColumn := 5 - Game.Runtime.BattleTextColumn + 8 + X * 12;
     Game.World.GenerationLimit := Y * 60 + 74;
     Tile := Game.Runtime.BattleField[X, Y];
-    if (Tile >= 112) and Combat.Uncontrolled[(Tile - 112) div 3] then
-      DrawColorText(Lo(Game.Runtime.BattleTextColumn), Game.World.GenerationLimit,
-        $0F or WarningBack, Game.Runtime.TextBuffer)
+    Alert := false;
+    if Tile >= 112 then
+    begin
+      Slot := (Tile - 112) div 3;
+      Trained := PlayerVeteran(Slot);
+      Alert := Combat.Uncontrolled[Slot];
+    end
+    else Trained := (Tile >= 32) and Veteran(EnemyVeterans, (Tile - 32) div 3);
+    if Trained or Alert then DrawColorText(Lo(Game.Runtime.BattleTextColumn), Game.World.GenerationLimit,
+      CountColor[Trained, Alert], Game.Runtime.TextBuffer)
     else DrawText(false, Lo(Game.Runtime.BattleTextColumn), Game.World.GenerationLimit, Game.Runtime.TextBuffer);
   end;
 end;
@@ -132,7 +143,7 @@ begin
       begin
         if Color = 0 then Str(CreatureDefinitions[Combat.Player[Slot].Species].Movement, Number)
         else Str(Movement, Number);
-        Status := CreatureDefinitions[Combat.Player[Slot].Species].Name + MovementCaption + Number;
+        Status := TroopName(Combat.Player[Slot].Species, PlayerVeteran(Slot)) + MovementCaption + Number;
 
         if Combat.Player[Slot].Shots > 0 then
         begin
@@ -141,7 +152,7 @@ begin
         end;
 
         if Combat.Player[Slot].CanFly then Status := Status + FlightCaption;
-        DrawText(false, 2, 8, Status);
+        DrawMarkedText(2, 8, Status);
       end
       else
         if Combat.Uncontrolled[Slot] then DrawText(false, 2, 8, UncontrolledCaption)

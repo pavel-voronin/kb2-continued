@@ -8,12 +8,12 @@ const args=process.argv.slice(2);
 const trace=(...values)=>{if(process.env.KB2_SCENARIO_TRACE)console.log('[assemble]',...values);};
 function arg(name,fallback){const i=args.indexOf(name);if(i<0)return fallback;if(!args[i+1]||args[i+1].startsWith('--'))throw Error('Missing '+name);return args[i+1];}
 function campaign(run){return Buffer.from(run.field('Campaign'));}
-function campaignHash(run,view){const bytes=campaign(run);if(['world','near'].includes(view.kind))bytes[run.layout.campaign.fields.MagicPower.offset]=run.byte('Runtime.ActionScratch');return snapshot.sha(bytes);}
+function campaignHash(run,view){const bytes=campaign(run);if(['world','near'].includes(view.kind))bytes[run.layout.campaign.fields.MagicPower.offset]=run.byte('Runtime.ActionScratch');return snapshot.sha(Buffer.concat([bytes,run.field('Veterans')]));}
 function cleanBase(run){
   const state=new semantic.State(run.layout,campaign(run));
   for(let land=1;land<=5;land++)for(let x=0;x<66;x++)for(let y=0;y<66;y++)if([12,28].includes(state.get('Map.'+land+'.'+x+'.'+y)))state.put('Map.'+land+'.'+x+'.'+y,0);
   state.put('ArchivedIsland',state.get('Island'));state.put('ArchiveMarker',0);
-  return semantic.encode(run.layout,state.bytes);
+  return semantic.encode(run.layout,state.bytes,run.field('Veterans'));
 }
 async function initialize(directory,base){
   const run=await Headless.start(game());
@@ -62,11 +62,13 @@ async function capture(file,base,specFile){
   const spec=JSON.parse(fs.readFileSync(specFile,'utf8')),layout=sourceLayout(path.join(ROOT,'WEB/.build/dev/build/SRC/DIST/KB2.EXE'));
   assert.deepEqual(semantic.coverage(layout).uncovered,[],'Every named campaign field needs semantic coverage');
   const plan=semantic.compile(layout,semantic.decode(layout,fs.readFileSync(base)),spec);
-  const run=await Headless.start(game(),{baseBytes:semantic.encode(layout,plan.state.bytes)});
+  const baseBytes=semantic.encode(layout,plan.state.bytes,plan.veterans);
+  const run=await Headless.start(game(),{baseBytes});
   trace('started');
   run.seed(plan.seed);run.key(28,13);
   await wait(()=>run.byte('Runtime.IdleCounter')>0&&run.byte('Campaign.Island')>0,'semantic campaign loaded');
   trace('campaign loaded');
+  assert.deepEqual(Buffer.from(run.field('Veterans')),plan.veterans,'Native veteran section');
   // Native startup has now populated artwork and caches. Reinstate requested
   // campaign data it normalizes (discovery, heading, map markers), retaining
   // the generated roamer positions with matching map records.

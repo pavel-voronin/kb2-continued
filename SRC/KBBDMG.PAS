@@ -9,13 +9,13 @@ procedure AnimateImpact(X, Y: byte);
 procedure RelocateUnit(var Combat: TBattleState; var X, Y: byte; NewX, NewY: byte);
 function ApplyDamage(Species: byte; Damage: longint; var HitPoints: longint): word;
 function ResolveStrike(var Combat: TBattleState; Attacker, Defender: byte; var AttackerHitPoints,
-    DefenderHitPoints: longint; AttackerIsPlayer: boolean): word;
+    DefenderHitPoints: longint; IsVeteran: boolean): word;
 procedure ReportEnemyLoss(var Combat: TBattleState; Slot, X, Y: byte);
 procedure AttackUnit(var Combat: TBattleState; AttackerX, AttackerY, DefenderX, DefenderY: byte);
 
 implementation
 
-uses KBState, KBTables, KBGfx, KBSound, Crt, KBBDraw, KBRandom, KBMusic;
+uses KBVet, KBState, KBTables, KBGfx, KBSound, Crt, KBBDraw, KBRandom, KBMusic;
 
 procedure AnimateImpact(X, Y: byte);
 begin
@@ -144,7 +144,7 @@ begin
 end;
 
 function ResolveStrike(var Combat: TBattleState; Attacker, Defender: byte; var AttackerHitPoints,
-    DefenderHitPoints: longint; AttackerIsPlayer: boolean): word;
+    DefenderHitPoints: longint; IsVeteran: boolean): word;
 var
   Count: word;
   Temporary, Damage: longint;
@@ -158,13 +158,16 @@ begin
   if Attacker = Game.Campaign.WeeklySpecies then Damage := Damage * Count
   else Damage := RandomLong(Damage * Count * 2 div 3) + Damage * Count div 3;
 
-  if AttackerIsPlayer then Inc(Damage, Game.Campaign.DamageBonus);
+  if Attacker = 21 then Damage := CreatureDefinitions[Attacker].Attack * LongInt(Count);
+  { Призраки растут от обычного урона. }
+  if Attacker = 12 then
+  begin
+    Inc(AttackerHitPoints, Damage);
+    Temporary := LongInt(65535) * CreatureDefinitions[12].Defense;
+    if AttackerHitPoints > Temporary then AttackerHitPoints := Temporary;
+  end;
+  if IsVeteran then Damage := VeteranDamage(Damage);
   case Attacker of
-    12: begin
-      Inc(AttackerHitPoints, Damage);
-      Temporary := LongInt(65535) * CreatureDefinitions[12].Defense;
-      if AttackerHitPoints > Temporary then AttackerHitPoints := Temporary;
-    end;
     15: if not (Defender in [19, 22, 23]) then
     begin
       Temporary := Temporary * Count;
@@ -181,11 +184,6 @@ begin
 
     19: if CreatureDefinitions[Defender].Defense > Damage then
       Damage := CreatureDefinitions[Defender].Defense;
-    21: begin
-      Damage := CreatureDefinitions[Attacker].Attack;
-      Damage := Damage * Count;
-    end;
-
     22: begin
       Count := Random(10);
       if Count > 5 then
@@ -283,7 +281,8 @@ begin
   OldHitPoints := Attacker.HitPoints;
   Combat.VampireInitialCount := Attacker.InitialCount;
   Killed := ResolveStrike(Combat, Attacker.Species, Defender.Species, Attacker.HitPoints,
-    Defender.HitPoints, AttackerIsPlayer);
+    Defender.HitPoints, (AttackerIsPlayer and PlayerVeteran(AttackerSlot)) or
+    (not AttackerIsPlayer and Veteran(EnemyVeterans, AttackerSlot)));
 
   if Combat.DemonHalved then
   begin

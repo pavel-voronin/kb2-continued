@@ -2,6 +2,7 @@
 // belong in scenario descriptions. Array keys use the game's original indexes.
 const assert=require('node:assert/strict');
 const random=require('./random.cjs');
+const {veteranHeader,veteranDataSize,islands,castlesPerIsland,validCampaign}=require('../../WEB/save-files.js');
 const groups={
   hero:['Hero','Island','Difficulty','Leadership','LeadershipBonus','DamageBonus'],
   economy:['Gold','Income','Cargo','CargoMaxPrices','Carpenters','Woodcutters','Stonecutters','Diggers'],
@@ -11,6 +12,11 @@ const groups={
   calendar:['Weeks','Days','ExtraDays'],
   world:['Map','Castles','Towns','Dwellings','WanderingArmies','Underground'],
   ship:['Ship','ShipIsland','ShipHeading','ShipBackground'],
+};
+const catalogGroups={
+  ...groups,
+  hero:[...groups.hero.filter(name=>name!=='DamageBonus'),'VeteranMask'],
+  veterans:['Wizards','Castles'],
 };
 const flags={
   hero:['ArmyAvailable','Heading','InstructionsShown'],
@@ -29,7 +35,7 @@ function keys(value,allowed,label){object(value,label);for(const key of Object.k
 function integer(v,min,max,label){if(!Number.isSafeInteger(v)||v<min||v>max)throw Error(label+' must be '+min+'..'+max);return v;}
 
 class State {
-  constructor(layout,bytes){this.layout=layout;this.bytes=Buffer.from(bytes);assert.equal(this.bytes.length,layout.campaign.size);this.touched=new Set();}
+  constructor(layout,bytes){this.layout=layout;this.bytes=Buffer.from(bytes.bytes??bytes);assert.equal(this.bytes.length,layout.campaign.size);this.touched=new Set();}
   node(path){let node=this.layout.campaign,offset=0;for(const key of path.split('.')){if(node.fields){node=node.fields[key];if(!node)throw Error('Unknown state field '+path);offset+=node.offset;}else{const index=integer(Number(key),node.lo,node.hi,path);offset+=(index-node.lo)*node.item.size;node=node.item;}}return {node,offset};}
   get(path){const {node,offset}=this.node(path);if(node.fields||node.item||node.string)throw Error('Not a scalar '+path);return this.bytes['read'+(node.signed?'Int':'UInt')+(node.size*8)+'LE']?.(offset)??(node.signed?this.bytes.readInt8(offset):this.bytes[offset]);}
   put(path,value){const {node,offset}=this.node(path);this.patch(node,offset,value,path);this.touched.add(path);}
@@ -61,22 +67,42 @@ class State {
 }
 function decode(layout,packed){
   const count=layout.campaign.fields.Flags.size,head=Math.ceil(count/8);
-  if(packed.length!==head+layout.campaign.size-count)throw Error('Invalid campaign size');
+  const size=head+layout.campaign.size-count;
+  if(!validCampaign(packed))throw Error('Invalid campaign size');
   const bytes=Buffer.alloc(layout.campaign.size);for(let i=0;i<count;i++)bytes[i]=(packed[i>>3]>>(i&7))&1;
-  Buffer.from(packed).copy(bytes,count,head);return bytes;
+  Buffer.from(packed).copy(bytes,count,head,size);
+  const veterans=packed.length===size?undefined:Buffer.from(packed.subarray(-veteranDataSize));
+  if(packed.length!==size+veteranHeader.length+veteranDataSize&&packed.length!==size)throw Error('Scenario base must contain only campaign and veterans');
+  return {bytes,veterans};
 }
-function encode(layout,bytes){const count=layout.campaign.fields.Flags.size,head=Math.ceil(count/8),packed=Buffer.alloc(head+bytes.length-count);for(let i=0;i<count;i++)if(bytes[i])packed[i>>3]|=1<<(i&7);bytes.copy(packed,head,count);return packed;}
+function encode(layout,bytes,veterans){
+  const count=layout.campaign.fields.Flags.size,head=Math.ceil(count/8),packed=Buffer.alloc(head+bytes.length-count);
+  for(let i=0;i<count;i++)if(bytes[i])packed[i>>3]|=1<<(i&7);
+  bytes.copy(packed,head,count);
+  if(!veterans)return packed;
+  assert.equal(veterans.length,veteranDataSize);
+  return Buffer.concat([packed,Buffer.from(veteranHeader),veterans]);
+}
 function coverage(layout){
   const covered=Object.values(groups).flat(),uncovered=Object.keys(layout.campaign.fields).filter(n=>n!=='Flags'&&!covered.includes(n));
   const flagCoverage=Object.values(flags).flat();uncovered.push(...Object.keys(layout.campaign.fields.Flags.fields).filter(n=>!flagCoverage.includes(n)).map(n=>'Flags.'+n));
-  return {domains:Object.keys(groups),fields:covered.length+flagCoverage.length,uncovered};
+  return {domains:Object.keys(catalogGroups),fields:covered.length+flagCoverage.length,uncovered};
 }
 function enemyPaths(kind,island,slot){if(kind==='guardian')return ['GuardianSpecies','GuardianCounts'];const record=(kind==='castle'?'Castles':'WanderingArmies')+'.'+island+'.'+(slot??(kind==='castle'?1:0));return [record+'.Species',record+'.Counts'];}
 function compile(layout,base,spec){
-  keys(spec,['version','id','title','seed',...Object.keys(groups),'runtime','roamers','ancientMaps','location','view','battle'],'scenario');
+  keys(spec,['version','id','title','seed',...Object.keys(groups),'runtime','roamers','ancientMaps','location','view','battle','veterans'],'scenario');
   if(spec.version!==1)throw Error('Semantic scenario version must be 1');
   if(!/^[a-z0-9][a-z0-9-]{0,79}$/.test(spec.id||'')||typeof spec.title!=='string'||!spec.title.trim()||spec.title.length>120)throw Error('Invalid scenario id/title');
   const state=new State(layout,base);
+  const veterans=Buffer.from(base.veterans??Buffer.alloc(veteranDataSize));
+  const inheritPlayerMask=spec.hero?.veteranMask===undefined;
+  const migrateBonus=inheritPlayerMask&&
+    (spec.hero?.damageBonus!==undefined||!base.veterans);
+  if(!inheritPlayerMask){
+    const {veteranMask,...hero}=spec.hero;
+    veterans.writeUInt16LE(integer(veteranMask,0,1023,'veteranMask'));
+    spec={...spec,hero};
+  }
   for(const [domain,names]of Object.entries(groups))if(spec[domain]){
     const allowed=[...names,...flags[domain]||[]].map(lower);if(domain==='army')allowed.push('active','reserve');keys(spec[domain],allowed,domain);
     for(const [key,value]of Object.entries(spec[domain])){
@@ -153,6 +179,40 @@ function compile(layout,base,spec){
   if(view.kind==='battle'&&!Array.from({length:5},(_,i)=>state.get('Army.'+i+'.Species')).some(n=>n<30))throw Error('Battle requires an active army');
   const seed=integer(spec.seed??(view.offer?random.forOffer(view.offer):36),0,0xffffffff,'seed');
   if(view.offer&&random.wizard(seed).offer!==random.offers[view.offer])throw Error('seed contradicts the requested wizard offer');
-  return {state,live,view,near,seed,spec};
+  // A count change keeps the stack. A removed or replaced stack loses its status.
+  function inheritedMask(mask,speciesPath){
+    for(let i=0;mask>>i;i++)if(mask&(1<<i)){
+      const path=speciesPath(i);
+      if(before.get(path)!==state.get(path))mask&=~(1<<i);
+    }
+    return mask;
+  }
+  if(inheritPlayerMask)veterans.writeUInt16LE(inheritedMask(veterans.readUInt16LE(),i=>'Army.'+i+'.Species'));
+  const castleIndex=(land,slot)=>3+(land-1)*castlesPerIsland+(slot-1);
+  for(let land=1;land<=islands;land++)for(let slot=1;slot<=castlesPerIsland;slot++){
+    const index=castleIndex(land,slot);
+    if(veterans[index])veterans[index]=inheritedMask(veterans[index],i=>'Castles.'+land+'.'+slot+'.Species.'+i);
+  }
+  // Select from the final army. Keep the scenario seed for the native encounter.
+  if(migrateBonus&&state.get('DamageBonus')){
+    const slots=[];
+    for(let i=0;i<10;i++)if(state.get('Army.'+i+'.Species')<30&&state.get('Army.'+i+'.Count'))slots.push(i);
+    if(slots.length)veterans.writeUInt16LE(1<<slots[random.random(seed,slots.length).value]);
+  }
+  state.put('DamageBonus',0);
+  if(spec.veterans){
+    keys(spec.veterans,['castles','wizards'],'veterans');
+    if(spec.veterans.wizards!==undefined)veterans[2]=integer(spec.veterans.wizards,0,(1<<islands)-1,'wizards');
+    const lands=spec.veterans.castles??{};
+    object(lands,'castles');
+    for(const [land,slots] of Object.entries(lands)){
+      integer(+land,1,islands,'island');object(slots,'castles');
+      for(const [slot,mask] of Object.entries(slots)){
+        integer(+slot,1,castlesPerIsland,'castle');
+        veterans[castleIndex(+land,+slot)]=integer(mask,0,31,'castle mask');
+      }
+    }
+  }
+  return {state,live,view,near,seed,spec,veterans};
 }
-module.exports={State,compile,encode,decode,coverage,groups,flags,tiles,targets,reports,sections,runtime,worldRuntime,enemyPaths};
+module.exports={State,compile,encode,decode,coverage,groups:catalogGroups,flags,tiles,targets,reports,sections,runtime,worldRuntime,enemyPaths};

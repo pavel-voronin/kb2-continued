@@ -7,7 +7,7 @@ procedure DwellingVisit;
 
 implementation
 
-uses KBEcon, KBTables, KBUI, KBArt, KBGfx, KBFiles, Crt, KBState;
+uses KBVet, KBEcon, KBTables, KBUI, KBArt, KBGfx, KBFiles, Crt, KBState;
 
 procedure DwellingVisit;
 label
@@ -133,6 +133,7 @@ FreeSlot:
     Game.Runtime.PictureBanks[0]);
     Game.Campaign.Flags.ArmyAvailable := true;
     Game.Campaign.EnemyGrace := 0;
+    SetPlayerVeteran(ArmyIndex, false);
     Game.Campaign.Army[ArmyIndex].Species := Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].Species;
 
     if ArmyIndex < 5 then CopyRecord(0, ArmyIndex, 8640, Game.Runtime.PictureBanks[11],

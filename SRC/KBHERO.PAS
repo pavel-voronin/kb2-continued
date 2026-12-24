@@ -14,7 +14,7 @@ procedure SeaVoyage;
 
 implementation
 
-uses KBView, KBAdvent, KBRandom, KBSess, KBWorld, KBReport, KBVisit, KBTables, KBUI, KBGfx, KBInput, KBFiles, KBState;
+uses KBVet, KBView, KBAdvent, KBRandom, KBSess, KBWorld, KBReport, KBVisit, KBTables, KBUI, KBGfx, KBInput, KBFiles, KBState;
 
 procedure FirstSeriesEnding;
 begin
@@ -46,7 +46,7 @@ begin
       Rows[Reserve, Count[Reserve]] := I;
       Str(Count[Reserve], Game.Runtime.TextBuffer);
       ArmyItem(Reserve, Count[Reserve], Count[Reserve] + 3,
-        Game.Runtime.TextBuffer + ') ' + CreatureDefinitions[Game.Campaign.Army[I].Species].Name);
+        Game.Runtime.TextBuffer + ') ' + TroopName(Game.Campaign.Army[I].Species, PlayerVeteran(I)));
     end;
 
   if Count[false] + Count[true] > 0 then
@@ -60,7 +60,7 @@ begin
     if Game.Runtime.LastScan <> 27 then
     begin
       I := Rows[Reserve, Game.Runtime.LastScan - 48];
-      Game.Campaign.Army[I].Species := 100;
+      ClearArmySlot(I);
       if Count[false] + Count[true] = 1 then Game.Campaign.Flags.ArmyAvailable := false;
     end;
   end

@@ -137,6 +137,7 @@ begin
   end;
 
   Enemy := @Game.Campaign.WanderingArmies[Game.Campaign.Island, ArmyIndex];
+  EnemyVeterans := 0;
   if ArmyReport(TReportSpecies(Enemy^.Species), TReportCounts(Enemy^.Counts), ' ') then Exit;
 
   if Game.Campaign.MagicPower < ReserveMagicPower[ReserveCount] then
@@ -195,6 +196,7 @@ var
   Text: string[30];
 
 begin
+  EnemyVeterans := 0;
   if ArmyReport(TReportSpecies(Game.Campaign.GuardianSpecies), TReportCounts(Game.Campaign.GuardianCounts), ' ') then;
   Ask(DialogFooter, 'Дpаться будешь? (Y-да/N-нет)');
 

@@ -153,6 +153,20 @@ async function testBrowserSaves(){
       assert.equal(await Client.startupFile('continued'),undefined);
     }
   }
+  for(const items of [false,true])for(const ship of [false,true]){
+    const start=27729+(items?109:0)+(ship?5:0);
+    bytes=new Uint8Array(start+34);
+    if(items)bytes.set([75,66,50,1,9],27729);
+    if(ship)bytes.set([75,66,50,83,1],start-5);
+    bytes.set([75,66,50,86,1,5,255,3,31],start);
+    saves.set('continued',bytes);
+    assert.equal((await Client.startupFile('continued')).contents,bytes);
+    for(const index of [start,start+4,start+5,start+33]){
+      const bad=bytes.slice();bad[index]=32;
+      saves.set('continued',bad);
+      assert.equal(await Client.startupFile('continued'),undefined);
+    }
+  }
   saves.set('classic',new Uint8Array(1));
   assert.equal(await Client.startupFile('classic'),undefined);
   console.log('PASS: separate browser saves, imports, downloads and startup files.');

@@ -11,7 +11,7 @@ procedure DrawIslandName(Island, X, Y: byte; OnMap: boolean);
 
 implementation
 
-uses KBTables, KBUI, KBArt, KBGfx, KBInput, KBFiles, Crt, KBState;
+uses KBVet, KBTables, KBUI, KBArt, KBGfx, KBInput, KBFiles, Crt, KBState;
 
 procedure ContractReport(Island, Slot: byte);
 
@@ -67,7 +67,7 @@ begin
       else if Counts[I] < 250 then DialogText(false, 10, Rows + 2, ManyTroops)
       else if Counts[I] < 500 then DialogText(false, 10, Rows + 2, HordeOfTroops)
       else DialogText(false, 10, Rows + 2, ArmyOfTroops);
-      DialogText(false, 0, Rows + 2, CreatureDefinitions[Species[I]].Name);
+      DialogMarkedText(0, Rows + 2, TroopName(Species[I], Veteran(EnemyVeterans, I)));
       Inc(Rows);
     end;
 
@@ -98,6 +98,7 @@ begin
         Exit;
 Empty:
         Game.Campaign.Flags.ArmyAvailable := true;
+        SetPlayerVeteran(I, false);
         Game.Campaign.Army[I].Species := Rows;
         Game.Campaign.Army[I].Count := Quantity;
 

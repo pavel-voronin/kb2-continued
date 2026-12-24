@@ -13,7 +13,7 @@ procedure MarkPlayerUnits(var Combat: TBattleState);
 
 implementation
 
-uses KBState, KBTables, KBUI, KBArt, KBGfx, KBFiles, KBInput, KBBDmg, KBBDraw, KBBMagic, KBPlayer;
+uses KBVet, KBState, KBTables, KBUI, KBArt, KBGfx, KBFiles, KBInput, KBBDmg, KBBDraw, KBBMagic, KBPlayer;
 
 procedure ReserveMenu(var Combat: TBattleState);
 
@@ -41,10 +41,10 @@ begin
       ReserveState.ActiveSlots[ReserveState.Count] := (Game.Runtime.BattleField[0, I] - 112) div 3;
       Str(ReserveState.Count, ReserveState.Text);
       ReserveState.Text := ReserveState.Text + ListSuffix +
-        CreatureDefinitions[Combat.Player[ReserveState.ActiveSlots[ReserveState.Count]].Species].Name;
-      ArmyItem(false, ReserveState.Count, ReserveState.Count + 1, ReserveState.Text);
-      Str(Combat.Player[ReserveState.ActiveSlots[ReserveState.Count]].Count, Game.Runtime.TextBuffer);
-      DialogText(false, 14, ReserveState.Count + 1, Game.Runtime.TextBuffer);
+        TroopName(Combat.Player[ReserveState.ActiveSlots[ReserveState.Count]].Species,
+          PlayerVeteran(ReserveState.ActiveSlots[ReserveState.Count]));
+      ArmyStack(false, ReserveState.Count, ReserveState.Count + 1, ReserveState.Text,
+        Combat.Player[ReserveState.ActiveSlots[ReserveState.Count]].Count);
     end;
 
   ReserveState.Count := 0;
@@ -54,10 +54,9 @@ begin
       Inc(ReserveState.Count);
       ReserveState.ReserveSlots[ReserveState.Count] := I;
       Str(ReserveState.Count, ReserveState.Text);
-      ReserveState.Text := ReserveState.Text + ListSuffix + CreatureDefinitions[Combat.Player[I].Species].Name;
-      ArmyItem(true, ReserveState.Count, ReserveState.Count + 1, ReserveState.Text);
-      Str(Combat.Player[I].Count, Game.Runtime.TextBuffer);
-      DialogText(false, 53, ReserveState.Count + 1, Game.Runtime.TextBuffer);
+      ReserveState.Text := ReserveState.Text + ListSuffix + TroopName(Combat.Player[I].Species, PlayerVeteran(I));
+      ArmyStack(true, ReserveState.Count, ReserveState.Count + 1, ReserveState.Text,
+        Combat.Player[I].Count);
     end;
 end;
 
@@ -83,6 +82,7 @@ begin
           Bit := 1 shl (ReserveState.ReserveSlots[ReserveState.Count] - 5);
           Combat.CanMove[Slot] := Combat.ReserveSpent and Bit = 0;
           Combat.ReserveSpent := Combat.ReserveSpent and not Bit;
+          MoveVeteran(ReserveState.ReserveSlots[ReserveState.Count], Slot);
           Combat.Player[Slot] := Combat.Player[ReserveState.ReserveSlots[ReserveState.Count]];
           Game.Runtime.BattleField[0, Y] := Slot * 3 + 112;
           Game.Runtime.BattleDistances[0, Y] := Combat.Player[Slot].Count;
@@ -102,6 +102,7 @@ begin
           Game.Runtime.BattleDistances[ReserveState.FieldX, Y] := 0;
           if not Combat.CanMove[ReserveState.ActiveSlots[ReserveState.Count]] then
             Combat.ReserveSpent := Combat.ReserveSpent or (1 shl (Slot - 5));
+          MoveVeteran(ReserveState.ActiveSlots[ReserveState.Count], Slot);
           Combat.Player[Slot] := Combat.Player[ReserveState.ActiveSlots[ReserveState.Count]];
           Combat.Player[ReserveState.ActiveSlots[ReserveState.Count]].Species := 100;
           Combat.Uncontrolled[ReserveState.ActiveSlots[ReserveState.Count]] := false;

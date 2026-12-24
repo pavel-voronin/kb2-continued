@@ -224,6 +224,48 @@ def cases(module):
 
             yield Case(f"ship.round-trip.island-{island}.items-{items}", ship_save)
 
+    def veteran_save(v):
+        g = v.fixture()
+        g.Campaign.Army[9].Species = 5
+        g.Campaign.Army[9].Count = 3
+        g.Campaign.Army[1].Species = 6
+        g.Campaign.Army[1].Count = 4
+        g.Veterans.Player = 512
+        g.Veterans.Wizards = 16
+        g.Veterans.Castles[4][4] = 16
+        g.Runtime.HeroOnShip = True
+        g.Campaign.Flags.ShipOwned = True
+        v.set_game(g)
+        v.cpu.mem_write(v.addresses[5][0], bytes([9]))
+        assert ready(v, v.invoke("WriteCampaign", False)) == 1
+        data = v.disk["KB2.DAT"]
+        items = bytes([75,66,50,1,9]) + bytes(104)
+        assert data[27729:] == items + b"KB2S\x01KB2V\x01\x05" + bytes([0,2,16]) + bytes(24) + bytes([16])
+        blank = v.game()
+        blank.Veterans = type(g.Veterans)()
+        v.set_game(blank)
+        ready(v, v.invoke("ReadCampaign"))
+        assert bytes(v.game().Veterans) == bytes(g.Veterans) and v.game().Runtime.HeroOnShip
+        assert v.read(v.addresses[5][0], 1) == bytes([9])
+        legacy = bytearray(data[:27729])
+        offset = len(legacy) - C.sizeof(g.Campaign) + type(g.Campaign).DamageBonus.offset
+        legacy[offset:offset+2] = bytes([1,2])
+        for seed, mask, extra in ((0, 2, b""), (16, 512, items)):
+            v.cpu.mem_write(v.addresses[2][0], seed.to_bytes(4, "little"))
+            v.disk["KB2.DAT"] = bytes(legacy) + extra
+            ready(v, v.invoke("ReadCampaign"))
+            assert v.game().Veterans.Player == mask and v.game().Campaign.DamageBonus == 0
+            assert ready(v, v.invoke("WriteCampaign", False)) == 1
+            assert v.disk["KB2.DAT"][offset:offset+2] == bytes(2)
+            ready(v, v.invoke("ReadCampaign"))
+            assert v.game().Veterans.Player == mask
+        for tail in (bytes(28), bytes(g.Veterans)):
+            v.disk["KB2.DAT"] = bytes(legacy) + data[-34:-28] + tail
+            ready(v, v.invoke("ReadCampaign"))
+            assert bytes(v.game().Veterans) == tail and v.game().Campaign.DamageBonus == 0
+
+    yield Case("veterans.campaign-and-legacy", veteran_save)
+
     def oversized(v):
         g = v.fixture()
         p = linear(g.Runtime.PictureBanks[0])

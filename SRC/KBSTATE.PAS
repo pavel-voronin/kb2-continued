@@ -224,16 +224,24 @@ type
     GenerationChoice: byte;
   end;
 
+  TVeterans = packed record
+    Player: word;
+    Wizards: byte;
+    Castles: array[1..5, 1..5] of byte;
+  end;
+
   TGameState = packed record
     Runtime: TRuntimeState;
     Campaign: TCampaignState;
     World: TWorldWorkState;
+    Veterans: TVeterans;
   end;
 
 var
   Game: TGameState;
   PursuitOrigin: TPosition;
   ArmyItems: array[1..5, 0..20] of byte;
+  EnemyVeterans: byte;
   MageItem: byte;
   LastSeen: array[1..5, 0..20] of TPosition;
 

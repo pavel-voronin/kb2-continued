@@ -7,7 +7,7 @@ procedure AdventureMagic;
 
 implementation
 
-uses KBWorld, KBTables, KBUI, KBArt, KBGfx, KBInput, KBFiles, Crt, KBState;
+uses KBVet, KBWorld, KBTables, KBUI, KBArt, KBGfx, KBInput, KBFiles, Crt, KBState;
 
 procedure CastTimeStop;
 var
@@ -196,6 +196,7 @@ begin
           end;
 
           Game.Campaign.Army[Slot].Count := Quantity;
+          SetPlayerVeteran(Slot, false);
           Game.Campaign.Army[Slot].Species := Cursor;
           if Slot < 5 then
           begin

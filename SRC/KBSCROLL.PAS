@@ -7,7 +7,7 @@ procedure PaperScrollVisit;
 
 implementation
 
-uses KBAdvent, KBView, KBWorld, KBHud, KBReport, KBWizard, KBTables, KBUI, KBGfx, KBInput, Crt, KBState;
+uses KBVet, KBAdvent, KBView, KBWorld, KBHud, KBReport, KBWizard, KBTables, KBUI, KBGfx, KBInput, Crt, KBState;
 
 procedure PaperScrollVisit;
 
@@ -61,7 +61,6 @@ procedure PaperNarrative;
 const
   SummonWizardMessage = 'Вы нашли заклинание для вызова Волшебника.';
   ArmyReducedMessage = 'ЧЕРНОЕ ЗАКЛИНАНИЕ! Ваше войско уменьшилось.';
-  ArmyImprovedMessage = 'Ваши воины становятся более умелыми.';
   ShipSunkMessage = 'ЧЕРНОЕ ЗАКЛИНАНИЕ! Ваш коpабль пошел ко дну.';
   ErasedSpellMessage = 'Символы заклинания стеpты вpеменем на этой бумаге.';
   DiscoveryLostMessage = 'ЧЕРНОЕ ЗАКЛИНАНИЕ! Память стала Вам изменять.';
@@ -78,7 +77,16 @@ begin
   case Game.Runtime.ActionScratch of
     1: DialogText(false, DialogCenter, 3, SummonWizardMessage);
     2: DialogText(false, DialogCenter, 3, ArmyReducedMessage);
-    3: DialogText(false, DialogCenter, 3, ArmyImprovedMessage);
+    3: begin
+      Event := TrainVeterans;
+      if Event < 100 then
+      begin
+        DialogMarkedText(DialogCenter, 2, 'Ваши ' + TroopName(Event, true) + TrainingMessage);
+        DialogText(false, DialogCenter, 4, DamageMessage);
+      end
+      else if Game.Veterans.Player = 0 then DialogText(false, DialogCenter, 3, 'У вас нет воинов для обучения.')
+      else DialogMarkedText(DialogCenter, 3, 'Все ваши отряды уже ~Bветераны~F!');
+    end;
     4: DialogText(false, DialogCenter, 3, ShipSunkMessage);
     5: DialogText(false, DialogCenter, 3, ErasedSpellMessage);
     6: DialogText(false, DialogCenter, 3, DiscoveryLostMessage);
@@ -116,7 +124,7 @@ begin
 
   if Count > 0 then
   begin
-    Game.Campaign.Army[BestIndex].Species := 100;
+    ClearArmySlot(BestIndex);
 
     if Count = 1 then Game.Campaign.Flags.ArmyAvailable := false;
   end;
@@ -160,8 +168,6 @@ begin
       end;
 
       2: DismissHighest;
-      3: if Game.Campaign.DamageBonus <= 65035 then Inc(Game.Campaign.DamageBonus, 500)
-         else Game.Campaign.DamageBonus := 65535;
       4: if Game.Campaign.Flags.ShipOwned then AbandonShip;
       6: ForgetDiscovery;
       7: Game.Campaign.Gold := 0;

@@ -24,10 +24,13 @@ def cases(module):
                 if current_island != castle_island:
                     g.Campaign.Map[current_island - 1][c.X][c.Y] = 48
                 v.set_game(g)
+                address = v.addresses[7][0] + (castle_island - 1) * 5
+                v.cpu.mem_write(address, bytes([1]))
                 if not garrison:
                     g.Campaign.Map[castle_island - 1][c.X][c.Y] = 2
                 ready(v, v.invoke("EndWeek"))
                 after = v.game().Campaign
+                assert v.read(address, 1) == bytes([int(garrison)])
                 assert after.Island == current_island
                 assert after.Castles[castle_island - 1][0].Owned == garrison
                 assert bytes(after.Map) == bytes(g.Campaign.Map)

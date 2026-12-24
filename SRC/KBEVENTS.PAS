@@ -9,7 +9,7 @@ procedure TalkingStoneVisit;
 
 implementation
 
-uses KBView, KBHud, KBReport, KBFiles, KBUI, KBInput, KBGfx, KBTables, KBWorld, KBAdvent, KBTypes, KBState;
+uses KBVet, KBView, KBHud, KBReport, KBFiles, KBUI, KBInput, KBGfx, KBTables, KBWorld, KBAdvent, KBTypes, KBState;
 
 type
   TWorkshopState = packed record
@@ -106,6 +106,7 @@ begin
 
     10: for Event := 0 to 13 do Game.Campaign.Scrolls[Event] := 0;
     11: begin
+      Game.Veterans.Player := 0;
       for Event := 0 to 9 do Game.Campaign.Army[Event].Species := 100;
       Game.Campaign.Flags.ArmyAvailable := false;
     end;
@@ -346,7 +347,7 @@ begin
   DrawPictureTile(WorkshopArmyPositions[Slot], Slot * 3 + 112);
   DonorEdge(Slot, 10);
   DrawText(false, 45, 242, Blank);
-  DrawText(false, 45, 242, CreatureDefinitions[Game.Campaign.Army[Slot].Species].Name);
+  DrawMarkedText(45, 242, TroopName(Game.Campaign.Army[Slot].Species, PlayerVeteran(Slot)));
   Str(Game.Campaign.Army[Slot].Count: 6, WorkshopState.Number);
   DrawText(false, 56, 258, WorkshopState.Number);
   Str(CreatureDefinitions[Game.Campaign.Army[Slot].Species].Movement: 6, WorkshopState.Number);
@@ -520,7 +521,7 @@ begin
   end;
 
 ConsumeDonor:
-  Game.Campaign.Army[WorkshopState.DonorCursor].Species := 100;
+  ClearArmySlot(WorkshopState.DonorCursor);
   Str(Game.Campaign.RitualPower: 3, WorkshopState.Number);
   DrawText(false, 69, 8, WorkshopState.Number);
 end;
@@ -568,6 +569,7 @@ begin
         StoreMutantFrames(WorkshopState.NewSpecies - 25, WorkshopState.ArmySlot * 3);
         CreatureDefinitions[WorkshopState.NewSpecies] := WorkshopState.Creature;
         CreatureDefinitions[WorkshopState.NewSpecies].Cost.Price := 0;
+        SetPlayerVeteran(WorkshopState.ArmySlot, false);
         Game.Campaign.Army[WorkshopState.ArmySlot].Species := WorkshopState.NewSpecies;
         CreatureDefinitions[WorkshopState.NewSpecies].Cost.Price := WorkshopState.DonorSpecies;
         CreatureDefinitions[WorkshopState.NewSpecies].Cost.Price := CreatureDefinitions[WorkshopState.NewSpecies].

@@ -74,7 +74,7 @@ Game = TYPES["tgamestate"]
 Campaign = TYPES["tcampaignstate"]
 Battle = TYPES["tbattlestate"]
 Creature = TYPES["tcreaturedefinition"]
-assert C.sizeof(Game) == 50592, C.sizeof(Game)
+assert C.sizeof(Game) == 50620, C.sizeof(Game)
 assert C.sizeof(Campaign) == 46816
 
 

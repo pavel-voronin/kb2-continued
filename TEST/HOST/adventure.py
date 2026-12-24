@@ -33,6 +33,7 @@ def cases(module):
                         c.Flags.SpellAvailable[i] = i in (0, effect)
                     for unit in c.Army:
                         unit.Species = 100
+                    g.Veterans.Player = 3 if separate else 1
                     c.Army[0].Species = 0 if separate else donor
                     c.Army[0].Count = 20 if separate else count
                     if separate:
@@ -43,6 +44,7 @@ def cases(module):
                     v.scans.extend([28, 28, 80, 28, 28, 1] if separate else [28, 28, 1])
                     ready(v, v.invoke("TalkingStoneVisit"))
                     after = v.game().Campaign
+                    assert v.game().Veterans.Player == 0
                     mutant = after.Army[0].Species
                     assert 25 <= mutant < 30, mutant
                     assert after.Army[0].Count == (20 if separate else count)
@@ -308,16 +310,20 @@ def cases(module):
 
             yield Case(f"paper-result-wait.event-{event}.wizard-scratch-{scratch}", paper_wait)
         for bonus, expected in (
-            (1000, 1500),
-            (65035, 65535),
-            (65036, 65535),
-            (65535, 65535),
+            (0, 0),
+            (1, 513),
+            (513, 513),
         ):
 
             def paper_damage_bonus(v, bonus=bonus, expected=expected):
                 g = v.fixture()
                 g.Campaign.Flags.PaperChartPresent[0] = False
-                g.Campaign.DamageBonus = bonus
+                for i in range(10):
+                    g.Campaign.Army[i].Species = 100
+                for i in ((0, 9) if bonus else ()):
+                    g.Campaign.Army[i].Species = 5 + i
+                    g.Campaign.Army[i].Count = 5
+                g.Veterans.Player = bonus
                 v.set_game(g)
                 seed = 7  # Random(149) yields 32 and selects paper event 3.
                 v.cpu.mem_write(v.addresses[2][0], struct.pack("<I", seed))
@@ -325,8 +331,15 @@ def cases(module):
                 ready(v, v.invoke("PaperScrollVisit"))
                 after = v.game()
                 assert after.Runtime.ActionScratch == 3, after.Runtime.ActionScratch
-                assert after.Campaign.DamageBonus == expected, (
-                    bonus, after.Campaign.DamageBonus, expected,
+                if bonus == 0:
+                    assert any(n == "DrawText" and args[3] == "У вас нет воинов для обучения."
+                               for _, n, args in v.calls)
+                if bonus == 513:
+                    assert any(n == "DrawColorText" and args[3] == "Все ваши отряды уже "
+                               for _, n, args in v.calls)
+                    assert any(n == "DrawColorText" and args[2:] == [11, "ветераны"] for _, n, args in v.calls)
+                assert after.Veterans.Player == expected, (
+                    bonus, after.Veterans.Player, expected,
                 )
 
             yield Case(f"paper-damage-bonus.{bonus}", paper_damage_bonus)

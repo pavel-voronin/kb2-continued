@@ -156,6 +156,8 @@ class UnitVM(VM):
             return
         if entry and entry[0] == "KBBRES" and entry[1]["name"] == "ControlledCount":
             return
+        if entry and entry[0] == "KBVET":
+            return
         if entry and entry[0] == "KBRANDOM" and entry[1]["name"] == "RandomLong":
             # Run this pure helper with the caller's actual RandSeed.
             return
@@ -201,7 +203,7 @@ class UnitVM(VM):
             if ax == 0xF122:
                 self.finish_assembly_edge(self.r("cs") * 16 + self.r("ip") - 12)
                 return
-            if 0xF130 <= ax <= 0xF136:
+            if 0xF130 <= ax <= 0xF138:
                 self.addresses[ax - 0xF130] = (self.r("es") * 16 + self.r("bx"), 0)
                 return
             if ax == 0xF140:

@@ -7,9 +7,11 @@ procedure ArmyOverview;
 
 implementation
 
-uses KBTables, KBUI, KBArt, KBGfx, KBFiles, KBInput, KBState;
+uses KBVet, KBTables, KBUI, KBArt, KBGfx, KBFiles, KBInput, KBState;
 
 procedure ArmyOverview;
+var
+  OverflowVeteran: boolean;
 
 procedure ClearOverview;
 var
@@ -42,12 +44,20 @@ begin
       Str(Game.Campaign.Army[I].Count, Game.Runtime.TextBuffer);
       Game.Runtime.AuthorityChange := Row * 60 + 32;
       DrawLine(104, Row * 60 + 81, 487, Row * 60 + 81, 15);
-      DrawText(false, 15, Game.Runtime.AuthorityChange, CreatureDefinitions[Game.Campaign.Army[I].Species].Name);
+      DrawMarkedText(15, Game.Runtime.AuthorityChange, TroopName(Game.Campaign.Army[I].Species, PlayerVeteran(I)));
       DrawText(false, 25, Game.Runtime.AuthorityChange, Game.Runtime.TextBuffer);
       Total := Game.Campaign.Army[I].Count;
-      Str(Total * CreatureDefinitions[Game.Campaign.Army[I].Species].Attack, Game.Runtime.TextBuffer);
+      Total := Total * CreatureDefinitions[Game.Campaign.Army[I].Species].Attack;
+      if PlayerVeteran(I) then Total := VeteranDamage(Total);
+      Str(Total, Game.Runtime.TextBuffer);
       Game.Runtime.TextBuffer := 'Удаp  :' + Game.Runtime.TextBuffer;
-      DrawText(false, 30, Game.Runtime.AuthorityChange + 16, Game.Runtime.TextBuffer);
+      if PlayerVeteran(I) then
+      begin
+        DrawColorText(15, Game.Runtime.AuthorityChange + 32, VeteranInk, 'Ветераны');
+        DrawColorText(30, Game.Runtime.AuthorityChange + 16, VeteranInk, Game.Runtime.TextBuffer);
+      end
+      else DrawText(false, 30, Game.Runtime.AuthorityChange + 16, Game.Runtime.TextBuffer);
+      Total := Game.Campaign.Army[I].Count;
       Str(Total * CreatureDefinitions[Game.Campaign.Army[I].Species].Defense, Game.Runtime.TextBuffer);
       Game.Runtime.TextBuffer := 'Защита:' + Game.Runtime.TextBuffer;
       DrawText(false, 30, Game.Runtime.AuthorityChange + 24, Game.Runtime.TextBuffer);
@@ -97,10 +107,9 @@ begin
       Game.Runtime.ActiveArmyRows[Game.Runtime.ArrangementCount] := I;
       Str(Game.Runtime.ArrangementCount, Game.Runtime.TextBuffer);
       Game.Runtime.ArrangementText := Game.Runtime.TextBuffer + ') ' +
-    CreatureDefinitions[Game.Campaign.Army[I].Species].Name;
-      ArmyItem(false, Game.Runtime.ArrangementCount, Game.Runtime.ArrangementCount + 1, Game.Runtime.ArrangementText);
-      Str(Game.Campaign.Army[I].Count, Game.Runtime.TextBuffer);
-      DialogText(false, 14, Game.Runtime.ArrangementCount + 1, Game.Runtime.TextBuffer);
+        TroopName(Game.Campaign.Army[I].Species, PlayerVeteran(I));
+      ArmyStack(false, Game.Runtime.ArrangementCount, Game.Runtime.ArrangementCount + 1,
+        Game.Runtime.ArrangementText, Game.Campaign.Army[I].Count);
     end;
 
   Game.Runtime.ArrangementCount := 0;
@@ -111,18 +120,15 @@ begin
       Game.Runtime.ReserveArmyRows[Game.Runtime.ArrangementCount] := I;
       Str(Game.Runtime.ArrangementCount, Game.Runtime.TextBuffer);
       Game.Runtime.ArrangementText := Game.Runtime.TextBuffer + ') ' +
-    CreatureDefinitions[Game.Campaign.Army[I].Species].Name;
-      ArmyItem(true, Game.Runtime.ArrangementCount, Game.Runtime.ArrangementCount + 1, Game.Runtime.ArrangementText);
-      Str(Game.Campaign.Army[I].Count, Game.Runtime.TextBuffer);
-      DialogText(false, 53, Game.Runtime.ArrangementCount + 1, Game.Runtime.TextBuffer);
+        TroopName(Game.Campaign.Army[I].Species, PlayerVeteran(I));
+      ArmyStack(true, Game.Runtime.ArrangementCount, Game.Runtime.ArrangementCount + 1,
+        Game.Runtime.ArrangementText, Game.Campaign.Army[I].Count);
     end;
 
   if Game.Runtime.ArrangementOverflow.Species < 100 then
   begin
-    Game.Runtime.ArrangementText := '6) ' + CreatureDefinitions[Game.Runtime.ArrangementOverflow.Species].Name;
-    ArmyItem(true, 6, 7, Game.Runtime.ArrangementText);
-    Str(Game.Runtime.ArrangementOverflow.Count, Game.Runtime.TextBuffer);
-    DialogText(false, 53, 7, Game.Runtime.TextBuffer);
+    Game.Runtime.ArrangementText := '6) ' + TroopName(Game.Runtime.ArrangementOverflow.Species, OverflowVeteran);
+    ArmyStack(true, 6, 7, Game.Runtime.ArrangementText, Game.Runtime.ArrangementOverflow.Count);
   end;
 end;
 
@@ -160,21 +166,22 @@ begin
 ActiveFree:
     if Game.Runtime.ArrangementCount = 6 then
     begin
+      SetPlayerVeteran(I, OverflowVeteran);
       Game.Campaign.Army[I] := Game.Runtime.ArrangementOverflow;
       Game.Runtime.ArrangementOverflow.Species := 100;
       goto Redraw
     end;
 
 
-    Game.Campaign.Army[I] := Game.Campaign.Army[Game.Runtime.ReserveArmyRows[Game.Runtime.ArrangementCount]];
+    MoveArmyStack(Game.Runtime.ReserveArmyRows[Game.Runtime.ArrangementCount], I);
 
     if Game.Runtime.ArrangementOverflow.Species < 100 then
     begin
+      SetPlayerVeteran(Game.Runtime.ReserveArmyRows[Game.Runtime.ArrangementCount], OverflowVeteran);
       Game.Campaign.Army[Game.Runtime.ReserveArmyRows[Game.Runtime.ArrangementCount]] :=
     Game.Runtime.ArrangementOverflow;
       Game.Runtime.ArrangementOverflow.Species := 100;
-    end
-    else Game.Campaign.Army[Game.Runtime.ReserveArmyRows[Game.Runtime.ArrangementCount]].Species := 100;
+    end;
   end
   else
   begin
@@ -194,15 +201,15 @@ ActiveFree:
     end
     else
     begin
+      OverflowVeteran := PlayerVeteran(Game.Runtime.ActiveArmyRows[Game.Runtime.ArrangementCount]);
       Game.Runtime.ArrangementOverflow :=
     Game.Campaign.Army[Game.Runtime.ActiveArmyRows[Game.Runtime.ArrangementCount]];
-      Game.Campaign.Army[Game.Runtime.ActiveArmyRows[Game.Runtime.ArrangementCount]].Species := 100;
+      ClearArmySlot(Game.Runtime.ActiveArmyRows[Game.Runtime.ArrangementCount]);
     end;
 
     goto Redraw;
 ReserveFree:
-    Game.Campaign.Army[I] := Game.Campaign.Army[Game.Runtime.ActiveArmyRows[Game.Runtime.ArrangementCount]];
-    Game.Campaign.Army[Game.Runtime.ActiveArmyRows[Game.Runtime.ArrangementCount]].Species := 100;
+    MoveArmyStack(Game.Runtime.ActiveArmyRows[Game.Runtime.ArrangementCount], I);
   end;
 
 Redraw:
@@ -235,6 +242,7 @@ begin
     if (Game.Runtime.ArrangementOverflow.Species < 100) and
       (Game.Campaign.Army[I].Species = 100) then
     begin
+      SetPlayerVeteran(I, OverflowVeteran);
       Game.Campaign.Army[I] := Game.Runtime.ArrangementOverflow;
       Game.Runtime.ArrangementOverflow.Species := 100
     end;

@@ -262,6 +262,7 @@ def cases(module):
         "KBTYPES",
         "KBBTYPE",
         "KBSTATE",
+        "KBVET",
         "KBTABLES",
     ):
         return

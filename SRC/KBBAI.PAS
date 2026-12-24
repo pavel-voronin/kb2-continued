@@ -9,7 +9,7 @@ procedure EnemyPhase(var Combat: TBattleState);
 
 implementation
 
-uses KBState, KBTables, KBUI, KBGfx, KBInput, Crt, KBBDmg, KBBDraw, KBPlayer;
+uses KBVet, KBState, KBTables, KBUI, KBGfx, KBInput, Crt, KBBDmg, KBBDraw, KBPlayer;
 
 procedure EnemyPhase(var Combat: TBattleState);
 label
@@ -329,6 +329,15 @@ begin
     (Combat.Player[Slot].Count > 0);
 end;
 
+function TargetPower(Slot: byte): longint;
+var
+  Power: longint;
+begin
+  Power := Combat.Player[Slot].AttackPower;
+  if PlayerVeteran(Slot) then Power := VeteranDamage(Power);
+  TargetPower := Power;
+end;
+
 function FirstLivingTarget: byte;
 var
   I: byte;
@@ -361,8 +370,9 @@ begin
     if Combat.Enemy[EnemyAI.EnemySlot].Species >= 100 then goto NextEnemy;
     FillChar(EnemyAI.PreferredTargets, 3, 100);
     ClearRectangle(16, 8, 584, 15);
-    Game.Runtime.TextBuffer := CreatureDefinitions[Combat.Enemy[EnemyAI.EnemySlot].Species].Name + MovingCaption;
-    DrawText(false, 2, 8, Game.Runtime.TextBuffer);
+    Game.Runtime.TextBuffer := TroopName(Combat.Enemy[EnemyAI.EnemySlot].Species,
+      Veteran(EnemyVeterans, EnemyAI.EnemySlot)) + MovingCaption;
+    DrawMarkedText(2, 8, Game.Runtime.TextBuffer);
 
     if Combat.FrozenEnemySlot = EnemyAI.EnemySlot then
     begin
@@ -399,14 +409,12 @@ SameFound:
       if IsLivingTarget(EnemyAI.ScanIndex) and (Combat.Player[EnemyAI.ScanIndex].Shots > 0) then
         if EnemyAI.PreferredTargets[1] < 5 then
         begin
-          if Combat.Player[EnemyAI.PreferredTargets[1]].AttackPower < Combat.Player[EnemyAI.ScanIndex].AttackPower
-    then
+          if TargetPower(EnemyAI.PreferredTargets[1]) < TargetPower(EnemyAI.ScanIndex) then
             EnemyAI.PreferredTargets[1] := EnemyAI.ScanIndex;
         end
         else EnemyAI.PreferredTargets[1] := EnemyAI.ScanIndex;
     if (EnemyAI.PreferredTargets[0] < 5) and (EnemyAI.PreferredTargets[1] < 5) then
-      if Combat.Player[EnemyAI.PreferredTargets[0]].AttackPower < Combat.Player[EnemyAI.PreferredTargets[1]].
-        AttackPower then
+      if TargetPower(EnemyAI.PreferredTargets[0]) < TargetPower(EnemyAI.PreferredTargets[1]) then
       begin
         EnemyAI.ScanIndex := EnemyAI.PreferredTargets[0];
         EnemyAI.PreferredTargets[0] := EnemyAI.PreferredTargets[1];
@@ -418,8 +426,7 @@ SameFound:
         if Combat.Player[EnemyAI.ScanIndex].AttackPower > 0 then
           if EnemyAI.PreferredTargets[2] < 5 then
           begin
-            if Combat.Player[EnemyAI.ScanIndex].AttackPower >
-              Combat.Player[EnemyAI.PreferredTargets[2]].AttackPower then
+            if TargetPower(EnemyAI.ScanIndex) > TargetPower(EnemyAI.PreferredTargets[2]) then
               EnemyAI.PreferredTargets[2] := EnemyAI.ScanIndex;
           end
           else EnemyAI.PreferredTargets[2] := EnemyAI.ScanIndex;

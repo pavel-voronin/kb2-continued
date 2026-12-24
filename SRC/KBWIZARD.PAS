@@ -7,7 +7,7 @@ procedure WizardVisit;
 
 implementation
 
-uses KBAdvent, KBWorld, KBEcon, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBState;
+uses KBVet, KBAdvent, KBWorld, KBEcon, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBState;
 
 procedure WizardVisit;
 
@@ -346,8 +346,11 @@ begin
       Service(6, false, '*) Воинов во всех жилищах достаточно')
     else if (Offer = 5) and (Game.Campaign.MagicPower < 2) then
       Service(6, false, '*) Для изменения воинов нужна волшебная сила 2')
-    else if (Offer = 6) and (Game.Campaign.DamageBonus = 65535) then
-      Service(6, false, '*) Усиление воинов достигло максимума')
+    else if (Offer = 6) and Veteran(Game.Veterans.Wizards, Game.Campaign.Island - 1) then
+      Service(6, false, '*) Я уже обучал твоих воинов')
+    else if (Offer = 6) and (Recruits = 0) then
+      if Game.Veterans.Player = 0 then Service(6, false, '*) Некого обучать')
+      else Service(6, false, '*) Все твои воины уже ветераны')
     else Service(6, true, WizardNames[Offer]);
   end;
 
@@ -390,8 +393,14 @@ begin
               Game.Campaign.Dwellings[Game.Campaign.Island, I].Count :=
                 WeeklyDwellingCapacities[Game.Campaign.Dwellings[Game.Campaign.Island, I].Species];
           5: TransmuteDwellings(Game.Campaign.Island);
-          6: if Game.Campaign.DamageBonus <= 64535 then Inc(Game.Campaign.DamageBonus, 1000)
-            else Game.Campaign.DamageBonus := 65535;
+          6: begin
+            I := TrainVeterans;
+            SetVeteran(Game.Veterans.Wizards, Game.Campaign.Island - 1, true);
+            DialogBegin(DialogMin);
+            DialogMarkedText(DialogCenter, 2, 'Ваши ' + TroopName(I, true) + TrainingMessage);
+            DialogText(false, DialogCenter, 4, DamageMessage);
+            Game.Runtime.LastScan := ReadScanCode;
+          end;
         end;
   end;
 

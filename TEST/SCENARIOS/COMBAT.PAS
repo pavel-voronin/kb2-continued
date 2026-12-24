@@ -34,12 +34,11 @@ begin
         Combat.VampireInitialCount := 100;
         UseRandomSeed(987654 + longint(Pass) * 10000 + A * 100 + D);
         Game.Campaign.WeeklySpecies := (A + D) mod 25;
-        Game.Campaign.DamageBonus := D mod 3;
         AttackerHP := longint(CreatureDefinitions[A].Defense) * 20;
         DefenderHP := longint(CreatureDefinitions[D].Defense) * 30;
         for Strike := 1 to 6 do
         begin
-          Killed := ResolveStrike(Combat, A, D, AttackerHP, DefenderHP, true);
+          Killed := ResolveStrike(Combat, A, D, AttackerHP, DefenderHP, D mod 3 = 1);
           Put(Killed, SizeOf(Killed));
           Put(AttackerHP, SizeOf(AttackerHP));
           Put(DefenderHP, SizeOf(DefenderHP));
@@ -127,7 +126,7 @@ begin
     Game.Runtime.BattleDistances[0, 0] := 20;
     Game.Runtime.BattleDistances[5, 4] := 3;
     Game.Campaign.WeeklySpecies := 24;
-    Game.Campaign.DamageBonus := 0;
+    Game.Veterans.Player := 0;
     LoadCreatureArt(D);
     CopyRecord(0, 0, 8640, Game.Runtime.PictureBanks[11], Game.Runtime.PictureBanks[10]);
     LoadCreatureArt(A);

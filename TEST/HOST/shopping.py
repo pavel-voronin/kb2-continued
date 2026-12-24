@@ -159,15 +159,17 @@ def cases(module):
 
             yield Case(f"worker-capacity.quantity-{wanted}", quantity_limit)
     if module == "KBWIZARD":
-        for bonus, gold in ((0, 100000), (63535, 100000), (64535, 100000),
-                            (64536, 100000), (65000, 100000), (65534, 100000),
-                            (65535, 200000), (65535, 0), (65000, 99999)):
+        for bonus, gold, used in ((0, 100000, 0), (1, 100000, 0), (0, 99999, 0), (0, 100000, 1)):
 
-            def damage_purchase(v, bonus=bonus, gold=gold):
+            def damage_purchase(v, bonus=bonus, gold=gold, used=used):
                 g = preset(v)
-                g.Campaign.DamageBonus = bonus
+                g.Veterans.Player = bonus
+                g.Campaign.Army[0].Species = 5
+                g.Campaign.Army[0].Count = 10
                 g.Campaign.Gold = gold
                 g.Campaign.WizardRelations[0] = 5
+                g.Campaign.WizardVisited[0] = 3
+                g.Veterans.Wizards = used
                 v.set_game(g)
                 payments = []
 
@@ -186,17 +188,15 @@ def cases(module):
                             if (((s * 134775813 + 1) & 0xFFFFFFFF) * 10 >> 32) == 5)
                 v.cpu.mem_write(v.addresses[2][0], struct.pack("<I", seed))
                 ready(v, v.invoke("WizardVisit", keys=[54]))
-                paid = bonus < 65535 and gold >= 100000
-                assert v.game().Campaign.Gold == gold - (100000 if paid else 0)
-                assert v.game().Campaign.DamageBonus == (min(65535, bonus + 1000) if paid else bonus)
-                assert payments == ([100000] if bonus < 65535 else [])
-                assert any(n == "DrawDisabledText" and a[2] ==
-                           "*) Усиление воинов достигло максимума"
-                           for _, n, a in v.calls) == (bonus == 65535)
-                assert any(n == "DrawText" and a[3] == "6) Усилить воинов ($100000)"
-                           for _, n, a in v.calls) == (bonus < 65535)
+                eligible = not used and not bonus
+                paid = eligible and gold >= 100000
+                after = v.game().Campaign
+                assert after.Gold == gold - (100000 if paid else 0)
+                assert v.game().Veterans.Player == bonus + int(paid)
+                assert after.WizardVisited[0] == 3 and v.game().Veterans.Wizards == (used | int(paid))
+                assert payments == ([100000] if eligible else [])
 
-            yield Case(f"damage-purchase.bonus-{bonus}.gold-{gold}", damage_purchase)
+            yield Case(f"training.mask-{bonus}.gold-{gold}.used-{used}", damage_purchase)
     if module == "KBWIZARD":
         for affinity, expected in ((0, 1), (1, 2), (9, 10), (10, 10)):
 
@@ -285,6 +285,82 @@ def cases(module):
 
             yield Case(f"power-purchase.power-{power}.gold-{gold}", power_purchase)
     if module == "KBCASTLE":
+        def veteran_width(v):
+            g = preset(v)
+            c = g.Campaign.Castles[0][0]
+            c.Owned, c.Species[0], c.Counts[0] = True, 0, 50000
+            g.Campaign.Flags.ArmyAvailable = True
+            g.Campaign.Army[0].Species, g.Campaign.Army[0].Count = 0, 50000
+            c.Species[1], c.Counts[1] = 5, 23
+            g.Campaign.Army[1].Species, g.Campaign.Army[1].Count = 5, 23
+            g.Veterans.Player, g.Veterans.Castles[0][0] = 1, 3
+            v.set_game(g)
+            ready(v, v.invoke("CastleVisit", keys=[9, 27]))
+
+            def columns(count):
+                return {a[1] - 2 for _, n, a in v.calls if n == "DrawText" and a[3] == count}
+
+            colored = [a[3] for _, n, a in v.calls if n == "DrawColorText" and a[2] == 11]
+            assert colored == ["КРЕСТЬЯНЕ", "КРЕСТЬЯНЕ", "ЭЛЬФЫ"], colored
+            assert not any(n == "DrawText" and a[3].endswith(" *") for _, n, a in v.calls)
+            counts = columns("50000")
+            assert columns("23") == counts, (columns("23"), counts)
+            marks = {(a[0], a[2]) for _, n, a in v.calls if n == "Highlight"}
+            assert len(counts) == len(marks) == 2, (counts, marks)
+            for col in counts:
+                assert any(x <= col and col + 5 <= x + width for x, width in marks), (col, marks)
+        yield Case("garrison.veteran-width", veteran_width)
+
+        for deposit in (False, True):
+            for mismatch, count in ((True, 10), (True, 65535), (False, 10), (False, 65534), (False, 65535)):
+                def transfer(v, deposit=deposit, mismatch=mismatch, count=count):
+                    g = preset(v)
+                    guard = g.Campaign.Castles[0][0]
+                    guard.Owned = True
+                    guard.Species[0] = g.Campaign.Army[0].Species = 5
+                    guard.Counts[0], g.Campaign.Army[0].Count = (count, 5) if deposit else (5, count)
+                    g.Veterans.Player = 1
+                    v.set_game(g)
+                    v.cpu.mem_write(v.addresses[7][0], bytes([int(not mismatch)]))
+                    ready(v, v.invoke("CastleVisit", keys=([9] if deposit else []) + [49, 27]))
+                    c = v.game().Campaign
+                    guard = c.Castles[0][0]
+                    moved = min(65535 - count, 5)
+                    a = c.Army[0].Count if c.Army[0].Species != 100 else 0
+                    b = guard.Counts[0] if guard.Species[0] != 100 else 0
+                    if mismatch:
+                        assert ((b, a) if deposit else (a, b)) == (5, count)
+                        assert guard.Species[0] == c.Army[0].Species == 5
+                        assert v.game().Veterans.Player == 0
+                        assert v.read(v.addresses[7][0], 1) == bytes([1])
+                        assert not any(n == "ShowNotice" for _, n, args in v.calls)
+                    else:
+                        assert ((b, a) if deposit else (a, b)) == (count + moved, 5 - moved)
+                        assert v.game().Veterans.Player == int(a > 0)
+                        assert v.read(v.addresses[7][0], 1) == bytes([int(b > 0)])
+                yield Case(f"veterans.castle.{deposit}.{mismatch}.{count}", transfer)
+
+        for twice in (False, True):
+            def swap_reserve(v, twice=twice):
+                g = preset(v)
+                guard = g.Campaign.Castles[0][0]
+                guard.Owned = True
+                guard.Species[:] = [5, 6, 7, 8, 9]
+                guard.Counts[:] = [20] * 5
+                for i in range(10):
+                    g.Campaign.Army[i].Species = 9 if i == 9 else 10 + i
+                    g.Campaign.Army[i].Count = 50
+                g.Veterans.Player = 1
+                v.set_game(g)
+                v.cpu.mem_write(v.addresses[7][0], bytes([17]))
+                ready(v, v.invoke("CastleVisit", keys=[53, 9, 53, 27] if twice else [53, 27]))
+                c = v.game().Campaign
+                assert c.Army[9].Count == (50 if twice else 20)
+                assert c.Castles[0][0].Counts[4] == (20 if twice else 50)
+                assert v.game().Veterans.Player == (1 if twice else 513)
+                assert v.read(v.addresses[7][0], 1) == bytes([17 if twice else 1])
+            yield Case(f"veterans.full-reserve.swap-twice-{twice}", swap_reserve)
+
         for amount, key in ((5, 51), (8, 52)):
             for power in (0, 1, 246, 247, 248, 249, 250, 251, 254, 255):
 
@@ -434,7 +510,7 @@ def cases(module):
                     g.Campaign.Gold = 1000000
                     g.Campaign.MapParts = int(owned)
                     g.Campaign.WizardVisited[0] = 3 if owned else 1
-                    g.Campaign.DamageBonus = 25
+                    g.Veterans.Player = 25
                     for town in g.Campaign.Towns[0]:
                         town.Scroll = 13
                         for i in range(4):
@@ -483,9 +559,32 @@ def cases(module):
                         assert [d.Count for d in after.Dwellings[0]] == [
                             1000, 400, 500, 500, 500, 200, 200, 200]
                     elif offer == 6:
-                        assert after.DamageBonus == 1025
+                        assert v.game().Veterans.Player in (27, 29) and v.game().Veterans.Wizards == 1 and after.WizardVisited[0] == 1
 
                 yield Case(f"other-offer-{offer}.power-{power}.owned-{owned}", other_offer)
+        for used, mask, text in (
+            (0, 0, "*) Некого обучать"),
+            (0, 512, "*) Все твои воины уже ветераны"),
+            (1, 0, "*) Я уже обучал твоих воинов"),
+        ):
+            def unavailable(v, used=used, mask=mask, text=text):
+                g = preset(v)
+                c = g.Campaign
+                c.WizardRelations[0], g.Veterans.Wizards = 5, used
+                c.Gold, g.Veterans.Player = 150000, mask
+                for unit in c.Army:
+                    unit.Species, unit.Count = 100, 0
+                if mask or used:
+                    c.Army[9].Species, c.Army[9].Count = 5, 20
+                v.set_game(g)
+                v.cpu.mem_write(v.addresses[2][0], struct.pack("<I", 16))
+                ready(v, v.invoke("WizardVisit", keys=[54]))
+                assert any(n == "DrawDisabledText" and a[2] == text for _, n, a in v.calls)
+                assert not any(n == "PaymentFailed" for _, n, a in v.calls)
+                after = v.game().Campaign
+                assert (v.game().Veterans.Player, v.game().Veterans.Wizards, after.Gold) == (mask, used, 150000)
+            yield Case(f"training.disabled-{used}-{mask}", unavailable)
+
         for power, gold in ((0, 500000), (1, 500000), (2, 400000), (2, 399999)):
 
             def transmute_purchase(v, power=power, gold=gold):
@@ -843,6 +942,21 @@ def cases(module):
 
             yield Case(label, show_notice)
     if module == "KBDWELL":
+        for existing in (True, False):
+            def enlist(v, existing=existing):
+                g = preset(v)
+                g.Veterans.Player = 1
+                if existing:
+                    g.Campaign.Army[0].Species = 0
+                    g.Campaign.Army[0].Count = 10
+                v.set_game(g)
+                v.responses["BuyQuantity"] = buying
+                ready(v, v.invoke("DwellingVisit"))
+                c = v.game().Campaign
+                assert v.game().Veterans.Player == int(existing)
+                assert c.Army[0].Count == (11 if existing else 1)
+            yield Case(f"recruit.veteran-existing-{existing}", enlist)
+
         for wanted in (0, 11):
 
             def recruit_without_purchase(v, wanted=wanted):

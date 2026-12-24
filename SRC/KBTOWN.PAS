@@ -465,6 +465,7 @@ begin
         TownState.Caption := CastleCaption + CastleNames[Game.Campaign.Castles[Game.Campaign.Island,
     TownState.Slot].Name];
 
+        EnemyVeterans := Game.Veterans.Castles[Game.Campaign.Island, TownState.Slot];
         if ArmyReport(TReportSpecies(Game.Campaign.Castles[Game.Campaign.Island, TownState.Slot].Species),
           TReportCounts(Game.Campaign.Castles[Game.Campaign.Island, TownState.Slot].Counts), TownState.Caption) then
         begin

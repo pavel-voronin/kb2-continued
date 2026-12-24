@@ -19021,7 +19021,7 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Campaign.Castles.sha256": "bfd9c85238856170c3d240f4a1a2bffa4b8d86bdff69c00234e8b24e963aabd7",
+      "Campaign.Castles.sha256": "762a07796f8bd97363be5bcaeef922665cfd603919f38ab27d30962e9a0cd017",
       "Campaign.Army": [
         {
           "Species": 20,
@@ -19064,6 +19064,7 @@
           "Count": 0
         }
       ],
+      "Runtime.LastScan": 48,
       "Runtime.TextBuffer": [
         1,
         51,
@@ -19091,8 +19092,7 @@
         0,
         0,
         0
-      ],
-      "Runtime.LastScan": 48
+      ]
     },
     "calls_at_entry": [
       [

@@ -21,6 +21,10 @@ const
   ShipSignature = $5332;
   ShipVersion = 1;
   ShipBytes = 5;
+  { KB2V, version 1: hero, wizards and castle garrisons. }
+  VeteranHeader: array[1..3] of word = (ItemSignature, $5632, $0501);
+  VeteranDataBytes = SizeOf(TVeterans);
+  VeteranBytes = SizeOf(VeteranHeader) + VeteranDataBytes;
 
 procedure PrepareSave;
 function WriteCampaign(StripRoamers: boolean): boolean;
@@ -28,7 +32,7 @@ procedure ReadCampaign;
 
 implementation
 
-uses KBTables, KBFiles;
+uses KBTables, KBFiles, KBVet;
 
 procedure PrepareSave;
 var
@@ -43,7 +47,8 @@ end;
 
 function WriteCampaign(StripRoamers: boolean): boolean;
 var
-  Written: boolean;
+  Written, SaveVeterans: boolean;
+  Island, Slot: byte;
   WizardCell, MageCell: word;
 
 function SavedCell(X, Y: byte): word;
@@ -54,6 +59,10 @@ end;
 
 begin
   Written := false;
+  Game.Campaign.DamageBonus := 0;
+  SaveVeterans := (Game.Veterans.Player <> 0) or (Game.Veterans.Wizards <> 0);
+  for Island := 1 to 5 do
+    for Slot := 1 to 5 do if Game.Veterans.Castles[Island, Slot] <> 0 then SaveVeterans := true;
   if StripRoamers then
   begin
     WizardCell := SavedCell(Game.World.WizardPosition.X, Game.World.WizardPosition.Y);
@@ -127,13 +136,23 @@ begin
 
 @Ship:
     cmp Game.Runtime.HeroOnShip, 0
-    je @CreateFile
+    je @Veterans
     mov ax, ItemSignature
     stosw
     mov ax, ShipSignature
     stosw
     mov al, ShipVersion
     stosb
+
+@Veterans:
+    cmp SaveVeterans, 0
+    je @CreateFile
+    lea si, VeteranHeader
+    mov cx, 3
+    rep movsw
+    lea si, Game.Veterans
+    mov cx, VeteranDataBytes
+    rep movsb
 
 @CreateFile:
     lea dx, Game.Runtime.DataFileName
@@ -183,13 +202,14 @@ end;
 
 procedure ReadCampaign;
 var
-  Loaded, Aboard: boolean;
+  Loaded, Aboard, HasVeterans: boolean;
   BytesRead: word;
   I: byte;
 
 begin
   Loaded := false;
   Aboard := false;
+  HasVeterans := false;
   asm
     mov ax, ds
     mov es, ax
@@ -255,6 +275,27 @@ begin
     mov cx, ItemBytes
     xor al, al
     rep stosb
+    lea di, Game.Veterans
+    mov cx, VeteranDataBytes
+    rep stosb
+    cmp BytesRead, LegacySaveBytes + VeteranBytes
+    jb @OldSections
+    push si
+    mov si, dx
+    add si, BytesRead
+    sub si, VeteranBytes
+    lea di, VeteranHeader
+    mov cx, 3
+    repe cmpsw
+    jne @IgnoreVeterans
+    lea di, Game.Veterans
+    mov cx, VeteranDataBytes
+    rep movsb
+    sub BytesRead, VeteranBytes
+    mov HasVeterans, 1
+@IgnoreVeterans:
+    pop si
+@OldSections:
     cmp BytesRead, LegacySaveBytes + ShipBytes
     je @ReadShip
     cmp BytesRead, ExtendedSaveBytes + ShipBytes
@@ -316,6 +357,8 @@ begin
           Game.Campaign.Army[I].Species := 100
         else
           Game.Campaign.Flags.ArmyAvailable := true;
+    if not HasVeterans and (Game.Campaign.DamageBonus <> 0) then I := TrainVeterans;
+    Game.Campaign.DamageBonus := 0;
   end;
 end;
 

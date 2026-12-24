@@ -7,7 +7,7 @@ procedure CastleVisit;
 
 implementation
 
-uses KBAdvent, KBBattle, KBSess, KBEcon, KBHud, KBTables, KBUI, KBArt, KBGfx, KBInput, KBFiles, KBTypes, KBState;
+uses KBVet, KBAdvent, KBBattle, KBSess, KBEcon, KBHud, KBTables, KBUI, KBArt, KBGfx, KBInput, KBFiles, KBTypes, KBState;
 
 procedure CastleVisit;
 var
@@ -20,6 +20,7 @@ var
   ReserveRows: array[1..5] of byte;
   UnknownAfterReserveRows: byte;
   Overflow: TArmyStack;
+  OverflowVeteran: boolean;
   OriginalArmy: array[0..4] of TArmyStack;
 
 procedure Audience;
@@ -141,6 +142,7 @@ begin
   PreviousGold := Game.Campaign.Gold;
   Battle(@Game.Campaign.Castles[Game.Campaign.Island, Slot].Species, @Game.Campaign.Castles[Game.Campaign.Island,
     Slot].Counts, 0);
+  Game.Veterans.Castles[Game.Campaign.Island, Slot] := EnemyVeterans;
 
   if Game.Runtime.BattleResult = 2 then DefeatReport
   else
@@ -199,10 +201,8 @@ begin
       Inc(I);
       ActiveRows[I] := J;
       Str(I, Game.Runtime.TextBuffer);
-      Text := Game.Runtime.TextBuffer + ') ' + CreatureDefinitions[Game.Campaign.Army[J].Species].Name;
-      ArmyItem(false, I, I + 3, Text);
-      Str(Game.Campaign.Army[J].Count, Game.Runtime.TextBuffer);
-      DialogText(false, 14, I + 3, Game.Runtime.TextBuffer);
+      Text := Game.Runtime.TextBuffer + ') ' + TroopName(Game.Campaign.Army[J].Species, PlayerVeteran(J));
+      ArmyStack(false, I, I + 3, Text, Game.Campaign.Army[J].Count);
     end;
 
   I := 0;
@@ -212,19 +212,15 @@ begin
       Inc(I);
       ReserveRows[I] := J;
       Str(I, Game.Runtime.TextBuffer);
-      Text := Game.Runtime.TextBuffer + ') ' + CreatureDefinitions[Game.Campaign.Castles[Game.Campaign.Island,
-    Slot].Species[J]].Name;
-      ArmyItem(true, I, I + 3, Text);
-      Str(Game.Campaign.Castles[Game.Campaign.Island, Slot].Counts[J], Game.Runtime.TextBuffer);
-      DialogText(false, 53, I + 3, Game.Runtime.TextBuffer);
+      Text := Game.Runtime.TextBuffer + ') ' +
+        TroopName(Game.Campaign.Castles[Game.Campaign.Island, Slot].Species[J], Veteran(EnemyVeterans, J));
+      ArmyStack(true, I, I + 3, Text, Game.Campaign.Castles[Game.Campaign.Island, Slot].Counts[J]);
     end;
 
   if Overflow.Species < 100 then
   begin
-    Text := '6) ' + CreatureDefinitions[Overflow.Species].Name;
-    ArmyItem(true, 6, 9, Text);
-    Str(Overflow.Count, Game.Runtime.TextBuffer);
-    DialogText(false, 53, 9, Game.Runtime.TextBuffer);
+    Text := '6) ' + TroopName(Overflow.Species, OverflowVeteran);
+    ArmyStack(true, 6, 9, Text, Overflow.Count);
   end;
 end;
 
@@ -234,7 +230,34 @@ label
 
 var
   J: byte;
-  Capacity, Available: word;
+
+function MergeCount(var Source, Dest: word): boolean;
+var
+  Amount: word;
+begin
+  Amount := 65535 - Dest;
+  if Amount = 0 then ShowNotice(27);
+  if Amount > Source then Amount := Source;
+  Inc(Dest, Amount);
+  Dec(Source, Amount);
+  MergeCount := Source = 0;
+end;
+
+function SwapIfDifferent(ArmyIndex, GuardIndex: byte): boolean;
+var
+  Trained: boolean;
+  Count: word;
+begin
+  Trained := PlayerVeteran(ArmyIndex);
+  SwapIfDifferent := false;
+  if Trained = Veteran(EnemyVeterans, GuardIndex) then Exit;
+  Count := Game.Campaign.Army[ArmyIndex].Count;
+  Game.Campaign.Army[ArmyIndex].Count := Game.Campaign.Castles[Game.Campaign.Island, Slot].Counts[GuardIndex];
+  Game.Campaign.Castles[Game.Campaign.Island, Slot].Counts[GuardIndex] := Count;
+  SetPlayerVeteran(ArmyIndex, not Trained);
+  SetVeteran(EnemyVeterans, GuardIndex, Trained);
+  SwapIfDifferent := true;
+end;
 
 begin
   Val(Chr(Game.Runtime.LastScan), I, Game.Runtime.AuthorityChange);
@@ -265,33 +288,23 @@ begin
     DrawGarrison;
     goto Finished;
 MergeStack:
-    Capacity := 65535 - Game.Campaign.Army[J].Count;
-    if Capacity = 0 then
-    begin
-      ShowNotice(27);
-      goto Redraw;
-    end;
-
-    Available := Game.Campaign.Castles[Game.Campaign.Island, Slot].Counts[ReserveRows[I]];
-    if Available > Capacity then
-    begin
-      Inc(Game.Campaign.Army[J].Count, Capacity);
-      Dec(Game.Campaign.Castles[Game.Campaign.Island, Slot].Counts[ReserveRows[I]], Capacity);
-      goto Redraw;
-    end;
-
-    Inc(Game.Campaign.Army[J].Count, Available);
+    if SwapIfDifferent(J, ReserveRows[I]) then goto Redraw;
+    if not MergeCount(Game.Campaign.Castles[Game.Campaign.Island, Slot].Counts[ReserveRows[I]],
+      Game.Campaign.Army[J].Count) then goto Redraw;
     goto ReplaceCastle;
 ActiveFree:
     if I = 6 then
     begin
+      SetPlayerVeteran(J, OverflowVeteran);
       Game.Campaign.Army[J] := Overflow;
       Overflow.Species := 100;
       goto Redraw
     end;
+    SetPlayerVeteran(J, Veteran(EnemyVeterans, ReserveRows[I]));
     Game.Campaign.Army[J].Species := Game.Campaign.Castles[Game.Campaign.Island, Slot].Species[ReserveRows[I]];
     Game.Campaign.Army[J].Count := Game.Campaign.Castles[Game.Campaign.Island, Slot].Counts[ReserveRows[I]];
 ReplaceCastle:
+    SetVeteran(EnemyVeterans, ReserveRows[I], (Overflow.Species < 100) and OverflowVeteran);
     if Overflow.Species < 100 then
     begin
       Game.Campaign.Castles[Game.Campaign.Island, Slot].Species[ReserveRows[I]] := Overflow.Species;
@@ -309,6 +322,15 @@ ReplaceCastle:
       goto Finished;
     end;
 
+    for J := 0 to 4 do
+      if Game.Campaign.Castles[Game.Campaign.Island, Slot].Species[J] = Game.Campaign.Army[ActiveRows[I]].Species then
+      begin
+        if SwapIfDifferent(ActiveRows[I], J) then goto Redraw;
+        if MergeCount(Game.Campaign.Army[ActiveRows[I]].Count,
+          Game.Campaign.Castles[Game.Campaign.Island, Slot].Counts[J]) then ClearArmySlot(ActiveRows[I]);
+        goto Redraw;
+      end;
+
     for J := 0 to 4 do if Game.Campaign.Castles[Game.Campaign.Island, Slot].Species[J] = 100 then goto CastleFree;
     if Overflow.Species < 100 then
     begin
@@ -318,15 +340,17 @@ ReplaceCastle:
     end
     else
     begin
+      OverflowVeteran := PlayerVeteran(ActiveRows[I]);
       Overflow := Game.Campaign.Army[ActiveRows[I]];
-      Game.Campaign.Army[ActiveRows[I]].Species := 100;
+      ClearArmySlot(ActiveRows[I]);
     end;
 
     goto Redraw;
 CastleFree:
+    SetVeteran(EnemyVeterans, J, PlayerVeteran(ActiveRows[I]));
     Game.Campaign.Castles[Game.Campaign.Island, Slot].Species[J] := Game.Campaign.Army[ActiveRows[I]].Species;
     Game.Campaign.Castles[Game.Campaign.Island, Slot].Counts[J] := Game.Campaign.Army[ActiveRows[I]].Count;
-    Game.Campaign.Army[ActiveRows[I]].Species := 100;
+    ClearArmySlot(ActiveRows[I]);
   end;
 
 Redraw:
@@ -341,6 +365,7 @@ var
 begin
   HeaderPrompt(24);
   ReserveSelected := false;
+  OverflowVeteran := false;
   FillChar(Overflow, 3, 100);
   FillChar(ReserveRows, 5, 0);
   FillChar(ActiveRows, 5, 0);
@@ -361,12 +386,16 @@ begin
     if (Overflow.Species < 100) and
       (Game.Campaign.Army[J].Species = 100) then
     begin
+      SetPlayerVeteran(J, OverflowVeteran);
       Game.Campaign.Army[J] := Overflow;
       Overflow.Species := 100
     end;
 
     if Game.Campaign.Castles[Game.Campaign.Island, Slot].Species[J] in [25..29] then
-    Game.Campaign.Castles[Game.Campaign.Island, Slot].Species[J] := 100;
+    begin
+      Game.Campaign.Castles[Game.Campaign.Island, Slot].Species[J] := 100;
+      SetVeteran(EnemyVeterans, J, false);
+    end;
 
     if (OriginalArmy[J].Species <> Game.Campaign.Army[J].Species) and (Game.Campaign.Army[J].Species < 100) then
     begin
@@ -375,6 +404,7 @@ begin
     end;
   end;
 
+  Game.Veterans.Castles[Game.Campaign.Island, Slot] := EnemyVeterans;
   Game.Runtime.LastScan := 48;
   HeaderPrompt(0);
 end;
@@ -389,6 +419,7 @@ begin
       Inc(Slot)
     until (Game.Campaign.Castles[Game.Campaign.Island, Slot].X = Game.World.GenerationX)
       and (Game.Campaign.Castles[Game.Campaign.Island, Slot].Y = Game.World.GenerationY);
+    EnemyVeterans := Game.Veterans.Castles[Game.Campaign.Island, Slot];
     if Game.Campaign.Castles[Game.Campaign.Island, Slot].Owned then GarrisonVisit
     else
     begin

@@ -7,7 +7,7 @@ procedure Battle(EnemyTypes, EnemyCounts: pointer; TerrainDensity: byte);
 
 implementation
 
-uses KBState, KBBType, KBUI, KBArt, KBGfx, KBFiles, KBTables, Crt, KBBDraw, KBPlayer, KBBAI, KBBMagic, KBBRes,
+uses KBVet, KBState, KBBType, KBUI, KBArt, KBGfx, KBFiles, KBTables, Crt, KBBDraw, KBPlayer, KBBAI, KBBMagic, KBBRes,
     KBBScene, KBMusic;
 
 procedure Battle(EnemyTypes, EnemyCounts: pointer; TerrainDensity: byte);
@@ -215,6 +215,7 @@ Finished:
 
   for Combat.MainI := 0 to 4 do
   begin
+    if Combat.Enemy[Combat.MainI].Species = 100 then SetVeteran(EnemyVeterans, Combat.MainI, false);
     PEnemySpecies(EnemyTypes)^[Combat.MainI] := Combat.Enemy[Combat.MainI].Species;
     PEnemyCounts(EnemyCounts)^[Combat.MainI] := Combat.Enemy[Combat.MainI].Count;
   end;
@@ -237,6 +238,7 @@ Finished:
             for Combat.SpawnI := 0 to 4 do
               if PEnemySpecies(EnemyTypes)^[Combat.SpawnI] = 100 then
               begin
+                SetVeteran(EnemyVeterans, Combat.SpawnI, PlayerVeteran(Combat.MainI));
                 PEnemySpecies(EnemyTypes)^[Combat.SpawnI] := Combat.Player[Combat.MainI].Species;
                 PEnemyCounts(EnemyCounts)^[Combat.SpawnI] := Combat.Player[Combat.MainI].Count;
                 goto NextSurvivor;
@@ -246,6 +248,8 @@ Finished:
 
 NextSurvivor:
     end;
+  for Combat.MainI := 0 to 9 do
+    if Game.Campaign.Army[Combat.MainI].Species = 100 then SetPlayerVeteran(Combat.MainI, false);
 end;
 
 end.

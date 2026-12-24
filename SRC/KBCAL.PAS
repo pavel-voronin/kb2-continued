@@ -7,7 +7,7 @@ procedure EndWeek;
 
 implementation
 
-uses KBHud, KBState, KBTypes, KBTables, KBUI, KBGfx, KBInput, KBWorld, KBSess;
+uses KBVet, KBHud, KBState, KBTypes, KBTables, KBUI, KBGfx, KBInput, KBWorld, KBSess;
 
 procedure EndWeek;
 var
@@ -70,7 +70,10 @@ FoundSlot:
       if Candidate.Species[J] < 100 then HasTroops := true;
     end;
 
-    if HasTroops then Enemy^ := Candidate
+    if HasTroops then
+    begin
+      Enemy^ := Candidate;
+    end
     else if NewArmy then
     begin
       Game.Campaign.Map[Island, Enemy^.X, Enemy^.Y] := 0;
@@ -98,6 +101,7 @@ begin
         begin
           Game.Campaign.Map[Island, Game.Campaign.Castles[Island, Slot].X,
     Game.Campaign.Castles[Island, Slot].Y] := 2;
+          Game.Veterans.Castles[Island, Slot] := 0;
           Game.Campaign.Castles[Island, Slot].Owned := false;
           Dec(Game.Campaign.Income, IslandFactors[Island] * 20);
           Total := Game.Campaign.Leadership * 2;
@@ -154,7 +158,9 @@ begin
   for I := 0 to 9 do
     if Game.Campaign.Army[I].Species in [25..29] then
       if CreatureDefinitions[Game.Campaign.Army[I].Species].Cost.Price and 255 = 1 then
-        Game.Campaign.Army[I].Species := 100
+      begin
+        ClearArmySlot(I);
+      end
       else
       begin
         Remaining := CreatureDefinitions[Game.Campaign.Army[I].Species].Cost.Price and 255;
@@ -188,7 +194,7 @@ begin
       Cost := CreatureDefinitions[Game.Campaign.Army[LargestSlot].Species].Cost.Price;
       Game.Campaign.Gold := Game.Campaign.Gold + Cost * Game.Campaign.Army[LargestSlot].Count div 100;
       Payroll := Payroll - Largest;
-      Game.Campaign.Army[LargestSlot].Species := 100;
+      ClearArmySlot(LargestSlot);
     end;
   until Game.Campaign.Gold >= Payroll;
   DialogBegin(DialogMin);

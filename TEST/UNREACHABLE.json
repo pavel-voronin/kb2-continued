@@ -3,26 +3,26 @@
   "scope": "Недостижимые пути при указанных контрактах. Они не считаются выполненными тестами.",
   "modules": {
     "KBADVENT": "9f47e3bf29975bc9e2ec7be69d2466a0aeb1fe7495622da2a1c164bfd0307600",
-    "KBBAI": "a9c9c7063d4fb2ed796a3896b9c2267884983c899d9c1c8cb6751afe59ded6ac",
-    "KBBATTLE": "8508e6b6ed7fc5d3ce73ddda79f2c50a57b891362c3c661a5f62c771423b8414",
-    "KBBDMG": "57f426cd82b238d2b44554d114a908962bbcbe310bdfdffcd883005595a97525",
-    "KBBDRAW": "5f168a41f268fbcbe9809561f3980f662f620174c05788a4bb9a3e1e416620fc",
+    "KBBAI": "2d134c06437fa3c4dea1377785aca334d6e172318c165c366dd5475e7d90b518",
+    "KBBATTLE": "56c16ce80256382772f78da0ce284c4f78f03d02e28112ef8d226da176f4f2b9",
+    "KBBDMG": "ef3f744f944b0c0fb94202e096c516d4d5f6b3bf005f9686bb0e1206d2682b12",
+    "KBBDRAW": "b80b7165adf0f0a550e740529247f7111b4b3680f4b06f4536daac18fbf37ce0",
     "KBBMAGIC": "bfccc2a626baa6ef7011b26fe9a89b67cb689866b65c471333aae06e5c5a3c57",
-    "KBBRES": "4e0600e441196b3e1e73f8a92c2e1d6b8ff31fbb59b18a7f36da82d2920a00ca",
+    "KBBRES": "4240804f9f5232d8e6dc3aa742784daf672277f1bc0d477286c9a260ebfad939",
     "KBBTYPE": "bb6f5be164b353c3a2e1131701954680d93ddcc3d0b8958d007387f618f3b459",
-    "KBCAL": "d203afdd5172c67939c6487dc1334c84221f4259566b3b3aff55503636737e48",
-    "KBCASTLE": "9a3274f1684d5507b22cc4d29c07a90e788ca6deaab50fd7bbf40ad727a937e1",
-    "KBEVENTS": "d994321982c68949b7484d22672a8113700baddcf450792955493abeb58a695b",
-    "KBGEN": "087edf69ac0b2c397ad85cb78b2a2959cc9e0f4e897bef3504742988dd019952",
-    "KBMAGIC": "33e94a59e711574bb9e550996da729f320a3962804854dcf5a9c019f9612c0c7",
+    "KBCAL": "f1958c69e13099c6a7434ede9bb6d26ceb9e7a8bc9f04d711acdd8598543b5b8",
+    "KBCASTLE": "ab012228e524dd51647d0dbd3fe69e1e321cbce72149cbcfb4264efd1a102997",
+    "KBEVENTS": "27c09ff100e5c09bdee7f0de58d996403cf610df30b5f91cd41b8bf5425a2da1",
+    "KBGEN": "3f64c22939ae766945eac6e9ffe94ccda683ae1ae068728ae0799c4fd2f56b06",
+    "KBMAGIC": "fdcc9e5a928e9645f14998254557cba1b048012e130fa8f710b27af39becb700",
     "KBPLAYER": "81413a27c76c933f5e303e3374f0ee27d6b5369522780574dc9fd7727cde4d49",
-    "KBSCROLL": "32643c85f624080425e6d1c979e9b7152d8f94a43be35796bcbdf6f008cae1e8",
+    "KBSCROLL": "0deacc86198619c466bac0f8c98207322acbbd889c5a5566e934ea151c93ebc6",
     "KBSTART": "86e59bb9d7076de2b1af709d90e9938bc574c9befb0400748ebe40b7f07969c8",
-    "KBSTATE": "0dbf3787fafa84adbd0362e55aca5f4aed979c3f200651576706b1e62cdf8c97",
-    "KBTABLES": "f1db89555313592b83ee73ba85d981587ca88163f64c0fcb42e8e1370f1ad62f",
-    "KBTOWN": "f752a1cc0ee908ef9e1d8e8a2908e7bcfeeb5bc21f9dc13322abd9891372e590",
+    "KBSTATE": "3fe84eb871181c86a4f5a9db623a2474d4bc63aafe206e57ae9afabb1339f49d",
+    "KBTABLES": "9eaee6bf71c040c42d0518e8eb82dc8d9539b064f4674b98aa6291e9de285efb",
+    "KBTOWN": "0ac9f2310cfa5eaafd3938d6981d7ae8128d940487c789b2ed713e69171791a0",
     "KBTYPES": "2ee1c73d93fb50edeff9dd01985c94f9b04fe0500f1bda3a5cb1972fb512e6cb",
-    "KBWIZARD": "9ebf6fc2ae6135e88232f1180722d9e3123277d607ebfc83e80ecbd5a5fb13e6",
+    "KBWIZARD": "b74497efae397c5b83b5ee63f6253ff30aba863d38b5ae3ae9c3381e36ba2c8c",
     "KBWORLD": "d3d192b3130ff17b571c8bbf85bafc016cd51021939afc15d975d3ac0e8eeb94"
   },
   "compiler": {
@@ -299,8 +299,8 @@
         },
         {
           "module": "KBBDRAW",
-          "local_id": 68,
-          "line": 99,
+          "local_id": 76,
+          "line": 110,
           "shape": {
             "routine": "findunitcell",
             "kind": "branch-true",
@@ -473,8 +473,8 @@
         },
         {
           "module": "KBBAI",
-          "local_id": 417,
-          "line": 477,
+          "local_id": 424,
+          "line": 484,
           "shape": {
             "routine": "enemyphase",
             "kind": "loop-exit",
@@ -516,8 +516,8 @@
       "points": [
         {
           "module": "KBBATTLE",
-          "local_id": 256,
-          "line": 237,
+          "local_id": 261,
+          "line": 238,
           "shape": {
             "routine": "battle",
             "kind": "loop-exit",
@@ -637,7 +637,7 @@
         {
           "module": "KBCASTLE",
           "local_id": 64,
-          "line": 57,
+          "line": 56,
           "shape": {
             "routine": "castlevisit.audience",
             "kind": "case-unmatched",
@@ -674,8 +674,8 @@
       "points": [
         {
           "module": "KBCASTLE",
-          "local_id": 383,
-          "line": 455,
+          "local_id": 423,
+          "line": 482,
           "shape": {
             "routine": "castlevisit",
             "kind": "case-unmatched",
@@ -739,7 +739,7 @@
         },
         {
           "module": "KBEVENTS",
-          "local_id": 85,
+          "local_id": 86,
           "line": 69,
           "shape": {
             "routine": "blackmage",
@@ -778,8 +778,8 @@
       "points": [
         {
           "module": "KBEVENTS",
-          "local_id": 415,
-          "line": 505,
+          "local_id": 416,
+          "line": 506,
           "shape": {
             "routine": "talkingstonevisit.workshop.applyeffect",
             "kind": "case-unmatched",
@@ -816,8 +816,8 @@
       "points": [
         {
           "module": "KBMAGIC",
-          "local_id": 285,
-          "line": 317,
+          "local_id": 286,
+          "line": 318,
           "shape": {
             "routine": "adventuremagic",
             "kind": "case-unmatched",
@@ -856,8 +856,8 @@
       "points": [
         {
           "module": "KBSCROLL",
-          "local_id": 90,
-          "line": 136,
+          "local_id": 100,
+          "line": 143,
           "shape": {
             "routine": "paperscrollvisit",
             "kind": "case-unmatched",
@@ -932,8 +932,8 @@
       "points": [
         {
           "module": "KBWIZARD",
-          "local_id": 377,
-          "line": 370,
+          "local_id": 386,
+          "line": 373,
           "shape": {
             "routine": "wizardvisit",
             "kind": "case-unmatched",

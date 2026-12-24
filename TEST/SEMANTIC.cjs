@@ -12,9 +12,49 @@ const {protectBootSleep}=require('../TOOLS/scenarios/headless.cjs'),mock={},call
 const frame=require('../TOOLS/scenarios/frame.cjs'),rgb=Buffer.alloc(640*350*3,7),animated=Buffer.from(rgb);animated[(152*640+528)*3]=1;animated[(211*640+623)*3]=1;assert.deepEqual(frame.normalize(rgb,['magic']),frame.normalize(animated,['magic']));animated[(150*640+510)*3]=1;assert.notDeepEqual(frame.normalize(rgb,['magic']),frame.normalize(animated,['magic']));assert.throws(()=>frame.normalize(rgb,['anything']),/mask/);
 const art=require('../TOOLS/scenarios/art.cjs'),tile=Buffer.from(Array.from({length:2880},(_,i)=>i%256)),original=Buffer.from(tile);art.mirror(tile);assert.notDeepEqual(tile,original);art.mirror(tile);assert.deepEqual(tile,original);
 assert.deepEqual(S.coverage(layout).uncovered,[]);assert.equal(S.coverage(layout).fields,69);
-assert.deepEqual(S.decode(layout,S.encode(layout,base)),base,'Campaign packing round trip');
+assert.deepEqual(S.decode(layout,S.encode(layout,base)).bytes,base,'Campaign packing round trip');
+const saved=compile({hero:{veteranMask:512},veterans:{wizards:8,castles:{5:{5:16}}}});
+const decoded=S.decode(layout,S.encode(layout,base,saved.veterans));
+const updated=S.compile(layout,decoded,{...spec,veterans:{castles:{1:{1:2}}}});
+assert.deepEqual([...updated.veterans],[0,2,8,2,...Array(23).fill(0),16]);
+assert.equal(decoded.veterans[3],0);
+assert.equal(compile({hero:{damageBonus:1000}}).veterans.readUInt16LE(),0);
+const mixed={active:[{species:5,count:2}],reserve:[{species:10,count:1}]};
+const trained=compile({army:mixed,hero:{veteranMask:33},
+  world:{castles:{1:{2:{species:[5,10,100,100,100],counts:[2,1,0,0,0]}}}},
+  veterans:{wizards:8,castles:{1:{2:3}}}});
+const source=S.decode(layout,S.encode(layout,trained.state.bytes,trained.veterans));
+const rebuild=patch=>S.compile(layout,source,{...spec,...patch}).veterans;
+assert.equal(rebuild({army:{active:[],reserve:[]}}).readUInt16LE(),0);
+const replaced={army:{active:[{species:6,count:2}]},
+  world:{castles:{1:{2:{species:{0:100},counts:{0:0,1:5}}}}}};
+const inherited=rebuild(replaced);
+assert.equal(inherited.readUInt16LE(),32);
+assert.equal(inherited[2],8);
+assert.equal(inherited[4],2);
+assert.equal(rebuild({army:{army:{0:{count:9}}}}).readUInt16LE(),33);
+assert.equal(rebuild({...replaced,hero:{veteranMask:1}}).readUInt16LE(),1);
+assert.deepEqual(rebuild({}),trained.veterans);
+for(const [seed,mask] of [[0,1],[16,32]]){
+  const plan=compile({army:mixed,hero:{damageBonus:1000},seed});
+  assert.equal(plan.veterans.readUInt16LE(),mask);
+  assert.equal(plan.state.get('DamageBonus'),0);
+}
+const legacy=compile({army:mixed}).state;
+legacy.put('DamageBonus',513);
+for(const section of [undefined,Buffer.alloc(saved.veterans.length),saved.veterans]){
+  const src=S.decode(layout,S.encode(layout,legacy.bytes,section));
+  const plan=S.compile(layout,src,{...spec,seed:16});
+  assert.equal(plan.veterans.readUInt16LE(),section?.readUInt16LE()??32);
+  assert.equal(plan.state.get('DamageBonus'),0);
+}
+assert.equal(compile({army:mixed,hero:{damageBonus:513,veteranMask:0}}).veterans.readUInt16LE(),0);
+assert.ok(S.groups.hero.includes('VeteranMask')&&!S.groups.hero.includes('DamageBonus'));
+assert.deepEqual(S.groups.veterans,['Wizards','Castles']);
+assert.throws(()=>compile({veterans:{castles:{1:{1:32}}}}));
+assert.throws(()=>compile({veterans:{wanderingArmies:{}}}));
 const full=compile({
-  hero:{hero:{x:30,y:31},difficulty:'hard',leadership:100000,damageBonus:20},
+  hero:{hero:{x:30,y:31},difficulty:'hard',leadership:100000,veteranMask:33},
   economy:{gold:500000,income:400,cargo:{'ЖЕМЧУГ':8},carpenters:9,woodcutters:4,stonecutters:3,diggers:2},
   army:{active:[{species:'ЭЛЬФЫ',count:20}],reserve:[{species:'ДРАКОНЫ',count:2}],siegeEngineOwned:true,mutants:{25:{name:'ТЕСТ',weeks:7,appearance:5,shots:8,retaliations:2,flies:true,defense:80,attack:20}}},
   magic:{magicPower:20,scrolls:{'МОРОЗ':3},scrollCapacity:50,spellAvailable:{$all:true},hiddenSpellIsland:3,hiddenSpellPosition:{x:10,y:20},guardianSpecies:{$all:100}},
@@ -26,7 +66,7 @@ const full=compile({
 });
 for(const [field,value]of Object.entries({'Hero.X':30,'Hero.Y':31,Difficulty:4,Gold:500000,'Cargo.7':8,'Army.0.Species':5,'Army.5.Species':23,'Flags.ArmyAvailable':1,'Flags.SiegeEngineOwned':1,'Mutants.25.Cost.Price':1287,'Mutants.25.Flags':200,'Scrolls.10':3,'Flags.SpellAvailable.7':1,MapParts:2,'Map.1.15.15':7,'Map.1.12.12':48,'Flags.ShipOwned':1}))assert.equal(full.state.get(field),value,field);
 assert.equal(full.live['Runtime.GoodsStock'].length,7);assert.equal(full.live['Runtime.WorkerRestockPhase'][0],0);
-assert.deepEqual(S.decode(layout,S.encode(layout,full.state.bytes)),full.state.bytes);
+assert.deepEqual(S.decode(layout,S.encode(layout,full.state.bytes)).bytes,full.state.bytes);
 const removed=compile({world:{wanderingArmies:{1:{0:{x:255}}}}});assert.equal(removed.state.get('WanderingArmies.1.0.X'),255);
 const relocated=compile({world:{castles:{1:{1:{x:10,y:11}}}}});assert.equal(relocated.state.get('Map.1.9.11'),1);assert.equal(relocated.state.get('Map.1.10.11'),2);assert.equal(relocated.state.get('Map.1.11.11'),3);
 const random=require('../TOOLS/scenarios/random.cjs');assert.equal(random.wizard(36).seed,670952883);for(const [name,id]of Object.entries(random.offers))assert.equal(random.wizard(random.forOffer(name)).offer,id);
@@ -108,7 +148,10 @@ async function checkReserveShot(run,file){
 }
 async function testNative(){
   const ix=process.argv.indexOf('--base'),nativeBase=process.argv[ix+1];if(ix<0||!nativeBase)throw Error('Native checks need --base <cached campaign>');
-  const campaign=new S.State(layout,S.decode(layout,fs.readFileSync(nativeBase)));
+  const native=fs.readFileSync(nativeBase),decoded=S.decode(layout,native);
+  assert.deepEqual(S.encode(layout,decoded.bytes,decoded.veterans),native);
+  assert.equal(decoded.veterans,undefined);
+  const campaign=new S.State(layout,decoded);
   // Scenarios that test an encounter or continued movement own one open tile.
   const grass=(island,x,y)=>({map:{[island]:{[x]:{[y]:'grass'}}}});
   function castleApproach(slot){

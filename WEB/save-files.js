@@ -4,10 +4,22 @@ const itemHeader=[75,66,50,1]; // KB2, version 1
 const extendedSize=campaignSize+itemHeader.length+5*21;
 
 const shipBlock=[75,66,50,83,1]; // KB2S, version 1
-const campaignSizes=[campaignSize,extendedSize,campaignSize+shipBlock.length,extendedSize+shipBlock.length];
+const islands=5, castlesPerIsland=5;
+const veteranHeader=[75,66,50,86,1,islands]; // KB2V, hero word, wizard bits, castle masks
+const veteranDataSize=3+islands*castlesPerIsland;
+const veteranSize=veteranHeader.length+veteranDataSize;
+if(typeof module!=='undefined')module.exports={veteranHeader,veteranDataSize,islands,castlesPerIsland,validCampaign};
+const oldSizes=[campaignSize,extendedSize,campaignSize+shipBlock.length,extendedSize+shipBlock.length];
+const campaignSizes=oldSizes.concat(oldSizes.map(size=>size+veteranSize));
 
 function validCampaign(bytes){
   if(!campaignSizes.includes(bytes.length))return false;
+  if(!oldSizes.includes(bytes.length)){
+    const start=bytes.length-veteranSize;
+    if(!veteranHeader.every((value,i)=>bytes[start+i]===value) ||
+       bytes[start+veteranHeader.length+1]>3 || bytes.subarray(start+veteranHeader.length+2).some(mask=>mask>31))return false;
+    bytes=bytes.subarray(0,start);
+  }
   if(bytes.length===campaignSize+shipBlock.length || bytes.length===extendedSize+shipBlock.length){
     const start=bytes.length-shipBlock.length;
     if(!shipBlock.every((value,i)=>bytes[start+i]===value))return false;
