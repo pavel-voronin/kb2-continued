@@ -7615,5 +7615,337 @@
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
     "ports": []
+  },
+  "DialogMarkedText.empty": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {},
+    "calls_at_entry": [
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          2,
+          256,
+          "UNIT"
+        ]
+      ]
+    ],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "DialogMarkedText.army": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {},
+    "calls_at_entry": [
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          2,
+          256,
+          "UNIT"
+        ]
+      ]
+    ],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "RenderMarked.empty": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {},
+    "calls_at_entry": [
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          0,
+          0,
+          "UNIT"
+        ]
+      ]
+    ],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "RenderMarked.army": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {},
+    "calls_at_entry": [
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          2,
+          256,
+          "UNIT"
+        ]
+      ]
+    ],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "DrawMarkedText.empty": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {},
+    "calls_at_entry": [
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          1,
+          1,
+          "UNIT"
+        ]
+      ]
+    ],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "DrawMarkedText.army": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {},
+    "calls_at_entry": [
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          1,
+          1,
+          "UNIT"
+        ]
+      ]
+    ],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "FitDialog.empty": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {},
+    "calls_at_entry": [],
+    "creature_delta": {},
+    "buffers": {
+      "column": "00",
+      "row": "00"
+    },
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "FitDialog.army": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {},
+    "calls_at_entry": [],
+    "creature_delta": {},
+    "buffers": {
+      "column": "00",
+      "row": "00"
+    },
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "ArmyStack.empty": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.TextBuffer": [
+        1,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "calls_at_entry": [
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          3,
+          256,
+          "UNIT"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          16,
+          256,
+          "0"
+        ]
+      ]
+    ],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "ArmyStack.army": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Runtime.TextBuffer": [
+        1,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "calls_at_entry": [
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          42,
+          256,
+          "UNIT"
+        ]
+      ],
+      [
+        "KBGFX",
+        "DrawText",
+        [
+          0,
+          55,
+          256,
+          "0"
+        ]
+      ]
+    ],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
   }
 }

@@ -468,6 +468,38 @@ def music_cases():
 
 
 def cases(module):
+    if module == "KBUI":
+        def marked(v):
+            v.fixture()
+            ready(v, v.invoke("DialogBegin", 9))
+            for x, y, text in [(255, 254, "A~bBC~F!"), (75, 253, "~4AB"), (0, 9, "X"),
+                               (0, 0, "~~~Z~"), (0, 1, "~0" + "X" * 80)]:
+                ready(v, v.invoke("DialogMarkedText", x, y, v.string_arg(text)))
+            assert [a for _, n, a in v.calls if n == "DrawColorText"] == [
+                [38, 288, 15, "A"], [39, 288, 11, "BC"], [41, 288, 15, "!"],
+                [77, 320, 4, "A"], [2, 256, 15, "~~Z~"], [2, 264, 0, "X" * 76]]
+            ready(v, v.invoke("DialogMarkedText", 255, 2, v.string_arg("~A" + "Z" * 80)))
+            assert v.calls[-1][2] == [2, 272, 10, "Z" * 76]
+            ready(v, v.invoke("DrawMarkedText", 77, 314, v.string_arg("^4~C1~b234")))
+            assert [a for _, n, a in v.calls[-2:]] == [
+                [77, 314, 76, "1"], [78, 314, 75, "23"]]
+            ready(v, v.invoke("DrawMarkedText", 0, 16, v.string_arg("~B^4A~-B~2^-C^1D~!E^^^Z^")))
+            assert [a for _, n, a in v.calls[-5:]] == [
+                [0,16,75,"A"], [1,16,79,"B"], [2,16,2,"C"], [3,16,18,"D"], [4,16,15,"E^^Z^"]]
+            before = len(v.calls)
+            for x, text in [(0, "~B"), (80, "XX"), (1, "")]:
+                ready(v, v.invoke("DrawMarkedText", x, 16, v.string_arg(text)))
+            ready(v, v.invoke("DialogMarkedText", 0, 9, v.string_arg("~CA")))
+            assert len(v.calls) == before
+            ready(v, v.invoke("DialogMarkedText", 0, 2, v.string_arg("~C!")))
+            assert v.calls[-1][2] == [2, 272, 12, "!"]
+            ready(v, v.invoke("DrawMarkedText", 79, 16, v.string_arg("AB")))
+            assert v.calls[-1][2] == [0, 79, 16, "A"]
+            ready(v, v.invoke("DialogMarkedText", 255, 1, v.string_arg("OK")))
+            assert v.calls[-1][2] == [0, 39, 264, "OK"]
+            ready(v, v.invoke("DrawMarkedText", 2, 8, v.string_arg("A~BB")))
+            assert [a for _, n, a in v.calls[-2:]] == [[2, 0, 15, "A"], [2, 1, 11, "B"]]
+        yield Case("dialog.color-markers", marked)
     if module == "KBRANDOM":
 
         def initialization(v):

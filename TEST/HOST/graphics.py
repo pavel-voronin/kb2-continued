@@ -186,6 +186,26 @@ def cases(module):
 
         yield Case("menu.inverse-and-restore", invert)
 
+        def colored_selection(v):
+            g = v.fixture()
+            g.Runtime.PicturePage = 802
+            v.set_game(g)
+            ready(v, v.invoke("DialogBegin", 9))
+            start = 264 * 80 + 3
+            # White, cyan and black invert to black, red and white.
+            for plane, bits in zip(v.ega.planes, (0xFC, 0xFC, 0xE0, 0xFC)):
+                plane[start] = bits
+            before = [bytes(p) for p in v.ega.planes]
+            ready(v, v.invoke("Highlight", 1, 1, 19))
+            assert [p[start] for p in v.ega.planes] == [0x03, 0x03, 0x1F, 0x03]
+            assert v.ega.planes[0][start + 7 * 80 + 18] == 255
+            assert v.ega.planes[0][start + 19] == 0
+            ready(v, v.invoke("Highlight", 1, 1, 19))
+            assert before == [bytes(p) for p in v.ega.planes]
+            assert (v.ega.gc[3], v.ega.gc[4], v.ega.seq[2]) == (0, 0, 15)
+
+        yield Case("menu.colored-selection", colored_selection)
+
         def groups(v):
             v.fixture()
             ready(v, v.invoke("DialogBegin", 10))
@@ -197,7 +217,8 @@ def cases(module):
                                        (False, [53, 49], 49), (False, [9], 9)]:
                 assert ready(v, v.invoke("ArmyChoice", side, 4, keys=keys)) == result
             ready(v, v.invoke("DialogBegin", 10))
-            ready(v, v.invoke("ArmyItem", True, 1, 4, v.string_arg("A")))
+            ready(v, v.invoke("ArmyStack", True, 1, 4, v.string_arg("1) ~BXXXXXXXXX~-"), 50000))
+            ready(v, v.invoke("ArmyStack", True, 2, 5, v.string_arg("2) X"), 1))
             assert ready(v, v.invoke("ArmyChoice", False, 4)) == 9
             assert ready(v, v.invoke("ArmyChoice", True, 4, keys=[9, 13])) == 49
             ready(v, v.invoke("DialogBegin", 9))
@@ -590,6 +611,44 @@ def cases(module):
 
     yield Case("panel.copy-band", copy_band)
 
+    def header_colors(v):
+        for page, column, x in ((0, 3, 24), (802, 2, 12), (802, 71, 611), (32768, 69, 595)):
+            g = v.fixture()
+            g.Runtime.PicturePage = page
+            g.Runtime.Font[65][:] = bytes([240]) * 8
+            v.set_game(g)
+            ready(v, v.invoke("DrawColorText", column, 8, 0x4B, v.string_arg("AA")))
+            for y in range(5, 13):
+                assert [v.ega.pixel(x + i, y, page & 32768) for i in range(16)] == ([11]*4 + [4]*4)*2
+        ready(v, v.invoke("DrawHeader", 2, 1, 11, v.string_arg("A")))
+        assert v.ega.pixel(20, 5, 32768) == 11
+        ready(v, v.invoke("DrawHeader", 69, 1, 15, v.string_arg("AAAAAAA")))
+        ready(v, v.invoke("DrawHeader", 69, 5, 15, v.string_arg("A")))
+        ready(v, v.invoke("DrawHeader", 2, 0, 15, v.string_arg("")))
+        ready(v, v.invoke("DrawHeader", 79, 1, 15, v.string_arg("A")))
+        ready(v, v.invoke("DrawHeader", 79, 0, 15, v.string_arg("AA")))
+        ready(v, v.invoke("DrawText", False, 3, 40, v.string_arg("")))
+        ready(v, v.invoke("DrawHeader", 79, 0, 15, v.string_arg("")))
+        for column, x in ((2, 12), (69, 595)):
+            for attr in (0x0B, 0x0F, 0x4B, 0xF1, 0x70):
+                for p, plane in enumerate(v.ega.planes):
+                    plane[400:1040] = bytes([0x55 if p & 1 else 0xAA]) * 640
+                g.Runtime.PicturePage = 0
+                v.set_game(g)
+                ready(v, v.invoke("DrawHeader", column, 2, attr, v.string_arg("AA")))
+                for row in range(5, 13):
+                    for dx in range(-8, 24):
+                        pixel = x + 16 + dx
+                        if 0 <= dx < 16:
+                            want = attr & 15 if dx % 8 < 4 else attr >> 4
+                        else:
+                            want = 10 if pixel & 1 else 5
+                        assert v.ega.pixel(pixel, row, 0) == want, (column, attr, dx)
+                assert v.ega.gc[8] == 255 and v.ega.gc[3] == v.ega.gc[1] == 0
+        ready(v, v.invoke("MaskedGlyphs", 0, 0, v.string_arg("")))
+
+    yield Case("text.header-colors", header_colors)
+
     def adventure_header(v):
         g = v.fixture()
         g.Runtime.Font[65][:] = bytes([255]) * 8
@@ -760,6 +819,29 @@ def cases(module):
             assert v.ega.pixel(x - 1, y, page) == 0
 
     yield Case("tile.field-and-back-page-origins", tile_origins)
+
+    for back in range(16):
+        def palette(v, back=back):
+            g = v.fixture()
+            glyph = bytes((128, 64, 32, 16, 8, 4, 2, 1))
+            g.Runtime.Font[49][:] = glyph
+            g.Runtime.Font[32][:] = bytes(8)
+            v.set_game(g)
+            text = v.string_arg("1 1")
+            ready(v, v.invoke("DrawColorText", 2, 74, 0, v.string_arg("")))
+            for page in (0, 32768):
+                g.Runtime.PicturePage = page
+                v.set_game(g)
+                for ink in range(16):
+                    ready(v, v.invoke("DrawColorText", 2, 74, back * 16 + ink, text))
+                    assert v.ega.seq[2] == 15
+                    for index, plane in enumerate(v.ega.planes):
+                        bg = 255 if back & (1 << index) else 0
+                        for row, bits in enumerate(glyph):
+                            offset = page + (74 + row) * 80 + 2
+                            expected = (bits if ink & (1 << index) else 0) | (bg & ~bits)
+                            assert plane[offset:offset + 4] == bytes([expected, bg, expected, 0])
+        yield Case(f"text.palette.background-{back}", palette)
 
     def disabled_text(v):
         g = v.fixture()

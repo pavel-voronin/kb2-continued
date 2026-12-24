@@ -16,12 +16,15 @@ const
   MenuTreasure = 128;
 
 procedure ArmyItem(Peer: boolean; Number, Row: byte; const Text: string);
+procedure ArmyStack(Peer: boolean; Number, Row: byte; const Text: string; Count: word);
 function ArmyChoice(Peer: boolean; Row: byte): byte;
 procedure Ask(Row: byte; const Question: string);
 
 procedure DialogBegin(Rows: byte);
 procedure DialogClose;
 procedure DialogText(Selected: boolean; Column, Row: byte; const Text: string);
+procedure DrawMarkedText(X: byte; Y: word; const Text: string);
+procedure DialogMarkedText(Column, Row: byte; const Text: string);
 procedure DialogTitle(const Text: string);
 procedure DialogMessage(const Text: string);
 procedure DialogValue(Row: byte; const Caption, Value: string);
@@ -72,7 +75,9 @@ end;
 
 const
   DialogRows: byte = DialogMin;
+  EgaDigits: string[16] = '0123456789ABCDEF';
   DialogWidth = 78;
+  TextWidth = DialogWidth - 2;
   DialogY: word = 256;
   MenuDisabled: word = 0;
   MenuLast: byte = 0;
@@ -83,6 +88,7 @@ const
   MenuRow: byte = 1;
   MenuColumn: byte = 0;
   MenuWidth: byte = 0;
+  ArmyColumn: array[boolean] of byte = (1, 40);
   ArmyMask: array[boolean] of byte = (0, 0);
 
 
@@ -175,26 +181,123 @@ begin
   Game.Runtime.PicturePage := Page;
 end;
 
-procedure DialogText(Selected: boolean; Column, Row: byte; const Text: string);
-var
-  Page: word;
-  Width: byte;
+function FitDialog(var Column, Row: byte; N: byte): byte;
 begin
   if Row = DialogFooter then Row := DialogRows - 1
   else if Row = DialogMiddle then Row := DialogRows shr 1;
-  Width := DialogWidth - 2;
   if Column = DialogCenter then
-    if Length(Text) < Width then Column := (Width - Length(Text)) shr 1
+    if N < TextWidth then Column := (TextWidth - N) shr 1
     else Column := 0;
-  if (Row >= DialogRows) or (Column >= Width) or (Length(Text) = 0) then Exit;
-  if Length(Text) > Width - Column then RowEnd[Row] := Width
-  else if Column + Length(Text) > RowEnd[Row] then RowEnd[Row] := Column + Length(Text);
+  if (N = 0) or (Row >= DialogRows) or (Column >= TextWidth) then N := 0
+  else
+  begin
+    if N > TextWidth - Column then N := TextWidth - Column;
+    if Column + N > RowEnd[Row] then RowEnd[Row] := Column + N;
+  end;
+  FitDialog := N;
+end;
+
+procedure DialogText(Selected: boolean; Column, Row: byte; const Text: string);
+var
+  Page: word;
+  N: byte;
+begin
+  N := FitDialog(Column, Row, Length(Text));
+  if N = 0 then Exit;
   Page := Game.Runtime.PicturePage;
   Game.Runtime.PicturePage := Page and BackPage;
-  if Length(Text) > Width - Column then
-    DrawText(Selected, Column + 2, DialogY + Row * 8, Copy(Text, 1, Width - Column))
+  if N < Length(Text) then DrawText(Selected, Column + 2, DialogY + Row * 8, Copy(Text, 1, N))
   else DrawText(Selected, Column + 2, DialogY + Row * 8, Text);
   Game.Runtime.PicturePage := Page;
+end;
+
+procedure RenderMarked(Dialog: boolean; Column: byte; Row: word; const Text: string);
+var
+  Plain: string[80];
+  Colors: array[1..80] of byte;
+  I, Page: word;
+  Attribute, Code, First, N, Width, Line: byte;
+  Marker, Next: char;
+begin
+  if Dialog then Width := TextWidth else Width := 80;
+  if (Column >= Width) and not (Dialog and (Column = DialogCenter)) then Exit;
+  if (Pos('~', Text) = 0) and (Pos('^', Text) = 0) then
+  begin
+    if Dialog then DialogText(false, Column, Row, Text)
+    else if Text <> '' then DrawText(false, Column, Row, Copy(Text, 1, Width - Column));
+    Exit;
+  end;
+
+  { ~ ink, ^ background, - resets one component, ~! resets both.
+    Double either marker to print it. Unknown sequences stay literal. }
+  Attribute := $0F;
+  N := 0;
+  I := 1;
+  while (I <= Length(Text)) and (N < Width) do
+  begin
+    Marker := Text[I];
+    Inc(I);
+    if (Marker in ['~', '^']) and (I <= Length(Text)) then
+    begin
+      Next := Text[I];
+      Code := Pos(UpCase(Next), EgaDigits);
+      if (Code <> 0) or (Next = '-') or ((Marker = '~') and (Next = '!')) then
+      begin
+        if Next = '!' then Attribute := $0F
+        else if Marker = '~' then
+        begin
+          if Next = '-' then Code := 16;
+          Attribute := (Attribute and $F0) or (Code - 1);
+        end
+        else
+        begin
+          if Next = '-' then Code := 1;
+          Attribute := (Attribute and $0F) or ((Code - 1) shl 4);
+        end;
+        Inc(I);
+        Marker := #0;
+      end
+      else if Next = Marker then Inc(I);
+    end;
+    if Marker <> #0 then
+    begin
+      Inc(N);
+      Plain[N] := Marker;
+      Colors[N] := Attribute;
+    end;
+  end;
+  if N = 0 then Exit;
+  Page := Game.Runtime.PicturePage;
+  if Dialog then
+  begin
+    Line := Row;
+    N := FitDialog(Column, Line, N);
+    if N = 0 then Exit;
+    Game.Runtime.PicturePage := Page and BackPage;
+    Inc(Column, 2);
+    Row := DialogY + Line * 8;
+  end
+  else if N > Width - Column then N := Width - Column;
+  Plain[0] := Chr(N);
+  I := 1;
+  while I <= N do
+  begin
+    First := I;
+    repeat Inc(I) until (I > N) or (Colors[I] <> Colors[First]);
+    if Row = 8 then DrawHeader(Column, First - 1, Colors[First], Copy(Plain, First, I - First))
+    else DrawColorText(Column + First - 1, Row, Colors[First], Copy(Plain, First, I - First));
+  end;
+  Game.Runtime.PicturePage := Page;
+end;
+
+procedure DrawMarkedText(X: byte; Y: word; const Text: string);
+begin
+  RenderMarked(false, X, Y, Text);
+end;
+
+procedure DialogMarkedText(Column, Row: byte; const Text: string);
+begin
+  RenderMarked(true, Column, Row, Text);
 end;
 
 procedure DialogTitle(const Text: string);
@@ -265,7 +368,14 @@ end;
 procedure ArmyItem(Peer: boolean; Number, Row: byte; const Text: string);
 begin
   ArmyMask[Peer] := ArmyMask[Peer] or (1 shl Number);
-  DialogText(false, 1 + Ord(Peer) * 39, Row, Text);
+  DialogMarkedText(ArmyColumn[Peer], Row, Text);
+end;
+
+procedure ArmyStack(Peer: boolean; Number, Row: byte; const Text: string; Count: word);
+begin
+  ArmyItem(Peer, Number, Row, Text);
+  Str(Count, Game.Runtime.TextBuffer);
+  DialogText(false, ArmyColumn[Peer] + 13, Row, Game.Runtime.TextBuffer);
 end;
 
 { XOR each plane with its latch. Repeating this restores the original
@@ -360,7 +470,7 @@ var
     if Options and MenuQuestion <> 0 then
       Highlight(AnswerColumn[Item], Row, Item + 3)
     else if Options and MenuColumns <> 0 then
-      Highlight(1 + 39 * Ord(Options and MenuRight <> 0), Row + Item - 1, 19)
+      Highlight(ArmyColumn[Options and MenuRight <> 0], Row + Item - 1, 19)
     else Highlight(MenuColumn, Row + Item - First, Width);
   end;
 

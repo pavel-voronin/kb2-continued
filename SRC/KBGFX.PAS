@@ -4,6 +4,7 @@ unit KBGfx;
 interface
 
 const
+  WarningBack = $40;
   ScreenBytes = 80 * 350;
   BackPage = 32768;
   RimLeft = 1;
@@ -30,6 +31,8 @@ procedure SetVideoPage(Page: byte);
 
 procedure LoadScreenPicture;
 
+procedure DrawHeader(X, Skip, Attribute: byte; Text: string);
+procedure DrawColorText(X: byte; Y: word; Attribute: byte; const Text: string);
 procedure DrawDisabledText(X: byte; Y: word; Text: string);
 
 procedure DrawText(Highlighted: boolean; X: byte; Y: word; Text: string);
@@ -208,116 +211,206 @@ begin
     end;
 end;
 
-{ В строке экрана 80 байт, в знаке 8 строк. }
-procedure DrawText(Highlighted: boolean; X: byte; Y: word; Text: string);
+{ Header positions refer to the start of the whole line. Skip counts
+  visible characters before this run, even across changes of colour. }
+{ Маска EGA сохраняет соседние пиксели из защелок. }
+procedure MaskedGlyphs(Address: word; Invert: byte; Text: string);
 begin
   asm
-    mov bx, sp
     mov ax, $a000
     mov es, ax
-    mov dx, word ptr [bp + $a]
-    mov ax, $50
-    mul dx
-    mov dl, byte ptr [bp + $c]
-    xor dh, dh
-    mov di, dx
-    add di, ax
-    mov dx, word ptr Game.Runtime.PicturePage
-    cmp word ptr [bp + $a], 8
-    jne @TextPage
-    sub di, 240
-    and dx, BackPage
-    cmp word ptr Game.Runtime.PicturePage, FieldOrigin
-    jne @TextPage
-    cmp byte ptr [bp + $c], 64
-    jb @TextPage
-    mov dx, 5
-  @TextPage:
-    add di, dx
-    mov cl, byte ptr ss:[bx]
-    xor ch, ch
-    mov dx, $3c4
-    mov ax, $f02
-    out dx, ax
-
-    { The original prompt starts 12 pixels from the frame. The
-      right counter ends immediately before the five-pixel border. }
-    cmp word ptr [bp + $a], 8
-    jne @DrawGlyph
-    cmp byte ptr [bp + $c], 2
-    jne @CheckCounter
-    dec di
-    mov dx, $0ff0
-    jmp @Header
-  @CheckCounter:
-    cmp byte ptr [bp + $c], 69
-    jne @FieldCounter
-    add di, 5
-    jmp @Counter
-  @FieldCounter:
-    cmp word ptr Game.Runtime.PicturePage, FieldOrigin
-    jne @DrawGlyph
-    cmp byte ptr [bp + $c], 64
-    jb @DrawGlyph
-  @Counter:
-    mov dx, $1fe0
-  @Header:
+    mov di, Address
+    mov dl, Invert
+    lea bx, Text
+    mov ch, ss:[bx]
+    or ch, ch
+    jz @Done
+  @Char:
     inc bx
-    mov al, byte ptr ss:[bx]
+    mov al, ss:[bx]
     xor ah, ah
     shl ax, 3
     lea si, Game.Runtime.Font
     add si, ax
-    push cx
-    push di
-    push bx
-    mov cx, 8
-  @HeaderRow:
+    mov cl, 8
+  @Row:
+    mov al, es:[di]
     lodsb
-    xor ah, ah
-    ror ax, 3
-    cmp dx, $0ff0
-    jne @Merge
-    ror ax, 1
-  @Merge:
-    mov bx, es:[di]
-    and bx, dx
-    or ax, bx
-    mov es:[di], ax
-    add di, 80
-    loop @HeaderRow
-    pop bx
-    pop di
-    inc di
-    pop cx
-    loop @Header
-    cmp di, 5 * 80 + 79
-    jne @SkipGlyphs
+    xor al, dl
+    stosb
+    add di, 79
+    dec cl
+    jnz @Row
+    sub di, 639
+    dec ch
+    jnz @Char
+  @Done:
+  end;
+end;
+
+procedure DrawHeader(X, Skip, Attribute: byte; Text: string);
+var
+  Start, Mask: word;
+  Shift, Ink, Back, Inverse: byte;
+
+  procedure ShiftedGlyphs(Invert: byte);
+  begin
+    PortW[$3CE] := (Word(255 shr Shift) shl 8) or 8;
+    MaskedGlyphs(Start, Invert, Text);
+    PortW[$3CE] := (Mask and $00FF) shl 8 or 8;
+    MaskedGlyphs(Start + 1, Invert, Text);
+  end;
+
+begin
+  if X = 2 then
+  begin
+    Dec(X);
+    Shift := 4;
+    Mask := $0FF0;
+  end
+  else if (X = 69) or ((Game.Runtime.PicturePage = FieldOrigin) and (X >= 64)) then
+  begin
+    Inc(X, 5);
+    Shift := 3;
+    Mask := $1FE0;
+  end
+  else
+  begin
+    Start := Game.Runtime.PicturePage;
+    Game.Runtime.PicturePage := Start and BackPage;
+    if X + Skip < 80 then
+    begin
+      if Length(Text) > 80 - X - Skip then Text[0] := Chr(80 - X - Skip);
+      DrawColorText(X + Skip, 5, Attribute, Text);
+    end;
+    Game.Runtime.PicturePage := Start;
+    Exit;
+  end;
+  Inc(X, Skip);
+  if X >= 79 then Exit;
+  if Length(Text) > 79 - X then Text[0] := Chr(79 - X);
+  if Text = '' then Exit;
+  Start := (Game.Runtime.PicturePage and BackPage) + 5 * 80 + X;
+  if (Attribute = $0F) and (Skip = 0) then
+  begin
+    PortW[$3C4] := $0F02;
+    asm
+      mov ax, $a000
+      mov es, ax
+      mov di, Start
+      lea bx, Text
+      mov cl, Shift
+      mov ch, ss:[bx]
+      mov dx, Mask
+    @Header:
+      inc bx
+      mov al, ss:[bx]
+      xor ah, ah
+      shl ax, 3
+      lea si, Game.Runtime.Font
+      add si, ax
+      push cx
+      push bx
+      mov ch, 8
+    @HeaderRow:
+      lodsb
+      xor ah, ah
+      ror ax, cl
+      mov bx, es:[di]
+      and bx, dx
+      or ax, bx
+      stosw
+      add di, 78
+      dec ch
+      jnz @HeaderRow
+      pop bx
+      sub di, 639
+      pop cx
+      dec ch
+      jnz @Header
+    end;
+  end
+  else
+  begin
+    { Сдвиг выполняет EGA. Отдельно выводим обе части каждого знака. }
+    Ink := Attribute and 15;
+    Back := Attribute shr 4;
+    PortW[$3CE] := Word(Shift) shl 8 or 3;
+    PortW[$3CE] := Word(Back) shl 8;
+    PortW[$3CE] := (Word(15 xor Ink xor Back) shl 8) or 1;
+    ShiftedGlyphs(0);
+    PortW[$3CE] := 1;
+    PortW[$3CE] := 0;
+    Inverse := Back and not Ink;
+    if Inverse <> 0 then
+    begin
+      PortW[$3C4] := Word(Inverse) shl 8 or 2;
+      ShiftedGlyphs(255);
+    end;
+    PortW[$3CE] := 3;
+    PortW[$3CE] := $FF08;
+  end;
+  PortW[$3CE] := 4;
+  PortW[$3C4] := $0F02;
+  if (Start + Length(Text) = 5 * 80 + 79) and (Shift = 3) then
+  begin
     { Keep the three grey pixels of the right border in plane 3. }
-    mov ax, $0802
+    asm
+      mov ax, $0802
+      mov dx, $3c4
+      out dx, ax
+      mov ax, $a000
+      mov es, ax
+      mov di, 479
+      mov cx, 8
+    @RightEdge:
+      and byte ptr es:[di], $e3
+      add di, 80
+      loop @RightEdge
+      mov ax, $0f02
+      out dx, ax
+    end;
+  end;
+end;
+
+{ В строке экрана 80 байт, в знаке 8 строк. }
+procedure DrawText(Highlighted: boolean; X: byte; Y: word; Text: string);
+begin
+  asm
+    cmp Y, 8
+    jne @GlyphLine
+    push word ptr X
+    push 0
+    push $0F
+    push ss
+    lea ax, Text
+    push ax
+    call DrawHeader
+    jmp @Done
+  @GlyphLine:
+    mov bx, sp
+    mov ax, $a000
+    mov es, ax
+    mov ax, 80
+    mul Y
+    add al, X
+    adc ah, 0
+    mov di, ax
+    add di, word ptr Game.Runtime.PicturePage
+    mov cl, byte ptr ss:[bx]
+    xor ch, ch
+    jcxz @Done
     mov dx, $3c4
+    mov ax, $f02
     out dx, ax
-    mov cx, 8
-  @RightEdge:
-    and byte ptr es:[di], $e3
-    add di, 80
-    loop @RightEdge
-    mov ax, $0f02
-    out dx, ax
-  @SkipGlyphs:
-    jmp @TextDone
 
   @DrawGlyph:
+    mov si, word ptr ss:[bx]
     inc bx
-    mov al, byte ptr ss:[bx]
-    xor ah, ah
-    shl ax, 1
-    shl ax, 1
-    shl ax, 1
-    lea si, Game.Runtime.Font
-    add si, ax
+    shr si, 8
+    shl si, 3
+    add si, offset Game.Runtime.Font
     movsb
-    push di
     add di, $4f
     movsb
     add di, $4f
@@ -332,7 +425,7 @@ begin
     movsb
     add di, $4f
     movsb
-    pop di
+    sub di, 560
     cmp byte ptr [bp + $e], 0
     je @GlyphDone
     push di
@@ -361,8 +454,40 @@ begin
 
   @GlyphDone:
     loop @DrawGlyph
-  @TextDone:
+  @Done:
   end;
+end;
+
+procedure DrawColorText(X: byte; Y: word; Attribute: byte; const Text: string);
+var
+  Ink, Back, Mask: byte;
+begin
+  if Text = '' then Exit;
+  if Y = 8 then
+  begin
+    DrawHeader(X, 0, Attribute, Text);
+    Exit;
+  end;
+  if Attribute = $0F then
+  begin
+    DrawText(false, X, Y, Text);
+    Exit;
+  end;
+  Ink := Attribute and 15;
+  Back := Attribute shr 4;
+  { Equal bits of ink and paper are constant on the entire EGA plane. }
+  PortW[$3CE] := Word(Back) shl 8;
+  PortW[$3CE] := (Word(15 xor Ink xor Back) shl 8) or 1;
+  DrawText(false, X, Y, Text);
+  PortW[$3CE] := 1;
+  PortW[$3CE] := 0;
+  Mask := Back and not Ink;
+  if Mask <> 0 then
+  begin
+    PortW[$3C4] := (Word(Mask) shl 8) or 2;
+    MaskedGlyphs(Game.Runtime.PicturePage + Y * 80 + X, 255, Text);
+  end;
+  PortW[$3C4] := $0F02;
 end;
 
 procedure DrawDisabledText(X: byte; Y: word; Text: string);
