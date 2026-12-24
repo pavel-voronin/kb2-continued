@@ -40,7 +40,7 @@ begin
   Combat.FrozenEnemySlot := 100;
   Combat.EnemyPhaseFinished := true;
   Game.Runtime.BattleResult := 0;
-  Combat.DemonResists := 0;
+  Combat.CyclopsResists := 0;
   Combat.DragonResists := 0;
 
   for Combat.MainI := 25 to 29 do Combat.MutantResists[Combat.MainI] := 0;

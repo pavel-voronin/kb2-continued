@@ -2,7 +2,7 @@
 // once offline from initialized army signatures; never scan a running browser.
 const {State}=require('./semantic.cjs');
 const {wait}=require('./headless.cjs');
-const allowed=['player','enemy','terrain','cursor','roundMagicReady','enemyPhaseFinished','demonHalved','mutantResists','dragonResists','demonResists','frozenEnemySlot','retaliations','poison','leadershipLimit','vampireInitialCount','maxReserve','uncontrolled','canMove'];
+const allowed=['player','enemy','terrain','cursor','roundMagicReady','enemyPhaseFinished','demonHalved','mutantResists','dragonResists','cyclopsResists','frozenEnemySlot','retaliations','poison','leadershipLimit','vampireInitialCount','maxReserve','uncontrolled','canMove'];
 const units=['count','hitPoints','attackPower','initialCount','shots','canFly','position'];
 function bind(run){
   const schema=run.layout.battle,player=schema.fields.Player,unit=player.item,signature=Buffer.alloc(5);

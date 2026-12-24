@@ -45,7 +45,7 @@ begin
           Put(DefenderHP, SizeOf(DefenderHP));
           Put(Combat.DemonHalved, 1);
           Put(Combat.DragonResists, 1);
-          Put(Combat.DemonResists, 1);
+          Put(Combat.CyclopsResists, 1);
           Put(Combat.MutantResists, SizeOf(Combat.MutantResists));
           Put(RandSeed, SizeOf(RandSeed));
         end;

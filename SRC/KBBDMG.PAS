@@ -206,10 +206,10 @@ begin
       Inc(Combat.DragonResists);
     end;
 
-    24: if Combat.DemonResists < 4 then
+    24: if Combat.CyclopsResists < 4 then
     begin
       Damage := 0;
-      Inc(Combat.DemonResists);
+      Inc(Combat.CyclopsResists);
     end;
 
     25..29: if Combat.MutantResists[Defender] < 4 then

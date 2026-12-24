@@ -1087,7 +1087,7 @@ def cases(module):
                         args=[attacker, defender, 51, 10000],
                         changes={
                             "Combat.DragonResists": 6 if spent else 0,
-                            "Combat.DemonResists": 4 if spent else 0,
+                            "Combat.CyclopsResists": 4 if spent else 0,
                             "Combat.MutantResists.0": 4 if spent else 0,
                             "Campaign.WeeklySpecies": attacker if spent else 100,
                         },

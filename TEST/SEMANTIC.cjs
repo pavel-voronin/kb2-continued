@@ -44,7 +44,7 @@ for(const [patch,pattern]of [
   [{army:{mutants:{25:{appearance:30}}}},/0..24/],
   [{world:{towns:{1:{1:{x:20,y:20}},2:{x:20,y:20}}}},/Unknown|object|index/]
 ])assert.throws(()=>compile(patch),pattern);
-const battle=compile({army:{active:[{species:'ЭЛЬФЫ',count:40}]},view:{kind:'battle',target:'army',slot:0},battle:{enemies:[{species:'СКЕЛЕТЫ',count:15},{species:'ЗОМБИ',count:10}],player:{0:{shots:1,hitPoints:300,initialCount:40}},poison:{0:2}}});
+const battle=compile({army:{active:[{species:'ЭЛЬФЫ',count:40}]},view:{kind:'battle',target:'army',slot:0},battle:{enemies:[{species:'СКЕЛЕТЫ',count:15},{species:'ЗОМБИ',count:10}],player:{0:{shots:1,hitPoints:300,initialCount:40}},poison:{0:2},cyclopsResists:2}});
 assert.equal(battle.state.get('WanderingArmies.1.0.Species.0'),3);assert.equal(battle.state.get('WanderingArmies.1.0.Counts.1'),10);
 console.log('PASS semantic fields, packing, all domains, names, derived state and rejection checks');
 async function checkBattleRepaint(run,file){
@@ -89,7 +89,7 @@ async function testNative(){
     {id:'world',title:'Составное состояние',hero:{leadership:100000},economy:{gold:123456,cargo:{'ЖЕМЧУГ':5},carpenters:4},army:{active:[{species:'ЭЛЬФЫ',count:40}],reserve:[{species:'ДРАКОНЫ',count:1}],siegeEngineOwned:true},magic:{magicPower:12,scrolls:{'МОРОЗ':2},spellAvailable:{$all:true}},progress:{localMapOwned:{1:true},relics:{2:{owned:true}}},calendar:{weeks:12,days:1,extraDays:8},ship:{shipOwned:true},world:worldExit,view:{kind:'world'}},
     {id:'town',title:'Рынок города',economy:{gold:9000},runtime:{goodsStock:{$all:1},goodsBuyPrices:{$all:100},goodsSellPrices:{$all:90}},view:{kind:'dialog',target:'town',slot:1,section:'goods'}},
     {id:'castle',title:'Карта замка куплена',economy:{gold:9000},progress:{localMapOwned:{1:true}},world:castleApproach(1),view:{kind:'dialog',target:'castle',slot:1}},
-    {id:'battle',title:'Бой с ограниченным боезапасом',hero:{leadership:100000},army:{active:[{species:'ЭЛЬФЫ',count:40}],reserve:[]},view:{kind:'battle',target:'army',slot:0},battle:{enemies:[{species:'СКЕЛЕТЫ',count:15},{species:'ЗОМБИ',count:10}],player:{0:{shots:1,hitPoints:300,initialCount:40}},poison:{0:2}}},
+    {id:'battle',title:'Бой с ограниченным боезапасом',hero:{leadership:100000},army:{active:[{species:'ЭЛЬФЫ',count:40}],reserve:[]},view:{kind:'battle',target:'army',slot:0},battle:{enemies:[{species:'СКЕЛЕТЫ',count:15},{species:'ЗОМБИ',count:10}],player:{0:{shots:1,hitPoints:300,initialCount:40}},poison:{0:2},cyclopsResists:2}},
     {id:'battle-field',title:'Бой двух отрядов с резервом',hero:{leadership:100000},army:{active:[{species:'ЭЛЬФЫ',count:40},{species:'ДРАКОНЫ',count:2}],reserve:[{species:'СКЕЛЕТЫ',count:20}]},magic:{magicPower:12,scrolls:{'МОРОЗ':2}},view:{kind:'battle',target:'army',slot:0},battle:{enemies:[{species:'СКЕЛЕТЫ',count:15},{species:'ЗОМБИ',count:10}]}},
     {id:'single',title:'Бой с одним отрядом',hero:{leadership:100000},army:{active:[{species:'ЭЛЬФЫ',count:40}],reserve:[]},view:{kind:'battle',target:'army',slot:0},battle:{enemies:[{species:'СКЕЛЕТЫ',count:15}],player:{0:{shots:0,position:{x:1,y:0}}},enemy:{0:{position:{x:4,y:4}}},terrain:{'3,2':'forest'}}},
     {id:'siege',title:'Осада',hero:{leadership:100000},army:{active:[{species:'ЭЛЬФЫ',count:40}],reserve:[]},world:castleApproach(2),view:{kind:'battle',target:'castle',slot:2},battle:{enemies:[{species:'СКЕЛЕТЫ',count:15},{species:'ЗОМБИ',count:10}]}},

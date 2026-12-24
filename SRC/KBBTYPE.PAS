@@ -56,7 +56,7 @@ type
     UnknownAfterMoveFlags: byte;
     MutantResists: array[25..29] of byte;
     UnknownAfterMutantResists: byte;
-    DragonResists, DemonResists: byte;
+    DragonResists, CyclopsResists: byte;
     TeleportY, TeleportX: byte;
     TargetY: byte;
     Cell: byte;
