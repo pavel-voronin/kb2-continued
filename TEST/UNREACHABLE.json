@@ -11,10 +11,10 @@
     "KBBRES": "4240804f9f5232d8e6dc3aa742784daf672277f1bc0d477286c9a260ebfad939",
     "KBBTYPE": "bb6f5be164b353c3a2e1131701954680d93ddcc3d0b8958d007387f618f3b459",
     "KBCAL": "f1958c69e13099c6a7434ede9bb6d26ceb9e7a8bc9f04d711acdd8598543b5b8",
-    "KBCASTLE": "ab012228e524dd51647d0dbd3fe69e1e321cbce72149cbcfb4264efd1a102997",
+    "KBCASTLE": "7921eefd1e33aa90d89557fc8f985109a772deda493893a9cbaed9031314ff64",
     "KBEVENTS": "27c09ff100e5c09bdee7f0de58d996403cf610df30b5f91cd41b8bf5425a2da1",
     "KBGEN": "3f64c22939ae766945eac6e9ffe94ccda683ae1ae068728ae0799c4fd2f56b06",
-    "KBMAGIC": "fdcc9e5a928e9645f14998254557cba1b048012e130fa8f710b27af39becb700",
+    "KBMAGIC": "8ae8be29288a8d73eccf228a897f0e8db98392681195ecf348650112f6efde20",
     "KBPLAYER": "81413a27c76c933f5e303e3374f0ee27d6b5369522780574dc9fd7727cde4d49",
     "KBSCROLL": "0deacc86198619c466bac0f8c98207322acbbd889c5a5566e934ea151c93ebc6",
     "KBSTART": "86e59bb9d7076de2b1af709d90e9938bc574c9befb0400748ebe40b7f07969c8",
@@ -674,8 +674,8 @@
       "points": [
         {
           "module": "KBCASTLE",
-          "local_id": 423,
-          "line": 482,
+          "local_id": 424,
+          "line": 483,
           "shape": {
             "routine": "castlevisit",
             "kind": "case-unmatched",
@@ -816,8 +816,8 @@
       "points": [
         {
           "module": "KBMAGIC",
-          "local_id": 286,
-          "line": 318,
+          "local_id": 287,
+          "line": 319,
           "shape": {
             "routine": "adventuremagic",
             "kind": "case-unmatched",

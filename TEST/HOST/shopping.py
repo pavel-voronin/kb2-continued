@@ -39,6 +39,7 @@ def cases(module):
             def summon(v, count=count, expected=expected, spent=spent):
                 g = preset(v)
                 g.Campaign.MagicPower = 1
+                g.Campaign.Flags.ArmyAvailable = count is not None or expected is None
                 g.Campaign.Scrolls[4] = 1
                 if count is not None:
                     g.Campaign.Army[0].Species = 0
@@ -60,6 +61,7 @@ def cases(module):
                 assert actual == army, actual
                 assert after.Campaign.Scrolls[4] == 1 - spent, after.Campaign.Scrolls[4]
                 assert after.Runtime.MagicCastSucceeded == spent
+                assert after.Campaign.Flags.ArmyAvailable
 
             yield Case(f"summon-army.{label}", summon)
 
@@ -310,6 +312,21 @@ def cases(module):
             for col in counts:
                 assert any(x <= col and col + 5 <= x + width for x, width in marks), (col, marks)
         yield Case("garrison.veteran-width", veteran_width)
+
+        def last_stack(v):
+            g = preset(v)
+            for unit in g.Campaign.Army:
+                unit.Species = 100
+            g.Campaign.Flags.ArmyAvailable = False
+            c = g.Campaign.Castles[0][0]
+            c.Owned, c.Species[0], c.Counts[0] = True, 5, 20
+            v.set_game(g)
+            v.cpu.mem_write(v.addresses[7][0], bytes([1]))
+            ready(v, v.invoke("CastleVisit", keys=[49, 27]))
+            assert v.game().Campaign.Army[0].Count == 20 and v.game().Campaign.Flags.ArmyAvailable
+            ready(v, v.invoke("CastleVisit", keys=[9, 49, 27]))
+            assert v.game().Campaign.Army[0].Species == 100 and not v.game().Campaign.Flags.ArmyAvailable
+        yield Case("garrison.last-stack", last_stack)
 
         for deposit in (False, True):
             for mismatch, count in ((True, 10), (True, 65535), (False, 10), (False, 65534), (False, 65535)):

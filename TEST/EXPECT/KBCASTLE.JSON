@@ -4801,6 +4801,8 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.Flags.ArmyAvailable": 1,
+      "Runtime.LastScan": 48,
       "Runtime.TextBuffer": [
         1,
         51,
@@ -4828,8 +4830,7 @@
         0,
         0,
         0
-      ],
-      "Runtime.LastScan": 48
+      ]
     },
     "calls_at_entry": [
       [
@@ -5050,6 +5051,8 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.Flags.ArmyAvailable": 1,
+      "Runtime.LastScan": 48,
       "Runtime.TextBuffer": [
         1,
         51,
@@ -5077,8 +5080,7 @@
         0,
         0,
         0
-      ],
-      "Runtime.LastScan": 48
+      ]
     },
     "calls_at_entry": [
       [

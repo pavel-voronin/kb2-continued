@@ -204,6 +204,7 @@ begin
             CopyRecord(0, Slot, 8640, Game.Runtime.PictureBanks[11], Game.Runtime.PictureBanks[10]);
           end;
         end;
+        Game.Campaign.Flags.ArmyAvailable := true;
         Dec(Game.Campaign.Scrolls[4]);
         Game.Runtime.MagicCastSucceeded := true;
       end;

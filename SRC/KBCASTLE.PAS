@@ -404,6 +404,7 @@ begin
     end;
   end;
 
+  Game.Campaign.Flags.ArmyAvailable := ArmySlots <> 0;
   Game.Veterans.Castles[Game.Campaign.Island, Slot] := EnemyVeterans;
   Game.Runtime.LastScan := 48;
   HeaderPrompt(0);
