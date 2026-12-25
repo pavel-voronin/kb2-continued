@@ -154,7 +154,7 @@ class UnitVM(VM):
             "CopyVideo", "SaveVideo", "FreeVideo", "FindVideo", "CopyBand"
         ):
             return
-        if entry and entry[0] == "KBBRES" and entry[1]["name"] == "ControlledCount":
+        if entry and entry[0] == "KBBDMG" and entry[1]["name"] == "CheckDefeat":
             return
         if entry and entry[0] == "KBVET":
             return

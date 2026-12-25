@@ -6,7 +6,6 @@ interface
 uses KBBType;
 
 procedure ReserveMenu(var Combat: TBattleState);
-function ControlledCount(Species: byte): word;
 procedure CheckLeadership(var Combat: TBattleState);
 procedure UncontrolledTurn(var Combat: TBattleState);
 procedure MarkPlayerUnits(var Combat: TBattleState);
@@ -63,61 +62,57 @@ end;
 procedure ChangeReserve;
 label
   Finished;
-
 var
-  Y, Slot, Bit: byte;
-
+  Source, Dest, Limit, Y, Bit: byte;
 begin
   Val(Chr(Game.Runtime.LastScan), ReserveState.Count, Game.Runtime.BattleTextColumn);
   if ReserveState.ReserveMode then
   begin
-    if Combat.Player[ReserveState.ReserveSlots[ReserveState.Count]].Species < 100 then
-      for Slot := 0 to 4 do
-        if Combat.Player[Slot].Species = 100 then
-        begin
-          Y := 0;
-
-          while (Y < 5) and (Game.Runtime.BattleField[0, Y] > 0) do Inc(Y);
-          if Y = 5 then goto Finished;
-          Bit := 1 shl (ReserveState.ReserveSlots[ReserveState.Count] - 5);
-          Combat.CanMove[Slot] := Combat.ReserveSpent and Bit = 0;
-          Combat.ReserveSpent := Combat.ReserveSpent and not Bit;
-          MoveVeteran(ReserveState.ReserveSlots[ReserveState.Count], Slot);
-          Combat.Player[Slot] := Combat.Player[ReserveState.ReserveSlots[ReserveState.Count]];
-          Game.Runtime.BattleField[0, Y] := Slot * 3 + 112;
-          Game.Runtime.BattleDistances[0, Y] := Combat.Player[Slot].Count;
-          Combat.Player[ReserveState.ReserveSlots[ReserveState.Count]].Species := 100;
-          Changed := true;
-          goto Finished;
-        end;
+    Source := ReserveState.ReserveSlots[ReserveState.Count];
+    Dest := 0;
+    Limit := 5;
   end
   else
   begin
-    if Combat.Player[ReserveState.ActiveSlots[ReserveState.Count]].Species < 100 then
-      for Slot := 5 to 9 do
-        if Combat.Player[Slot].Species = 100 then
-        begin
-          FindUnitCell(ReserveState.ActiveSlots[ReserveState.Count], 112, ReserveState.FieldX, Y);
-          Game.Runtime.BattleField[ReserveState.FieldX, Y] := 0;
-          Game.Runtime.BattleDistances[ReserveState.FieldX, Y] := 0;
-          if not Combat.CanMove[ReserveState.ActiveSlots[ReserveState.Count]] then
-            Combat.ReserveSpent := Combat.ReserveSpent or (1 shl (Slot - 5));
-          MoveVeteran(ReserveState.ActiveSlots[ReserveState.Count], Slot);
-          Combat.Player[Slot] := Combat.Player[ReserveState.ActiveSlots[ReserveState.Count]];
-          Combat.Player[ReserveState.ActiveSlots[ReserveState.Count]].Species := 100;
-          Combat.Uncontrolled[ReserveState.ActiveSlots[ReserveState.Count]] := false;
-          Changed := true;
-          goto Finished;
-        end;
+    Source := ReserveState.ActiveSlots[ReserveState.Count];
+    Dest := 5;
+    Limit := 10;
   end;
+  if Combat.Player[Source].Species >= 100 then goto Finished;
+  while (Dest < Limit) and (Combat.Player[Dest].Species <> 100) do Inc(Dest);
+  if Dest = Limit then goto Finished;
 
+  if ReserveState.ReserveMode then
+  begin
+    Y := 0;
+    while (Y < 5) and (Game.Runtime.BattleField[0, Y] > 0) do Inc(Y);
+    if Y = 5 then goto Finished;
+    Bit := 1 shl (Source - 5);
+    Combat.CanMove[Dest] := Combat.ReserveSpent and Bit = 0;
+    Combat.ReserveSpent := Combat.ReserveSpent and not Bit;
+    Game.Runtime.BattleField[0, Y] := Dest * 3 + 112;
+    Game.Runtime.BattleDistances[0, Y] := Combat.Player[Source].Count;
+  end
+  else
+  begin
+    FindUnitCell(Source, 112, ReserveState.FieldX, Y);
+    Game.Runtime.BattleField[ReserveState.FieldX, Y] := 0;
+    Game.Runtime.BattleDistances[ReserveState.FieldX, Y] := 0;
+    if not Combat.CanMove[Source] then
+      Combat.ReserveSpent := Combat.ReserveSpent or (1 shl (Dest - 5));
+    Combat.Uncontrolled[Source] := false;
+  end;
+  MoveVeteran(Source, Dest);
+  Combat.Player[Dest] := Combat.Player[Source];
+  Combat.Player[Source].Species := 100;
+  Changed := true;
 Finished:
   DrawReserve;
 end;
 
 procedure RebuildReserve;
 var
-  Slot, Y: byte;
+  Y: byte;
 begin
   if Changed then
   begin
@@ -134,13 +129,7 @@ begin
       else if Game.Runtime.BattleField[0, Y] = 0 then
         DrawPictureTile(BattleCellOffsets[Y * 6], 0);
   end;
-  { Отряды без контроля остаются на поле. }
-  if Combat.PlayerCount = 0 then
-  begin
-    for Slot := 0 to 4 do
-      if Combat.Player[Slot].Species < 100 then Exit;
-    Game.Runtime.BattleResult := 2;
-  end;
+  if Combat.PlayerCount = 0 then CheckDefeat(Combat);
 end;
 
 begin
@@ -163,16 +152,6 @@ begin
   Game.Runtime.LastScan := 49;
   RebuildReserve;
   RedrawLowerRows(Combat);
-end;
-
-function ControlledCount(Species: byte): word;
-var
-  Limit: longint;
-begin
-  Limit := (Game.Campaign.Leadership + Game.Campaign.LeadershipBonus) div
-    CreatureDefinitions[Species].Defense;
-  if Limit > 65535 then Limit := 65535;
-  ControlledCount := Limit;
 end;
 
 procedure CheckLeadership(var Combat: TBattleState);

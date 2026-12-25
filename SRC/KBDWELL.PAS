@@ -131,10 +131,9 @@ FreeSlot:
     if Game.Campaign.Army[ArmyIndex].Count = 0 then goto ContinueLoop;
     if Game.Campaign.EnemyGrace > 0 then CopyRecord(0, 5, 2880, Game.Runtime.PictureBanks[13],
     Game.Runtime.PictureBanks[0]);
-    Game.Campaign.Flags.ArmyAvailable := true;
     Game.Campaign.EnemyGrace := 0;
-    SetPlayerVeteran(ArmyIndex, false);
-    Game.Campaign.Army[ArmyIndex].Species := Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].Species;
+    NewArmyStack(ArmyIndex, Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].Species,
+      Game.Campaign.Army[ArmyIndex].Count);
 
     if ArmyIndex < 5 then CopyRecord(0, ArmyIndex, 8640, Game.Runtime.PictureBanks[11],
     Game.Runtime.PictureBanks[10]);

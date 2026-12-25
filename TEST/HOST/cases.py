@@ -480,9 +480,37 @@ def cases(module):
             assert ready(v, v.invoke("TrainVeterans")) == 100
             ready(v, v.invoke("MoveVeteran", 9, 8))
             assert v.game().Veterans.Player == 273
-            assert ready(v, v.invoke("VeteranDamage", 506)) == 607
+            assert ready(v, v.invoke("TroopPower", 506, False)) == 506
+            assert ready(v, v.invoke("TroopPower", 506, True)) == 607
             ready(v, v.invoke("SetVeteran", v.alloc(bytes(1)), 3, 1))
         yield Case("training.once-per-slot", training)
+
+        def controlled_count(v):
+            g = v.fixture()
+            for base, bonus, limit in ((1000, 0, 500), (2500, 0, 1250), (131000, 72, 65535)):
+                g.Campaign.Leadership, g.Campaign.LeadershipBonus = base, bonus
+                v.set_game(g)
+                assert ready(v, v.invoke("ControlledCount", 0)) == limit
+        yield Case("army.control-limit", controlled_count)
+
+        def restore_stack(v):
+            g = v.fixture()
+            g.Campaign.Flags.ArmyAvailable = False
+            g.Veterans.Player = 1 << 9
+            v.set_game(g)
+            ready(v, v.invoke("NewArmyStack", 9, 10, 23))
+            after = v.game()
+            assert after.Campaign.Flags.ArmyAvailable and not after.Veterans.Player
+            stack = after.Campaign.Army[9]
+            assert (stack.Species, stack.Count) == (10, 23)
+            overflow = v.alloc(bytes(stack))
+            ready(v, v.invoke("ClearArmySlot", 9))
+            ready(v, v.invoke("RestoreArmyStack", 4, overflow, True))
+            after = v.game()
+            assert bytes(after.Campaign.Army[4]) == bytes(stack)
+            assert after.Veterans.Player == 1 << 4
+            assert v.read(linear(overflow), 1)[0] == 100
+        yield Case("army.new-and-restored-stack", restore_stack)
     if module == "KBARMY":
         def overview(v):
             g = v.fixture()

@@ -295,9 +295,7 @@ MergeStack:
 ActiveFree:
     if I = 6 then
     begin
-      SetPlayerVeteran(J, OverflowVeteran);
-      Game.Campaign.Army[J] := Overflow;
-      Overflow.Species := 100;
+      RestoreArmyStack(J, Overflow, OverflowVeteran);
       goto Redraw
     end;
     SetPlayerVeteran(J, Veteran(EnemyVeterans, ReserveRows[I]));
@@ -386,9 +384,7 @@ begin
     if (Overflow.Species < 100) and
       (Game.Campaign.Army[J].Species = 100) then
     begin
-      SetPlayerVeteran(J, OverflowVeteran);
-      Game.Campaign.Army[J] := Overflow;
-      Overflow.Species := 100
+      RestoreArmyStack(J, Overflow, OverflowVeteran)
     end;
 
     if Game.Campaign.Castles[Game.Campaign.Island, Slot].Species[J] in [25..29] then

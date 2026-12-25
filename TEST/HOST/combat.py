@@ -668,6 +668,29 @@ def cases(module):
                     assert hits == [[5, 4, 0, row]], (shooters, enemy, mask, hits)
         yield Case("veterans.target-priority", veteran_target)
 
+        def successive_shots(v):
+            # The first archer removes the strongest stack. Re-evaluate the survivors.
+            shot = trial(module, "EnemyPhase", "successive",
+                units=[("Player", 0, 5, 50, 0, 0), ("Player", 2, 10, 15, 0, 1),
+                       ("Enemy", 0, 6, 5, 5, 4), ("Enemy", 1, 6, 5, 5, 3)],
+                changes={"Veterans.Player": 1}, outcomes={"AttackUnit": "kill-target"})
+            shot.run(v)
+            assert [a[1:] for _, n, a in v.calls if n == "AttackUnit"] == [
+                [5, 4, 0, 0], [5, 3, 0, 1]]
+        yield Case("targets.after-veteran-killed", successive_shots)
+
+        def priority(v):
+            # Equal effective power keeps the first match. The first stack has no shots.
+            for enemy, shots, row in ((6, 2, 0), (5, 2, 1), (5, 0, 0)):
+                turn = trial(module, "EnemyPhase", "priority",
+                    units=[("Player", 1, 6, 10, 0, 0), ("Player", 3, 10, 1, 0, 1),
+                           ("Enemy", 0, enemy, 5, 5, 4)],
+                    changes={"Veterans.Player": 2, "Combat.Player.1.Shots": 0,
+                             "Combat.Player.3.Shots": shots, "Combat.Player.3.AttackPower": 96})
+                turn.run(v)
+                assert [a[-1] for _, n, a in v.calls if n == "AttackUnit"] == [row]
+        yield Case("targets.tie-with-veteran", priority)
+
         for label, first, second, expected_row in (
             ("strongest-first", (6, 8193), (0, 25), 0),
             ("strongest-last", (0, 25), (6, 8193), 1),
@@ -914,6 +937,12 @@ def cases(module):
                 changes={"Combat.Enemy.0.Shots": 0},
             )
     elif module == "KBBDMG":
+        def living_count(v):
+            # A wounded druid still attacks. One druid has 60 hit points.
+            for hp, count in ((0, 0), (1, 1), (60, 1), (61, 2), (60 * 65535, 65535)):
+                assert ready(v, v.invoke("LivingCount", 10, hp)) == count, hp
+        yield Case("strike.wounded-and-full-stacks", living_count)
+
         for muted in (False, True):
 
             def fallen_unit_sound(v, muted=muted):

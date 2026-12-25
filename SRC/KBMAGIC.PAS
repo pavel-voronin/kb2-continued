@@ -143,7 +143,7 @@ label
 
 var
   Cursor: byte;
-  Slot: shortint;
+  Slot: integer;
   UnknownLocal, Quantity: word;
 
 begin
@@ -180,6 +180,7 @@ begin
             Quantity := 65535 - Game.Campaign.Army[Slot].Count;
           if Quantity = 0 then goto Finished;
           Inc(Game.Campaign.Army[Slot].Count, Quantity);
+          Game.Campaign.Flags.ArmyAvailable := true;
         end
         else
         begin
@@ -187,7 +188,7 @@ begin
 
           repeat
             Inc(Slot)
-          until (Game.Campaign.Army[Slot].Species = 100) or (Slot > 9);
+          until (Slot > 9) or (Game.Campaign.Army[Slot].Species = 100);
 
           if Slot > 9 then
           begin
@@ -195,16 +196,13 @@ begin
             goto Finished
           end;
 
-          Game.Campaign.Army[Slot].Count := Quantity;
-          SetPlayerVeteran(Slot, false);
-          Game.Campaign.Army[Slot].Species := Cursor;
+          NewArmyStack(Slot, Cursor, Quantity);
           if Slot < 5 then
           begin
             LoadCreatureArt(Cursor);
             CopyRecord(0, Slot, 8640, Game.Runtime.PictureBanks[11], Game.Runtime.PictureBanks[10]);
           end;
         end;
-        Game.Campaign.Flags.ArmyAvailable := true;
         Dec(Game.Campaign.Scrolls[4]);
         Game.Runtime.MagicCastSucceeded := true;
       end;

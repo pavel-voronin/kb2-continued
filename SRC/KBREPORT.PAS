@@ -97,10 +97,7 @@ begin
         ShowNotice(6);
         Exit;
 Empty:
-        Game.Campaign.Flags.ArmyAvailable := true;
-        SetPlayerVeteran(I, false);
-        Game.Campaign.Army[I].Species := Rows;
-        Game.Campaign.Army[I].Count := Quantity;
+        NewArmyStack(I, Rows, Quantity);
 
         if I < 5 then
         begin

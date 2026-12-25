@@ -106,16 +106,35 @@ async function checkBattleRepaint(run,file){
   for(let x=1;x<=4;x++){run.key(77);await cursor(x);}
   assert.ok(initial.equals(enemyTile()),'Enemy tile differs before and after cursor redraw');
 }
-async function reserveBattle(run,snapshot){
+async function loadPosition(run,snapshot){
   const {wait}=require('../TOOLS/scenarios/headless.cjs');
   await run.load(snapshot);
-  const {base}=require('../TOOLS/scenarios/combat.cjs').bind(run);
-  const combat=()=>new S.State({...layout,campaign:layout.battle},Buffer.from(run.mod.HEAPU8.buffer,base,layout.battle.size));
   async function key(scan,ascii=0){
     const tick=run.frames;
     run.key(scan,ascii);
-    await wait(()=>run.keyboardEmpty()&&run.frames>tick,'battle input '+scan);
+    await wait(()=>run.keyboardEmpty()&&run.frames>tick,'game input '+scan);
   }
+  return {key,wait};
+}
+async function checkSummonAfterDeposit(run,file){
+  const {key,wait}=await loadPosition(run,fs.readFileSync(file));
+  const army=()=>new S.State(layout,run.field('Campaign'));
+  await key(15,9);await key(2,49);await key(1,27);
+  await wait(()=>!army().get('Flags.ArmyAvailable'),'last stack in garrison');
+  assert.equal(run.number('Veterans.Player'),0);
+  assert.equal(run.field('Veterans.Castles')[1],2);
+  await key(22,117);await key(6,53);await key(28,13);
+  await wait(()=>army().get('Flags.ArmyAvailable'),'summoned army');
+  assert.equal(army().get('Army.0.Count'),15);
+  assert.equal(run.number('Veterans.Player'),0);
+  await key(77);await key(21,121);
+  await wait(()=>frame.blackBattleCursor(run.rgb,{x:0,y:0}),'summoned peasants can fight');
+  assert.equal(run.field('Runtime.BattleField')[0],112);
+}
+async function reserveBattle(run,snapshot){
+  const {key,wait}=await loadPosition(run,snapshot);
+  const {base}=require('../TOOLS/scenarios/combat.cjs').bind(run);
+  const combat=()=>new S.State({...layout,campaign:layout.battle},Buffer.from(run.mod.HEAPU8.buffer,base,layout.battle.size));
   return {combat,key,wait};
 }
 async function checkReserveTurn(run,file){
@@ -129,6 +148,7 @@ async function checkReserveTurn(run,file){
   await wait(()=>!combat().get('CanMove.1')&&cursor(),'druid fired');
   await key(30,97);await key(2,49);await key(2,49);await key(3,50);await key(1,27);
   await wait(()=>combat().get('Player.0.Species')===10&&cursor(),'druid back on field');
+  assert.equal(run.number('Veterans.Player'),1,'veteran status follows the druid');
   assert.equal(combat().get('Enemy.0.Shots'),shots-1,'enemy must act before the druid shoots again');
 }
 async function checkReserveShot(run,file){
@@ -158,12 +178,19 @@ async function testNative(){
     const x=campaign.get('Castles.1.'+slot+'.X'),y=campaign.get('Castles.1.'+slot+'.Y');
     return grass(1,x,y+1);
   }
+  const entrance=castleApproach(2),castleX=campaign.get('Castles.1.2.X'),castleY=campaign.get('Castles.1.2.Y');
+  entrance.map[1][castleX+1]={[castleY+1]:'guardian'};
   const heroX=campaign.get('Hero.X'),heroY=campaign.get('Hero.Y');
   const worldExit=grass(campaign.get('Island'),heroX,heroY<64?heroY+1:heroY-1);
   const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'kb2-semantic-'));
   const cases=[
+    {id:'summon',title:'Призыв после передачи последнего отряда',seed:36,
+      hero:{leadership:10000,veteranMask:1},army:{active:[{species:10,count:1}],reserve:[]},
+      world:{...entrance,wanderingArmies:{1:{$all:{x:255}}},castles:{1:{2:{owned:true,species:[5,100,100,100,100],counts:[20,0,0,0,0]}}}},
+      magic:{magicPower:1,scrolls:{4:1},spellAvailable:{4:true},guardianSpecies:[0,1,100,100,100],guardianCounts:[1,1,0,0,0]},
+      view:{kind:'dialog',target:'castle',slot:2,section:'garrison'}},
     {id:'reserve-turn',title:'Право хода при перестановке через резерв',seed:36,
-      hero:{leadership:1000},army:{active:[{species:6,count:5},{species:10,count:1}],reserve:[]},
+      hero:{leadership:1000,veteranMask:2},army:{active:[{species:6,count:5},{species:10,count:1}],reserve:[]},
       world:{map:{1:{6:{19:'guardian'}}}},view:{kind:'battle',target:'guardian'},
       battle:{enemies:[{species:5,count:2}],cursor:{x:0,y:1}}},
     {id:'reserve-shot',title:'Выстрел по неподконтрольному резерву',seed:36,
@@ -212,9 +239,10 @@ async function testNative(){
       const failure=results.find(result=>result.status==='rejected');
       if(failure)throw failure.reason;
     }
-    if(['repaint','empty-cursor','reserve-shot','reserve-turn'].some(id=>selected.includes(id))){
+    if(['summon','repaint','empty-cursor','reserve-shot','reserve-turn'].some(id=>selected.includes(id))){
       const {Headless,wait}=require('../TOOLS/scenarios/headless.cjs');
       const run=await Headless.start(require('../TOOLS/scenarios/assemble.cjs').game());
+      if(selected.includes('summon'))await checkSummonAfterDeposit(run,path.join(temporary,'summon.sav'));
       if(selected.includes('reserve-turn'))await checkReserveTurn(run,path.join(temporary,'reserve-turn.sav'));
       if(selected.includes('reserve-shot'))await checkReserveShot(run,path.join(temporary,'reserve-shot.sav'));
       if(selected.includes('repaint'))await checkBattleRepaint(run,path.join(temporary,'repaint.sav'));

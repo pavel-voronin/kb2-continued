@@ -11,6 +11,7 @@ function ApplyDamage(Species: byte; Damage: longint; var HitPoints: longint): wo
 function ResolveStrike(var Combat: TBattleState; Attacker, Defender: byte; var AttackerHitPoints,
     DefenderHitPoints: longint; IsVeteran: boolean): word;
 procedure ReportEnemyLoss(var Combat: TBattleState; Slot, X, Y: byte);
+procedure CheckDefeat(var Combat: TBattleState);
 procedure AttackUnit(var Combat: TBattleState; AttackerX, AttackerY, DefenderX, DefenderY: byte);
 
 implementation
@@ -143,6 +144,14 @@ begin
   end;
 end;
 
+function LivingCount(Species: byte; HitPoints: longint): word;
+var
+  Defense: word;
+begin
+  Defense := CreatureDefinitions[Species].Defense;
+  LivingCount := (HitPoints + Defense - 1) div Defense;
+end;
+
 function ResolveStrike(var Combat: TBattleState; Attacker, Defender: byte; var AttackerHitPoints,
     DefenderHitPoints: longint; IsVeteran: boolean): word;
 var
@@ -150,15 +159,15 @@ var
   Temporary, Damage: longint;
 
 begin
-  Count := AttackerHitPoints div CreatureDefinitions[Attacker].Defense;
-  if AttackerHitPoints mod CreatureDefinitions[Attacker].Defense > 0 then Inc(Count);
-  Damage := CreatureDefinitions[Attacker].Attack;
-  Temporary := CreatureDefinitions[Defender].Defense;
+  Count := LivingCount(Attacker, AttackerHitPoints);
+  Damage := LongInt(CreatureDefinitions[Attacker].Attack) * Count;
+  if Attacker <> Game.Campaign.WeeklySpecies then
+  begin
+    { Сохраняем порядок случайных чисел и для удара с постоянным уроном. }
+    Temporary := RandomLong(Damage * 2 div 3);
+    if Attacker <> 21 then Damage := Temporary + Damage div 3;
+  end;
 
-  if Attacker = Game.Campaign.WeeklySpecies then Damage := Damage * Count
-  else Damage := RandomLong(Damage * Count * 2 div 3) + Damage * Count div 3;
-
-  if Attacker = 21 then Damage := CreatureDefinitions[Attacker].Attack * LongInt(Count);
   { Призраки растут от обычного урона. }
   if Attacker = 12 then
   begin
@@ -166,11 +175,11 @@ begin
     Temporary := LongInt(65535) * CreatureDefinitions[12].Defense;
     if AttackerHitPoints > Temporary then AttackerHitPoints := Temporary;
   end;
-  if IsVeteran then Damage := VeteranDamage(Damage);
+  Damage := TroopPower(Damage, IsVeteran);
   case Attacker of
     15: if not (Defender in [19, 22, 23]) then
     begin
-      Temporary := Temporary * Count;
+      Temporary := LongInt(CreatureDefinitions[Defender].Defense) * Count;
 
       if Damage < Temporary then Damage := Temporary;
     end;
@@ -242,12 +251,22 @@ begin
   end;
 end;
 
+procedure CheckDefeat(var Combat: TBattleState);
+var
+  Slot: byte;
+begin
+  { Без приказов могут остаться живые отряды. Резерв в бою не участвует. }
+  for Slot := 0 to 4 do
+    if Combat.Player[Slot].Species < 100 then Exit;
+  Game.Runtime.BattleResult := 2;
+end;
+
 procedure AttackUnit(var Combat: TBattleState; AttackerX, AttackerY, DefenderX, DefenderY: byte);
 var
   Attacker, Defender: TCombatUnit;
   OldHitPoints: longint;
-  Killed, HitPointsPerUnit: word;
-  DefenderSlot, AttackerSlot, PlayerSlot: byte;
+  Killed: word;
+  DefenderSlot, AttackerSlot: byte;
   DefenderIsPlayer, AttackerIsPlayer: boolean;
 begin
   AnimateImpact(DefenderX, DefenderY);
@@ -292,9 +311,7 @@ begin
 
   if OldHitPoints < Attacker.HitPoints then
   begin
-    HitPointsPerUnit := CreatureDefinitions[Attacker.Species].Defense;
-    Attacker.Count := Attacker.HitPoints div HitPointsPerUnit;
-    if Attacker.HitPoints mod HitPointsPerUnit > 0 then Inc(Attacker.Count);
+    Attacker.Count := LivingCount(Attacker.Species, Attacker.HitPoints);
     Attacker.AttackPower := LongInt(CreatureDefinitions[Attacker.Species].Attack) * Attacker.Count;
     Game.Runtime.BattleDistances[AttackerX, AttackerY] := Attacker.Count;
     DrawCellCount(Combat, AttackerX, AttackerY);
@@ -304,7 +321,7 @@ begin
   begin
     if Killed >= Defender.Count then
     begin
-      if Game.Runtime.BattleField[DefenderX, DefenderY] > 111 then
+      if DefenderIsPlayer then
       begin
         if not Combat.Uncontrolled[DefenderSlot] then
         begin
@@ -312,11 +329,8 @@ begin
           Dec(Combat.ReadyPlayerCount);
         end;
 
-        { Погибший отряд записывается в Combat.Player в конце процедуры. }
-        PlayerSlot := 0;
-        while (PlayerSlot < 5) and
-          ((PlayerSlot = DefenderSlot) or (Combat.Player[PlayerSlot].Species >= 100)) do Inc(PlayerSlot);
-        if PlayerSlot = 5 then Game.Runtime.BattleResult := 2;
+        Combat.Player[DefenderSlot].Species := 100;
+        CheckDefeat(Combat);
       end
       else
       begin

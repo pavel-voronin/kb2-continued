@@ -13,15 +13,13 @@ uses KBVet, KBState, KBTables, KBUI, KBGfx, KBInput, Crt, KBBDmg, KBBDraw, KBPla
 
 procedure EnemyPhase(var Combat: TBattleState);
 label
-  SameFound, AttackRun, NextEnemy;
+  AttackRun, NextEnemy;
 
 const
   MovingCaption = ' '#229#174#164#239#226'.';
 
 var
   EnemyAI: TEnemyAIState;
-
-{ При выборе цели в Distance храним оценку атаки. }
 
 procedure RankNeighbour;
 var
@@ -323,34 +321,51 @@ Escape:
   end;
 end;
 
-function IsLivingTarget(Slot: byte): boolean;
-begin
-  IsLivingTarget := (Combat.Player[Slot].Species < 100) and
-    (Combat.Player[Slot].Count > 0);
-end;
-
-function TargetPower(Slot: byte): longint;
+function ChooseTargets: boolean;
 var
-  Power: longint;
+  I, First, Temp: byte;
+  Power, SamePower, ShotPower, BestPower: longint;
 begin
-  Power := Combat.Player[Slot].AttackPower;
-  if PlayerVeteran(Slot) then Power := VeteranDamage(Power);
-  TargetPower := Power;
-end;
-
-function FirstLivingTarget: byte;
-var
-  I: byte;
-
-begin
+  { После каждого удара состав и сила отрядов могут измениться. }
+  { Сначала выбираем отряд своего вида, сильнейшего стрелка и сильнейший отряд. }
+  FillChar(EnemyAI.PreferredTargets, SizeOf(EnemyAI.PreferredTargets), 100);
+  First := 100;
+  BestPower := 0;
   for I := 0 to 4 do
-    if IsLivingTarget(I) then
-    begin
-      FirstLivingTarget := I;
-      Exit;
-    end;
+    with Combat.Player[I] do
+      if (Species < 100) and (Count > 0) then
+      begin
+        if First = 100 then First := I;
+        Power := TroopPower(AttackPower, PlayerVeteran(I));
 
-  FirstLivingTarget := 100;
+        if (EnemyAI.PreferredTargets[0] = 100) and (Species = Combat.Enemy[EnemyAI.EnemySlot].Species) then
+        begin
+          EnemyAI.PreferredTargets[0] := I;
+          SamePower := Power;
+        end;
+        if (Shots > 0) and ((EnemyAI.PreferredTargets[1] = 100) or (Power > ShotPower)) then
+        begin
+          EnemyAI.PreferredTargets[1] := I;
+          ShotPower := Power;
+        end;
+        if Power > BestPower then
+        begin
+          EnemyAI.PreferredTargets[2] := I;
+          BestPower := Power;
+        end;
+      end;
+
+  { При равной силе приоритет у первого отряда своего вида. }
+  if (EnemyAI.PreferredTargets[0] < 5) and (EnemyAI.PreferredTargets[1] < 5) and
+    (SamePower < ShotPower) then
+  begin
+    Temp := EnemyAI.PreferredTargets[0];
+    EnemyAI.PreferredTargets[0] := EnemyAI.PreferredTargets[1];
+    EnemyAI.PreferredTargets[1] := Temp;
+  end;
+  if (EnemyAI.PreferredTargets[0] = 100) and (EnemyAI.PreferredTargets[1] = 100) and
+    (EnemyAI.PreferredTargets[2] = 100) then EnemyAI.PreferredTargets[2] := First;
+  ChooseTargets := First < 5;
 end;
 
 begin
@@ -368,7 +383,6 @@ begin
   for EnemyAI.EnemySlot := 0 to 4 do
   begin
     if Combat.Enemy[EnemyAI.EnemySlot].Species >= 100 then goto NextEnemy;
-    FillChar(EnemyAI.PreferredTargets, 3, 100);
     ClearRectangle(16, 8, 584, 15);
     Game.Runtime.TextBuffer := TroopName(Combat.Enemy[EnemyAI.EnemySlot].Species,
       Veteran(EnemyVeterans, EnemyAI.EnemySlot)) + MovingCaption;
@@ -399,47 +413,10 @@ begin
       else if Combat.Poison[EnemyAI.EnemySlot] = 0 then goto NextEnemy;
     end;
 
-    for EnemyAI.PreferredTargets[0] := 0 to 4 do
-      if IsLivingTarget(EnemyAI.PreferredTargets[0]) and
-        (Combat.Player[EnemyAI.PreferredTargets[0]].Species = Combat.Enemy[EnemyAI.EnemySlot].Species) then
-        goto SameFound;
-    EnemyAI.PreferredTargets[0] := 100;
-SameFound:
-    for EnemyAI.ScanIndex := 0 to 4 do
-      if IsLivingTarget(EnemyAI.ScanIndex) and (Combat.Player[EnemyAI.ScanIndex].Shots > 0) then
-        if EnemyAI.PreferredTargets[1] < 5 then
-        begin
-          if TargetPower(EnemyAI.PreferredTargets[1]) < TargetPower(EnemyAI.ScanIndex) then
-            EnemyAI.PreferredTargets[1] := EnemyAI.ScanIndex;
-        end
-        else EnemyAI.PreferredTargets[1] := EnemyAI.ScanIndex;
-    if (EnemyAI.PreferredTargets[0] < 5) and (EnemyAI.PreferredTargets[1] < 5) then
-      if TargetPower(EnemyAI.PreferredTargets[0]) < TargetPower(EnemyAI.PreferredTargets[1]) then
-      begin
-        EnemyAI.ScanIndex := EnemyAI.PreferredTargets[0];
-        EnemyAI.PreferredTargets[0] := EnemyAI.PreferredTargets[1];
-        EnemyAI.PreferredTargets[1] := EnemyAI.ScanIndex;
-      end;
-
-    for EnemyAI.ScanIndex := 0 to 4 do
-      if IsLivingTarget(EnemyAI.ScanIndex) then
-        if Combat.Player[EnemyAI.ScanIndex].AttackPower > 0 then
-          if EnemyAI.PreferredTargets[2] < 5 then
-          begin
-            if TargetPower(EnemyAI.ScanIndex) > TargetPower(EnemyAI.PreferredTargets[2]) then
-              EnemyAI.PreferredTargets[2] := EnemyAI.ScanIndex;
-          end
-          else EnemyAI.PreferredTargets[2] := EnemyAI.ScanIndex;
-
-    if (EnemyAI.PreferredTargets[0] = 100) and
-      (EnemyAI.PreferredTargets[1] = 100) and (EnemyAI.PreferredTargets[2] = 100) then
+    if not ChooseTargets then
     begin
-      EnemyAI.PreferredTargets[2] := FirstLivingTarget;
-      if EnemyAI.PreferredTargets[2] = 100 then
-      begin
-        Game.Runtime.BattleResult := 2;
-        Exit;
-      end;
+      Game.Runtime.BattleResult := 2;
+      Exit;
     end;
 
     if Combat.Enemy[EnemyAI.EnemySlot].CanFly then ChooseFlight

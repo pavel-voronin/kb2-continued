@@ -3,6 +3,8 @@ unit KBVet;
 
 interface
 
+uses KBTypes;
+
 const
   VeteranInk = 11;
   VeteranPercent = 20;
@@ -13,15 +15,19 @@ function TroopName(Species: byte; Trained: boolean): string;
 
 function Veteran(Mask: word; Slot: byte): boolean;
 function PlayerVeteran(Slot: byte): boolean;
-procedure ClearArmySlot(Slot: byte);
-procedure MoveArmyStack(Source, Dest: byte);
 procedure SetVeteran(var Mask: byte; Slot: byte; Value: boolean);
 procedure SetPlayerVeteran(Slot: byte; Value: boolean);
 procedure MoveVeteran(Source, Dest: byte);
+
+procedure NewArmyStack(Slot, Species: byte; Count: word);
+procedure RestoreArmyStack(Slot: byte; var Stack: TArmyStack; Trained: boolean);
+procedure ClearArmySlot(Slot: byte);
+procedure MoveArmyStack(Source, Dest: byte);
 function ArmySlots: word;
+function ControlledCount(Species: byte): word;
 function Recruits: word;
 function TrainVeterans: byte;
-function VeteranDamage(Damage: longint): longint;
+function TroopPower(Base: longint; Trained: boolean): longint;
 
 implementation
 
@@ -35,7 +41,23 @@ end;
 
 function PlayerVeteran(Slot: byte): boolean;
 begin
-  PlayerVeteran := Veteran(Game.Veterans.Player, Slot);
+  PlayerVeteran := Game.Veterans.Player and (1 shl Slot) <> 0;
+end;
+
+{ Только для нового отряда. Пополнение сохраняет статус. }
+procedure NewArmyStack(Slot, Species: byte; Count: word);
+begin
+  Game.Campaign.Army[Slot].Species := Species;
+  Game.Campaign.Army[Slot].Count := Count;
+  SetPlayerVeteran(Slot, false);
+  Game.Campaign.Flags.ArmyAvailable := true;
+end;
+
+procedure RestoreArmyStack(Slot: byte; var Stack: TArmyStack; Trained: boolean);
+begin
+  Game.Campaign.Army[Slot] := Stack;
+  SetPlayerVeteran(Slot, Trained);
+  Stack.Species := 100;
 end;
 
 procedure ClearArmySlot(Slot: byte);
@@ -63,8 +85,8 @@ end;
 
 procedure SetPlayerVeteran(Slot: byte; Value: boolean);
 begin
-  Game.Veterans.Player := (Game.Veterans.Player and not (1 shl Slot)) or
-    (Word(Ord(Value)) shl Slot);
+  if Value then Game.Veterans.Player := Game.Veterans.Player or (1 shl Slot)
+  else Game.Veterans.Player := Game.Veterans.Player and not (1 shl Slot);
 end;
 
 procedure MoveVeteran(Source, Dest: byte);
@@ -84,6 +106,16 @@ begin
   ArmySlots := Mask;
 end;
 
+function ControlledCount(Species: byte): word;
+var
+  Limit: longint;
+begin
+  Limit := (Game.Campaign.Leadership + Game.Campaign.LeadershipBonus) div
+    CreatureDefinitions[Species].Defense;
+  if Limit > 65535 then Limit := 65535;
+  ControlledCount := Limit;
+end;
+
 function Recruits: word;
 begin
   Recruits := ArmySlots and not Game.Veterans.Player;
@@ -96,25 +128,24 @@ var
   Slots: array[0..9] of byte;
 begin
   Mask := Recruits;
+  TrainVeterans := 100;
+  if Mask = 0 then Exit;
   Count := 0;
   for I := 0 to 9 do
-    if Veteran(Mask, I) then
+    if Mask and (1 shl I) <> 0 then
     begin
       Slots[Count] := I;
       Inc(Count);
     end;
-  TrainVeterans := 100;
-  if Count > 0 then
-  begin
-    I := Slots[Random(Count)];
-    SetPlayerVeteran(I, true);
-    TrainVeterans := Game.Campaign.Army[I].Species;
-  end;
+  I := Slots[Random(Count)];
+  SetPlayerVeteran(I, true);
+  TrainVeterans := Game.Campaign.Army[I].Species;
 end;
 
-function VeteranDamage(Damage: longint): longint;
+function TroopPower(Base: longint; Trained: boolean): longint;
 begin
-  VeteranDamage := Damage + Damage div (100 div VeteranPercent);
+  if Trained then Inc(Base, Base div (100 div VeteranPercent));
+  TroopPower := Base;
 end;
 
 end.

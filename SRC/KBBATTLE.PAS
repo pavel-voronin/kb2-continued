@@ -12,7 +12,7 @@ uses KBVet, KBState, KBBType, KBUI, KBArt, KBGfx, KBFiles, KBTables, Crt, KBBDra
 
 procedure Battle(EnemyTypes, EnemyCounts: pointer; TerrainDensity: byte);
 label
-  Finished, NextSurvivor;
+  Finished;
 
 var
   Combat: TBattleState;
@@ -221,35 +221,28 @@ Finished:
   end;
 
   for Combat.MainI := 0 to 9 do
-    if Game.Runtime.BattleResult = 2 then Game.Campaign.Army[Combat.MainI].Species := 100
+    if (Game.Runtime.BattleResult = 2) or (Combat.Player[Combat.MainI].Species = 100) then
+      ClearArmySlot(Combat.MainI)
     else
     begin
       Game.Campaign.Army[Combat.MainI].Species := Combat.Player[Combat.MainI].Species;
-
-      if Combat.Player[Combat.MainI].Species < 100 then
+      Game.Campaign.Army[Combat.MainI].Count := Combat.Player[Combat.MainI].Count;
+      Combat.LeadershipLimit := ControlledCount(Combat.Player[Combat.MainI].Species);
+      if Combat.Player[Combat.MainI].Count > Combat.LeadershipLimit then
       begin
-        Game.Campaign.Army[Combat.MainI].Count := Combat.Player[Combat.MainI].Count;
-        Combat.LeadershipLimit := ControlledCount(Combat.Player[Combat.MainI].Species);
-        if Combat.Player[Combat.MainI].Count > Combat.LeadershipLimit then
-        begin
-          Game.Campaign.Army[Combat.MainI].Species := 100;
-
-          if Combat.MainI < 5 then
-            for Combat.SpawnI := 0 to 4 do
-              if PEnemySpecies(EnemyTypes)^[Combat.SpawnI] = 100 then
-              begin
-                SetVeteran(EnemyVeterans, Combat.SpawnI, PlayerVeteran(Combat.MainI));
-                PEnemySpecies(EnemyTypes)^[Combat.SpawnI] := Combat.Player[Combat.MainI].Species;
-                PEnemyCounts(EnemyCounts)^[Combat.SpawnI] := Combat.Player[Combat.MainI].Count;
-                goto NextSurvivor;
-              end;
-        end;
+        { Сначала передаем статус ушедшего отряда, затем освобождаем его место. }
+        if Combat.MainI < 5 then
+          for Combat.SpawnI := 0 to 4 do
+            if PEnemySpecies(EnemyTypes)^[Combat.SpawnI] = 100 then
+            begin
+              SetVeteran(EnemyVeterans, Combat.SpawnI, PlayerVeteran(Combat.MainI));
+              PEnemySpecies(EnemyTypes)^[Combat.SpawnI] := Combat.Player[Combat.MainI].Species;
+              PEnemyCounts(EnemyCounts)^[Combat.SpawnI] := Combat.Player[Combat.MainI].Count;
+              Break;
+            end;
+        ClearArmySlot(Combat.MainI);
       end;
-
-NextSurvivor:
     end;
-  for Combat.MainI := 0 to 9 do
-    if Game.Campaign.Army[Combat.MainI].Species = 100 then SetPlayerVeteran(Combat.MainI, false);
 end;
 
 end.
