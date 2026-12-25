@@ -9,7 +9,7 @@
     "KBBTYPE": "bb6f5be164b353c3a2e1131701954680d93ddcc3d0b8958d007387f618f3b459",
     "KBCAL": "f1958c69e13099c6a7434ede9bb6d26ceb9e7a8bc9f04d711acdd8598543b5b8",
     "KBCASTLE": "40781f0264b22f1bf6e976fd790ab3d3d097949a77f67434655f9854e9c514e3",
-    "KBEVENTS": "27c09ff100e5c09bdee7f0de58d996403cf610df30b5f91cd41b8bf5425a2da1",
+    "KBEVENTS": "4b0c21d25243a26f49088b098b2578be9fa6abd0c8a333961f191b8087e7bdfa",
     "KBGEN": "daf0b5789362e24f2d3b42542ec6196e8b4f7caba66df872918c605b0344a7d7",
     "KBMAGIC": "409841843a202cbe65b05dcda726446b08b32187c17365b9badfefe086a2aeaf",
     "KBPLAYER": "81413a27c76c933f5e303e3374f0ee27d6b5369522780574dc9fd7727cde4d49",
@@ -732,8 +732,8 @@
       "points": [
         {
           "module": "KBEVENTS",
-          "local_id": 416,
-          "line": 506,
+          "local_id": 417,
+          "line": 504,
           "shape": {
             "routine": "talkingstonevisit.workshop.applyeffect",
             "kind": "case-unmatched",

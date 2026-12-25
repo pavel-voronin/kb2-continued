@@ -25333,49 +25333,6 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
-      "Campaign.Army": [
-        {
-          "Species": 100,
-          "Count": 3
-        },
-        {
-          "Species": 23,
-          "Count": 3
-        },
-        {
-          "Species": 17,
-          "Count": 3
-        },
-        {
-          "Species": 18,
-          "Count": 3
-        },
-        {
-          "Species": 22,
-          "Count": 3
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        },
-        {
-          "Species": 100,
-          "Count": 0
-        }
-      ],
-      "Campaign.RitualPower": 93,
       "Runtime.LastScan": 1,
       "Runtime.PictureFileName": [
         9,
@@ -26959,157 +26916,6 @@
         ]
       ],
       [
-        "KBGFX",
-        "ClearPicturePlanes",
-        [
-          2627,
-          2
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          536,
-          19,
-          634,
-          19,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          536,
-          20,
-          634,
-          20,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          536,
-          21,
-          634,
-          21,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          536,
-          22,
-          634,
-          22,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          536,
-          23,
-          634,
-          23,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          536,
-          24,
-          634,
-          24,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          536,
-          25,
-          634,
-          25,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          536,
-          26,
-          634,
-          26,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          536,
-          27,
-          634,
-          27,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          536,
-          28,
-          634,
-          28,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          536,
-          29,
-          634,
-          29,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          536,
-          30,
-          634,
-          30,
-          0
-        ]
-      ],
-      [
-        "KBGFX",
-        "DrawLine",
-        [
-          536,
-          31,
-          634,
-          31,
-          0
-        ]
-      ],
-      [
         "KBUI",
         "HeaderPrompt",
         [
@@ -27117,14 +26923,9 @@
         ]
       ],
       [
-        "KBGFX",
-        "DrawText",
-        [
-          0,
-          69,
-          8,
-          " 93"
-        ]
+        "KBINPUT",
+        "ReadScanCode",
+        []
       ],
       [
         "KBGFX",

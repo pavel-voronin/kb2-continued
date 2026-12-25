@@ -485,23 +485,21 @@ begin
 end;
 
 procedure ApplyEffect;
-label
-  ConsumeDonor;
-
 begin
   if Game.Campaign.RitualPower + WorkshopState.Discount <= RitualCosts[WorkshopState.Effect] then Exit;
+
+  if (WorkshopState.DonorSpecies = 100) and (WorkshopState.Effect > 0) then
+  begin
+    HeaderPrompt(27);
+    ReadScanCode;
+    Exit
+  end;
 
   ClearPicturePlanes(WorkshopArmyPositions[WorkshopState.DonorCursor], 2);
   DonorEdge(WorkshopState.DonorCursor, 0);
   Game.Campaign.RitualPower := Game.Campaign.RitualPower + WorkshopState.Discount -
     RitualCosts[WorkshopState.Effect];
   Dec(WorkshopState.ArmyCount);
-
-  if (WorkshopState.DonorSpecies = 100) and (WorkshopState.Effect > 0) then
-  begin
-    HeaderPrompt(27);
-    goto ConsumeDonor
-  end;
 
   case WorkshopState.Effect of
     0: begin
@@ -520,7 +518,6 @@ begin
     6: TransferShots;
   end;
 
-ConsumeDonor:
   ClearArmySlot(WorkshopState.DonorCursor);
   Str(Game.Campaign.RitualPower: 3, WorkshopState.Number);
   DrawText(false, 69, 8, WorkshopState.Number);

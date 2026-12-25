@@ -289,6 +289,43 @@ def cases(module):
 
             yield Case(f"B019.workshop-{name}", workshop)
 
+        for effect in range(1, 7):
+
+            def transfer_before_bodies(v, effect=effect):
+                g = preset(v, True)
+                c = g.Campaign
+                c.RitualStoneIsland = c.Island = 1
+                c.RitualStonePosition.X = g.World.GenerationX = c.Hero.X = 30
+                c.RitualStonePosition.Y = g.World.GenerationY = 30
+                c.Hero.Y = 31
+                c.RitualPower = 40
+                for relic in c.Relics:
+                    relic.Owned = False
+                for stack in c.Army:
+                    stack.Species = 100
+                c.Army[0].Species, c.Army[0].Count = 5, 20
+                g.Veterans.Player = 1
+                v.set_game(g)
+                v.responses["CountRitualSpells"] = 8
+                # Esc dismisses the warning. A second Esc leaves the workshop.
+                v.scans.extend([80] * effect + [28, 28, 1, 1])
+
+                ready(v, v.invoke("TalkingStoneVisit"))
+
+                after = v.game()
+                assert bytes(after.Campaign.Army) == bytes(c.Army), (
+                    after.Campaign.Army[0].Species, after.Campaign.RitualPower
+                )
+                assert after.Veterans.Player == 1
+                assert after.Campaign.Flags.ArmyAvailable
+                assert after.Campaign.RitualPower == 40
+                calls = [(name, args) for _, name, args in v.calls]
+                warning = calls.index(("HeaderPrompt", [27]))
+                assert calls[warning + 1][0] == "ReadScanCode"
+                assert not v.scans, v.scans
+
+            yield Case(f"workshop.transfer-before-bodies-{effect}", transfer_before_bodies)
+
         def unaffordable_second_ritual(v):
             g = preset(v, True)
             c = g.Campaign

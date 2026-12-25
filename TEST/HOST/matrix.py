@@ -824,7 +824,7 @@ def cases(module):
             module,
             "TalkingStoneVisit",
             "workshop.effect-bounds",
-            scans=[72] + [80] * 9 + [72, 28, 28, 1],
+            scans=[72] + [80] * 9 + [72, 28, 28, 1, 1],
             changes=workshop,
             responses={"CountRitualSpells": 7},
         )
