@@ -5,7 +5,13 @@ if not exist PASCAL\TPC.EXE goto notools
 if not exist PASCAL\TURBO.TPL goto notools
 if not exist SRC\DIST\NUL mkdir SRC\DIST
 cd SRC
-..\PASCAL\TPC.EXE KB2.PAS /B /L > GAME.LOG
+if exist KBVER.INC del KBVER.INC
+..\PASCAL\TPC.EXE ..\PASCAL\MKVER.PAS /B /E. > GAME.LOG
+if errorlevel 1 goto suberr
+MKVER.EXE >> GAME.LOG
+if errorlevel 1 goto suberr
+del MKVER.EXE
+..\PASCAL\TPC.EXE KB2.PAS /B /L >> GAME.LOG
 if errorlevel 1 goto suberr
 ..\PASCAL\TPC.EXE RSPACK.PAS /B /L > RSPACK.LOG
 if errorlevel 1 goto suberr

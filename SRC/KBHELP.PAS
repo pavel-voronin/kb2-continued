@@ -40,6 +40,7 @@ begin
 end;
 
 procedure Credits;
+{$I KBVER.INC}
 var
   Original: boolean;
 begin
@@ -60,7 +61,7 @@ begin
     end
     else
     begin
-      DialogText(false, DialogCenter, 4, 'KB2, версия 1.0.45');
+      DialogText(false, DialogCenter, 4, 'KB2, версия ' + GameVersion);
       DialogText(false, DialogCenter, 7, 'Автор реконструкции и дополнений - Павел Воронин');
       DialogText(false, DialogCenter, DialogFooter, 'Вправо - ко второй странице   Esc-выход');
     end;

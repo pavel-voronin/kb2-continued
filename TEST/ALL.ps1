@@ -135,7 +135,7 @@ for module in (capstone, unicorn):
                 Write-TestResult $unitResult (Get-FileHash -LiteralPath $campaign).Hash
             }
 
-            $nativeInputs = @('BUILD.BAT', 'SRC', 'PASCAL', 'TEST/HOST/state.py', 'TEST/HOST/dos.ps1', 'TEST/SEMANTIC.cjs', 'WEB/save-files.js',
+            $nativeInputs = @('BUILD.BAT', 'CHANGELOG.md', 'SRC', 'PASCAL', 'TEST/HOST/state.py', 'TEST/HOST/dos.ps1', 'TEST/SEMANTIC.cjs', 'TEST/VERSION.ps1', 'WEB/save-files.js', 'WEB/prepare-page.cjs',
                 'RELEASE/dosbox-x.json', 'TOOLS', 'WEB/dev-game.ps1', 'WEB/game-bundle.cjs', 'WEB/assets/classic.jsdos',
                 'WEB/package.json', 'WEB/package-lock.json', 'WEB/runtime/vendor')
             $nativeRuntime = $runtimeKey + @((Get-FileHash -LiteralPath $node).Hash, $env:NODE_OPTIONS, $env:NODE_PATH,
@@ -145,6 +145,7 @@ for module in (capstone, unicorn):
                 Write-Host 'PASS native snapshot scenarios (cached)'
             } else {
                 if (!$built) { Invoke-Checked $pwsh @('-NoProfile', '-File', 'WEB/dev-game.ps1') }
+                Invoke-Checked $pwsh @('-NoProfile', '-File', 'TEST/VERSION.ps1', '-Work', (Join-Path $workspace 'version'))
                 Invoke-Checked $node @('TEST/SEMANTIC.cjs', '--native', '--base', $campaign)
                 Write-TestResult $nativeResult 'PASS'
             }

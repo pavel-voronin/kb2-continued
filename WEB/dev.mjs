@@ -13,7 +13,7 @@ const classic=fs.readFileSync(path.join(web,'assets/classic.jsdos'));
 let current,server,timer,building=false,pending=false;
 const sourceFile=file=>{
   const relative=path.relative(root,file).replaceAll('\\','/');
-  return /^(BUILD\.BAT|PASCAL\/(TPC\.EXE|TURBO\.TPL)|SRC\/[^/]+\.(PAS|INC)|SRC\/PACK\.LST|SRC\/(ART|DOC|MUSIC)\/.*)$/i.test(relative);
+  return /^(CHANGELOG\.md|BUILD\.BAT|PASCAL\/(TPC\.EXE|TURBO\.TPL|MKVER\.PAS)|SRC\/[^/]+\.(PAS|INC)|SRC\/PACK\.LST|SRC\/(ART|DOC|MUSIC)\/.*)$/i.test(relative);
 };
 function compile() {
   return new Promise((resolve,reject)=>{
@@ -89,7 +89,7 @@ server=await createServer({
     },
     handleHotUpdate({file,server:dev}){
       if(sourceFile(file))return [];
-      if(file.endsWith('.js')||file===path.join(root,'CHANGELOG.md')||file.endsWith('startup.png')){
+      if(file.endsWith('.js')||file.endsWith('startup.png')){
         dev.ws.send({type:'full-reload',path:'*'});return [];
       }
     }

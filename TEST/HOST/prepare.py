@@ -270,6 +270,8 @@ def prepare():
     artwork = resources()
     source = UNIT / "SRC"
     source.mkdir(parents=True, exist_ok=True)
+    # Keep the isolated credits fixture stable. The native test checks the release EXE.
+    write(source / "KBVER.INC", "const GameVersion = '0.0.0';\n")
     points, modules = [], {}
     for path in sorted((ROOT / "SRC").glob("*.PAS")):
         original = path.read_bytes().decode("cp866").replace("\r\n", "\n")
@@ -436,6 +438,7 @@ def build():
     modules = prepare()
     inputs = [
         *sorted((UNIT / "SRC").glob("*.PAS")),
+        UNIT / "SRC/KBVER.INC",
         *sorted(UNIT.glob("*/CODE/SGHOST.PAS")),
         WORK / "PASCAL/TPC.EXE",
         WORK / "PASCAL/TURBO.TPL",

@@ -1,7 +1,13 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),{execFile}=require('node:child_process');
 const exec=require('node:util').promisify(execFile);
 const {sourceLayout,ROOT}=require('../TOOLS/scenarios/headless.cjs'),S=require('../TOOLS/scenarios/semantic.cjs');
-const layout=sourceLayout(path.join(ROOT,'WEB/.build/dev/build/SRC/DIST/KB2.EXE'));
+const exe=path.join(ROOT,'WEB/.build/dev/build/SRC/DIST/KB2.EXE');
+const layout=sourceLayout(exe);
+const {readRelease}=require('../WEB/prepare-page.cjs');
+const release=readRelease(fs.readFileSync(path.join(ROOT,'CHANGELOG.md'),'utf8'));
+const strings=new TextDecoder('ibm866').decode(fs.readFileSync(exe));
+const credits='KB2, версия '+release.version;
+assert.ok(strings.includes(String.fromCharCode(credits.length)+credits),'Compiled credits must match CHANGELOG.md');
 const blank=new S.State(layout,Buffer.alloc(layout.campaign.size));
 blank.put('Island',1);blank.put('Hero',{x:20,y:20});blank.put('Difficulty',6);blank.put('Days',200);blank.put('UnlockedIslands',1);
 blank.put('Army',{$all:{species:100,count:0}});blank.put('Mutants',{$all:{defense:10,cost:{price:10}}});

@@ -55,9 +55,10 @@ foreach ($folder in 'ART','DOC','MUSIC') {
     Copy-Item -LiteralPath (Join-Path $repository "SRC/$folder") -Destination $source -Recurse
 }
 Copy-Item -LiteralPath (Join-Path $repository 'SRC/PACK.LST') -Destination $source
-foreach ($name in 'TPC.EXE','TURBO.TPL') {
+foreach ($name in 'TPC.EXE','TURBO.TPL','MKVER.PAS') {
     Copy-Item -LiteralPath (Join-Path $repository "PASCAL/$name") -Destination (Join-Path $build 'PASCAL')
 }
+Copy-Item -LiteralPath (Join-Path $repository 'CHANGELOG.md') -Destination $build
 Copy-Item -LiteralPath (Join-Path $repository 'BUILD.BAT') -Destination $build
 $buildConfig = Join-Path $WorkDirectory 'BUILD.CNF'
 Write-DosText $buildConfig @"
@@ -100,6 +101,10 @@ $process.PriorityClass = 'BelowNormal'
 if (-not $process.WaitForExit(600000)) { $process.Kill(); throw 'DOS compilation timed out.' }
 if ($process.ExitCode -ne 0 -or -not (Test-Path -LiteralPath (Join-Path $source 'BUILD.OK'))) {
     throw "Game build failed. Compiler logs: $source"
+}
+$versionLine = Get-Content -LiteralPath (Join-Path $source 'KBVER.INC') -Encoding ASCII -Raw
+if ($versionLine.Trim() -cne "const GameVersion = '$($Tag.Substring(1))';") {
+    throw 'The release tag does not match the latest version in CHANGELOG.md.'
 }
 $game = Join-Path $source 'DIST'
 $required = @('KB2.EXE','KB2.DOC','MAPS.TXT','MUSIC/RAVNOLES.MUS','MUSIC/ZASTAVA.MUS','MUSIC/TOWN.MUS')

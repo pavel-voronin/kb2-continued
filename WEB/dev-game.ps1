@@ -39,7 +39,8 @@ foreach ($folder in 'ART','DOC','MUSIC','DIST') {
     if ($folder -ne 'DIST') { Copy-Item (Join-Path $repository "SRC/$folder") $source -Recurse }
 }
 Copy-Item (Join-Path $repository 'SRC/PACK.LST') $source
-foreach ($name in 'TPC.EXE','TURBO.TPL') { Copy-Item (Join-Path $repository "PASCAL/$name") (Join-Path $build 'PASCAL') }
+foreach ($name in 'TPC.EXE','TURBO.TPL','MKVER.PAS') { Copy-Item (Join-Path $repository "PASCAL/$name") (Join-Path $build 'PASCAL') }
+Copy-Item (Join-Path $repository 'CHANGELOG.md') $build
 Copy-Item (Join-Path $repository 'BUILD.BAT') $build
 & (Join-Path $repository 'TEST/HOST/dos.ps1') -Commands 'call BUILD.BAT' -Work $build -DosBox $dosbox -Core normal -TimeoutSeconds 120
 if (-not (Test-Path (Join-Path $source 'BUILD.OK'))) {
