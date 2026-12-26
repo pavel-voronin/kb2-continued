@@ -194,8 +194,11 @@ async function checkArmyApproach(run,file){
 }
 async function checkTunnelReturn(run,file){
   const {key,wait}=await loadPosition(run,fs.readFileSync(file));
+  const beforeGuard=fieldTile(run,1,1);
   await key(72);
   await wait(()=>run.byte('Campaign.Days')===199&&run.map(11,26)===5&&run.summary().hero[1]===25,'approach the tunnel');
+  // Map coordinates can change before the guard appears on the screen.
+  await wait(()=>!fieldTile(run,1,1).equals(beforeGuard),'guard on approach');
   const enemy=fieldTile(run,1,1);
   await key(75);
   await wait(()=>run.byte('Campaign.Days')===198&&run.summary().hero[1]===45&&run.map(10,25)===5,'guard at the tunnel exit');
