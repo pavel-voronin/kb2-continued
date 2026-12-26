@@ -176,7 +176,8 @@ begin
       7: Dec(X);
     end;
 
-    if Game.Campaign.Map[Island, X, Y] = 0 then
+    if (Game.Campaign.Map[Island, X, Y] = 0) and
+      ((X <> Game.Campaign.Hero.X) or (Y <> Game.Campaign.Hero.Y)) then
     begin
       LeaveTile;
       Game.Campaign.Map[Island, X, Y] := Tile;

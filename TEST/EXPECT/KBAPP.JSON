@@ -2633,11 +2633,6 @@
         []
       ],
       [
-        "KBADVENT",
-        "EncounterLanding",
-        []
-      ],
-      [
         "KBMOTION",
         "AdvanceNearbyRoamers",
         [
@@ -2647,12 +2642,8 @@
       ],
       [
         "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
+        "EncounterLanding",
+        []
       ]
     ],
     "random_seed": 12345
@@ -2697,11 +2688,6 @@
         []
       ],
       [
-        "KBADVENT",
-        "EncounterLanding",
-        []
-      ],
-      [
         "KBMOTION",
         "AdvanceNearbyRoamers",
         [
@@ -2711,12 +2697,8 @@
       ],
       [
         "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
+        "EncounterLanding",
+        []
       ]
     ],
     "random_seed": 12345
@@ -2766,15 +2748,6 @@
         [
           30,
           30
-        ]
-      ],
-      [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
         ]
       ],
       [
@@ -2833,15 +2806,6 @@
         ]
       ],
       [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
-      ],
-      [
         "KBCASTLE",
         "CastleVisit",
         []
@@ -2895,15 +2859,6 @@
           30,
           30
         ]
-      ],
-      [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
       ]
     ],
     "random_seed": 12345
@@ -2953,15 +2908,6 @@
         [
           30,
           30
-        ]
-      ],
-      [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
         ]
       ]
     ],
@@ -3015,18 +2961,11 @@
         ]
       ],
       [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
-      ],
-      [
         "KBVISIT",
         "WanderingArmyVisit",
-        []
+        [
+          0
+        ]
       ]
     ],
     "random_seed": 12345
@@ -3079,18 +3018,11 @@
         ]
       ],
       [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
-      ],
-      [
         "KBVISIT",
         "WanderingArmyVisit",
-        []
+        [
+          0
+        ]
       ]
     ],
     "random_seed": 12345
@@ -3140,15 +3072,6 @@
         [
           30,
           30
-        ]
-      ],
-      [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
         ]
       ],
       [
@@ -3207,15 +3130,6 @@
         ]
       ],
       [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
-      ],
-      [
         "KBTOWN",
         "TownVisit",
         []
@@ -3268,15 +3182,6 @@
         [
           30,
           30
-        ]
-      ],
-      [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
         ]
       ],
       [
@@ -3335,15 +3240,6 @@
         ]
       ],
       [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
-      ],
-      [
         "KBDWELL",
         "DwellingVisit",
         []
@@ -3391,11 +3287,6 @@
         []
       ],
       [
-        "KBSCROLL",
-        "PaperScrollVisit",
-        []
-      ],
-      [
         "KBMOTION",
         "AdvanceNearbyRoamers",
         [
@@ -3404,13 +3295,9 @@
         ]
       ],
       [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
+        "KBSCROLL",
+        "PaperScrollVisit",
+        []
       ]
     ],
     "random_seed": 12345
@@ -3455,11 +3342,6 @@
         []
       ],
       [
-        "KBSCROLL",
-        "PaperScrollVisit",
-        []
-      ],
-      [
         "KBMOTION",
         "AdvanceNearbyRoamers",
         [
@@ -3468,13 +3350,9 @@
         ]
       ],
       [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
+        "KBSCROLL",
+        "PaperScrollVisit",
+        []
       ]
     ],
     "random_seed": 12345
@@ -3519,11 +3397,6 @@
         []
       ],
       [
-        "KBVISIT",
-        "TreasureVisit",
-        []
-      ],
-      [
         "KBMOTION",
         "AdvanceNearbyRoamers",
         [
@@ -3532,13 +3405,9 @@
         ]
       ],
       [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
+        "KBVISIT",
+        "TreasureVisit",
+        []
       ]
     ],
     "random_seed": 12345
@@ -3583,11 +3452,6 @@
         []
       ],
       [
-        "KBVISIT",
-        "TreasureVisit",
-        []
-      ],
-      [
         "KBMOTION",
         "AdvanceNearbyRoamers",
         [
@@ -3596,13 +3460,9 @@
         ]
       ],
       [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
+        "KBVISIT",
+        "TreasureVisit",
+        []
       ]
     ],
     "random_seed": 12345
@@ -3655,17 +3515,13 @@
         ]
       ],
       [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
+        "KBVISIT",
+        "UndergroundVisit",
+        []
       ],
       [
         "KBVISIT",
-        "UndergroundVisit",
+        "ArrivalEncounter",
         []
       ]
     ],
@@ -3719,17 +3575,13 @@
         ]
       ],
       [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
+        "KBVISIT",
+        "UndergroundVisit",
+        []
       ],
       [
         "KBVISIT",
-        "UndergroundVisit",
+        "ArrivalEncounter",
         []
       ]
     ],
@@ -3780,15 +3632,6 @@
         [
           30,
           30
-        ]
-      ],
-      [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
         ]
       ],
       [
@@ -3847,15 +3690,6 @@
         ]
       ],
       [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
-      ],
-      [
         "KBWIZARD",
         "WizardVisit",
         []
@@ -3908,15 +3742,6 @@
         [
           30,
           30
-        ]
-      ],
-      [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
         ]
       ],
       [
@@ -3975,15 +3800,6 @@
         ]
       ],
       [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
-      ],
-      [
         "KBVISIT",
         "BoardShip",
         []
@@ -4036,15 +3852,6 @@
         [
           30,
           30
-        ]
-      ],
-      [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
         ]
       ],
       [
@@ -4103,15 +3910,6 @@
         ]
       ],
       [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
-      ],
-      [
         "KBCASTLE",
         "CastleVisit",
         []
@@ -4164,15 +3962,6 @@
         [
           30,
           30
-        ]
-      ],
-      [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
         ]
       ],
       [
@@ -4231,15 +4020,6 @@
         ]
       ],
       [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
-      ],
-      [
         "KBEVENTS",
         "TalkingStoneVisit",
         []
@@ -4292,15 +4072,6 @@
         [
           30,
           30
-        ]
-      ],
-      [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
         ]
       ],
       [
@@ -4359,15 +4130,6 @@
         ]
       ],
       [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
-      ],
-      [
         "KBVISIT",
         "RitualGuardianVisit",
         []
@@ -4420,15 +4182,6 @@
         [
           30,
           30
-        ]
-      ],
-      [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
         ]
       ],
       [
@@ -4488,12 +4241,8 @@
       ],
       [
         "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
+        "EncounterLanding",
+        []
       ],
       [
         "KBEVENTS",
@@ -4548,15 +4297,6 @@
         [
           30,
           30
-        ]
-      ],
-      [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
         ]
       ],
       [
@@ -4615,15 +4355,6 @@
         ]
       ],
       [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
-      ],
-      [
         "KBVISIT",
         "SandLanding",
         []
@@ -4677,15 +4408,6 @@
           30,
           30
         ]
-      ],
-      [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
       ]
     ],
     "random_seed": 12345
@@ -4736,15 +4458,6 @@
           30,
           30
         ]
-      ],
-      [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
       ]
     ],
     "random_seed": 12345
@@ -4792,15 +4505,6 @@
         [
           30,
           30
-        ]
-      ],
-      [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
         ]
       ]
     ],
@@ -4850,15 +4554,6 @@
           30,
           30
         ]
-      ],
-      [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
       ]
     ],
     "random_seed": 12345
@@ -4907,15 +4602,6 @@
           30,
           30
         ]
-      ],
-      [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
-        ]
       ]
     ],
     "random_seed": 12345
@@ -4963,15 +4649,6 @@
         [
           30,
           30
-        ]
-      ],
-      [
-        "KBADVENT",
-        "MoveRoamer",
-        [
-          1,
-          28,
-          "<buffer>"
         ]
       ]
     ],

@@ -349,7 +349,6 @@ begin
   begin
     Game.Runtime.HeroOnShip := Aboard and Game.Campaign.Flags.ShipOwned;
     MageItem := 0;
-    FillChar(LastSeen, SizeOf(LastSeen), 0);
     Game.Campaign.Flags.ArmyAvailable := false;
     for I := 0 to 9 do
       if Game.Campaign.Army[I].Species < 100 then

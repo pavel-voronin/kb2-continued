@@ -45,10 +45,10 @@
     "result": 0,
     "phase": "ready",
     "state_delta": {
-      "Runtime.ViewportBufferOffset": 31052,
+      "Runtime.ViewportBufferOffset": 31622,
       "Runtime.WorldMapPending": 1,
       "Runtime.ViewportTopY": 28,
-      "Runtime.IslandBufferOffset": 29176,
+      "Runtime.IslandBufferOffset": 29746,
       "Runtime.ViewportLeftX": 28
     },
     "buffers": {},
@@ -59,7 +59,17 @@
     "effects": [],
     "ports": [],
     "os_events": [],
-    "calls_at_entry": [],
+    "calls_at_entry": [
+      [
+        "KBADVENT",
+        "MoveRoamer",
+        [
+          1,
+          28,
+          "<buffer>"
+        ]
+      ]
+    ],
     "creature_delta": {},
     "random_seed": 12345
   },
@@ -67,10 +77,10 @@
     "result": 0,
     "phase": "ready",
     "state_delta": {
-      "Runtime.ViewportBufferOffset": 31052,
+      "Runtime.ViewportBufferOffset": 31622,
       "Runtime.WorldMapPending": 1,
       "Runtime.ViewportTopY": 28,
-      "Runtime.IslandBufferOffset": 29176,
+      "Runtime.IslandBufferOffset": 29746,
       "Runtime.ViewportLeftX": 28
     },
     "buffers": {},
@@ -81,7 +91,17 @@
     "effects": [],
     "ports": [],
     "os_events": [],
-    "calls_at_entry": [],
+    "calls_at_entry": [
+      [
+        "KBADVENT",
+        "MoveRoamer",
+        [
+          1,
+          28,
+          "<buffer>"
+        ]
+      ]
+    ],
     "creature_delta": {},
     "random_seed": 12345
   },
@@ -90,9 +110,9 @@
     "phase": "ready",
     "state_delta": {
       "Campaign.Flags.Discovery.sha256": "484cbfe3947f7a8c5e1669a07948a21ee290168a6293b310a1237b0f78a53fd7",
-      "Runtime.ViewportBufferOffset": 8970,
+      "Runtime.ViewportBufferOffset": 9540,
       "Runtime.ViewportTopY": 28,
-      "Runtime.IslandBufferOffset": 7094,
+      "Runtime.IslandBufferOffset": 7664,
       "Runtime.ViewportLeftX": 28
     },
     "buffers": {},
@@ -112,9 +132,9 @@
     "phase": "ready",
     "state_delta": {
       "Campaign.Flags.Discovery.sha256": "484cbfe3947f7a8c5e1669a07948a21ee290168a6293b310a1237b0f78a53fd7",
-      "Runtime.ViewportBufferOffset": 8970,
+      "Runtime.ViewportBufferOffset": 9540,
       "Runtime.ViewportTopY": 28,
-      "Runtime.IslandBufferOffset": 7094,
+      "Runtime.IslandBufferOffset": 7664,
       "Runtime.ViewportLeftX": 28
     },
     "buffers": {},
@@ -129,7 +149,55 @@
     "creature_delta": {},
     "random_seed": 12345
   },
-  "PursuitStep.empty": {
+  "FindWanderingArmy.empty": {
+    "result": -1,
+    "phase": "ready",
+    "state_delta": {},
+    "buffers": {},
+    "disk": {},
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "exit_code": null,
+    "output": "",
+    "effects": [],
+    "ports": [],
+    "os_events": [],
+    "calls_at_entry": [],
+    "creature_delta": {},
+    "random_seed": 12345
+  },
+  "FindWanderingArmy.army": {
+    "result": -1,
+    "phase": "ready",
+    "state_delta": {},
+    "buffers": {},
+    "disk": {},
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "exit_code": null,
+    "output": "",
+    "effects": [],
+    "ports": [],
+    "os_events": [],
+    "calls_at_entry": [],
+    "creature_delta": {},
+    "random_seed": 12345
+  },
+  "FindWanderingArmy.matrix.second-entry": {
+    "result": 1,
+    "phase": "ready",
+    "exit_code": null,
+    "output": "",
+    "state_delta": {},
+    "calls_at_entry": [],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": [],
+    "random_seed": 12345
+  },
+  "RemoveWanderingArmy.empty": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
@@ -138,42 +206,91 @@
     "state_delta": {},
     "calls_at_entry": [],
     "creature_delta": {},
-    "buffers": {
-      "nx": "00",
-      "ny": "00"
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "RemoveWanderingArmy.army": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {},
+    "calls_at_entry": [],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "PrepareRoamerStep.empty": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {},
+    "calls_at_entry": [],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "PrepareRoamerStep.army": {
+    "result": 1,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {},
+    "calls_at_entry": [],
+    "creature_delta": {},
+    "buffers": {},
+    "disk": {},
+    "effects": [],
+    "os_events": [],
+    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "ports": []
+  },
+  "ApplyRoamerStep.empty": {
+    "result": 0,
+    "phase": "ready",
+    "exit_code": null,
+    "random_seed": 12345,
+    "output": "",
+    "state_delta": {
+      "Campaign.WanderingArmies.sha256": "f6c57282f84944bffa1b0c53b3ddd39fd0fafaa79ea22e37b362c56aa7a06fff",
+      "Campaign.Map.sha256": "ad1ae413e43f77319acc2d3210cc3c21b269693bd19aac02ecae766490d4a468"
     },
+    "calls_at_entry": [],
+    "creature_delta": {},
+    "buffers": {},
     "disk": {},
     "effects": [],
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
     "ports": []
   },
-  "PursuitStep.army": {
+  "ApplyRoamerStep.army": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
     "random_seed": 12345,
     "output": "",
-    "state_delta": {},
-    "calls_at_entry": [],
-    "creature_delta": {},
-    "buffers": {
-      "nx": "00",
-      "ny": "00"
+    "state_delta": {
+      "World.MagePosition.X": 30,
+      "World.MagePosition.Y": 30,
+      "Campaign.Map.sha256": "945eb12c036a3bc9836b8372e01ed79658b434fcddcbc1b7da8138cb0824858a"
     },
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": []
-  },
-  "ArmyDestination.empty": {
-    "result": 29176,
-    "phase": "ready",
-    "exit_code": null,
-    "random_seed": 12345,
-    "output": "",
-    "state_delta": {},
     "calls_at_entry": [],
     "creature_delta": {},
     "buffers": {},
@@ -183,23 +300,7 @@
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
     "ports": []
   },
-  "ArmyDestination.army": {
-    "result": 29176,
-    "phase": "ready",
-    "exit_code": null,
-    "random_seed": 12345,
-    "output": "",
-    "state_delta": {},
-    "calls_at_entry": [],
-    "creature_delta": {},
-    "buffers": {},
-    "disk": {},
-    "effects": [],
-    "os_events": [],
-    "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
-    "ports": []
-  },
-  "FinishPursuit.empty": {
+  "ClearArrival.empty": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,
@@ -215,7 +316,7 @@
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
     "ports": []
   },
-  "FinishPursuit.army": {
+  "ClearArrival.army": {
     "result": 0,
     "phase": "ready",
     "exit_code": null,

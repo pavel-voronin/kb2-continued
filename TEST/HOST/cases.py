@@ -943,6 +943,23 @@ def cases(module):
             assert not any(bytes(v.game().Campaign.Flags.Discovery))
 
         yield Case("discovery.clear", discovery)
+
+        for actor in (5, 12, 28):
+            def occupied(v, actor=actor):
+                g = v.fixture()
+                seed = (12345 * 134775813 + 1) & 0xffffffff
+                x = seed * 65 >> 32
+                y = ((seed * 134775813 + 1) & 0xffffffff) * 65 >> 32
+                g.Campaign.Hero.X, g.Campaign.Hero.Y = x, y
+                v.set_game(g)
+                if actor == 5:
+                    ready(v, v.invoke("RelocateArmy", 1, 0))
+                else:
+                    ready(v, v.invoke("PlaceRoamingObject", 1, actor, v.alloc(bytes(2))))
+                assert v.game().Campaign.Map[0][x][y] == 0, "actor placed on hero"
+
+            yield Case(f"roamer.no-spawn-on-hero-{actor}", occupied)
+
         for island in range(1, 6):
 
             def enter(v, island=island):

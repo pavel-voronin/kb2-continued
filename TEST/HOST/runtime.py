@@ -156,6 +156,10 @@ class UnitVM(VM):
             return
         if entry and entry[0] == "KBBDMG" and entry[1]["name"] == "CheckDefeat":
             return
+        if entry and entry[0] == "KBMOTION" and self.target in ("KBVISIT", "KBSESS") and entry[1]["name"] in (
+            "FindWanderingArmy", "RemoveWanderingArmy"
+        ):
+            return
         if entry and entry[0] == "KBVET":
             return
         if entry and entry[0] == "KBRANDOM" and entry[1]["name"] == "RandomLong":

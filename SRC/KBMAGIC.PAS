@@ -7,7 +7,7 @@ procedure AdventureMagic;
 
 implementation
 
-uses KBVet, KBWorld, KBTables, KBUI, KBArt, KBGfx, KBInput, KBFiles, Crt, KBState;
+uses KBVet, KBWorld, KBTables, KBUI, KBArt, KBGfx, KBInput, KBFiles, Crt, KBState, KBVisit;
 
 procedure CastTimeStop;
 var
@@ -243,6 +243,7 @@ label
 
 var
   I, X, Y, OldIsland, Total: byte;
+  ToCastle: boolean;
 
 procedure AnimateSpell;
 begin
@@ -314,6 +315,7 @@ begin
   Game.Runtime.LastScan := MenuSelect(1, 7, 2, MenuCancel + MenuScan);
 
   if Game.Runtime.LastScan = 1 then goto RestoreHeader;
+  ToCastle := Game.Runtime.LastScan = 4;
   case Game.Runtime.LastScan of
     2: if Game.Campaign.Scrolls[0] > 0 then CastTimeStop
     else ShowNotice(0);
@@ -343,7 +345,11 @@ begin
     else ShowNotice(0);
   end;
 
-  if Game.Runtime.MagicCastSucceeded then AnimateSpell;
+  if Game.Runtime.MagicCastSucceeded then
+  begin
+    AnimateSpell;
+    if ToCastle then ArrivalEncounter;
+  end;
 RestoreHeader:
   HeaderPrompt(0);
 Finished:

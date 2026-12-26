@@ -1,4 +1,4 @@
-"""Coordinate and marker oracles for the original viewport assembly."""
+"""Original pursuit directions, contact and map occupancy."""
 
 from cases import Case, ready
 
@@ -6,6 +6,62 @@ from cases import Case, ready
 def cases(module):
     if module != "KBMOTION":
         return
+    def occupied_exit(v):
+        g = v.fixture()
+        m = g.Campaign.Map[0]
+        for x in range(28, 33):
+            for y in range(28, 33):
+                m[x][y] = 64
+        m[30][30], m[30][29], m[31][29], m[31][30] = 5, 10, 12, 28
+        m[29][28], m[32][30] = 0, 0
+        a = g.Campaign.WanderingArmies[0][20]
+        a.X, a.Y = 30, 30
+        v.set_game(g)
+        v.cpu.mem_write(v.addresses[5][0] + 20, bytes([9]))
+        assert ready(v, v.invoke("ClearArrival")) == 5
+        after = v.game()
+        moved = after.Campaign.WanderingArmies[0][20]
+        assert (moved.X, moved.Y) == (29, 28)
+        assert (after.World.GenerationX, after.World.GenerationY) == (29, 28)
+        m[30][30], m[29][28] = 9, 5
+        assert bytes(after.Campaign.Map) == bytes(g.Campaign.Map)
+        assert v.read(v.addresses[5][0] + 20, 1) == bytes(1)
+
+    yield Case("arrival.full-first-ring", occupied_exit)
+
+    for target in ((2, 6), None):
+        def border(v, target=target):
+            g = v.fixture()
+            g.Campaign.Hero.X = g.Campaign.Hero.Y = 2
+            m = g.Campaign.Map[0]
+            for col in m:
+                col[:] = [64] * 66
+            m[2][2] = 12
+            g.World.WizardPosition.X = g.World.WizardPosition.Y = 2
+            if target:
+                m[target[0]][target[1]] = 0
+            v.set_game(g)
+            result = ready(v, v.invoke("ClearArrival", instructions=8_000_000, seconds=10))
+            after = v.game()
+            if target:
+                assert result == 12
+                assert (after.World.WizardPosition.X, after.World.WizardPosition.Y) == target
+                m[2][2], m[target[0]][target[1]] = 0, 12
+                assert bytes(after.Campaign.Map) == bytes(g.Campaign.Map)
+            else:
+                assert result == 0 and bytes(after.Campaign) == bytes(g.Campaign)
+
+        yield Case(f"arrival.border-{'open' if target else 'full'}", border)
+
+    def stale_guard(v):
+        g = v.fixture()
+        g.Campaign.Map[0][30][30] = 5
+        v.set_game(g)
+        assert ready(v, v.invoke("ClearArrival")) == 0
+        assert v.game().Campaign.Map[0][30][30] == 0
+
+    yield Case("arrival.missing-army", stale_guard)
+
     def origin(v):
         g = v.fixture()
         g.Campaign.Hero.X, g.Campaign.Hero.Y = 31, 29
@@ -37,6 +93,9 @@ def cases(module):
                 29,
             )
 
+            g = v.game()
+            g.World.GenerationX = 31
+            v.set_game(g)
             ready(v, v.invoke("AdvanceNearbyRoamers", g.Campaign.Hero.X, g.Campaign.Hero.Y))
             assert v.game().Campaign.Map[0][29][29] == destination, "army erased item"
 
@@ -50,6 +109,9 @@ def cases(module):
             v.set_game(g)
             ready(v, v.invoke("AdvanceNearbyRoamers", g.Campaign.Hero.X, g.Campaign.Hero.Y))
             assert v.game().Campaign.Map[0][29][29] == 28
+            g = v.game()
+            g.World.GenerationX = 31
+            v.set_game(g)
             ready(v, v.invoke("AdvanceNearbyRoamers", g.Campaign.Hero.X, g.Campaign.Hero.Y))
             assert v.game().Campaign.Map[0][29][29] == destination, "mage erased item"
 
@@ -110,17 +172,10 @@ def cases(module):
                         else:
                             g.World.MagePosition.X = x
                             g.World.MagePosition.Y = y
+                        if (tx, ty) == (30, 30):
+                            tx, ty = x, y
                         if blocked:
                             g.Campaign.Map[0][tx][ty] = 7
-                            if tile == 5 and abs(dx) + abs(dy) == 3:
-                                g.Campaign.Map[0][tx if abs(dx) == 2 else x][
-                                    ty if abs(dy) == 2 else y
-                                ] = 7
-                        if tile == 5 and abs(dx) + abs(dy) == 3:
-                            if abs(dx) == 2:
-                                ty = y
-                            else:
-                                tx = x
                         v.set_game(g)
                         ready(v, v.invoke("AdvanceNearbyRoamers", g.Campaign.Hero.X, g.Campaign.Hero.Y))
                         after = v.game()
@@ -182,215 +237,129 @@ def cases(module):
         assert (a.X, a.Y) == (x, y), (a.X, a.Y, x, y)
         assert g.Campaign.Map[0][x][y] == 5
 
-    def flank(v):
-        g = setup(v, 32, 31)
-        g.Campaign.Map[0][31][30] = 64
-        check(pursue(v, g, 29, 30), 31, 31)
+    def corner(v):
+        g = setup(v, 31, 28)
+        g = pursue(v, g, 31, 30)
+        check(g, 30, 29)
+        g = pursue(v, g, 32, 30)
+        check(g, 31, 30)
 
-    yield Case("sight.open-flank", flank)
-
-    def hidden(v):
-        g = setup(v, 32, 31)
-        g.Campaign.Map[0][31][30] = 64
-        g.Campaign.Map[0][31][31] = 80
-        check(pursue(v, g, 30, 30), 32, 31)
-
-    yield Case("sight.closed-flank", hidden)
-
-    def trail(v):
-        g = setup(v, 32, 32)
-        g.Campaign.Map[0][30][29] = 3
-        g = pursue(v, g, 29, 29)
-        check(g, 31, 31)
-        g = pursue(v, g, 28, 28)
-        check(g, 30, 30)
-        g = pursue(v, g, 27, 27)
-        check(g, 30, 30)
-        g = pursue(v, g, 28, 28)
-        check(g, 30, 30)
-        g = pursue(v, g, 29, 29)
-        check(g, 29, 29)
-
-    yield Case("sight.last-seen-stop-rediscover", trail)
+    yield Case("movement.two-steps-east", corner)
 
     def outside(v):
+        g = setup(v, 27, 31)
+        g = pursue(v, g, 29, 31)
+        check(g, 27, 31)
+        g = pursue(v, g, 28, 31)
+        check(g, 28, 31)
+        g.Campaign.Hero.X = 20
+        check(pursue(v, g, 19, 30), 28, 31)
+
+    yield Case("movement.only-in-starting-window", outside)
+
+    def forget(v):
         g = setup(v, 32, 30)
-        g.Campaign.Map[0][31][30] = 9
         g = pursue(v, g, 29, 30)
         check(g, 31, 30)
         g.Campaign.Hero.X = 20
-        g = pursue(v, g, 19, 30)
-        check(g, 30, 30)
-        assert g.Campaign.Map[0][31][30] == 9
+        check(pursue(v, g, 19, 30), 31, 30)
 
-    yield Case("sight.hero-teleports", outside)
-
-    def leave_window(v):
-        g = setup(v, 32, 30)
-        g = pursue(v, g, 29, 30)
-        check(g, 31, 30)
-        g.Campaign.Hero.X = 33
-        g.Campaign.Map[0][32][30] = 64
-        g = pursue(v, g, 34, 30)
-        check(g, 30, 30)
-        assert g.Campaign.Map[0][31][30] == 0
-
-    yield Case("sight.last-step-outside-window", leave_window)
+    yield Case("movement.no-tracking-after-teleport", forget)
 
     def absent(v):
         g = v.fixture()
         g.Campaign.Map[0][29][29] = 5
-        assert pursue(v, g, 30, 30).Campaign.Map[0][29][29] == 5
+        after = pursue(v, g, 30, 30)
+        assert after.Campaign.Map[0][29][29] == 5
+        assert after.Campaign.Map[0][30][30] == 0
 
-    yield Case("sight.no-army-slot", absent)
+    yield Case("movement.no-army-slot", absent)
 
-    def grace_remaining(v):
-        g = setup(v, 32, 30)
-        g.Campaign.EnemyGrace = 2
-        g = pursue(v, g, 30, 30)
-        check(g, 32, 30)
-        assert g.Campaign.EnemyGrace == 1
+    def priority(v):
+        g = setup(v, 30, 29)
+        a = g.Campaign.WanderingArmies[0][20]
+        a.X, a.Y = 29, 31
+        g.Campaign.Map[0][29][31] = 5
+        g = pursue(v, g, 29, 30)
+        check(g, 30, 29)
+        a = g.Campaign.WanderingArmies[0][20]
+        assert (a.X, a.Y) == (29, 30)
+        assert g.Campaign.Map[0][29][31] == 0 and g.Campaign.Map[0][29][30] == 5
 
-    yield Case("sight.grace-still-active", grace_remaining)
+    yield Case("movement.first-column-claims-target", priority)
 
-    def escape_south(v):
-        g = setup(v, 29, 30)
-        g.Campaign.Map[0][29][31] = 80
-        g.Campaign.Map[0][30][32] = 80
-        g = pursue(v, g, 31, 31)
-        check(g, 30, 30)
-        g = pursue(v, g, 31, 32)
-        check(g, 30, 31)
-        assert g.Campaign.Map[0][31][32] == 0
-
-    yield Case("pursuit.southeast-then-south", escape_south)
-
-    def blocked_straight(v):
-        g = setup(v, 29, 30)
-        g.Campaign.Map[0][30][30] = 64
-        g.Campaign.Hero.Y = 31
-        check(pursue(v, g, 31, 31), 30, 31)
-
-    yield Case("pursuit.diagonal-around-forest", blocked_straight)
-
-    for cover in (1, 2, 3, 7, 8, 11, 18, 64, 80):
-        def search(v, cover=cover):
-            g = setup(v, 29, 31)
-            g.Campaign.Map[0][30][31] = cover
-            g = pursue(v, g, 31, 31)
-            check(g, 30, 30)
-            g = pursue(v, g, 32, 31)
-            check(g, 30, 30)
-            g = pursue(v, g, 31, 30)
-            check(g, 31, 30)
-            assert g.Campaign.Map[0][30][31] == cover
-
-        yield Case(f"pursuit.search-one-turn-behind-cover-{cover}", search)
-
-    def clear_field(v):
-        g = setup(v, 28, 30)
-        g = pursue(v, g, 29, 29)
-        check(g, 29, 29)
-
-    yield Case("pursuit.direct-capture", clear_field)
-
-    for terrain in (22, 32, 47, 48, 63):
-        def detour(v, terrain=terrain):
-            g = setup(v, 29, 31)
-            g.Campaign.Map[0][30][31] = terrain
-            g = pursue(v, g, 31, 31)
-            check(g, 30, 30)
-            g = pursue(v, g, 32, 31)
-            check(g, 31, 30)
-            assert g.Campaign.Map[0][30][31] == terrain
-
-        yield Case(f"pursuit.detour-{terrain}", detour)
-
-    def other_side(v):
-        g = setup(v, 28, 30)
-        g.Campaign.Map[0][29][30] = 48
-        g.Campaign.Map[0][29][31] = 64
-        check(pursue(v, g, 30, 30), 29, 29)
-
-    yield Case("pursuit.only-open-side", other_side)
-
-    def diagonal_sand(v):
-        g = setup(v, 28, 28)
-        g.Campaign.Map[0][29][29] = 32
-        g.Campaign.Map[0][28][29] = 48
-        check(pursue(v, g, 30, 30), 29, 28)
-
-    yield Case("pursuit.diagonal-sand", diagonal_sand)
-
-    def mirrored(v):
+    def approach(v):
         g = setup(v, 29, 29)
-        g.Campaign.Map[0][30][29] = 48
-        check(pursue(v, g, 31, 29), 30, 30)
-
-    yield Case("pursuit.mirrored-detour", mirrored)
-
-    def grace_during_pursuit(v):
-        g = setup(v, 28, 30)
-        g = pursue(v, g, 30, 30)
-        check(g, 29, 30)
-        g.Campaign.EnemyGrace = 1
+        a = g.Campaign.WanderingArmies[0][1]
+        a.X, a.Y = 32, 30
+        g.Campaign.Map[0][32][30] = 5
         g = pursue(v, g, 31, 30)
-        check(g, 29, 30)
-        assert g.Campaign.EnemyGrace == 0
+        check(g, 29, 29)
+        assert g.Campaign.Map[0][30][30] == 0 and g.Campaign.Map[0][31][30] == 5
 
-    yield Case("pursuit.grace-during-chase", grace_during_pursuit)
+    yield Case("movement.rear-army-approach", approach)
 
-    def stone_between_buildings(v):
-        g = setup(v, 28, 30)
-        g.Campaign.Map[0][29][30] = 22
-        g.Campaign.Map[0][29][29] = 7
-        g.Campaign.Map[0][29][31] = 8
+    def queue(v):
+        g = setup(v, 31, 30)
+        a = g.Campaign.WanderingArmies[0][1]
+        a.X, a.Y = 32, 30
+        g.Campaign.Map[0][32][30] = 5
+        g = pursue(v, g, 29, 30)
+        check(g, 30, 30)
+        assert g.Campaign.Map[0][31][30] == 5 and g.Campaign.Map[0][32][30] == 0
+
+    yield Case("movement.second-army-follows-first", queue)
+
+    def grace(v):
+        g = setup(v, 29, 30)
+        g.Campaign.EnemyGrace = 1
+        a = g.Campaign.WanderingArmies[0][1]
+        a.X, a.Y = 31, 30
+        g.Campaign.Map[0][31][30] = 5
         g = pursue(v, g, 30, 30)
-        check(g, 28, 30)
-        assert g.Campaign.Map[0][29][30] == 22
+        check(g, 29, 30)
+        assert g.Campaign.EnemyGrace == 0 and g.Campaign.Map[0][30][30] == 0
+        assert g.Campaign.WanderingArmies[0][1].X == 31
+        assert (g.World.GenerationX, g.World.GenerationY) == (31, 30)
 
-    yield Case("pursuit.stone-no-open-detour", stone_between_buildings)
+    yield Case("movement.grace-per-army", grace)
+
+    for terrain in (1, 2, 3, 7, 8, 11, 18, 22, 32, 47, 48, 63, 64, 80):
+        def blocked(v, terrain=terrain):
+            g = setup(v, 28, 30)
+            g.Campaign.Map[0][29][30] = terrain
+            g = pursue(v, g, 30, 30)
+            check(g, 28, 30)
+            assert g.Campaign.Map[0][29][30] == terrain
+
+        yield Case(f"movement.no-detour-{terrain}", blocked)
 
     def sailing(v):
         g = setup(v, 28, 30)
         g.Runtime.HeroOnShip = True
         g.Campaign.Map[0][30][30] = 48
         g.Campaign.Map[0][30][31] = 63
-        g.Campaign.Map[0][30][32] = 48
-        return g
+        seed = (16).to_bytes(4, "little")
+        v.cpu.mem_write(v.addresses[2][0], seed)
+        check(pursue(v, g, 30, 31), 29, 30)
+        assert v.read(v.addresses[2][0], 4) == seed
 
-    def separate_rolls(v):
-        g = sailing(v)
-        second = g.Campaign.WanderingArmies[0][1]
-        second.X, second.Y = 32, 30
-        g.Campaign.Map[0][32][30] = 5
-        # При зерне 1 выпадают 0 и 1.
-        v.cpu.mem_write(v.addresses[2][0], (1).to_bytes(4, "little"))
-        g = pursue(v, g, 30, 31)
-        check(g, 29, 30)
-        second = g.Campaign.WanderingArmies[0][1]
-        assert (second.X, second.Y) == (32, 30)
-        assert g.Campaign.Map[0][32][30] == 5
+    yield Case("movement.ship-no-random-roll", sailing)
 
-    yield Case("pursuit.ship-independent-rolls", separate_rolls)
+    def all_steps(v):
+        for x in range(28, 33):
+            for y in range(28, 33):
+                if (x, y) == (30, 30):
+                    continue
+                for tx in range(29, 32):
+                    for ty in range(29, 32):
+                        g = setup(v, x, y)
+                        if max(abs(tx - x), abs(ty - y)) <= 1:
+                            target = (tx, ty)
+                        else:
+                            target = (x + (x < 30) - (x > 30), y + (y < 30) - (y > 30))
+                        if target == (30, 30) and (tx, ty) == target:
+                            target = (x, y)
+                        check(pursue(v, g, tx, ty), *target)
 
-    def next_step(v):
-        g = sailing(v)
-        # При зерне 16 выпадают 1 и 0. После пропуска армия может снова пойти.
-        v.cpu.mem_write(v.addresses[2][0], (16).to_bytes(4, "little"))
-        g = pursue(v, g, 30, 31)
-        check(g, 28, 30)
-        check(pursue(v, g, 30, 32), 29, 31)
-
-    yield Case("pursuit.ship-next-step", next_step)
-
-    for destination in (0, 32):
-        def landing(v, destination=destination):
-            g = sailing(v)
-            g.Campaign.Map[0][30][31] = destination
-            seed = (16).to_bytes(4, "little")
-            v.cpu.mem_write(v.addresses[2][0], seed)
-            check(pursue(v, g, 30, 31), 29, 30)
-            assert v.read(v.addresses[2][0], 4) == seed
-
-        yield Case(f"pursuit.ship-landing-{destination}", landing)
+    yield Case("movement.all-directions-and-wait", all_steps)

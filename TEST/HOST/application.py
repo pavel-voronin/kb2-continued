@@ -412,64 +412,351 @@ def cases(module):
 
         yield Case("loop.command-then-rejected-exit-then-confirmed-exit", loop)
 
-        for tile, visit in ((0, "EncounterLanding"), (9, "PaperScrollVisit"), (10, "TreasureVisit")):
-
-            def intercept(v, tile=tile, visit=visit):
-                g = v.fixture()
-                g.Runtime.LastScan = 72
-                g.World.GenerationY = 29
-                g.Campaign.Map[0][30][29] = tile
-                v.set_game(g)
-
-                def land(vm, args):
-                    state = vm.game()
-                    state.Campaign.Hero.Y = 29
-                    state.Campaign.Map[0][30][29] = 0
-                    vm.set_game(state)
-                    return 0
-
-                def pursue(vm, args):
-                    state = vm.game()
-                    assert state.Campaign.Hero.Y == 29, "army moved before hero"
-                    assert state.Campaign.Map[0][30][29] == 0
-                    state.Campaign.Map[0][30][29] = 5
-                    vm.set_game(state)
-                    return 0
-
-                v.responses[visit] = land
-                v.responses["AdvanceNearbyRoamers"] = pursue
+        def move_on_map(v, scan, x, y):
+            g = v.game()
+            g.Runtime.LastScan = scan
+            g.World.GenerationX, g.World.GenerationY = x, y
+            v.set_game(g)
+            # Execute the real movement, encounter and victory routines together.
+            real = {
+                addr: entry for addr, entry in v.functions.items()
+                if entry[0] in ("KBMOTION", "KBVISIT", "KBADVENT", "KBSCROLL")
+                or entry[1]["name"] in ("VictoryReport", "BoardShipAt", "PlaceShip", "LeaveMageTile", "PlaceRoamingObject")
+            }
+            for addr in real:
+                del v.functions[addr]
+            try:
                 ready(v, v.invoke("ResolveMovement"))
-                assert [n for _, n, _ in v.calls if n in (visit, "WanderingArmyVisit")] == [
-                    visit, "WanderingArmyVisit"
-                ]
-                assert v.game().Campaign.Hero.Y == 29
+            finally:
+                v.functions.update(real)
+            return v.game()
 
-            yield Case(f"movement.hero-before-army-{tile}", intercept)
-
-        for tile, visit in ((0, "EncounterLanding"), (9, "PaperScrollVisit"), (10, "TreasureVisit")):
-
-            def mage_moves(v, tile=tile, visit=visit):
+        for lead, rear in ((5, 5), (5, 28), (28, 5)):
+            def chain(v, lead=lead, rear=rear):
                 g = v.fixture()
-                g.Runtime.LastScan = 72
-                g.World.GenerationY = 29
-                g.Campaign.Map[0][30][29] = 28
-                g.Runtime.WorldMapPending = 1
+                g.Campaign.Map[0][29][30] = 61
+                if rear == lead:
+                    # Keep the distant mage stationary during all three steps.
+                    g.Campaign.Difficulty = 6
+                    g.World.MagePosition.X = g.World.MagePosition.Y = 20
+                    for x in range(19, 22):
+                        for y in range(19, 22):
+                            g.Campaign.Map[0][x][y] = 64
+                    g.Campaign.Map[0][20][20] = 28
+                for i, actor in enumerate((lead, rear)):
+                    x = 31 + i
+                    g.Campaign.Map[0][x][30] = actor
+                    if actor == 28:
+                        pos = g.World.MagePosition
+                        v.cpu.mem_write(v.addresses[6][0], bytes([9 + i]))
+                    else:
+                        pos = g.Campaign.WanderingArmies[0][i]
+                        v.cpu.mem_write(v.addresses[5][0] + i, bytes([9 + i]))
+                    pos.X, pos.Y = x, 30
                 v.set_game(g)
+                after = move_on_map(v, 75, 29, 30)
+                assert bytes(after.Campaign) == bytes(g.Campaign)
+                assert bytes(after.World.MagePosition) == bytes(g.World.MagePosition)
+                # Walk away. Each item reappears only after its last occupant leaves.
+                after = move_on_map(v, 71, 29, 29)
+                assert (after.Campaign.Hero.X, after.Campaign.Hero.Y) == (29, 29)
+                assert [after.Campaign.Map[0][x][30] for x in (30, 31, 32)] == [lead, rear, 10]
+                after = move_on_map(v, 75, 28, 29)
+                assert after.Campaign.Map[0][31][30] == 9
 
-                def leave(vm, args):
-                    state = vm.game()
-                    state.Campaign.Map[0][30][29] = tile
-                    vm.set_game(state)
-                    return 0
+            yield Case(f"movement.blocked-chain-{lead}-{rear}", chain)
 
-                v.responses["MoveRoamer"] = leave
-                ready(v, v.invoke("ResolveMovement"))
+        def wait_for_enemy(v):
+            g = v.fixture()
+            g.Campaign.Flags.ArmyAvailable = True
+            a = g.Campaign.WanderingArmies[0][20]
+            a.X, a.Y = 31, 30
+            a.Species[:] = [0, 1, 100, 100, 100]
+            g.Campaign.Map[0][31][30] = 5
+            v.cpu.mem_write(v.addresses[5][0] + 20, bytes([10]))
+            v.set_game(g)
+            v.scans.extend([49, 28])
+            after = move_on_map(v, 71, 30, 30)
+            assert any(name == "Battle" for _, name, _ in v.calls)
+            assert after.Campaign.WanderingArmies[0][20].X == 255
+            assert after.Campaign.Map[0][30][30] == 0
+            assert after.Campaign.Map[0][31][30] == 10
+
+        yield Case("movement.wait-for-attack-over-treasure", wait_for_enemy)
+
+        for tile in (0, 9, 10):
+            def intercept(v, tile=tile):
+                g = v.fixture()
+                g.Runtime.HeroOnShip = g.Campaign.Flags.ShipOwned = True
+                g.Campaign.Map[0][30][30] = 61
+                g.Campaign.Map[0][30][31] = tile
+                g.Campaign.Map[0][31][31] = 5
+                a = g.Campaign.WanderingArmies[0][0]
+                a.X, a.Y = 31, 31
+                a.Species[:] = [0, 1, 100, 100, 100]
+                a.Counts[:2] = [20, 20]
+                v.set_game(g)
+                v.scans.append(49)
+                after = move_on_map(v, 80, 30, 31)
+                assert after.Runtime.HeroOnShip and after.Campaign.Hero.Y == 30
+                assert not any(name == "Battle" for _, name, _ in v.calls)
+                assert after.Campaign.Map[0][30][31] == 5
+                assert v.read(v.addresses[5][0], 1) == bytes([tile])
+                after = move_on_map(v, 71, 29, 29)
+                assert not after.Runtime.HeroOnShip and after.Campaign.Map[0][30][30] == 14
+                after = move_on_map(v, 71, 28, 28)
+                assert after.Campaign.Map[0][30][31] == tile
+
+            yield Case(f"movement.intercept-before-landing-{tile}", intercept)
+
+        for tile in (0, 4, 9, 10, 11, 14, 32, 47, 48, 63, 7, 8, 22):
+            def follow(v, tile=tile):
+                g = v.fixture()
+                g.Campaign.Map[0][29][30] = 5
+                a = g.Campaign.WanderingArmies[0][0]
+                a.X, a.Y = 29, 30
+                g.Campaign.Map[0][31][30] = tile
+                g.Campaign.Flags.PaperChartPresent[0] = True
+                if tile == 14:
+                    g.Campaign.Ship.X, g.Campaign.Ship.Y = 31, 30
+                    g.Campaign.Flags.ShipOwned = True
+                    g.Campaign.ShipBackground = 61
+                if tile == 11:
+                    g.Campaign.Underground[0][0].X, g.Campaign.Underground[0][0].Y = 31, 30
+                    g.Campaign.Underground[0][1].X, g.Campaign.Underground[0][1].Y = 42, 42
+                v.set_game(g)
+                v.scans.append(1)
+                v.keys.append(49)
+                after = move_on_map(v, 77, 31, 30).Campaign
+                left = (after.Hero.X, after.Hero.Y) != (30, 30)
+                assert after.WanderingArmies[0][0].X == (30 if left else 29)
+                assert after.Map[0][30][30] == (5 if left else 0)
+
+            yield Case(f"movement.follows-only-if-hero-leaves-{tile}", follow)
+
+        for tile in (0, 9, 10):
+            for seed, age, end in ((5, 0, (29, 29)), (12345, 0, (29, 30)), (5, 7, (10, 11))):
+                def mage_step(v, tile=tile, seed=seed, age=age, end=end):
+                    g = v.fixture()
+                    g.Campaign.Difficulty = 6
+                    g.Campaign.Flags.PaperChartPresent[0] = True
+                    g.World.MagePosition.X, g.World.MagePosition.Y = 29, 30
+                    g.World.MageAge = age
+                    g.Campaign.Map[0][29][30] = 28
+                    v.cpu.mem_write(v.addresses[6][0], bytes([tile]))
+                    for i in (0, 1):
+                        a = g.Campaign.WanderingArmies[0][i]
+                        a.X, a.Y = 31 + i, 30
+                        g.Campaign.Map[0][a.X][a.Y] = 5
+                    v.cpu.mem_write(v.addresses[5][0], bytes([9, 10]))
+                    v.cpu.mem_write(v.addresses[2][0], seed.to_bytes(4, "little"))
+                    v.set_game(g)
+                    v.scans.append(1)
+                    v.keys.append(49)
+                    after = move_on_map(v, 75, 29, 30)
+                    c, w = after.Campaign, after.World
+                    left = end != (29, 30)
+                    assert (w.MagePosition.X, w.MagePosition.Y) == end
+                    assert w.MageAge == (0 if age else 1)
+                    assert c.Map[0][end[0]][end[1]] == 28
+                    assert v.read(v.addresses[6][0], 1) == bytes([0 if left else tile])
+                    assert any(n == "BlackMage" for _, n, _ in v.calls) == (not left)
+                    assert (c.Hero.X, c.Hero.Y) == (29 if left else 30, 30)
+                    assert [c.WanderingArmies[0][i].X for i in (0, 1)] == ([30, 31] if left else [31, 32])
+                    assert [c.Map[0][x][30] for x in range(29, 33)] == ([0, 5, 5, 10] if left else [28, 0, 5, 5])
+                    assert v.read(v.addresses[5][0], 2) == (bytes([0, 9]) if left else bytes([9, 10]))
+
+                yield Case(f"movement.mage-step-{tile}-{seed}-{age}", mage_step)
+
+        def mage_arrives(v):
+            g = v.fixture()
+            g.World.MagePosition.X, g.World.MagePosition.Y = 20, 20
+            g.Campaign.Map[0][20][20] = 28
+            g.World.MageAge = 7
+            a = g.Campaign.WanderingArmies[0][0]
+            a.X, a.Y = 29, 30
+            g.Campaign.Map[0][29][30] = 5
+            v.set_game(g)
+            # The mage reappears on the grass that the hero selected.
+            v.cpu.mem_write(v.addresses[2][0], (2246).to_bytes(4, "little"))
+            after = move_on_map(v, 77, 31, 30)
+            c = after.Campaign
+            assert any(n == "BlackMage" for _, n, _ in v.calls)
+            assert c.Map[0][31][30] == 28 and c.Map[0][20][20] == 0
+            assert (c.Hero.X, c.Hero.Y) == (30, 30)
+            assert c.WanderingArmies[0][0].X == 29
+            assert c.Map[0][29][30] == 5 and c.Map[0][30][30] == 0
+
+        yield Case("movement.mage-arrives-before-landing", mage_arrives)
+
+        # A random move can use the last square that the pursuit frees, but not a hidden item.
+        for seed, age, tile, target in ((5, 0, 0, 0), (1066, 7, 0, 0), (5, 0, 9, 0), (5, 0, 0, 61)):
+            def mage_behind(v, seed=seed, age=age, tile=tile, target=target):
+                g = v.fixture()
+                g.Campaign.Difficulty = 6
+                g.World.MagePosition.X, g.World.MagePosition.Y = 29, 30
+                g.World.MageAge = age
+                g.Campaign.Map[0][29][30] = 28
+                g.Campaign.Map[0][31][30] = target
+                a = g.Campaign.WanderingArmies[0][0]
+                a.X, a.Y = 29, 29
+                g.Campaign.Map[0][29][29] = 5
+                v.set_game(g)
+                v.cpu.mem_write(v.addresses[5][0], bytes([tile]))
+                v.cpu.mem_write(v.addresses[2][0], seed.to_bytes(4, "little"))
+                after = move_on_map(v, 77, 31, 30)
+                c, w = after.Campaign, after.World
+                moved = target == 0 and tile == 0
+                assert (c.Hero.X, c.Hero.Y) == (30 if target else 31, 30)
+                assert c.WanderingArmies[0][0].X == (29 if target else 30)
+                assert (w.MagePosition.X, w.MagePosition.Y) == (29, 29 if moved else 30)
+                assert c.Map[0][29][29] == (28 if moved else 5 if target else tile)
+                assert c.Map[0][29][30] == (0 if moved else 28)
+
+            yield Case(f"movement.mage-behind-{seed}-{tile}-{target}", mage_behind)
+
+        def map_command(v, scan):
+            g = v.game()
+            g.Runtime.LastScan = scan
+            g.World.GenerationX, g.World.GenerationY = g.Campaign.Hero.X, g.Campaign.Hero.Y
+            v.set_game(g)
+            real = {
+                addr: entry for addr, entry in v.functions.items()
+                if entry[0] in ("KBMAGIC", "KBVISIT", "KBMOTION", "KBADVENT", "KBWORLD")
+                or entry[1]["name"] in ("VictoryReport", "ArmyReport", "PlaceShip")
+            }
+            for addr in real:
+                del v.functions[addr]
+            try:
+                for name in ("DispatchCommand", "UpdateHeroFacing", "ResolveMovement", "AdvanceAdventureTime"):
+                    ready(v, v.invoke(name))
+            finally:
+                v.functions.update(real)
+            return v.game()
+
+        def arrivals(v):
+            g = v.fixture()
+            g.Campaign.Flags.ArmyAvailable = True
+            g.Campaign.Difficulty = 6
+            for i, (x, y) in enumerate(((30, 30), (42, 42))):
+                g.Campaign.Underground[0][i].X, g.Campaign.Underground[0][i].Y = x, y
+                g.Campaign.Map[0][x][y] = 11
+            g.Campaign.Hero.X, g.Campaign.Hero.Y = 31, 31
+            g.World.MagePosition.X = g.World.MagePosition.Y = 20
+            g.Campaign.Map[0][20][20] = 28
+            g.World.WizardPosition.X = g.World.WizardPosition.Y = 15
+            g.Campaign.Map[0][15][15] = 12
+            return g
+
+        def guard(c, x, y, single=False, land=0):
+            a = c.WanderingArmies[land][1]
+            a.X, a.Y = x, y
+            a.Species[:] = [0, 100 if single else 1, 100, 100, 100]
+            a.Counts[:2] = [20, 0 if single else 20]
+            c.Map[land][x][y] = 5
+
+        def return_to_guard(v):
+            g = arrivals(v)
+            guard(g.Campaign, 33, 31)
+            v.set_game(g)
+            map_command(v, 72)
+            away = map_command(v, 75).Campaign
+            assert (away.Hero.X, away.Hero.Y) == (43, 42) and away.Map[0][31][30] == 5
+            v.scans.extend([49, 28])
+            back = map_command(v, 75).Campaign
+            assert (back.Hero.X, back.Hero.Y) == (31, 30)
+            assert back.Map[0][31][30] == 0, "army under hero on return"
+            calls = [n for _, n, _ in v.calls]
+            assert calls.index("DrawAdventureField") < calls.index("Battle")
+            assert calls.count("Battle") == 1 and back.WanderingArmies[0][1].X == 255
+            assert back.Map[0][31][29] == 0
+            assert map_command(v, 77).Campaign.Hero.X == 32
+
+        yield Case("arrival.tunnel-round-trip", return_to_guard)
+
+        for actor, item, encounter in ((5, 9, "Battle"), (5, 10, "Battle"), (12, 0, "WizardVisit"), (28, 10, "BlackMage")):
+            def tunnel(v, actor=actor, item=item, encounter=encounter):
+                g = arrivals(v)
+                c = g.Campaign
+                c.Hero.X, c.Hero.Y = 31, 30
+                if actor == 5:
+                    guard(c, 43, 42)
+                    v.cpu.mem_write(v.addresses[5][0] + 1, bytes([item]))
+                else:
+                    p = g.World.MagePosition if actor == 28 else g.World.WizardPosition
+                    c.Map[0][p.X][p.Y] = 0
+                    p.X, p.Y = 43, 42
+                    c.Map[0][43][42] = actor
+                    if actor == 28:
+                        v.cpu.mem_write(v.addresses[6][0], bytes([item]))
+                        c.Map[0][44][42] = 64  # The random step east fails.
+                v.set_game(g)
+                v.scans.extend([49, 28])
+                after = map_command(v, 75)
+                c = after.Campaign
+                assert (c.Hero.X, c.Hero.Y) == (43, 42)
+                assert c.Map[0][43][42] == item
                 calls = [n for _, n, _ in v.calls]
-                assert calls.count(visit) == 1, ("missed step after mage left", calls)
-                assert calls.index("MoveRoamer") < calls.index(visit)
-                assert "BlackMage" not in calls
+                assert calls.count(encounter) == 1 and calls.index("DrawAdventureField") < calls.index(encounter)
+                if actor == 5:
+                    assert c.WanderingArmies[0][1].X == 255
+                    assert v.read(v.addresses[5][0] + 1, 1) == bytes(1)
+                else:
+                    p = after.World.MagePosition if actor == 28 else after.World.WizardPosition
+                    assert (p.X, p.Y) == (43, 41) and c.Map[0][43][41] == actor
+                    assert v.read(v.addresses[6][0], 1) == bytes(1)
 
-            yield Case(f"movement.mage-vacates-{tile}", mage_moves)
+            yield Case(f"arrival.tunnel-{actor}-{item}", tunnel)
+
+        for island, answer, single in ((1, 1, False), (1, 28, False), (2, 28, False), (1, 28, True)):
+            def castle(v, island=island, answer=answer, single=single):
+                g = arrivals(v)
+                c = g.Campaign
+                c.Scrolls[2] = 1
+                c.VisitedCastles[0].Island, c.VisitedCastles[0].Slot = island, 1
+                land = island - 1
+                c.Castles[land][0].X, c.Castles[land][0].Y = 38, 54
+                c.Map[land][38][54] = 2
+                guard(c, 38, 55, single, land)
+                v.set_game(g)
+                v.scans.extend([4, answer, 49, 77])
+                after = map_command(v, 22)
+                c = after.Campaign
+                calls = [n for _, n, _ in v.calls]
+                if answer == 1:
+                    assert c.Scrolls[2] == 1 and c.Map[land][38][55] == 5
+                    assert (c.Hero.X, c.Hero.Y) == (31, 31) and "Battle" not in calls
+                    return
+                assert c.Island == island and (c.Hero.X, c.Hero.Y) == (38, 55)
+                assert c.Scrolls[2] == 0 and c.Days == 199
+                assert c.Map[land][38][55] == 0 and c.WanderingArmies[land][1].X == 255
+                assert calls.count("Battle") == (0 if single else 1)
+                assert calls.count("DrawAdventureField") == 1
+                assert after.World.MageAge == 0, "a dialog key gave the mage an extra turn"
+
+            yield Case(f"arrival.castle-{island}-{answer}-{single}", castle)
+
+        # The island is populated again before the teleport places the hero.
+        # With RandSeed 12345 the wizard appears at (25,18), the mage at (5,35).
+        for x, y, event in ((25, 18, "WizardVisit"), (5, 35, "BlackMage"), (15, 15, None)):
+            def repopulate(v, x=x, y=y, event=event):
+                g = arrivals(v)
+                c = g.Campaign
+                c.Scrolls[2] = 1
+                c.VisitedCastles[0].Island = c.VisitedCastles[0].Slot = 1
+                c.Castles[0][0].X, c.Castles[0][0].Y = x, y - 1
+                c.Map[0][x][y - 1] = 2
+                v.set_game(g)
+                v.scans.extend([4, 28])
+                after = map_command(v, 22)
+                c = after.Campaign
+                assert (c.Hero.X, c.Hero.Y) == (x, y) and c.Map[0][x][y] == 0
+                calls = [n for _, n, _ in v.calls if n in ("WizardVisit", "BlackMage", "Battle")]
+                assert calls == ([event] if event else [])
+                if event:
+                    assert c.Map[0][x + 1][y - 1] == (12 if event == "WizardVisit" else 28)
+
+            yield Case(f"arrival.castle-after-placement-{event}", repopulate)
 
         def travel(v):
             g = v.fixture()
@@ -486,7 +773,9 @@ def cases(module):
 
             v.responses["PaperScrollVisit"] = teleport
             ready(v, v.invoke("ResolveMovement"))
-            assert not any(n == "AdvanceNearbyRoamers" for _, n, _ in v.calls)
+            calls = [n for _, n, _ in v.calls if n in ("AdvanceNearbyRoamers", "PaperScrollVisit")]
+            assert calls == ["AdvanceNearbyRoamers", "PaperScrollVisit"]
+            assert v.game().Campaign.Island == 2
 
         yield Case("movement.scroll-changes-island", travel)
 

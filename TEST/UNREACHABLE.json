@@ -2,7 +2,7 @@
   "format": 1,
   "scope": "Недостижимые пути при указанных контрактах. Они не считаются выполненными тестами.",
   "modules": {
-    "KBADVENT": "9f47e3bf29975bc9e2ec7be69d2466a0aeb1fe7495622da2a1c164bfd0307600",
+    "KBADVENT": "6c91fabafb069bded6988195c4d5af50ca967029c6955020e4912a5dc8d2025b",
     "KBBAI": "675d581cf9e746beff3fbaa80aaf38ef2fb5669aa78613df29263401acabeb80",
     "KBBDRAW": "b80b7165adf0f0a550e740529247f7111b4b3680f4b06f4536daac18fbf37ce0",
     "KBBMAGIC": "bfccc2a626baa6ef7011b26fe9a89b67cb689866b65c471333aae06e5c5a3c57",
@@ -10,17 +10,17 @@
     "KBCAL": "f1958c69e13099c6a7434ede9bb6d26ceb9e7a8bc9f04d711acdd8598543b5b8",
     "KBCASTLE": "40781f0264b22f1bf6e976fd790ab3d3d097949a77f67434655f9854e9c514e3",
     "KBEVENTS": "4b0c21d25243a26f49088b098b2578be9fa6abd0c8a333961f191b8087e7bdfa",
-    "KBGEN": "daf0b5789362e24f2d3b42542ec6196e8b4f7caba66df872918c605b0344a7d7",
-    "KBMAGIC": "409841843a202cbe65b05dcda726446b08b32187c17365b9badfefe086a2aeaf",
+    "KBGEN": "2e7217d78f74ee51d899278334442b2c78d2973dc1522fe0b5ac99944b8bed08",
+    "KBMAGIC": "34498e8f91149bfbf089a78c9ee395b5c475478ed35e0d5146f1a29876c5d6cb",
     "KBPLAYER": "81413a27c76c933f5e303e3374f0ee27d6b5369522780574dc9fd7727cde4d49",
     "KBSCROLL": "0deacc86198619c466bac0f8c98207322acbbd889c5a5566e934ea151c93ebc6",
     "KBSTART": "86e59bb9d7076de2b1af709d90e9938bc574c9befb0400748ebe40b7f07969c8",
-    "KBSTATE": "3fe84eb871181c86a4f5a9db623a2474d4bc63aafe206e57ae9afabb1339f49d",
+    "KBSTATE": "35ef5ce70aaa52d93f0c0f14c2fc15afb7a103801cd256a04e39de461239b936",
     "KBTABLES": "9eaee6bf71c040c42d0518e8eb82dc8d9539b064f4674b98aa6291e9de285efb",
     "KBTOWN": "0ac9f2310cfa5eaafd3938d6981d7ae8128d940487c789b2ed713e69171791a0",
     "KBTYPES": "2ee1c73d93fb50edeff9dd01985c94f9b04fe0500f1bda3a5cb1972fb512e6cb",
     "KBWIZARD": "b74497efae397c5b83b5ee63f6253ff30aba863d38b5ae3ae9c3381e36ba2c8c",
-    "KBWORLD": "d3d192b3130ff17b571c8bbf85bafc016cd51021939afc15d975d3ac0e8eeb94"
+    "KBWORLD": "2a18f5af2a95845d277c32cbc54d39666a9675e37ea0fa54e9902cac192b49f3"
   },
   "compiler": {
     "TPC.EXE": "72211facc2159c758fd6db2a6076517568d82654f1a6b92539745af50274e3f0",
@@ -770,8 +770,8 @@
       "points": [
         {
           "module": "KBMAGIC",
-          "local_id": 285,
-          "line": 317,
+          "local_id": 286,
+          "line": 319,
           "shape": {
             "routine": "adventuremagic",
             "kind": "case-unmatched",

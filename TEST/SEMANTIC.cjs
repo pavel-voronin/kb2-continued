@@ -122,6 +122,197 @@ async function loadPosition(run,snapshot){
   }
   return {key,wait};
 }
+function fieldTile(run,dx,dy){
+  const rows=[];
+  for(let y=152+dy*60;y<212+dy*60;y++){
+    const start=(y*run.width+216+dx*96)*3;
+    rows.push(run.rgb.slice(start,start+96*3));
+  }
+  return Buffer.concat(rows);
+}
+function encounterOpen(run){
+  return run.rgb.slice(240*640*3,(240*640+500)*3).filter(c=>c===255).length>1300;
+}
+async function checkArmyApproach(run,file){
+  const {Headless,sleep}=require('../TOOLS/scenarios/headless.cjs');
+  const {key,wait}=await loadPosition(run,fs.readFileSync(file));
+  const tile=(x,y)=>fieldTile(run,x,y);
+  const hero=tile(0,0),enemy=tile(1,-1),mage=tile(2,-2);
+  const days=run.byte('Campaign.Days');
+  assert.equal(run.map(11,9),5);
+  assert.equal(run.map(8,10),5);
+  assert.equal(run.map(12,8),28);
+  await key(75);
+  await wait(()=>run.map(9,10)===5&&encounterOpen(run),'encounter dialog');
+  assert.deepEqual(run.summary().hero,[10,10]);
+  assert.ok(tile(0,0).equals(hero),'The knight must be alone in the center');
+  assert.ok(tile(1,-1).equals(enemy),'The rear army must remain visible beside the knight');
+  assert.ok(tile(2,-2).equals(mage),'The mage behind the army must remain visible');
+  assert.ok(tile(-1,0).equals(enemy),'The other army must block the selected square');
+  await key(49,110);
+  const cursor=()=>frame.blackBattleCursor(run.rgb,{x:0,y:0});
+  await wait(cursor,'forced battle after N');
+  for(let turn=0;turn<14&&!run.byte('Runtime.BattleResult');turn++){
+    await key(18,101);
+    await sleep(250);
+    await wait(()=>cursor()||run.byte('Runtime.BattleResult'),'next round');
+  }
+  assert.equal(run.byte('Runtime.BattleResult'),1,'victory');
+  await key(28,13);
+  // The center can be visible before the last column has been redrawn.
+  await wait(()=>run.byte('Campaign.Days')===days-1&&tile(0,0).equals(hero)&&tile(2,-2).equals(mage),'back to the same map');
+  function checkSurvivor(world){
+    const st=new S.State(world.layout,world.field('Campaign'));
+    assert.deepEqual(world.summary().hero,[10,10]);
+    assert.equal(st.get('WanderingArmies.1.1.X'),255);
+    assert.equal(world.map(9,10),0);
+    assert.equal(world.map(10,10),0,'An army remained under the hero after victory');
+    assert.deepEqual(['X','Y'].map(k=>st.get('WanderingArmies.1.0.'+k)),[11,9]);
+    assert.equal(world.map(11,9),5);
+    assert.ok(fieldTile(world,1,-1).equals(enemy),'The surviving army must be visible');
+  }
+  checkSurvivor(run);
+  assert.deepEqual([...run.field('World.MagePosition')],[12,8]);
+  assert.ok(tile(2,-2).equals(mage));
+  await key(31,115);
+  await wait(()=>run.mod.FS.analyzePath('KB2.DAT').exists&&encounterOpen(run),'quick save');
+  const baseBytes=Buffer.from(run.mod.FS.readFile('KB2.DAT'));
+  await key(28,13);
+  await wait(()=>run.byte('Campaign.Days')===days-2&&!encounterOpen(run),'back from save');
+  await key(75);
+  await wait(()=>run.summary().hero[0]===9,'the rear army must not jump across the hero');
+  assert.equal(run.map(10,10),5);
+  assert.equal(run.map(11,9),28);
+  const restored=await Headless.start(require('../TOOLS/scenarios/assemble.cjs').game(),{baseBytes});
+  restored.key(28,13);
+  await wait(()=>restored.byte('Runtime.IdleCounter')>0&&restored.byte('Campaign.Island')===1,'continue game');
+  await wait(()=>fieldTile(restored,1,-1).equals(enemy),'surviving army after loading');
+  checkSurvivor(restored);
+  restored.key(75);
+  await wait(()=>restored.summary().hero[0]===9,'first step after loading');
+  assert.equal(restored.map(10,10),5);
+}
+async function checkTunnelReturn(run,file){
+  const {key,wait}=await loadPosition(run,fs.readFileSync(file));
+  await key(72);
+  await wait(()=>run.byte('Campaign.Days')===199&&run.map(11,26)===5&&run.summary().hero[1]===25,'approach the tunnel');
+  const enemy=fieldTile(run,1,1);
+  await key(75);
+  await wait(()=>run.byte('Campaign.Days')===198&&run.summary().hero[1]===45&&run.map(10,25)===5,'guard at the tunnel exit');
+  const rider=fieldTile(run,0,0);
+  await key(75);
+  await wait(()=>run.summary().hero[1]===25,'come back through the tunnel');
+  assert.deepEqual(run.summary().hero,[10,25]);
+  assert.equal(run.map(10,25),0,'The returning hero must not overlap the guard');
+  await wait(()=>encounterOpen(run),'battle at the tunnel exit');
+  assert.ok(fieldTile(run,0,0).equals(rider),'rider alone at the exit');
+  assert.ok(fieldTile(run,0,-1).equals(enemy),'guard beside the exit');
+  assert.equal(run.map(10,24),5);
+  assert.equal(run.byte('Campaign.Days'),198);
+  await key(49,110);
+  await wait(()=>frame.blackBattleCursor(run.rgb,{x:0,y:0}),'N starts the forced battle');
+}
+async function checkBlockedStep(run,file){
+  const {key,wait}=await loadPosition(run,fs.readFileSync(file));
+  const days=run.byte('Campaign.Days'),enemy=fieldTile(run,1,-1);
+  await key(71);
+  await wait(()=>run.byte('Campaign.Days')===days-1&&fieldTile(run,1,-1).equals(enemy),'step into water');
+  assert.deepEqual(run.summary().hero,[10,10]);
+  assert.equal(run.map(10,10),0,'A failed step into water must not hide an army under the hero');
+  assert.equal(run.map(11,9),5);
+  assert.ok(fieldTile(run,1,-1).equals(enemy));
+  await key(75);
+  await wait(()=>run.summary().hero[0]===9,'walk away from the water');
+  assert.equal(run.map(10,10),5);
+}
+async function checkCrossing(run,file,kind,follow=false){
+  const {key,wait}=await loadPosition(run,fs.readFileSync(file));
+  const hero=fieldTile(run,0,0),actor=fieldTile(run,1,-1),days=run.byte('Campaign.Days');
+  const random=require('../TOOLS/scenarios/random.cjs');
+  let seed=0;
+  while(Math.floor(random.random(seed,79).value/10)!==6)seed++;
+  run.seed(seed);
+  await key(75);
+  await wait(()=>run.map(9,10)===5&&encounterOpen(run),'army blocks path');
+  assert.ok(fieldTile(run,0,0).equals(hero),kind+' overlaps the hero before the answer');
+  await key(49,110);
+  await wait(()=>run.byte('Campaign.Days')===days-1&&!encounterOpen(run)&&fieldTile(run,1,-1).equals(actor),'refuse battle');
+  assert.equal(run.map(10,10),0);
+  assert.ok(fieldTile(run,0,0).equals(hero));
+  assert.ok(fieldTile(run,1,-1).equals(actor));
+  assert.deepEqual([...run.field('World.'+kind+'Position')],[11,9]);
+  if(follow){
+    const army=fieldTile(run,-1,0);
+    // The wizard uses the first random value. The mage steps east on the second.
+    while(Math.floor(random.random(random.next(seed),79).value/10)!==3)seed++;
+    run.seed(seed);
+    await key(73);
+    await wait(()=>run.byte('Campaign.Days')===days-2&&run.summary().hero[0]===11,'follow the mage');
+    assert.deepEqual([...run.field('World.MagePosition')],[12,9]);
+    assert.deepEqual(run.summary().hero,[11,9]);
+    assert.equal(run.map(10,10),5,'The army must follow when the mage leaves');
+    assert.equal(run.map(9,10),0);
+    const st=new S.State(run.layout,run.field('Campaign'));
+    assert.deepEqual(['X','Y'].map(k=>st.get('WanderingArmies.1.0.'+k)),[10,10]);
+    await wait(()=>fieldTile(run,-1,1).equals(army),'army at the previous hero position');
+    await key(71);
+    await wait(()=>run.byte('Campaign.Days')===days-3,'next step after pursuit');
+    assert.deepEqual(run.summary().hero,[10,8]);
+    assert.equal(run.map(11,9),5);
+    assert.equal(run.map(10,10),0);
+    return;
+  }
+  await key(81);
+  await wait(()=>run.summary().hero[1]===11,'step away after refusal');
+  assert.deepEqual(run.summary().hero,[11,11]);
+}
+async function checkShore(run,file){
+  const {key,wait}=await loadPosition(run,fs.readFileSync(file));
+  const days=run.byte('Campaign.Days');
+  assert.equal(run.map(10,9),0);
+  assert.equal(run.map(11,9),5);
+  await key(72);
+  await wait(()=>encounterOpen(run),'shore encounter');
+  assert.deepEqual(run.summary().hero,[10,10],'landed before answering');
+  assert.equal(run.byte('Runtime.HeroOnShip'),1);
+  assert.equal(run.map(10,9),5);
+  await key(49,110);
+  await wait(()=>run.byte('Campaign.Days')===days-1&&!encounterOpen(run),'decline from ship');
+  await key(75);
+  await wait(()=>run.byte('Campaign.Days')===days-2,'sail away');
+  assert.deepEqual(run.summary().hero,[9,10]);
+  assert.equal(run.map(10,10),61);
+  assert.equal(run.byte('Runtime.HeroOnShip'),1);
+}
+async function checkMageLanding(run,file){
+  const random=require('../TOOLS/scenarios/random.cjs');
+  for(const event of [0,2,1,6]){
+    const {key,wait}=await loadPosition(run,fs.readFileSync(file));
+    const days=run.byte('Campaign.Days');
+    assert.equal(run.byte('Runtime.HeroOnShip'),1);
+    assert.equal(run.map(10,9),0);
+    let seed=1;
+    while(Math.floor(random.random(random.next(seed),119).value/10)!==event)seed++;
+    run.seed(seed);
+    await key(72);
+    await wait(()=>encounterOpen(run),'mage intercepts landing');
+    await key(1,27);
+    await wait(()=>run.byte('Campaign.Days')===days-1&&!encounterOpen(run),'after the spell');
+    const st=new S.State(layout,run.field('Campaign'));
+    assert.equal(run.byte('Runtime.HeroOnShip'),0,'Still aboard after mage event '+event);
+    assert.equal(st.get('Flags.ShipOwned'),event===6?0:1);
+    assert.equal(st.get('Map.1.10.10'),event===6?61:14);
+    assert.equal(run.map(...run.summary().hero),0);
+    if(event===0||event===6){
+      assert.deepEqual(run.summary().hero,[10,9]);
+      await key(80);
+      await wait(()=>run.byte('Campaign.Days')===days-2,'step back toward the ship');
+      assert.deepEqual(run.summary().hero,event===6?[10,9]:[10,10]);
+      assert.equal(run.byte('Runtime.HeroOnShip'),event===6?0:1);
+    }else if(event===1)assert.notEqual(run.summary().island,1);
+    else assert.notDeepEqual(run.summary().hero,[10,9]);
+  }
+}
 async function checkSummonAfterDeposit(run,file){
   const {key,wait}=await loadPosition(run,fs.readFileSync(file));
   const army=()=>new S.State(layout,run.field('Campaign'));
@@ -189,7 +380,43 @@ async function testNative(){
   const heroX=campaign.get('Hero.X'),heroY=campaign.get('Hero.Y');
   const worldExit=grass(campaign.get('Island'),heroX,heroY<64?heroY+1:heroY-1);
   const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'kb2-semantic-'));
+  // Keep other armies from the base campaign out of the next turn.
+  const armySlots=()=>Array.from({length:21},()=>({x:255}));
   const cases=[
+    {id:'tunnel-return',title:'Возвращение через подземный ход',seed:36,hero:{leadership:10000,heading:true},
+      army:{active:[{species:0,count:100}],reserve:[],enemyGrace:0},
+      calendar:{days:200,extraDays:0},location:{island:1,position:{x:10,y:26}},view:{kind:'world'},
+      world:{map:{1:{9:{25:0},10:{24:0,25:0,26:0,27:0},11:{26:0,45:0},12:{26:0,45:0}}},
+        underground:{1:{1:{x:9,y:25},2:{x:11,y:45}}},wanderingArmies:{1:{...armySlots(),
+          1:{x:12,y:26,species:[0,1,100,100,100],counts:[20,20,0,0,0]}}}}},
+    {id:'approach',title:'Две армии',seed:36,hero:{leadership:10000,heading:true},
+      army:{active:[{species:0,count:100}],reserve:[],enemyGrace:0},
+      location:{island:1,position:{x:10,y:10}},view:{kind:'world'},
+      roamers:{magePosition:{x:12,y:8}},
+      world:{map:{1:{8:{10:0},9:{10:0},10:{10:0},11:{9:0},12:{8:28}}},wanderingArmies:{1:{...armySlots(),
+        0:{x:11,y:9,species:[0,1,100,100,100],counts:[20,20,0,0,0]},
+        1:{x:8,y:10,species:[0,1,100,100,100],counts:[20,20,0,0,0]}}}}},
+    ...['blocked','cross-mage','cross-wizard','landing','shore'].map(id=>{
+      const aboard=id==='landing'||id==='shore',wizard=id==='cross-wizard';
+      const map={8:{10:0},9:{9:id==='blocked'?61:0,10:id==='shore'?61:0},10:{9:0,10:aboard?61:0,11:0},11:{9:0,10:0,11:0}};
+      const armies=armySlots(),roamers={};
+      if(id==='cross-mage'){
+        map[12]={9:0};
+        map[10][8]=0;
+      }
+      const right=id==='blocked'||id==='shore';
+      if(id!=='landing')armies[0]={x:right?11:8,y:right?9:10,species:[0,1,100,100,100],counts:[20,20,0,0,0]};
+      if(!right){
+        const y=9;
+        map[11][y]=wizard?12:28;
+        roamers[wizard?'wizardPosition':'magePosition']={x:11,y};
+      }
+      return {id,title:id,seed:36,hero:{leadership:10000,heading:true},roamers,
+        army:{active:[{species:0,count:100}],reserve:[],enemyGrace:0},
+        calendar:{days:200,extraDays:0},location:{island:1,position:{x:10,y:10}},view:{kind:'world'},
+        world:{map:{1:map},wanderingArmies:{1:armies}},
+        ...(aboard?{ship:{shipBackground:61,ship:{x:10,y:10},shipHeading:1,shipOwned:true,shipIsland:1},runtime:{heroOnShip:true}}:{})};
+    }),
     {id:'summon',title:'Призыв после передачи последнего отряда',seed:36,
       hero:{leadership:10000,veteranMask:1},army:{active:[{species:10,count:1}],reserve:[]},
       world:{...entrance,wanderingArmies:{1:{$all:{x:255}}},castles:{1:{2:{owned:true,species:[5,100,100,100,100],counts:[20,0,0,0,0]}}}},
@@ -245,9 +472,20 @@ async function testNative(){
       const failure=results.find(result=>result.status==='rejected');
       if(failure)throw failure.reason;
     }
-    if(['summon','repaint','empty-cursor','reserve-shot','reserve-turn'].some(id=>selected.includes(id))){
+    if(['tunnel-return','approach','landing','shore','blocked','cross-mage','cross-wizard','summon','repaint','empty-cursor','reserve-shot','reserve-turn'].some(id=>selected.includes(id))){
       const {Headless,wait}=require('../TOOLS/scenarios/headless.cjs');
       const run=await Headless.start(require('../TOOLS/scenarios/assemble.cjs').game());
+      if(selected.includes('tunnel-return'))await checkTunnelReturn(run,path.join(temporary,'tunnel-return.sav'));
+      if(selected.includes('approach'))await checkArmyApproach(run,path.join(temporary,'approach.sav'));
+      if(selected.includes('shore'))await checkShore(run,path.join(temporary,'shore.sav'));
+      if(selected.includes('landing'))await checkMageLanding(run,path.join(temporary,'landing.sav'));
+      if(selected.includes('blocked'))await checkBlockedStep(run,path.join(temporary,'blocked.sav'));
+      if(selected.includes('cross-mage')){
+        const file=path.join(temporary,'cross-mage.sav');
+        await checkCrossing(run,file,'Mage');
+        await checkCrossing(run,file,'Mage',true);
+      }
+      if(selected.includes('cross-wizard'))await checkCrossing(run,path.join(temporary,'cross-wizard.sav'),'Wizard');
       if(selected.includes('summon'))await checkSummonAfterDeposit(run,path.join(temporary,'summon.sav'));
       if(selected.includes('reserve-turn'))await checkReserveTurn(run,path.join(temporary,'reserve-turn.sav'));
       if(selected.includes('reserve-shot'))await checkReserveShot(run,path.join(temporary,'reserve-shot.sav'));

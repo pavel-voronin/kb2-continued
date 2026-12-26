@@ -449,7 +449,6 @@ def cases(module):
                     changes={
                         "Runtime.LastScan": 72,
                         "Runtime.HeroOnShip": ship,
-                        "Runtime.WorldMapPending": 1,
                         "Runtime.RegrowthCountdown": 1,
                         "Campaign.Map.0.30.30": tile,
                     },
@@ -482,6 +481,17 @@ def cases(module):
             (47, 48, 13),
         ):
             yield sample(module, "NamedSaveFailed", "edit-" + str(keys), keys=keys)
+    if module == "KBMOTION":
+        yield sample(
+            module,
+            "FindWanderingArmy",
+            "second-entry",
+            values=[1, 31, 30],
+            changes={
+                "Campaign.WanderingArmies.0.1.X": 31,
+                "Campaign.WanderingArmies.0.1.Y": 30,
+            },
+        )
     if module == "KBVISIT":
         for reserve in range(1, 6):
             for power in (0, 40):
@@ -556,16 +566,6 @@ def cases(module):
             "unrecognised-key-before-reward",
             seed=12,
             keys=[48, 49],
-        )
-        yield sample(
-            module,
-            "FindWanderingArmy",
-            "second-entry",
-            values=[1, 31, 30],
-            changes={
-                "Campaign.WanderingArmies.0.1.X": 31,
-                "Campaign.WanderingArmies.0.1.Y": 30,
-            },
         )
         for count in (0, 2, 3, 7, 8, 14, 15, 39):
             seed = next(

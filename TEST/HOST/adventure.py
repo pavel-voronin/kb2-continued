@@ -98,24 +98,7 @@ def cases(module):
 
         yield Case("army.victory-reveals-treasure", victory)
         return
-    if module == "KBVISIT":
-        for caught in (False, True):
-            def refuse(v, caught=caught):
-                g = v.fixture()
-                g.Campaign.Flags.ArmyAvailable = True
-                g.World.GenerationY = 29
-                g.Campaign.Map[0][30][29] = 5
-                if caught:
-                    g.Campaign.Hero.Y = 29
-                army = g.Campaign.WanderingArmies[0][0]
-                army.X, army.Y = 30, 29
-                v.set_game(g)
-                v.scans.append(49)
-                ready(v, v.invoke("WanderingArmyVisit"))
-                assert any(n == "Battle" for _, n, _ in v.calls) == caught
-
-            yield Case(f"army.answer-no.caught-{caught}", refuse)
-
+    if module == "KBMOTION":
         for island in (1, 5):
             for slot in (0, 20, None):
 
@@ -135,6 +118,61 @@ def cases(module):
 
                 yield Case(f"army-lookup.boundary.island-{island}.slot-{slot}", boundary)
 
+        for current in (1, 5):
+            for island, slot in ((1, 2), (5, 7)):
+
+                def lookup(v, current=current, island=island, slot=slot):
+                    g = v.fixture()
+                    g.Campaign.Island = current
+                    for land, index in ((0, 2), (4, 7)):
+                        g.Campaign.WanderingArmies[land][index].X = 30
+                        g.Campaign.WanderingArmies[land][index].Y = 30
+                    v.set_game(g)
+                    assert ready(v, v.invoke("FindWanderingArmy", island, 30, 30)) == slot
+                    assert v.game().Campaign.Island == current
+
+                yield Case(f"army-lookup.current-{current}.island-{island}", lookup)
+
+    if module == "KBVISIT":
+        for caught in (False, True):
+            def refuse(v, caught=caught):
+                g = v.fixture()
+                g.Campaign.Flags.ArmyAvailable = True
+                g.World.GenerationY = 29
+                g.Campaign.Map[0][30][29] = 5
+                army = g.Campaign.WanderingArmies[0][0]
+                army.X, army.Y = 30, 29
+                v.set_game(g)
+                v.scans.append(49)
+                ready(v, v.invoke("WanderingArmyVisit", caught))
+                assert any(n == "Battle" for _, n, _ in v.calls) == caught
+
+            yield Case(f"army.answer-no.caught-{caught}", refuse)
+
+        for item in (9, 10):
+            def offer(v, item=item):
+                g = v.fixture()
+                g.World.GenerationY = 29
+                g.Campaign.Map[0][30][29] = 5
+                a = g.Campaign.WanderingArmies[0][20]
+                a.X, a.Y = 30, 29
+                v.set_game(g)
+                v.cpu.mem_write(v.addresses[5][0] + 20, bytes([item]))
+                def join(vm, args):
+                    state = vm.game()
+                    state.Campaign.Map[0][30][29] = 0
+                    vm.set_game(state)
+                    return 1
+
+                ready(v, v.invoke("WanderingArmyVisit", False, responses={"ArmyReport": join}))
+                assert v.game().Campaign.Map[0][30][29] == item, "lost item after join offer"
+                assert v.game().Campaign.WanderingArmies[0][20].X == 255
+                assert v.read(v.addresses[5][0] + 20, 1) == bytes(1)
+                assert not any(n == "Battle" for _, n, _ in v.calls)
+
+            yield Case(f"army.offer-reveals-item-{item}", offer)
+
+        for island in (1, 5):
             for slot in (20, None):
 
                 def regrow_boundary(v, current=island, slot=slot):
@@ -163,20 +201,6 @@ def cases(module):
 
                 yield Case(f"regrowth.lookup-boundary.hero-{island}.slot-{slot}", regrow_boundary)
         for current in (1, 5):
-            for island, slot in ((1, 2), (5, 7)):
-
-                def lookup(v, current=current, island=island, slot=slot):
-                    g = v.fixture()
-                    g.Campaign.Island = current
-                    for land, index in ((0, 2), (4, 7)):
-                        g.Campaign.WanderingArmies[land][index].X = 30
-                        g.Campaign.WanderingArmies[land][index].Y = 30
-                    v.set_game(g)
-                    assert ready(v, v.invoke("FindWanderingArmy", island, 30, 30)) == slot
-                    assert v.game().Campaign.Island == current
-
-                yield Case(f"army-lookup.current-{current}.island-{island}", lookup)
-
             def regrow(v, current=current):
                 g = v.fixture()
                 g.Campaign.Island = current
@@ -228,11 +252,12 @@ def cases(module):
                         return 1
 
                     v.responses["ArmyReport"] = report
-                    ready(v, v.invoke("WanderingArmyVisit"))
+                    ready(v, v.invoke("WanderingArmyVisit", False))
                     assert reports == ([] if slot is None else [True])
                     assert not any(n == "Battle" for _, n, _ in v.calls)
-                    if slot is None:
-                        g.Campaign.Map[current - 1][30][30] = 0
+                    g.Campaign.Map[current - 1][30][30] = 0
+                    if slot is not None:
+                        army.X = 255
                     assert bytes(v.game().Campaign) == bytes(g.Campaign)
 
                 yield Case(f"army-visit.current-island-{current}.slot-{slot}", visit)

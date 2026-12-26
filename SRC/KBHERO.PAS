@@ -14,7 +14,7 @@ procedure SeaVoyage;
 
 implementation
 
-uses KBVet, KBView, KBAdvent, KBRandom, KBSess, KBWorld, KBReport, KBVisit, KBTables, KBUI, KBGfx, KBInput, KBFiles, KBState;
+uses KBVet, KBView, KBAdvent, KBRandom, KBSess, KBWorld, KBReport, KBMotion, KBTables, KBUI, KBGfx, KBInput, KBFiles, KBState;
 
 procedure FirstSeriesEnding;
 begin

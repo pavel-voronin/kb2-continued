@@ -5,8 +5,8 @@ interface
 
 procedure TreasureVisit;
 procedure UndergroundVisit;
-function FindWanderingArmy(Island, X, Y: byte): shortint;
-procedure WanderingArmyVisit;
+procedure ArrivalEncounter;
+procedure WanderingArmyVisit(ForcedBattle: boolean);
 procedure BoardShip;
 procedure SandLanding;
 procedure RitualGuardianVisit;
@@ -14,7 +14,8 @@ procedure RegrowMountain;
 
 implementation
 
-uses KBTown, KBAdvent, KBView, KBBattle, KBSess, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBSound, KBTypes, KBState;
+uses KBMotion, KBTown, KBAdvent, KBView, KBBattle, KBSess, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBSound,
+    KBTypes, KBState, KBWizard, KBEvents;
 
 procedure TreasureVisit;
 begin
@@ -94,22 +95,7 @@ begin
   end;
 end;
 
-function FindWanderingArmy(Island, X, Y: byte): shortint;
-var
-  I: shortint;
-
-begin
-  FindWanderingArmy := -1;
-  for I := 0 to 20 do
-    if (Game.Campaign.WanderingArmies[Island, I].X = X) and
-      (Game.Campaign.WanderingArmies[Island, I].Y = Y) then
-    begin
-      FindWanderingArmy := I;
-      Exit;
-    end;
-end;
-
-procedure WanderingArmyVisit;
+procedure WanderingArmyVisit(ForcedBattle: boolean);
 const
   ReserveMagicPower: array[0..5] of byte = (0, 2, 5, 10, 20, 35);
 
@@ -117,7 +103,7 @@ var
   Slot, ReserveCount: byte;
   ArmyIndex: shortint;
   Enemy: ^TWanderingArmy;
-  HasTroops, ForcedBattle: boolean;
+  HasTroops: boolean;
 
 begin
   HasTroops := false;
@@ -138,7 +124,11 @@ begin
 
   Enemy := @Game.Campaign.WanderingArmies[Game.Campaign.Island, ArmyIndex];
   EnemyVeterans := 0;
-  if ArmyReport(TReportSpecies(Enemy^.Species), TReportCounts(Enemy^.Counts), ' ') then Exit;
+  if ArmyReport(TReportSpecies(Enemy^.Species), TReportCounts(Enemy^.Counts), ' ') then
+  begin
+    RemoveWanderingArmy(Game.Campaign.Island, ArmyIndex);
+    Exit;
+  end;
 
   if Game.Campaign.MagicPower < ReserveMagicPower[ReserveCount] then
   begin
@@ -152,7 +142,6 @@ begin
     Exit;
   end;
 
-  ForcedBattle := Game.Campaign.Map[Game.Campaign.Island, Game.Campaign.Hero.X, Game.Campaign.Hero.Y] = 5;
   if ForcedBattle then
   begin
     DialogText(false, DialogCenter, DialogFooter, 'Попался! Готовься к бою (Нажмите любую клавишу)');
@@ -171,6 +160,25 @@ begin
   if Game.Runtime.BattleResult = 2 then DefeatReport
   else VictoryReport(ArmyIndex, 5);
   RestoreControls;
+end;
+
+procedure ArrivalEncounter;
+var
+  Actor, Scan: byte;
+begin
+  Actor := ClearArrival;
+  if Actor = 0 then Exit;
+  DrawAdventureField;
+  { Ответ в окне встречи не должен стать командой движения после заклинания. }
+  Scan := Game.Runtime.LastScan;
+  case Actor of
+    5: WanderingArmyVisit(true);
+    12: WizardVisit;
+  else BlackMage;
+  end;
+  Game.Runtime.LastScan := Scan;
+  Game.World.GenerationX := Game.Campaign.Hero.X;
+  Game.World.GenerationY := Game.Campaign.Hero.Y;
 end;
 
 procedure BoardShip;

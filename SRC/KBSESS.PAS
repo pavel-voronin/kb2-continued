@@ -18,7 +18,7 @@ procedure GameOver;
 
 implementation
 
-uses KBHud, KBFiles, KBArt, KBUI, KBInput, KBGfx, KBAdvent, KBSound, Crt, KBState;
+uses KBMotion, KBHud, KBFiles, KBArt, KBUI, KBInput, KBGfx, KBAdvent, KBSound, Crt, KBState;
 
 procedure SetGraphicsMode(GameMode: byte);
 var
@@ -100,13 +100,7 @@ begin
   Inc(Game.Campaign.Gold, Game.Runtime.BattleValue);
   Inc(Game.Campaign.Leadership, Game.Runtime.AuthorityChange);
 
-  if Kind = 5 then
-  begin
-    Game.Campaign.Map[Game.Campaign.Island, Game.Campaign.WanderingArmies[Game.Campaign.Island, Slot].X,
-    Game.Campaign.WanderingArmies[Game.Campaign.Island, Slot].Y] := ArmyItems[Game.Campaign.Island, Slot];
-    ArmyItems[Game.Campaign.Island, Slot] := 0;
-    Game.Campaign.WanderingArmies[Game.Campaign.Island, Slot].X := 255;
-  end;
+  if Kind = 5 then RemoveWanderingArmy(Game.Campaign.Island, Slot);
 
   PlayCue(0);
   Game.Runtime.LastScan := ReadScanCode;

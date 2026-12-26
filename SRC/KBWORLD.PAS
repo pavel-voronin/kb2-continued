@@ -31,7 +31,8 @@ begin
   repeat
     P.X := Random(65);
     P.Y := Random(65);
-  until Game.Campaign.Map[Island, P.X, P.Y] = 0;
+  until (Game.Campaign.Map[Island, P.X, P.Y] = 0) and
+    ((Island <> Game.Campaign.Island) or (P.X <> Game.Campaign.Hero.X) or (P.Y <> Game.Campaign.Hero.Y));
   Game.Campaign.Map[Island, P.X, P.Y] := Code;
 end;
 
@@ -60,8 +61,9 @@ begin
   repeat
     Game.World.GenerationX := Random(65);
     Game.World.GenerationY := Random(65);
-  until Game.Campaign.Map[Island, Game.World.GenerationX, Game.World.GenerationY] = 0;
-  LastSeen[Island, Slot].X := 0;
+  until (Game.Campaign.Map[Island, Game.World.GenerationX, Game.World.GenerationY] = 0) and
+    ((Island <> Game.Campaign.Island) or (Game.World.GenerationX <> Game.Campaign.Hero.X) or
+     (Game.World.GenerationY <> Game.Campaign.Hero.Y));
   Game.Campaign.WanderingArmies[Island, Slot].X := Game.World.GenerationX;
   Game.Campaign.WanderingArmies[Island, Slot].Y := Game.World.GenerationY;
   Game.Campaign.Map[Island, Game.World.GenerationX, Game.World.GenerationY] := 5;

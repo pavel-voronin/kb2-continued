@@ -106,6 +106,8 @@ def arguments(vm, entry, rich):
             p = vm.alloc(bytes(b))
             args.append(p)
             watch.append((name, p, C.sizeof(b)))
+        elif typ == "troamerstep":
+            args.append(vm.alloc(bytes([29, 30, 30, 30, 9, 255 if rich else 0])))
         elif typ in ("tposition", "tsignedposition"):
             p = vm.alloc(bytes((30, 30)))
             args.append(p)
@@ -142,6 +144,8 @@ def arguments(vm, entry, rich):
             watch.append((name, p, len(raw)))
         else:
             value = 1 if name == "island" else 0
+            if vm.target == "KBMOTION" and name == "actor":
+                value = 28 if rich else 5
             if typ == "boolean":
                 value = int(rich)
             if name in ("damage", "bytes"):
@@ -155,7 +159,10 @@ def arguments(vm, entry, rich):
             args.append(value)
     if vm.target == "KBMOTION" and entry["name"] in ("AdvanceNearbyRoamers", "LocateViewportBuffer"):
         args = [vm.game().Campaign.Hero.X, vm.game().Campaign.Hero.Y]
-    if vm.target == "KBVISIT" and entry["name"] == "FindWanderingArmy":
+    if vm.target == "KBVISIT" and entry["name"] == "WanderingArmyVisit":
+        c = vm.game().Campaign
+        args = [int(c.Map[c.Island - 1][c.Hero.X][c.Hero.Y] == 5)]
+    if vm.target == "KBMOTION" and entry["name"] == "FindWanderingArmy":
         args = [vm.game().Campaign.Island, 30, 30]
     return args, watch
 
