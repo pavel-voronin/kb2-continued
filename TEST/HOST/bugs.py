@@ -194,6 +194,26 @@ def cases(module):
 
         yield Case("market.horizontal", modes)
 
+    if module == "KBWORKER":
+        def worker_counts(v):
+            g = preset(v)
+            g.Runtime.PicturePage = 802
+            c = g.Campaign
+            c.Carpenters, c.Woodcutters, c.Diggers, c.Stonecutters = 99, 100, 1234, 65535
+            v.set_game(g)
+            ready(v, v.invoke("WorkersMenu", 1, keys=[(72,), (80,), 27]))
+            counts = [a for _, n, a in v.calls if n == "DrawText" and a[1] == 16]
+            assert counts == [
+                [0, 16, 272, "99"], [0, 16, 280, "100"],
+                [0, 16, 288, "1234"], [0, 16, 296, "65535"],
+            ], counts
+            assert [a for _, n, a in v.calls if n == "Highlight"] == [
+                [0, row, 19] for row in (2, 2, 5, 5, 2, 2)
+            ]
+            assert bytes(v.game().Campaign) == bytes(c)
+
+        yield Case("workers.full-counts-and-highlight", worker_counts)
+
     if module == "KBWIZARD":
         def pages(v):
             g = preset(v, True)

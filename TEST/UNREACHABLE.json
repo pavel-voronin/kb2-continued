@@ -17,7 +17,7 @@
     "KBSTART": "86e59bb9d7076de2b1af709d90e9938bc574c9befb0400748ebe40b7f07969c8",
     "KBSTATE": "35ef5ce70aaa52d93f0c0f14c2fc15afb7a103801cd256a04e39de461239b936",
     "KBTABLES": "9eaee6bf71c040c42d0518e8eb82dc8d9539b064f4674b98aa6291e9de285efb",
-    "KBTOWN": "0ac9f2310cfa5eaafd3938d6981d7ae8128d940487c789b2ed713e69171791a0",
+    "KBTOWN": "baa883bc467b50f21f9dd9a7681f298ac537d908b6b7757bf45e99d8e06932e5",
     "KBTYPES": "2ee1c73d93fb50edeff9dd01985c94f9b04fe0500f1bda3a5cb1972fb512e6cb",
     "KBWIZARD": "b74497efae397c5b83b5ee63f6253ff30aba863d38b5ae3ae9c3381e36ba2c8c",
     "KBWORLD": "2a18f5af2a95845d277c32cbc54d39666a9675e37ea0fa54e9902cac192b49f3"
@@ -323,8 +323,8 @@
         },
         {
           "module": "KBTOWN",
-          "local_id": 270,
-          "line": 354,
+          "local_id": 287,
+          "line": 379,
           "shape": {
             "routine": "townvisit.offercontract",
             "kind": "branch-true",

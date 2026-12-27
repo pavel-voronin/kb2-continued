@@ -144,6 +144,88 @@ def cases(module):
                     assert v.game().Campaign.Gold == 10000 - (price if paid else 0)
 
                 yield Case(f"town-worker-limit.{field}.count-{count}", town_limit)
+
+        # Town stock stores stonecutters before diggers, unlike the menu.
+        fields = ("Carpenters", "Woodcutters", "Stonecutters", "Diggers")
+        stock = (2, 3, 1, 2)
+        held = (4, 6, 3, 0)
+        none = (0, 0, 0, 0)
+        for label, supply, owned, gold, scans, quantity, offers, spent, hired in (
+            ("exact-repeat", stock, held, 4900, [6, 6, 1], [], [4900, None], 4900, stock),
+            ("after-one", stock, held, 5400, [2, 6, 1], [49, 13], [4900, 4400, None], 4900, stock),
+            ("after-escape", stock, held, 5400, [2, 6, 1], [27], [4900, 4900, None], 4900, stock),
+            ("after-excess", stock, held, 5400, [3, 6, 1], [57, 13], [4900, 4900, None], 4900, stock),
+            ("quantity-short", stock, held, 0, [4, 1, 1], [49, 13], [4900, 4900], 0, none),
+            ("short", stock, held, 4899, [6, 1, 1], [], [4900, 4900], 0, none),
+            ("cancel", stock, held, 5000, [1], [], [4900], 0, none),
+            ("empty", none, held, 5000, [6, 1], [], [None], 0, none),
+            ("full", stock, (65535,) * 4, 5000, [6, 1], [], [None], 0, none),
+            ("limited-enter", (3, 5, 7, 9), (65534, 65535, 65531, 65533), 6000,
+             [72, 28, 6, 1], [], [5300, None], 5300, (1, 0, 4, 2)),
+            ("large", (255,) * 4, held, 700000, [6, 1], [], [663000, None], 663000, (255,) * 4),
+        ):
+            def town_all(v, supply=supply, owned=owned, gold=gold, scans=scans,
+                         quantity=quantity, offers=offers, spent=spent, hired=hired, fields=fields):
+                g = preset(v)
+                c = g.Campaign
+                c.Island = 3
+                town = c.Towns[2][1]
+                g.World.GenerationX, g.World.GenerationY = town.X, town.Y
+                town.Workers[:] = supply
+                c.Gold = gold
+                for field, count in zip(fields, owned):
+                    setattr(c, field, count)
+                v.set_game(g)
+
+                def read_scan(vm, args):
+                    assert vm.scans, "Unexpected key request in the worker market"
+                    return vm.scans.popleft()
+
+                # Use the real quantity input and payment for both purchase paths.
+                economy = {a: e for a, e in v.functions.items() if e[0] == "KBECON"}
+                v.input_fallback = None
+                v.responses["ReadScanCode"] = read_scan
+                v.scans.extend(scans)
+                try:
+                    for address in economy:
+                        del v.functions[address]
+                    ready(v, v.invoke("TownVisit", keys=[54, *quantity, 27]))
+                finally:
+                    v.functions.update(economy)
+                assert not v.keys and not v.scans
+                rows = []
+                market = False
+                selected = False
+                prompt = None
+                for _, name, args in v.calls:
+                    if name == "HeaderPrompt":
+                        prompt = args[0]
+                    elif name == "DrawDialog":
+                        market = False
+                    elif name == "DrawText" and args[-1] == "РАБОТНИКИ":
+                        market = True
+                        rows.append(None)
+                    elif market and name == "Highlight":
+                        selected = not selected
+                    elif name == "ReadScanCode":
+                        assert market and selected, "Key requested outside the worker selection"
+                        assert prompt == 2, ("Worker selection prompt", prompt)
+                    elif name == "DrawText" and args[-1].endswith("колько?"):
+                        assert prompt == 7, ("Quantity prompt", prompt)
+                    elif market and name in ("DrawText", "DrawDisabledText") and args[-2] == 300:
+                        assert name == "DrawText" and args[:3] == [0, 2, 300] and rows[-1] is None
+                        rows[-1] = args[-1]
+                assert rows == [f"5) Купить всех (${cost})" if cost else None for cost in offers], rows
+                assert [a for _, n, a in v.calls if n == "ShowNotice"] == (
+                    [[1]] if offers[0] and gold < offers[0] else [])
+                assert sum(n == "DrawText" and a[-1].endswith("колько?") for _, n, a in v.calls) == bool(quantity)
+                after = v.game().Campaign
+                assert after.Gold == gold - spent
+                assert [getattr(after, f) for f in fields] == [n + q for n, q in zip(owned, hired)]
+                town.Workers[:] = [n - q for n, q in zip(supply, hired)]
+                assert bytes(after.Towns) == bytes(c.Towns)
+
+            yield Case(f"town-workers-all.{label}", town_all)
     if module == "KBECON":
         for wanted in (1, 2):
 

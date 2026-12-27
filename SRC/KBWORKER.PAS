@@ -11,7 +11,7 @@ uses KBState, KBTables, KBUI, KBView, KBGfx, KBInput, Crt;
 
 procedure WorkersMenu(Island: byte);
 var
-  Number: string[2];
+  Number: string[5];
 
 procedure EditTerrain(var Stock: word; Base, Span, Replacement: byte);
 var

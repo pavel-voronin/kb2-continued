@@ -67,15 +67,38 @@ const
   WoodcuttersMenuItem = '2) Лесоpубы ($500):';
   DiggersMenuItem = '3) Землекопы ($800):';
   StonecuttersMenuItem = '4) Камнетесы ($800):';
+  BuyAllMenuItem = '5) Купить всех';
+  WorkerPrices: array[1..4] of word = (500, 500, 800, 800);
 
-procedure BuyWorkers(var Workers: word; var Stock: byte; Price: word);
 var
-  Capacity: word;
+  Capacity: array[1..4] of byte;
+  Total: longint;
+
+procedure WorkerItem(Number, Index: byte; Workers: word; const Caption: string);
+var
+  Stock: byte;
+begin
+  Stock := Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Workers[Index];
+  MenuItem(Number, true, Caption);
+  Str(Stock, Game.Runtime.TextBuffer);
+  DialogText(false, 21, Number + 1, Game.Runtime.TextBuffer);
+  if Stock > 65535 - Workers then Stock := 65535 - Workers;
+  Capacity[Index] := Stock;
+  Inc(Total, longint(Stock) * WorkerPrices[Index]);
+end;
+
+procedure BuyWorkers(var Workers: word; Index: byte);
 begin
   if Workers = 65535 then Exit;
-  Capacity := 65535 - Workers;
-  if Stock < Capacity then Capacity := Stock;
-  BuyByteQuantity(Capacity, Price, Workers, Stock);
+  BuyByteQuantity(Capacity[Index], WorkerPrices[Index], Workers,
+    Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Workers[Index]);
+  HeaderPrompt(2);
+end;
+
+procedure TakeWorkers(var Workers: word; Index: byte);
+begin
+  Inc(Workers, Capacity[Index]);
+  Dec(Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Workers[Index], Capacity[Index]);
 end;
 
 begin
@@ -85,29 +108,31 @@ begin
     DialogText(false, 40, 0, GoldCaption);
     Str(Game.Campaign.Gold, Game.Runtime.TextBuffer);
     DialogText(false, 49, 0, Game.Runtime.TextBuffer);
-    MenuItem(1, true, CarpentersMenuItem);
-    Str(Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Workers[1], Game.Runtime.TextBuffer);
-    DialogText(false, 21, 2, Game.Runtime.TextBuffer);
-    MenuItem(2, true, WoodcuttersMenuItem);
-    Str(Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Workers[2], Game.Runtime.TextBuffer);
-    DialogText(false, 21, 3, Game.Runtime.TextBuffer);
-    MenuItem(3, true, DiggersMenuItem);
-    Str(Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Workers[4], Game.Runtime.TextBuffer);
-    DialogText(false, 21, 4, Game.Runtime.TextBuffer);
-    MenuItem(4, true, StonecuttersMenuItem);
-    Str(Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Workers[3], Game.Runtime.TextBuffer);
-    DialogText(false, 21, 5, Game.Runtime.TextBuffer);
-    Game.Runtime.LastScan := MenuSelect(1, 4, 2, MenuCancel + MenuScan);
+    Total := 0;
+    WorkerItem(1, 1, Game.Campaign.Carpenters, CarpentersMenuItem);
+    WorkerItem(2, 2, Game.Campaign.Woodcutters, WoodcuttersMenuItem);
+    WorkerItem(3, 4, Game.Campaign.Diggers, DiggersMenuItem);
+    WorkerItem(4, 3, Game.Campaign.Stonecutters, StonecuttersMenuItem);
+    if Total > 0 then
+    begin
+      Str(Total, Game.Runtime.TextBuffer);
+      MenuItem(5, true, BuyAllMenuItem + PricePrefix + Game.Runtime.TextBuffer + PriceSuffix);
+    end;
+    Game.Runtime.LastScan := MenuSelect(1, 0, 2, MenuCancel + MenuScan);
 
     case Game.Runtime.LastScan of
-      2: BuyWorkers(Game.Campaign.Carpenters,
-        Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Workers[1], 500);
-      3: BuyWorkers(Game.Campaign.Woodcutters,
-        Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Workers[2], 500);
-      4: BuyWorkers(Game.Campaign.Diggers,
-        Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Workers[4], 800);
-      5: BuyWorkers(Game.Campaign.Stonecutters,
-        Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Workers[3], 800);
+      2: BuyWorkers(Game.Campaign.Carpenters, 1);
+      3: BuyWorkers(Game.Campaign.Woodcutters, 2);
+      4: BuyWorkers(Game.Campaign.Diggers, 4);
+      5: BuyWorkers(Game.Campaign.Stonecutters, 3);
+      6: if PaymentFailed(Total) then Game.Runtime.LastScan := 27
+      else
+      begin
+        TakeWorkers(Game.Campaign.Carpenters, 1);
+        TakeWorkers(Game.Campaign.Woodcutters, 2);
+        TakeWorkers(Game.Campaign.Diggers, 4);
+        TakeWorkers(Game.Campaign.Stonecutters, 3);
+      end;
     end;
   until Game.Runtime.LastScan = 1;
   HeaderPrompt(2);
