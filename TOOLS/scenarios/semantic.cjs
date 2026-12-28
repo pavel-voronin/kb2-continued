@@ -5,6 +5,7 @@ const random=require('./random.cjs');
 const islands=5,castlesPerIsland=5;
 const veteranHeader=Buffer.from([75,66,50,86,1,islands]); // KB2V
 const veteranDataSize=3+islands*castlesPerIsland;
+const armyHeader=Buffer.from([75,66,50,65,1]); // KB2A
 const groups={
   hero:['Hero','Island','Difficulty','Leadership','LeadershipBonus','DamageBonus'],
   economy:['Gold','Income','Cargo','CargoMaxPrices','Carpenters','Woodcutters','Stonecutters','Diggers'],
@@ -70,26 +71,38 @@ class State {
 function decode(layout,packed){
   const count=layout.campaign.fields.Flags.size,head=Math.ceil(count/8);
   const size=head+layout.campaign.size-count;
-  // Scenario bases contain the campaign, then an optional KB2V section.
-  let offset=size,veterans;
+  // Scenario bases contain the campaign, then optional KB2V and KB2A sections.
+  let offset=size,veterans,armies;
   const has=header=>header.equals(packed.subarray(offset,offset+header.length));
   if(has(veteranHeader)){
     offset+=veteranHeader.length;
     veterans=Buffer.from(packed.subarray(offset,offset+veteranDataSize));
     offset+=veteranDataSize;
   }
+  if(has(armyHeader)){
+    const length=armyHeader.length+layout.fields.KnownArmies.size;
+    armies=Buffer.from(packed.subarray(offset,offset+length));
+    offset+=length;
+  }
   if(offset!==packed.length)throw Error('Unsupported scenario base layout');
   const bytes=Buffer.alloc(layout.campaign.size);for(let i=0;i<count;i++)bytes[i]=(packed[i>>3]>>(i&7))&1;
   Buffer.from(packed).copy(bytes,count,head,size);
-  return {bytes,veterans};
+  return {bytes,veterans,armies};
 }
-function encode(layout,bytes,veterans){
+function knownArmySection(mask){
+  return mask.some(Boolean)?Buffer.concat([armyHeader,mask]):undefined;
+}
+function encode(layout,bytes,veterans,armies){
   const count=layout.campaign.fields.Flags.size,head=Math.ceil(count/8),packed=Buffer.alloc(head+bytes.length-count);
   for(let i=0;i<count;i++)if(bytes[i])packed[i>>3]|=1<<(i&7);
   bytes.copy(packed,head,count);
-  if(!veterans)return packed;
-  assert.equal(veterans.length,veteranDataSize);
-  return Buffer.concat([packed,veteranHeader,veterans]);
+  const parts=[packed];
+  if(veterans){
+    assert.equal(veterans.length,veteranDataSize);
+    parts.push(veteranHeader,veterans);
+  }
+  if(armies)parts.push(armies);
+  return Buffer.concat(parts);
 }
 function coverage(layout){
   const covered=Object.values(groups).flat(),uncovered=Object.keys(layout.campaign.fields).filter(n=>n!=='Flags'&&!covered.includes(n));
@@ -221,6 +234,6 @@ function compile(layout,base,spec){
       }
     }
   }
-  return {state,live,view,near,seed,spec,veterans};
+  return {state,live,view,near,seed,spec,veterans,armies:base.armies};
 }
-module.exports={State,compile,encode,decode,coverage,groups:catalogGroups,flags,tiles,targets,reports,sections,runtime,worldRuntime,enemyPaths};
+module.exports={State,compile,encode,decode,knownArmySection,coverage,groups:catalogGroups,flags,tiles,targets,reports,sections,runtime,worldRuntime,enemyPaths};

@@ -77,9 +77,13 @@ walk(Game)
 exe = Path(sys.argv[1]).read_bytes()
 save = list(re.finditer(rb'\x8d\x36(..)\x8d\x3e(..)\x83\xc7\x10', exe, re.S))
 random = list(re.finditer(rb'\xa1(..)\x8b\x1e(..)\x8b\xc8\x2e\xf7\x26', exe, re.S))
-if len(save) != 1 or len(random) != 1:
+# WriteCampaign emits the KB2A header, then copies the set array (SI, CX).
+armies = list(re.finditer(rb'\xb8KB\xab\xb82A\xab\xb0\x01\xaa\x8d\x36(..)\xb9(..)\xf3\xa4', exe, re.S))
+if len(save) != 1 or len(random) != 1 or len(armies) != 1:
     raise ValueError('Cannot bind offline inspector to this executable')
 game_offset = struct.unpack('<H', save[0][1])[0] - Game.Campaign.offset
+army_offset, army_size = struct.unpack('<HH', armies[0][1] + armies[0][2])
+fields['KnownArmies'] = dict(offset=army_offset-game_offset, size=army_size)
 seed_offset, high_offset = struct.unpack('<HH', random[0][1] + random[0][2])
 assert high_offset == seed_offset + 2
 print(json.dumps(dict(gameSize=C.sizeof(Game), gameDataOffset=game_offset,

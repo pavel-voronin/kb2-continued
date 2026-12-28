@@ -21,6 +21,14 @@ assert.deepEqual(S.coverage(layout).uncovered,[]);assert.equal(S.coverage(layout
 assert.deepEqual(S.decode(layout,S.encode(layout,base)).bytes,base,'Campaign packing round trip');
 const saved=compile({hero:{veteranMask:512},veterans:{wizards:8,castles:{5:{5:16}}}});
 const decoded=S.decode(layout,S.encode(layout,base,saved.veterans));
+const armySection=Buffer.from([75,66,50,65,1,1,...Array(13).fill(0),16]);
+for(const veterans of [undefined,saved.veterans]){
+  const bytes=Buffer.concat([S.encode(layout,base,veterans),armySection]);
+  const loaded=S.decode(layout,bytes);
+  assert.deepEqual(loaded.armies,armySection);
+  assert.deepEqual(S.encode(layout,loaded.bytes,loaded.veterans,loaded.armies),bytes);
+  assert.deepEqual(S.compile(layout,loaded,spec).armies,armySection);
+}
 const updated=S.compile(layout,decoded,{...spec,veterans:{castles:{1:{1:2}}}});
 assert.deepEqual([...updated.veterans],[0,2,8,2,...Array(23).fill(0),16]);
 assert.equal(decoded.veterans[3],0);
@@ -136,6 +144,9 @@ function encounterOpen(run){
 async function checkArmyApproach(run,file){
   const {Headless,sleep}=require('../TOOLS/scenarios/headless.cjs');
   const {key,wait}=await loadPosition(run,fs.readFileSync(file));
+  const {cleanBase}=require('../TOOLS/scenarios/assemble.cjs');
+  const sightings=world=>S.decode(layout,cleanBase(world)).armies;
+  assert.deepEqual(sightings(run),Buffer.from([75,66,50,65,1,3,...Array(14).fill(0)]),'Both armies in the restored scenario base');
   const tile=(x,y)=>fieldTile(run,x,y);
   const hero=tile(0,0),enemy=tile(1,-1),mage=tile(2,-2);
   const days=run.byte('Campaign.Days');
@@ -172,6 +183,8 @@ async function checkArmyApproach(run,file){
     assert.ok(fieldTile(world,1,-1).equals(enemy),'The surviving army must be visible');
   }
   checkSurvivor(run);
+  const remaining=sightings(run);
+  assert.deepEqual(remaining,Buffer.from([75,66,50,65,1,1,...Array(14).fill(0)]),'Only the surviving army remains known');
   assert.deepEqual([...run.field('World.MagePosition')],[12,8]);
   assert.ok(tile(2,-2).equals(mage));
   await key(31,115);
@@ -188,6 +201,7 @@ async function checkArmyApproach(run,file){
   await wait(()=>restored.byte('Runtime.IdleCounter')>0&&restored.byte('Campaign.Island')===1,'continue game');
   await wait(()=>fieldTile(restored,1,-1).equals(enemy),'surviving army after loading');
   checkSurvivor(restored);
+  assert.deepEqual(sightings(restored),remaining,'The scenario base and the game save agree');
   restored.key(75);
   await wait(()=>restored.summary().hero[0]===9,'first step after loading');
   assert.equal(restored.map(10,10),5);
@@ -369,7 +383,7 @@ async function checkReserveShot(run,file){
 async function testNative(){
   const ix=process.argv.indexOf('--base'),nativeBase=process.argv[ix+1];if(ix<0||!nativeBase)throw Error('Native checks need --base <cached campaign>');
   const native=fs.readFileSync(nativeBase),decoded=S.decode(layout,native);
-  assert.deepEqual(S.encode(layout,decoded.bytes,decoded.veterans),native);
+  assert.deepEqual(S.encode(layout,decoded.bytes,decoded.veterans,decoded.armies),native);
   assert.equal(decoded.veterans.subarray(-5).filter(Boolean).length,1,'One veteran castle on island 5');
   const campaign=new S.State(layout,decoded);
   // Scenarios that test an encounter or continued movement own one open tile.
