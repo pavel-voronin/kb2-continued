@@ -460,7 +460,6 @@
     "output": "",
     "state_delta": {
       "Campaign.Flags.Heading": 1,
-      "Campaign.Map.sha256": "3b1cb4e377fd2db282cd033c7b1708789e9eb9f3d66bd1f038311a96471dd856",
       "Campaign.ShipHeading": 1,
       "Runtime.SpiritStonePosition.Y": 10,
       "Runtime.SpiritStonePosition.X": 10,
@@ -731,7 +730,7 @@
     "os_events": [],
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
     "ports": [],
-    "random_seed": 1467157059
+    "random_seed": 12345
   },
   "PrepareLoadedCampaign.matrix.no-spirit-stone": {
     "result": 0,

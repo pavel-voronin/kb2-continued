@@ -16,7 +16,6 @@ label
 var
   I, J: byte;
   UnknownLocal: word;
-  Count: byte;
 
 begin
   PlaceRoamingObject(Game.Campaign.Island, 12, Game.World.WizardPosition);
@@ -37,25 +36,6 @@ begin
       LoadCreatureArt(Game.Campaign.Army[I].Species);
       CopyRecord(0, I, 8640, Game.Runtime.PictureBanks[11], Game.Runtime.PictureBanks[10]);
     end;
-
-  Count := 0;
-  for I := 5 to 60 do
-    for J := 5 to 60 do
-      if Game.Campaign.Map[Game.Campaign.Island, I, J] = 9 then
-      begin
-        Inc(Count);
-        Game.Campaign.Map[Game.Campaign.Island, I, J] := 0;
-      end;
-
-  while Count > 0 do
-  begin
-    repeat
-      I := Random(65);
-      J := Random(65)
-    until Game.Campaign.Map[Game.Campaign.Island, I, J] = 0;
-    Game.Campaign.Map[Game.Campaign.Island, I, J] := 9;
-    Dec(Count);
-  end;
 
   for J := 3 to 65 do
     for I := 3 to 65 do

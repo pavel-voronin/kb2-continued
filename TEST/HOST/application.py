@@ -153,6 +153,20 @@ def cases(module):
 
         yield Case("named-save.failure-restores-filename", named_write_denied)
     elif module == "KBLOAD":
+        def keep_scrolls(v):
+            g = preset(v)
+            g.Campaign.Map[0][11][13] = 9
+            g.Campaign.Map[0][60][60] = 9
+            g.Campaign.Map[0][20][21] = 10
+            g.Campaign.Flags.Discovery[0][11][13] = True
+            v.set_game(g)
+            for _ in range(2):
+                ready(v, v.invoke("PrepareLoadedCampaign"))
+                assert bytes(v.game().Campaign.Map) == bytes(g.Campaign.Map)
+                assert bytes(v.game().Campaign.Flags.Discovery) == bytes(g.Campaign.Flags.Discovery)
+
+        yield Case("load.keeps-scroll-positions", keep_scrolls)
+
         for heading in (False, True):
             for other in (0, 1):
                 def ship_art(v, heading=heading, other=other):
