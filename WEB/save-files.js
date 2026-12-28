@@ -1,48 +1,6 @@
 'use strict';
 const campaignSize=27729;
-const itemHeader=[75,66,50,1]; // KB2, version 1
-const extendedSize=campaignSize+itemHeader.length+5*21;
-
-const shipBlock=[75,66,50,83,1]; // KB2S, version 1
-const islands=5, castlesPerIsland=5;
-const veteranHeader=[75,66,50,86,1,islands]; // KB2V, hero word, wizard bits, castle masks
-const veteranDataSize=3+islands*castlesPerIsland;
-const veteranSize=veteranHeader.length+veteranDataSize;
-const oldSizes=[campaignSize,extendedSize,campaignSize+shipBlock.length,extendedSize+shipBlock.length];
-const priorSizes=oldSizes.concat(oldSizes.map(size=>size+veteranSize));
-const armyHeader=[75,66,50,65,1]; // KB2A, 21 known army slots per island
-const armySize=armyHeader.length+islands*3;
-const campaignSizes=priorSizes.concat(priorSizes.map(size=>size+armySize));
-
-function armySection(bytes){
-  return priorSizes.includes(bytes.length-armySize)?bytes.subarray(bytes.length-armySize):undefined;
-}
-
-function validCampaign(bytes){
-  if(!campaignSizes.includes(bytes.length))return false;
-  const armies=armySection(bytes);
-  if(armies){
-    if(!armyHeader.every((value,i)=>armies[i]===value))return false;
-    for(let i=armyHeader.length+2;i<armySize;i+=3)if(armies[i]>31)return false;
-    bytes=bytes.subarray(0,bytes.length-armySize);
-  }
-  if(!oldSizes.includes(bytes.length)){
-    const start=bytes.length-veteranSize;
-    if(!veteranHeader.every((value,i)=>bytes[start+i]===value) ||
-       bytes[start+veteranHeader.length+1]>3 || bytes.subarray(start+veteranHeader.length+2).some(mask=>mask>31))return false;
-    bytes=bytes.subarray(0,start);
-  }
-  if(bytes.length===campaignSize+shipBlock.length || bytes.length===extendedSize+shipBlock.length){
-    const start=bytes.length-shipBlock.length;
-    if(!shipBlock.every((value,i)=>bytes[start+i]===value))return false;
-    bytes=bytes.subarray(0,start);
-  }
-  return bytes.length===campaignSize || (bytes.length===extendedSize &&
-    itemHeader.every((value,i)=>bytes[campaignSize+i]===value) &&
-    bytes.subarray(campaignSize+itemHeader.length).every(tile=>tile===0 || tile===9 || tile===10));
-}
-
-if(typeof module!=='undefined')module.exports={veteranHeader,veteranDataSize,islands,castlesPerIsland,validCampaign};
+const extensionPrefix=[75,66,50]; // KB2
 
 function campaignStore(mode,bytes){
   return new Promise((resolve,reject)=>{
@@ -67,7 +25,7 @@ class SaveFilesClient {
   static async startupFile(mode){
     try {
       const contents=await campaignStore(mode);
-      if(contents instanceof Uint8Array && validCampaign(contents))
+      if(contents instanceof Uint8Array)
         return {path:'KB2.DAT',contents};
     } catch(error){console.warn('Не удалось прочитать сохранение из браузера.',error);}
   }
@@ -132,9 +90,10 @@ class SaveFilesClient {
     try {
       const file=this.input.files[0];
       if(!file || this.closed || !this.isCurrent())return;
-      if(!campaignSizes.includes(file.size))throw new Error('Неверный размер сохранения KB2.');
+      if(file.size<campaignSize)throw new Error('Неверный размер сохранения KB2.');
       const bytes=new Uint8Array(await file.arrayBuffer());
-      if(!validCampaign(bytes))throw new Error('Неверное расширение сохранения KB2.');
+      if(bytes.length>campaignSize && !extensionPrefix.every((value,i)=>bytes[campaignSize+i]===value))
+        throw new Error('Неверное расширение сохранения KB2.');
       if(this.closed || !this.isCurrent())return;
       await this.ci.fsWriteFile('WEBGAME.KB2',bytes);
       if(this.closed || !this.isCurrent())return;
@@ -149,7 +108,7 @@ class SaveFilesClient {
     if(file.startsWith('/') || file.split('/').includes('..'))throw new Error('Некорректное имя сохранения.');
     const bytes=await this.ci.fsReadFile(file);
     if(!this.isCurrent())return;
-    if(!validCampaign(bytes))throw new Error('Игра записала сохранение неполностью. Файл не выгружен.');
+    if(bytes.length<campaignSize)throw new Error('Игра записала сохранение неполностью. Файл не выгружен.');
     if(download)this.download(file,bytes);
     try {await campaignStore(this.mode,bytes);}
     catch(error){console.warn('Не удалось записать сохранение в браузер.',error);}

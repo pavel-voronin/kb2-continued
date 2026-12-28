@@ -2,7 +2,9 @@
 // belong in scenario descriptions. Array keys use the game's original indexes.
 const assert=require('node:assert/strict');
 const random=require('./random.cjs');
-const {veteranHeader,veteranDataSize,islands,castlesPerIsland,validCampaign}=require('../../WEB/save-files.js');
+const islands=5,castlesPerIsland=5;
+const veteranHeader=Buffer.from([75,66,50,86,1,islands]); // KB2V
+const veteranDataSize=3+islands*castlesPerIsland;
 const groups={
   hero:['Hero','Island','Difficulty','Leadership','LeadershipBonus','DamageBonus'],
   economy:['Gold','Income','Cargo','CargoMaxPrices','Carpenters','Woodcutters','Stonecutters','Diggers'],
@@ -68,11 +70,17 @@ class State {
 function decode(layout,packed){
   const count=layout.campaign.fields.Flags.size,head=Math.ceil(count/8);
   const size=head+layout.campaign.size-count;
-  if(!validCampaign(packed))throw Error('Invalid campaign size');
+  // Scenario bases contain the campaign, then an optional KB2V section.
+  let offset=size,veterans;
+  const has=header=>header.equals(packed.subarray(offset,offset+header.length));
+  if(has(veteranHeader)){
+    offset+=veteranHeader.length;
+    veterans=Buffer.from(packed.subarray(offset,offset+veteranDataSize));
+    offset+=veteranDataSize;
+  }
+  if(offset!==packed.length)throw Error('Unsupported scenario base layout');
   const bytes=Buffer.alloc(layout.campaign.size);for(let i=0;i<count;i++)bytes[i]=(packed[i>>3]>>(i&7))&1;
   Buffer.from(packed).copy(bytes,count,head,size);
-  const veterans=packed.length===size?undefined:Buffer.from(packed.subarray(-veteranDataSize));
-  if(packed.length!==size+veteranHeader.length+veteranDataSize&&packed.length!==size)throw Error('Scenario base must contain only campaign and veterans');
   return {bytes,veterans};
 }
 function encode(layout,bytes,veterans){
@@ -81,7 +89,7 @@ function encode(layout,bytes,veterans){
   bytes.copy(packed,head,count);
   if(!veterans)return packed;
   assert.equal(veterans.length,veteranDataSize);
-  return Buffer.concat([packed,Buffer.from(veteranHeader),veterans]);
+  return Buffer.concat([packed,veteranHeader,veterans]);
 }
 function coverage(layout){
   const covered=Object.values(groups).flat(),uncovered=Object.keys(layout.campaign.fields).filter(n=>n!=='Flags'&&!covered.includes(n));

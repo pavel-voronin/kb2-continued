@@ -52,13 +52,13 @@ async function testBrowserSaves(){
   const element=()=>({addEventListener(){},remove(){},focus(){},click(){downloads.push(this.download)}});
   const context={
     document:{createElement:element,body:{append(){}},querySelector:element},
-    URL,Blob,Uint8Array,setTimeout:fn=>fn(),console,
+    URL,Blob,Uint8Array,setTimeout:fn=>fn(),console,window:{alert:message=>assert.fail(message)},
   };
   const Client=require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'WEB/save-files.js'),'utf8')+'\nSaveFilesClient',context);
   context.campaignStore=async (mode,bytes)=>bytes?saves.set(mode,bytes):saves.get(mode);
-  let emit,bytes;
+  let emit,bytes,imported;
   const ci={events:()=>({onMessage:fn=>emit=fn}),sendBackendEvent(){},simulateKeyPress(){},
-    fsReadFile:async()=>bytes,fsWriteFile:async()=>{}};
+    fsReadFile:async()=>bytes,fsWriteFile:async(name,data)=>{imported={name,data}}};
   const open=mode=>new Client({ci,mode,hasSave:saves.has(mode),isCurrent:()=>true,onExit(){}});
   const saved=name=>emit('log','[kb2-files]saved:'+name);
   assert.equal(await Client.startupFile('continued'),undefined);
@@ -122,12 +122,6 @@ async function testBrowserSaves(){
     saved('KB2.DAT');
     await extended.dispose();
     assert.equal((await Client.startupFile(mode)).contents,bytes);
-    for(const offset of [-1,27729,27732,27733]){
-      const invalid=offset<0?bytes.slice(0,-1):bytes.slice();
-      if(offset>=0)invalid[offset]=255;
-      saves.set(mode,invalid);
-      assert.equal(await Client.startupFile(mode),undefined);
-    }
   }
   for(const items of [false,true]){
     const client=open('continued');
@@ -143,40 +137,23 @@ async function testBrowserSaves(){
     await client.save('SHIP.KB2',true);
     assert.equal(downloads.at(-1),'SHIP.KB2');
     await client.dispose();
-    for(const offset of [-5,-2,-1]){
-      const invalid=bytes.slice();
-      invalid[bytes.length+offset]=255;
-      saves.set('continued',invalid);
-      assert.equal(await Client.startupFile('continued'),undefined);
-    }
   }
-  for(const items of [false,true])for(const ship of [false,true]){
-    const start=27729+(items?109:0)+(ship?5:0);
-    bytes=new Uint8Array(start+34);
-    if(items)bytes.set([75,66,50,1,9],27729);
-    if(ship)bytes.set([75,66,50,83,1],start-5);
-    bytes.set([75,66,50,86,1,5,255,3,31],start);
-    saves.set('continued',bytes);
-    assert.equal((await Client.startupFile('continued')).contents,bytes);
-    for(const index of [start,start+4,start+5,start+33]){
-      const bad=bytes.slice();bad[index]=32;
-      saves.set('continued',bad);
-      assert.equal(await Client.startupFile('continued'),undefined);
-    }
+  // The web client does not need to know which sections the game wrote.
+  for(const mode of ['continued','classic']){
+    bytes=new Uint8Array(28000).fill(7);
+    bytes.set([75,66,50,65,1],27729);
+    const client=open(mode);
+    client.input.files=[{size:bytes.length,arrayBuffer:async()=>bytes.buffer}];
+    await client.importFile();
+    assert.equal(imported.name,'WEBGAME.KB2');
+    assert.deepEqual(imported.data,bytes);
+    saved('KB2.DAT');
+    await client.downloads;
+    assert.ok((await Client.startupFile(mode))?.contents===bytes,'Forward the complete campaign at startup');
+    await client.save('HERO.KB2',true);
+    assert.equal(downloads.at(-1),'HERO.KB2');
+    await client.dispose();
   }
-  for(const items of [false,true])for(const ship of [false,true])for(const veterans of [false,true]){
-    const end=27729+(items?109:0)+(ship?5:0)+(veterans?34:0);
-    bytes=new Uint8Array(end+20);
-    if(items)bytes.set([75,66,50,1,9],27729);
-    if(ship)bytes.set([75,66,50,83,1],27729+(items?109:0));
-    if(veterans)bytes.set([75,66,50,86,1,5,255,3,31],end-34);
-    bytes.set([75,66,50,65,1,255,255,31],end);
-    bytes[end+19]=16;
-    saves.set('continued',bytes);
-    assert.equal((await Client.startupFile('continued')).contents,bytes);
-  }
-  saves.set('classic',new Uint8Array(1));
-  assert.equal(await Client.startupFile('classic'),undefined);
   console.log('PASS: separate browser saves, imports, downloads and startup files.');
 }
 testBrowserSaves().catch(error=>{console.error(error);process.exitCode=1;});
