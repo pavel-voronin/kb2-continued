@@ -22,6 +22,7 @@ uses KBState, KBMusic, KBMap;
 procedure ForgetDiscovery;
 begin
   FillChar(Game.Campaign.Flags.Discovery, SizeOf(Game.Campaign.Flags.Discovery), 0);
+  FillChar(KnownArmies, SizeOf(KnownArmies), 0);
   FillChar(Game.Campaign.VisitedCastles, SizeOf(Game.Campaign.VisitedCastles), 0);
   FillChar(Game.Campaign.VisitedTowns, SizeOf(Game.Campaign.VisitedTowns), 0);
 end;
@@ -64,6 +65,7 @@ begin
   until (Game.Campaign.Map[Island, Game.World.GenerationX, Game.World.GenerationY] = 0) and
     ((Island <> Game.Campaign.Island) or (Game.World.GenerationX <> Game.Campaign.Hero.X) or
      (Game.World.GenerationY <> Game.Campaign.Hero.Y));
+  Exclude(KnownArmies[Island], Slot);
   Game.Campaign.WanderingArmies[Island, Slot].X := Game.World.GenerationX;
   Game.Campaign.WanderingArmies[Island, Slot].Y := Game.World.GenerationY;
   Game.Campaign.Map[Island, Game.World.GenerationX, Game.World.GenerationY] := 5;

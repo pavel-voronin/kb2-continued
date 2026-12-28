@@ -939,8 +939,10 @@ def cases(module):
                 C.sizeof(g.Campaign.Flags.Discovery),
             )
             v.set_game(g)
+            v.cpu.mem_write(v.addresses[9][0], bytes([1]) * 15)
             ready(v, v.invoke("ForgetDiscovery"))
             assert not any(bytes(v.game().Campaign.Flags.Discovery))
+            assert v.read(v.addresses[9][0], 15) == bytes(15)
 
         yield Case("discovery.clear", discovery)
 

@@ -25,6 +25,11 @@ const
   VeteranHeader: array[1..3] of word = (ItemSignature, $5632, $0501);
   VeteranDataBytes = SizeOf(TVeterans);
   VeteranBytes = SizeOf(VeteranHeader) + VeteranDataBytes;
+  { KB2A, version 1: 21 known army slots per island. }
+  ArmySignature = $4132;
+  ArmyVersion = 1;
+  KnownBytes = SizeOf(KnownArmies);
+  ArmyBytes = 5 + KnownBytes;
 
 procedure PrepareSave;
 function WriteCampaign(StripRoamers: boolean): boolean;
@@ -47,7 +52,7 @@ end;
 
 function WriteCampaign(StripRoamers: boolean): boolean;
 var
-  Written, SaveVeterans: boolean;
+  Written, SaveVeterans, SaveArmies: boolean;
   Island, Slot: byte;
   WizardCell, MageCell: word;
 
@@ -63,6 +68,8 @@ begin
   SaveVeterans := (Game.Veterans.Player <> 0) or (Game.Veterans.Wizards <> 0);
   for Island := 1 to 5 do
     for Slot := 1 to 5 do if Game.Veterans.Castles[Island, Slot] <> 0 then SaveVeterans := true;
+  SaveArmies := false;
+  for Island := 1 to 5 do if KnownArmies[Island] <> [] then SaveArmies := true;
   if StripRoamers then
   begin
     WizardCell := SavedCell(Game.World.WizardPosition.X, Game.World.WizardPosition.Y);
@@ -146,12 +153,25 @@ begin
 
 @Veterans:
     cmp SaveVeterans, 0
-    je @CreateFile
+    je @Armies
     lea si, VeteranHeader
     mov cx, 3
     rep movsw
     lea si, Game.Veterans
     mov cx, VeteranDataBytes
+    rep movsb
+
+@Armies:
+    cmp SaveArmies, 0
+    je @CreateFile
+    mov ax, ItemSignature
+    stosw
+    mov ax, ArmySignature
+    stosw
+    mov al, ArmyVersion
+    stosb
+    lea si, KnownArmies
+    mov cx, KnownBytes
     rep movsb
 
 @CreateFile:
@@ -278,6 +298,31 @@ begin
     lea di, Game.Veterans
     mov cx, VeteranDataBytes
     rep stosb
+    lea di, KnownArmies
+    mov cx, KnownBytes
+    rep stosb
+    cmp BytesRead, LegacySaveBytes + ArmyBytes
+    jb @ReadVeterans
+    push si
+    mov si, dx
+    add si, BytesRead
+    sub si, ArmyBytes
+    lodsw
+    cmp ax, ItemSignature
+    jne @IgnoreArmies
+    lodsw
+    cmp ax, ArmySignature
+    jne @IgnoreArmies
+    lodsb
+    cmp al, ArmyVersion
+    jne @IgnoreArmies
+    lea di, KnownArmies
+    mov cx, KnownBytes
+    rep movsb
+    sub BytesRead, ArmyBytes
+@IgnoreArmies:
+    pop si
+@ReadVeterans:
     cmp BytesRead, LegacySaveBytes + VeteranBytes
     jb @OldSections
     push si

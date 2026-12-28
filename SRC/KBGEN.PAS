@@ -37,6 +37,7 @@ var
 
 begin
   FillChar(ArmyItems, SizeOf(ArmyItems), 0);
+  FillChar(KnownArmies, SizeOf(KnownArmies), 0);
   MageItem := 0;
   FillIsland(1, 0);
   FillIsland(2, 48);

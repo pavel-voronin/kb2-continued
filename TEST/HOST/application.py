@@ -272,6 +272,65 @@ def cases(module):
 
         yield Case("help.independent-audio-captions", audio_captions)
     elif module == "KBAPP":
+        def scout_and_cast(v):
+            g = v.fixture()
+            g.Runtime.PicturePage = 802
+            c = g.Campaign
+            c.EnemyGrace = 40
+            c.TornadoCharges = 1
+            for x in range(66):
+                c.Flags.Discovery[0][x][:] = bytes([1]) * 66
+            for slot, x in ((0, 28), (20, 32)):
+                a = c.WanderingArmies[0][slot]
+                a.X, a.Y = x, 28
+                c.Map[0][x][28] = 5
+            v.set_game(g)
+            addr = v.addresses[9][0]
+            real = {a: e for a, e in v.functions.items() if e[0] in ("KBMAP", "KBMOTION", "KBWORLD")
+                    or e[1]["name"] in ("CastTornado", "EncounterLanding")}
+            for a in real:
+                del v.functions[a]
+
+            def command(scan):
+                v.scans.append(scan)
+                if scan == 50:
+                    v.scans.append(1)
+                ready(v, v.invoke("WaitForCommand", keys=[120]))
+                ready(v, v.invoke("DispatchCommand", instructions=120_000_000, seconds=30))
+                ready(v, v.invoke("ResolveMovement"))
+                ready(v, v.invoke("AdvanceAdventureTime"))
+
+            def color(x, y):
+                return v.ega.pixel(120 + 4*x, 72 + 3*y, 802)
+
+            try:
+                command(77)
+                assert v.game().Campaign.Hero.X == 31
+                assert v.read(addr, 3) == bytes([1, 0, 16])
+                command(50)
+                assert color(28, 28) == color(32, 28) == 13
+                command(20)
+                moved = v.game().Campaign.WanderingArmies[0][20]
+                assert v.game().Campaign.Map[0][moved.X][moved.Y] == 5
+                assert v.read(addr, 3) == bytes([1, 0, 0])
+                command(50)
+                assert color(28, 28) == 13
+                assert color(32, 28) == color(moved.X, moved.Y) == 10
+            finally:
+                v.functions.update(real)
+
+        yield Case("map.scout-walk-away-and-cast-tornado", scout_and_cast)
+
+        def map_before_wizard_step(v):
+            preset(v)
+            v.scans.append(50)
+            ready(v, v.invoke("WaitForCommand", keys=[109]))
+            ready(v, v.invoke("DispatchCommand"))
+            order = [name for _, name, args in v.calls if name in ("MapVisit", "MoveRoamer")]
+            assert order == ["MapVisit", "MoveRoamer"], order
+
+        yield Case("map.shows-wizard-before-step", map_before_wizard_step)
+
         def audio_keys(v):
             g = v.fixture()
             for scan, effects_off, music_off in (
@@ -845,19 +904,114 @@ def cases(module):
                 for y in range(66):
                     g.Campaign.Map[4][x][y] = (x + y * 66) % 256
                     g.Campaign.Flags.Discovery[4][x][y] = (x + y) % 3 != 1
-            v.set_game(g)
-            v.scans.append(1)
-            ready(v, v.invoke("MapVisit", 5))
-            assert not v.effects
-            assert len(v.ega.port_log) == 66 * 4
-            for y in range(66):
-                for x in range(66):
-                    color = colors[(x + y * 66) % 256] if (x + y) % 3 != 1 else 0
-                    for dy in range(3):
-                        for dx in range(4):
-                            assert v.ega.pixel(120 + x*4 + dx, 72 + y*3 + dy, 802) == color
+            for full in (False, True):
+                g.Campaign.Flags.LocalMapOwned[4] = full
+                v.set_game(g)
+                v.scans.extend([57, 1])
+                ready(v, v.invoke("MapVisit", 5, seconds=15))
+                assert not v.effects
+                assert len(v.ega.port_log) == 66 * 4 * (3 if full else 1)
+                assert bytes(v.game().Campaign.Flags.Discovery) == bytes(g.Campaign.Flags.Discovery)
+                for y in range(66):
+                    for x in range(66):
+                        tile = (x + y * 66) % 256
+                        # No actor records back these synthetic tile numbers.
+                        color = 10 if tile in (5, 12, 28) else colors[tile]
+                        if (x + y) % 3 == 1:
+                            if not full:
+                                color = 0
+                            elif tile in (9, 10):
+                                color = 10
+                        for dy in range(3):
+                            for dx in range(4):
+                                pixel = v.ega.pixel(120 + x*4 + dx, 72 + y*3 + dy, 802)
+                                assert pixel == color, (full, x, y, tile, pixel, color)
 
         yield Case("map.rows-colors-and-hidden-cells", map_rows)
+
+        def print_map(v):
+            g = preset(v, rich=True)
+            tiles = (7, 8, 11, 5, 12, 28, 9, 10, 22, 1, 2, 3, 18, 4, 14, 23, 0, 32, 48, 64, 80)
+            for x, tile in enumerate(tiles, 5):
+                for y in (5, 60):
+                    g.Campaign.Map[0][x][y] = tile
+                    g.Campaign.Flags.Discovery[0][x][y] = y == 5
+            g.World.WizardPosition.X, g.World.WizardPosition.Y = 28, 32
+            g.World.MagePosition.X, g.World.MagePosition.Y = 32, 32
+            for x, tile in ((28, 12), (29, 5), (32, 28), (33, 5), (34, 5)):
+                g.Campaign.Map[0][x][32] = tile
+                g.Campaign.Flags.Discovery[0][x][32] = True
+            for slot, x in enumerate((29, 33, 34)):
+                a = g.Campaign.WanderingArmies[0][slot]
+                a.X, a.Y = x, 32
+            v.set_game(g)
+            v.cpu.mem_write(v.addresses[9][0], bytes([2]))
+            v.cpu.mem_write(v.addresses[5][0] + 2, bytes([9]))
+            v.support(65535)
+            v.scans.extend([63, 57, 63, 57, 63, 1])
+            ready(v, v.invoke("MapVisit", 1, instructions=120_000_000, seconds=60))
+            v.support(65534)
+            assert bytes(v.game().Campaign.Flags.Discovery) == bytes(g.Campaign.Flags.Discovery)
+
+            # Each ESC K band contains a border, 56 cells of 8 columns and a border.
+            _, explored, full, restored = v.disk["LPT1"].split(b"\x07\x0e")
+            assert restored == explored
+            town = bytes([255] * 8)
+            dwelling = bytes([24, 24, 24, 255, 255, 24, 24, 24])
+            actor = bytes([126, 6, 14, 126, 14, 6, 126, 0])
+            treasure = bytes([65, 99, 54, 28, 28, 54, 99, 65])
+            stone = bytes([255, 170, 255, 85] * 2)
+            land = bytes([129, 0, 0, 24, 24, 0, 0, 129])
+            water = bytes([170, 85] * 4)
+            forest = bytes([255, 0, 0, 255, 0, 0, 255, 0])
+            mountains = bytes([146] * 8)
+            common = town + dwelling * 2 + land * 3
+            rest = town * 4 + water * 2 + treasure + land * 2 + water + forest + mountains
+            end = 1 + 8 * len(tiles)
+            for page, hidden in ((explored, bytes(end - 1)), (full, common + land * 2 + stone + rest)):
+                bands = page.split(b"\x1bK\xc2\x01")[1:]
+                assert len(bands) == 58
+                assert bands[56][1:end] == hidden
+                assert bands[1][1:end] == common + treasure * 2 + stone + rest
+                row = bands[28]
+                for x, expected in ((28, actor), (29, actor), (32, actor), (33, actor), (34, treasure)):
+                    start = 1 + 8 * (x - 5)
+                    assert row[start:start+8] == expected, (x, row[start:start+8])
+
+        yield Case("map.print-follows-space-and-discovery", print_map)
+
+        def nearby(v):
+            g = preset(v, rich=True)
+            g.Runtime.PicturePage = 802
+            for x, y, tile in ((28, 32, 12), (32, 28, 28), (31, 31, 5)):
+                g.Campaign.Map[0][x][y] = tile
+                g.Campaign.Flags.Discovery[0][x][y] = True
+            g.World.WizardPosition.X, g.World.WizardPosition.Y = 28, 32
+            g.World.MagePosition.X, g.World.MagePosition.Y = 32, 28
+            a = g.Campaign.WanderingArmies[0][0]
+            a.X, a.Y = 31, 31
+            v.set_game(g)
+            v.cpu.mem_write(v.addresses[6][0], bytes([10]))
+
+            def visit(positions, toggle=False):
+                v.scans.extend([57, 1] if toggle else [1])
+                ready(v, v.invoke("MapVisit", 1, seconds=20))
+                for (x, y), color in positions.items():
+                    pixel = v.ega.pixel(120 + 4*x, 72 + 3*y, 802)
+                    assert pixel == color, (x, y, pixel, color)
+
+            visit({(28, 32): 13, (32, 28): 13, (31, 31): 13})
+            g.Campaign.Hero.X, g.Campaign.Hero.Y = 25, 25
+            v.set_game(g)
+            visit({(28, 32): 10, (32, 28): 15, (31, 31): 10}, True)
+            visit({(28, 32): 10, (32, 28): 15, (31, 31): 10}, True)
+            v.cpu.mem_write(v.addresses[9][0], bytes([1]))
+            visit({(31, 31): 13})
+            g.Campaign.Flags.Discovery[0][32][28] = False
+            v.set_game(g)
+            visit({(32, 28): 10}, True)
+
+        yield Case("map.actors-inside-and-outside-view", nearby)
 
         def remember_map(v):
             preset(v, rich=True)

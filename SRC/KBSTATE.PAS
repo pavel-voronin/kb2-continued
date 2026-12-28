@@ -242,6 +242,7 @@ var
   ArmyItems: array[1..5, 0..20] of byte;
   EnemyVeterans: byte;
   MageItem: byte;
+  KnownArmies: array[1..5] of set of 0..20;
 
 implementation
 

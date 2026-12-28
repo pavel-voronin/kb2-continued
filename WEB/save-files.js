@@ -8,12 +8,24 @@ const islands=5, castlesPerIsland=5;
 const veteranHeader=[75,66,50,86,1,islands]; // KB2V, hero word, wizard bits, castle masks
 const veteranDataSize=3+islands*castlesPerIsland;
 const veteranSize=veteranHeader.length+veteranDataSize;
-if(typeof module!=='undefined')module.exports={veteranHeader,veteranDataSize,islands,castlesPerIsland,validCampaign};
 const oldSizes=[campaignSize,extendedSize,campaignSize+shipBlock.length,extendedSize+shipBlock.length];
-const campaignSizes=oldSizes.concat(oldSizes.map(size=>size+veteranSize));
+const priorSizes=oldSizes.concat(oldSizes.map(size=>size+veteranSize));
+const armyHeader=[75,66,50,65,1]; // KB2A, 21 known army slots per island
+const armySize=armyHeader.length+islands*3;
+const campaignSizes=priorSizes.concat(priorSizes.map(size=>size+armySize));
+
+function armySection(bytes){
+  return priorSizes.includes(bytes.length-armySize)?bytes.subarray(bytes.length-armySize):undefined;
+}
 
 function validCampaign(bytes){
   if(!campaignSizes.includes(bytes.length))return false;
+  const armies=armySection(bytes);
+  if(armies){
+    if(!armyHeader.every((value,i)=>armies[i]===value))return false;
+    for(let i=armyHeader.length+2;i<armySize;i+=3)if(armies[i]>31)return false;
+    bytes=bytes.subarray(0,bytes.length-armySize);
+  }
   if(!oldSizes.includes(bytes.length)){
     const start=bytes.length-veteranSize;
     if(!veteranHeader.every((value,i)=>bytes[start+i]===value) ||
@@ -29,6 +41,8 @@ function validCampaign(bytes){
     itemHeader.every((value,i)=>bytes[campaignSize+i]===value) &&
     bytes.subarray(campaignSize+itemHeader.length).every(tile=>tile===0 || tile===9 || tile===10));
 }
+
+if(typeof module!=='undefined')module.exports={veteranHeader,veteranDataSize,islands,castlesPerIsland,validCampaign};
 
 function campaignStore(mode,bytes){
   return new Promise((resolve,reject)=>{

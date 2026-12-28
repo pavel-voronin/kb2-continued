@@ -10,6 +10,14 @@ def cases(module):
         return
     from matrix import sample
 
+    def fresh_map(v):
+        v.fixture()
+        v.cpu.mem_write(v.addresses[9][0], bytes([1]) * 15)
+        ready(v, v.invoke("PrepareCampaign", 0))
+        assert v.read(v.addresses[9][0], 15) == bytes(15)
+
+    yield Case("new-game.forgets-armies", fresh_map)
+
     yield sample(module, "PrepareCampaign", "unsupported-level-byte", values=[4])
     yield sample(
         module,

@@ -266,6 +266,48 @@ def cases(module):
 
     yield Case("veterans.campaign-and-legacy", veteran_save)
 
+    def sightings(v):
+        g = v.fixture()
+        g.Campaign.Flags.ShipOwned = True
+        g.Campaign.Map[0][17][24] = 9
+        v.set_game(g)
+        addr = v.addresses[9][0]
+        assert ready(v, v.invoke("WriteCampaign", False)) == 1
+        base = v.disk["KB2.DAT"]
+        masks = bytes([1, 0, 16, 0, 255, 0]) + bytes(8) + bytes([16])
+        for extra in (False, True):
+            g.Runtime.HeroOnShip = extra
+            g.Veterans.Wizards = int(extra)
+            v.set_game(g)
+            v.cpu.mem_write(v.addresses[5][0], bytes([9 if extra else 0]))
+            v.cpu.mem_write(addr, masks)
+            assert ready(v, v.invoke("WriteCampaign", False)) == 1
+            expected = base
+            if extra:
+                expected += b"KB2\x01\x09" + bytes(104) + b"KB2S\x01KB2V\x01\x05" + bytes(g.Veterans)
+            assert v.disk["KB2.DAT"] == expected + b"KB2A\x01" + masks
+            v.cpu.mem_write(addr, bytes(15))
+            v.cpu.mem_write(v.addresses[5][0], bytes(105))
+            blank = v.game()
+            blank.Veterans = type(g.Veterans)()
+            blank.Runtime.HeroOnShip = False
+            blank.Campaign.Map[0][17][24] = 0
+            v.set_game(blank)
+            ready(v, v.invoke("ReadCampaign"))
+            assert v.read(addr, 15) == masks
+            assert v.game().Runtime.HeroOnShip == extra
+            assert v.game().Veterans.Wizards == extra
+            assert v.read(v.addresses[5][0], 1) == bytes([9 if extra else 0])
+            assert v.game().Campaign.Map[0][17][24] == 9
+        for suffix in (b"", b"KB2A\x01" + masks[:-1], b"KB2X\x01" + masks, b"KB2A\x02" + masks):
+            v.cpu.mem_write(addr, masks)
+            v.disk["KB2.DAT"] = base + suffix
+            ready(v, v.invoke("ReadCampaign"))
+            assert v.read(addr, 15) == bytes(15)
+            assert v.game().Campaign.Map[0][17][24] == 9
+
+    yield Case("campaign-save.army-sightings", sightings)
+
     def oversized(v):
         g = v.fixture()
         p = linear(g.Runtime.PictureBanks[0])

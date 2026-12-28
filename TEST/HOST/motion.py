@@ -6,6 +6,26 @@ from cases import Case, ready
 def cases(module):
     if module != "KBMOTION":
         return
+    def scout(v):
+        g = v.fixture()
+        g.Campaign.Island = 5
+        for slot, x, y in ((0, 28, 28), (20, 32, 32), (6, 33, 30)):
+            a = g.Campaign.WanderingArmies[4][slot]
+            a.X, a.Y = x, y
+            g.Campaign.Map[4][x][y] = 5
+        v.set_game(g)
+        addr = v.addresses[9][0]
+        ready(v, v.invoke("RevealNearbyTiles"))
+        known = bytes(12) + bytes([1, 0, 16])
+        assert v.read(addr, 15) == known
+        ready(v, v.invoke("AdvanceNearbyRoamers", 30, 30))
+        assert v.game().Campaign.Map[4][29][29] == 5
+        assert v.read(addr, 15) == known
+        ready(v, v.invoke("RemoveWanderingArmy", 5, 20))
+        assert v.read(addr, 15) == bytes(12) + bytes([1, 0, 0])
+
+    yield Case("scout.follows-army-until-removal", scout)
+
     def occupied_exit(v):
         g = v.fixture()
         m = g.Campaign.Map[0]

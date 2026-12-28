@@ -69,6 +69,7 @@ begin
     if X = 255 then Exit;
     Game.Campaign.Map[Island, X, Y] := ArmyItems[Island, Slot];
     ArmyItems[Island, Slot] := 0;
+    Exclude(KnownArmies[Island], Slot);
     X := 255;
   end;
 end;
@@ -291,24 +292,35 @@ begin
   AdvanceNearbyRoamers := Steps[1].Slot >= 0;
 end;
 
-procedure RevealNearbyTiles; assembler;
-asm
-  lea di, Game.Campaign.Flags.Discovery
-  mov al, Game.Campaign.Hero.X
-  push ax
-  mov al, Game.Campaign.Hero.Y
-  push ax
-  call LocateViewportBuffer
-  xor al, al
-  inc al
-  mov ah, 5
+procedure RevealNearbyTiles;
+var
+  Island, Slot: byte;
 
-@RevealColumn:
-  mov cx, 5
-  rep stosb
-  add di, $3d
-  dec ah
-  jne @RevealColumn
+begin
+  asm
+    lea di, Game.Campaign.Flags.Discovery
+    mov al, Game.Campaign.Hero.X
+    push ax
+    mov al, Game.Campaign.Hero.Y
+    push ax
+    call LocateViewportBuffer
+    xor al, al
+    inc al
+    mov ah, 5
+
+  @RevealColumn:
+    mov cx, 5
+    rep stosb
+    add di, $3d
+    dec ah
+    jne @RevealColumn
+  end;
+  Island := Game.Campaign.Island;
+  for Slot := 0 to 20 do
+    with Game.Campaign.WanderingArmies[Island, Slot] do
+      if (Abs(Integer(X) - Game.Campaign.Hero.X) <= 2) and
+        (Abs(Integer(Y) - Game.Campaign.Hero.Y) <= 2) and
+        (Game.Campaign.Map[Island, X, Y] = 5) then Include(KnownArmies[Island], Slot);
 end;
 
 

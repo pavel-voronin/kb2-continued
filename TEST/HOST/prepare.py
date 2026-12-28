@@ -408,6 +408,7 @@ begin
  UMark($f136, @MageItem);
  UMark($f137, @Game.Veterans.Castles);
  UMark($f138, @EnemyVeterans);
+ UMark($f139, @KnownArmies);
  while true do begin
   UAwait;
   case Word(A[0]) of

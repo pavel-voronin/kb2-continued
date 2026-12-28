@@ -46,10 +46,11 @@ begin
 InputReady:
   Game.Campaign.MagicPower := Game.Runtime.ActionScratch;
   RevealNearbyTiles;
-  MoveRoamer(Game.Campaign.Island, 12, Game.World.WizardPosition);
   Game.World.GenerationX := Game.Campaign.Hero.X;
   Game.World.GenerationY := Game.Campaign.Hero.Y;
   Game.Runtime.LastScan := ReadScanCode;
+  { Keep the wizard on the tile just shown while the map is open. }
+  if Game.Runtime.LastScan <> 50 then MoveRoamer(Game.Campaign.Island, 12, Game.World.WizardPosition);
 
 end;
 
@@ -119,7 +120,10 @@ begin
     49: if Game.Runtime.HeroOnShip and
       (Game.Campaign.Map[Game.Campaign.Island, Game.Campaign.Hero.X, Game.Campaign.Hero.Y] in [48..63]) then
       SeaVoyage;
-    50: MapVisit(Game.Campaign.Island);
+    50: begin
+      MapVisit(Game.Campaign.Island);
+      MoveRoamer(Game.Campaign.Island, 12, Game.World.WizardPosition);
+    end;
   else Game.Runtime.LastScan := 71;
   end;
 

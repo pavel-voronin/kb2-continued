@@ -252,6 +252,11 @@
         []
       ],
       [
+        "KBINPUT",
+        "ReadScanCode",
+        []
+      ],
+      [
         "KBADVENT",
         "MoveRoamer",
         [
@@ -259,11 +264,6 @@
           12,
           "<buffer>"
         ]
-      ],
-      [
-        "KBINPUT",
-        "ReadScanCode",
-        []
       ]
     ],
     "random_seed": 12345
@@ -291,6 +291,11 @@
         []
       ],
       [
+        "KBINPUT",
+        "ReadScanCode",
+        []
+      ],
+      [
         "KBADVENT",
         "MoveRoamer",
         [
@@ -298,11 +303,6 @@
           12,
           "<buffer>"
         ]
-      ],
-      [
-        "KBINPUT",
-        "ReadScanCode",
-        []
       ]
     ],
     "random_seed": 12345
@@ -1335,6 +1335,15 @@
         [
           1
         ]
+      ],
+      [
+        "KBADVENT",
+        "MoveRoamer",
+        [
+          1,
+          12,
+          "<buffer>"
+        ]
       ]
     ],
     "random_seed": 12345
@@ -1358,6 +1367,15 @@
         "MapVisit",
         [
           1
+        ]
+      ],
+      [
+        "KBADVENT",
+        "MoveRoamer",
+        [
+          1,
+          12,
+          "<buffer>"
         ]
       ]
     ],
@@ -5008,6 +5026,11 @@
         []
       ],
       [
+        "KBINPUT",
+        "ReadScanCode",
+        []
+      ],
+      [
         "KBADVENT",
         "MoveRoamer",
         [
@@ -5015,11 +5038,6 @@
           12,
           "<buffer>"
         ]
-      ],
-      [
-        "KBINPUT",
-        "ReadScanCode",
-        []
       ]
     ],
     "random_seed": 1242767767
@@ -5911,6 +5929,11 @@
         []
       ],
       [
+        "KBINPUT",
+        "ReadScanCode",
+        []
+      ],
+      [
         "KBADVENT",
         "MoveRoamer",
         [
@@ -5918,11 +5941,6 @@
           12,
           "<buffer>"
         ]
-      ],
-      [
-        "KBINPUT",
-        "ReadScanCode",
-        []
       ]
     ],
     "random_seed": 342459380
@@ -6117,6 +6135,11 @@
         []
       ],
       [
+        "KBINPUT",
+        "ReadScanCode",
+        []
+      ],
+      [
         "KBADVENT",
         "MoveRoamer",
         [
@@ -6124,11 +6147,6 @@
           12,
           "<buffer>"
         ]
-      ],
-      [
-        "KBINPUT",
-        "ReadScanCode",
-        []
       ]
     ],
     "creature_delta": {},

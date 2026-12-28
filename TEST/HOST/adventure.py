@@ -216,7 +216,10 @@ def cases(module):
                 v.set_game(g)
                 g.Campaign.WanderingArmies[4][7].X = 255
                 g.Campaign.Map[4][30][30] = 80
+                addr = v.addresses[9][0] + 12
+                v.cpu.mem_write(addr, bytes([132]))
                 ready(v, v.invoke("RegrowMountain"))
+                assert v.read(addr, 1) == bytes([4])
                 after = v.game()
                 assert bytes(after.Campaign.WanderingArmies) == bytes(g.Campaign.WanderingArmies)
                 assert bytes(after.Campaign.Map) == bytes(g.Campaign.Map)

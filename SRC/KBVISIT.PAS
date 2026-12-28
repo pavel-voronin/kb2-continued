@@ -260,6 +260,7 @@ begin
         begin
           Game.Campaign.WanderingArmies[5, Slot].X := 255;
           ArmyItems[5, Slot] := 0;
+          Exclude(KnownArmies[5], Slot);
         end;
       end;
 

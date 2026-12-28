@@ -32,6 +32,7 @@ const
   EastCaption = 'B';
 
   { Tile numbers 0..31, then sand, water, forest and mountains. }
+  Hidden = 255;
   MapColor: array[0..95] of byte = (
     10,15, 8,15, 7,13, 0, 1, 5,15,15, 5,13, 0,15, 0,
      0, 0, 7, 0, 0, 0, 8, 1, 0, 0, 0, 0,13, 0, 0, 0,
@@ -40,11 +41,87 @@ const
      2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
      6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6);
 
+type
+  TMapRow = array[0..65] of byte;
+
 var
   X, Y, Index, Target: word;
-  Row: array[0..65] of byte;
+  Row: TMapRow;
   ShowAll: boolean;
   Color, I: byte;
+
+{ Both the screen and F5 use this row of visible tiles. }
+procedure CollectRow(Line: word; var Tiles: TMapRow);
+var
+  Start: word;
+  Full, HasActors: boolean;
+  Slot: byte;
+
+  procedure Actor(AX, AY, Code, Under: byte; Known: boolean);
+  begin
+    if (AY <> Line) or (AX > 65) or (Game.Campaign.Map[Island, AX, AY] <> Code) then Exit;
+    if (Abs(Integer(AX) - Game.Campaign.Hero.X) <= 2) and
+      (Abs(Integer(AY) - Game.Campaign.Hero.Y) <= 2) then Tiles[AX] := Code
+    else if Known and (Tiles[AX] <> Hidden) then Tiles[AX] := Code
+    else if Game.Campaign.Flags.Discovery[Island, AX, AY] then Tiles[AX] := Under;
+  end;
+
+begin
+  Start := Index + Line;
+  Full := ShowAll;
+  HasActors := false;
+  asm
+    mov si, Start
+    les di, Tiles
+    mov ah, Full
+    mov cx, 66
+  @Tile:
+    mov al, byte ptr Game.Campaign.Flags.Discovery[si]
+    or al, al
+    jnz @Explored
+    or ah, ah
+    jnz @Chart
+    mov al, Hidden
+    jmp @Save
+  @Chart:
+    mov al, byte ptr Game.Campaign.Map[si]
+    cmp al, 9
+    je @Grass
+    cmp al, 10
+    je @Grass
+    jmp @Visible
+  @Explored:
+    mov al, byte ptr Game.Campaign.Map[si]
+  @Visible:
+    cmp al, 96
+    jb @Known
+    mov al, 16
+    jmp @Save
+  @Known:
+    cmp al, 5
+    je @Actor
+    cmp al, 12
+    je @Actor
+    cmp al, 28
+    jne @Save
+  @Actor:
+    mov HasActors, 1
+  @Grass:
+    xor al, al
+  @Save:
+    stosb
+    add si, 66
+    loop @Tile
+  end;
+  if HasActors then
+  begin
+    with Game.World.WizardPosition do Actor(X, Y, 12, 0, false);
+    with Game.World.MagePosition do Actor(X, Y, 28, MageItem, false);
+    for Slot := 0 to 20 do
+      with Game.Campaign.WanderingArmies[Island, Slot] do
+        if Y = Line then Actor(X, Y, 5, ArmyItems[Island, Slot], Slot in KnownArmies[Island]);
+  end;
+end;
 
 procedure PrintMap;
 
@@ -56,7 +133,7 @@ const
   Name5 = 'CÄïÄêàü';
 
 var
-  X, Y, I, Kind: byte;
+  X, Y, I, Kind, Tile: byte;
   K: word;
 
 begin
@@ -83,26 +160,29 @@ begin
     begin
       Write(Game.Runtime.Lst, #27, 'K', #194, #1, #255);
 
+      CollectRow(Y, Row);
       for X := 5 to 60 do
       begin
-        Kind := 8;
-
-        if Game.Campaign.Flags.Discovery[Island, X, Y] or Game.Campaign.Flags.LocalMapOwned[Island] then
-          case Game.Campaign.Map[Island, X, Y] of
+        Tile := Row[X];
+        if Tile <> Hidden then
+        begin
+          case Tile of
             0, 32..47: Kind := 1;
-            12, 28: Kind := 1;
             14, 4, 48..63: Kind := 3;
             64..79: Kind := 4;
             80..95: Kind := 5;
             1..3: Kind := 2;
             18: Kind := 2;
             7: Kind := 2;
-            8: Kind := 6;
-            5: Kind := 9;
+            8, 11: Kind := 6;
+            5, 12, 28: Kind := 9;
+            22: Kind := 8;
           else Kind := 7;
           end;
 
-        for I := 0 to 7 do Write(Game.Runtime.Lst, Chr(PrinterColumnPatterns[Kind, I]));
+          for I := 0 to 7 do Write(Game.Runtime.Lst, Chr(PrinterColumnPatterns[Kind, I]));
+        end
+        else for I := 0 to 7 do Write(Game.Runtime.Lst, #0);
       end;
 
       WriteLn(Game.Runtime.Lst, #255);
@@ -146,29 +226,22 @@ Render:
   Target := Game.Runtime.PicturePage + 72 * 80 + 15;
   for Y := 0 to 65 do
   begin
-    { The map is stored by column. Collect one row, then switch the
-      EGA plane only four times for all 33 pairs of 4x3 dots. }
+    CollectRow(Y, Row);
     asm
-      mov si, Index
-      lea di, Row
+      lea si, Row
       lea bx, MapColor
-      mov ah, ShowAll
       mov cx, 66
     @Color:
-      mov al, byte ptr Game.Campaign.Flags.Discovery[si]
-      or al, ah
-      jz @Store
-      mov al, byte ptr Game.Campaign.Map[si]
-      cmp al, 96
-      jb @Known
+      mov al, ss:[si]
+      cmp al, Hidden
+      jne @PaintTile
       xor al, al
       jmp @Store
-    @Known:
+    @PaintTile:
       xlat
     @Store:
-      mov ss:[di], al
-      inc di
-      add si, 66
+      mov ss:[si], al
+      inc si
       loop @Color
 
       mov ax, $a000
@@ -200,7 +273,6 @@ Render:
       shr bl, 1
       jne @Plane
     end;
-    Inc(Index);
     Inc(Target, 240);
   end;
 

@@ -145,6 +145,7 @@ def cases(module):
                 campaign.Map[0][20][20] = 5
             v.set_game(g)
 
+            v.cpu.mem_write(v.addresses[9][0], bytes([3]))
             # Keep native placement and its random draws in the same weekly transition.
             placement = {
                 address: entry for address, entry in v.functions.items()
@@ -160,6 +161,7 @@ def cases(module):
 
             after = v.game().Campaign
             actual = after.WanderingArmies[0][0]
+            assert v.read(v.addresses[9][0], 1) == bytes([2 if free else 3])
             position = (22, 28) if free and authority else (army.X, army.Y)
             assert (actual.X, actual.Y) == position, (actual.X, actual.Y)
             assert tuple(actual.Species) == species, tuple(actual.Species)
