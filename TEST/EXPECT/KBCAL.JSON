@@ -3,7 +3,7 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
-    "random_seed": 1376306845,
+    "random_seed": 3386732891,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 1,
@@ -23,12 +23,15 @@
       ],
       "Campaign.WeeklySpecies": 9,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
-      "Campaign.WanderingArmies.sha256": "a4d703a691f6c4f5267b7baba63f604fc902031aefe3477bd9602a456923d6f3",
-      "Campaign.RitualStoneIsland": 5,
-      "Campaign.RitualStonePosition.X": 20,
+      "Campaign.WanderingArmies.sha256": "2cf4ffa83f2109c90b5481826b0e37b3e74783f367022b15d2de2cb777974e3a",
+      "Campaign.RitualStoneIsland": 2,
+      "Campaign.RitualStonePosition.X": 40,
       "Campaign.RitualStonePosition.Y": 10,
       "Campaign.RitualPower": 10,
-      "Campaign.Weeks": 99
+      "Campaign.Weeks": 99,
+      "Campaign.Map.sha256": "c1aab0233a0b234e64ae75ae58bc071f70059723082650c548c3a226d9479c74",
+      "World.GenerationY": 28,
+      "World.GenerationX": 22
     },
     "calls_at_entry": [
       [
@@ -206,14 +209,6 @@
         ]
       ],
       [
-        "KBWORLD",
-        "RelocateArmy",
-        [
-          3,
-          0
-        ]
-      ],
-      [
         "KBINPUT",
         "ReadScanCode",
         []
@@ -238,7 +233,7 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
-    "random_seed": 1376306845,
+    "random_seed": 3386732891,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 1,
@@ -258,13 +253,16 @@
       ],
       "Campaign.WeeklySpecies": 9,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
-      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
-      "Campaign.RitualStoneIsland": 5,
+      "Campaign.WanderingArmies.sha256": "ed3e22ab6d653bcd4648ca2d7393955f4a615eeff37353024d80944499c6e27a",
+      "Campaign.RitualStoneIsland": 2,
       "Campaign.Gold": 1997450,
-      "Campaign.RitualStonePosition.X": 20,
+      "Campaign.RitualStonePosition.X": 40,
       "Campaign.RitualStonePosition.Y": 10,
       "Campaign.RitualPower": 40,
-      "Campaign.Weeks": 99
+      "Campaign.Weeks": 99,
+      "Campaign.Map.sha256": "c1aab0233a0b234e64ae75ae58bc071f70059723082650c548c3a226d9479c74",
+      "World.GenerationY": 28,
+      "World.GenerationX": 22
     },
     "calls_at_entry": [
       [
@@ -442,14 +440,6 @@
         ]
       ],
       [
-        "KBWORLD",
-        "RelocateArmy",
-        [
-          3,
-          0
-        ]
-      ],
-      [
         "KBINPUT",
         "ReadScanCode",
         []
@@ -474,7 +464,7 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
-    "random_seed": 1376306845,
+    "random_seed": 3386732891,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 1,
@@ -536,13 +526,16 @@
       ],
       "Campaign.WeeklySpecies": 9,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
-      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
-      "Campaign.RitualStoneIsland": 5,
+      "Campaign.WanderingArmies.sha256": "ed3e22ab6d653bcd4648ca2d7393955f4a615eeff37353024d80944499c6e27a",
+      "Campaign.RitualStoneIsland": 2,
       "Campaign.Gold": 451,
-      "Campaign.RitualStonePosition.X": 20,
+      "Campaign.RitualStonePosition.X": 40,
       "Campaign.RitualStonePosition.Y": 10,
       "Campaign.RitualPower": 40,
-      "Campaign.Weeks": 99
+      "Campaign.Weeks": 99,
+      "Campaign.Map.sha256": "c1aab0233a0b234e64ae75ae58bc071f70059723082650c548c3a226d9479c74",
+      "World.GenerationY": 28,
+      "World.GenerationX": 22
     },
     "calls_at_entry": [
       [
@@ -717,14 +710,6 @@
           2,
           304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
-        ]
-      ],
-      [
-        "KBWORLD",
-        "RelocateArmy",
-        [
-          3,
-          0
         ]
       ],
       [
@@ -752,7 +737,7 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
-    "random_seed": 3964786223,
+    "random_seed": 1376306845,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 1,
@@ -813,13 +798,16 @@
         }
       ],
       "Campaign.WeeklySpecies": 9,
-      "Campaign.WanderingArmies.sha256": "817c3bcf12dc27a291f5b2c4c54b20461c0551bbcbbf5b8584b0b7540c004e9a",
-      "Campaign.RitualStoneIsland": 1,
+      "Campaign.WanderingArmies.sha256": "1b48dc42aa1c2cf63540ae4f758f895e90e60d59c9e68edd9e92bdbb30f270c8",
+      "Campaign.RitualStoneIsland": 5,
       "Campaign.Gold": 451,
-      "Campaign.RitualStonePosition.X": 50,
+      "Campaign.RitualStonePosition.X": 20,
       "Campaign.RitualStonePosition.Y": 10,
       "Campaign.RitualPower": 40,
-      "Campaign.Weeks": 99
+      "Campaign.Weeks": 99,
+      "Campaign.Map.sha256": "ac16cd4c9b864cfc3cf183b1af1714f5045c80f15e34274d550054d916f65fb1",
+      "World.GenerationY": 41,
+      "World.GenerationX": 35
     },
     "calls_at_entry": [
       [
@@ -987,14 +975,6 @@
         ]
       ],
       [
-        "KBWORLD",
-        "RelocateArmy",
-        [
-          2,
-          0
-        ]
-      ],
-      [
         "KBINPUT",
         "ReadScanCode",
         []
@@ -1019,7 +999,7 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
-    "random_seed": 1376306845,
+    "random_seed": 3386732891,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 1,
@@ -1081,13 +1061,16 @@
       ],
       "Campaign.WeeklySpecies": 9,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
-      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
-      "Campaign.RitualStoneIsland": 5,
+      "Campaign.WanderingArmies.sha256": "ed3e22ab6d653bcd4648ca2d7393955f4a615eeff37353024d80944499c6e27a",
+      "Campaign.RitualStoneIsland": 2,
       "Campaign.Gold": 460,
-      "Campaign.RitualStonePosition.X": 20,
+      "Campaign.RitualStonePosition.X": 40,
       "Campaign.RitualStonePosition.Y": 10,
       "Campaign.RitualPower": 40,
-      "Campaign.Weeks": 99
+      "Campaign.Weeks": 99,
+      "Campaign.Map.sha256": "c1aab0233a0b234e64ae75ae58bc071f70059723082650c548c3a226d9479c74",
+      "World.GenerationY": 28,
+      "World.GenerationX": 22
     },
     "calls_at_entry": [
       [
@@ -1262,14 +1245,6 @@
           2,
           304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
-        ]
-      ],
-      [
-        "KBWORLD",
-        "RelocateArmy",
-        [
-          3,
-          0
         ]
       ],
       [
@@ -1297,7 +1272,7 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
-    "random_seed": 3964786223,
+    "random_seed": 1376306845,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 1,
@@ -1358,13 +1333,16 @@
         }
       ],
       "Campaign.WeeklySpecies": 9,
-      "Campaign.WanderingArmies.sha256": "817c3bcf12dc27a291f5b2c4c54b20461c0551bbcbbf5b8584b0b7540c004e9a",
-      "Campaign.RitualStoneIsland": 1,
+      "Campaign.WanderingArmies.sha256": "1b48dc42aa1c2cf63540ae4f758f895e90e60d59c9e68edd9e92bdbb30f270c8",
+      "Campaign.RitualStoneIsland": 5,
       "Campaign.Gold": 460,
-      "Campaign.RitualStonePosition.X": 50,
+      "Campaign.RitualStonePosition.X": 20,
       "Campaign.RitualStonePosition.Y": 10,
       "Campaign.RitualPower": 40,
-      "Campaign.Weeks": 99
+      "Campaign.Weeks": 99,
+      "Campaign.Map.sha256": "ac16cd4c9b864cfc3cf183b1af1714f5045c80f15e34274d550054d916f65fb1",
+      "World.GenerationY": 41,
+      "World.GenerationX": 35
     },
     "calls_at_entry": [
       [
@@ -1532,14 +1510,6 @@
         ]
       ],
       [
-        "KBWORLD",
-        "RelocateArmy",
-        [
-          2,
-          0
-        ]
-      ],
-      [
         "KBINPUT",
         "ReadScanCode",
         []
@@ -1564,7 +1534,7 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
-    "random_seed": 1376306845,
+    "random_seed": 3386732891,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 1,
@@ -1584,13 +1554,16 @@
       ],
       "Campaign.WeeklySpecies": 9,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
-      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
-      "Campaign.RitualStoneIsland": 5,
+      "Campaign.WanderingArmies.sha256": "ed3e22ab6d653bcd4648ca2d7393955f4a615eeff37353024d80944499c6e27a",
+      "Campaign.RitualStoneIsland": 2,
       "Campaign.Gold": 95950,
-      "Campaign.RitualStonePosition.X": 20,
+      "Campaign.RitualStonePosition.X": 40,
       "Campaign.RitualStonePosition.Y": 10,
       "Campaign.RitualPower": 40,
-      "Campaign.Weeks": 99
+      "Campaign.Weeks": 99,
+      "Campaign.Map.sha256": "c1aab0233a0b234e64ae75ae58bc071f70059723082650c548c3a226d9479c74",
+      "World.GenerationY": 28,
+      "World.GenerationX": 22
     },
     "calls_at_entry": [
       [
@@ -1765,14 +1738,6 @@
           2,
           304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
-        ]
-      ],
-      [
-        "KBWORLD",
-        "RelocateArmy",
-        [
-          3,
-          0
         ]
       ],
       [
@@ -1800,7 +1765,7 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
-    "random_seed": 3964786223,
+    "random_seed": 1376306845,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 1,
@@ -1819,13 +1784,16 @@
         0
       ],
       "Campaign.WeeklySpecies": 9,
-      "Campaign.WanderingArmies.sha256": "817c3bcf12dc27a291f5b2c4c54b20461c0551bbcbbf5b8584b0b7540c004e9a",
-      "Campaign.RitualStoneIsland": 1,
+      "Campaign.WanderingArmies.sha256": "1b48dc42aa1c2cf63540ae4f758f895e90e60d59c9e68edd9e92bdbb30f270c8",
+      "Campaign.RitualStoneIsland": 5,
       "Campaign.Gold": 95950,
-      "Campaign.RitualStonePosition.X": 50,
+      "Campaign.RitualStonePosition.X": 20,
       "Campaign.RitualStonePosition.Y": 10,
       "Campaign.RitualPower": 40,
-      "Campaign.Weeks": 99
+      "Campaign.Weeks": 99,
+      "Campaign.Map.sha256": "ac16cd4c9b864cfc3cf183b1af1714f5045c80f15e34274d550054d916f65fb1",
+      "World.GenerationY": 41,
+      "World.GenerationX": 35
     },
     "calls_at_entry": [
       [
@@ -1993,14 +1961,6 @@
         ]
       ],
       [
-        "KBWORLD",
-        "RelocateArmy",
-        [
-          2,
-          0
-        ]
-      ],
-      [
         "KBINPUT",
         "ReadScanCode",
         []
@@ -2025,7 +1985,7 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
-    "random_seed": 1376306845,
+    "random_seed": 3386732891,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 1,
@@ -2087,13 +2047,16 @@
       ],
       "Campaign.WeeklySpecies": 9,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
-      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
-      "Campaign.RitualStoneIsland": 5,
+      "Campaign.WanderingArmies.sha256": "ed3e22ab6d653bcd4648ca2d7393955f4a615eeff37353024d80944499c6e27a",
+      "Campaign.RitualStoneIsland": 2,
       "Campaign.Gold": 10,
-      "Campaign.RitualStonePosition.X": 20,
+      "Campaign.RitualStonePosition.X": 40,
       "Campaign.RitualStonePosition.Y": 10,
       "Campaign.RitualPower": 40,
-      "Campaign.Weeks": 99
+      "Campaign.Weeks": 99,
+      "Campaign.Map.sha256": "c1aab0233a0b234e64ae75ae58bc071f70059723082650c548c3a226d9479c74",
+      "World.GenerationY": 28,
+      "World.GenerationX": 22
     },
     "calls_at_entry": [
       [
@@ -2271,14 +2234,6 @@
         ]
       ],
       [
-        "KBWORLD",
-        "RelocateArmy",
-        [
-          3,
-          0
-        ]
-      ],
-      [
         "KBINPUT",
         "ReadScanCode",
         []
@@ -2303,7 +2258,7 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
-    "random_seed": 3964786223,
+    "random_seed": 1376306845,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 1,
@@ -2364,13 +2319,16 @@
         }
       ],
       "Campaign.WeeklySpecies": 9,
-      "Campaign.WanderingArmies.sha256": "817c3bcf12dc27a291f5b2c4c54b20461c0551bbcbbf5b8584b0b7540c004e9a",
-      "Campaign.RitualStoneIsland": 1,
+      "Campaign.WanderingArmies.sha256": "1b48dc42aa1c2cf63540ae4f758f895e90e60d59c9e68edd9e92bdbb30f270c8",
+      "Campaign.RitualStoneIsland": 5,
       "Campaign.Gold": 10,
-      "Campaign.RitualStonePosition.X": 50,
+      "Campaign.RitualStonePosition.X": 20,
       "Campaign.RitualStonePosition.Y": 10,
       "Campaign.RitualPower": 40,
-      "Campaign.Weeks": 99
+      "Campaign.Weeks": 99,
+      "Campaign.Map.sha256": "ac16cd4c9b864cfc3cf183b1af1714f5045c80f15e34274d550054d916f65fb1",
+      "World.GenerationY": 41,
+      "World.GenerationX": 35
     },
     "calls_at_entry": [
       [
@@ -2538,14 +2496,6 @@
         ]
       ],
       [
-        "KBWORLD",
-        "RelocateArmy",
-        [
-          2,
-          0
-        ]
-      ],
-      [
         "KBINPUT",
         "ReadScanCode",
         []
@@ -2570,7 +2520,7 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
-    "random_seed": 1376306845,
+    "random_seed": 3386732891,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 1,
@@ -2590,13 +2540,16 @@
       ],
       "Campaign.WeeklySpecies": 9,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
-      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
-      "Campaign.RitualStoneIsland": 5,
+      "Campaign.WanderingArmies.sha256": "ed3e22ab6d653bcd4648ca2d7393955f4a615eeff37353024d80944499c6e27a",
+      "Campaign.RitualStoneIsland": 2,
       "Campaign.Gold": 1997450,
-      "Campaign.RitualStonePosition.X": 20,
+      "Campaign.RitualStonePosition.X": 40,
       "Campaign.RitualStonePosition.Y": 10,
       "Campaign.RitualPower": 40,
-      "Campaign.Weeks": 0
+      "Campaign.Weeks": 0,
+      "Campaign.Map.sha256": "c1aab0233a0b234e64ae75ae58bc071f70059723082650c548c3a226d9479c74",
+      "World.GenerationY": 28,
+      "World.GenerationX": 22
     },
     "calls_at_entry": [
       [
@@ -2776,14 +2729,6 @@
           2,
           304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
-        ]
-      ],
-      [
-        "KBWORLD",
-        "RelocateArmy",
-        [
-          3,
-          0
         ]
       ],
       [
@@ -3494,7 +3439,7 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
-    "random_seed": 1376306845,
+    "random_seed": 3386732891,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 1,
@@ -3514,13 +3459,16 @@
       ],
       "Campaign.WeeklySpecies": 9,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
-      "Campaign.WanderingArmies.sha256": "78698d0727adb3d9b28cabdcad4d757733c13eb8a7c649c6229ca6a9d0544aba",
-      "Campaign.RitualStoneIsland": 5,
+      "Campaign.WanderingArmies.sha256": "2436f83ceec3723ffa5a93abe82b4be1a7a36d19d17c46d4563e8da7ae3ba510",
+      "Campaign.RitualStoneIsland": 2,
       "Campaign.Gold": 1997450,
-      "Campaign.RitualStonePosition.X": 20,
+      "Campaign.RitualStonePosition.X": 40,
       "Campaign.RitualStonePosition.Y": 10,
       "Campaign.RitualPower": 40,
-      "Campaign.Weeks": 99
+      "Campaign.Weeks": 99,
+      "Campaign.Map.sha256": "47d01ca605d2027d89bde3c07cf663a50fc54f9b7c5ce4172155e74183559688",
+      "World.GenerationY": 28,
+      "World.GenerationX": 22
     },
     "calls_at_entry": [
       [
@@ -3695,14 +3643,6 @@
           2,
           304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
-        ]
-      ],
-      [
-        "KBWORLD",
-        "RelocateArmy",
-        [
-          5,
-          0
         ]
       ],
       [
@@ -3957,7 +3897,7 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
-    "random_seed": 3620809102,
+    "random_seed": 3338257124,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 1,
@@ -3977,15 +3917,17 @@
       ],
       "Campaign.WeeklySpecies": 8,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
-      "Campaign.RitualStoneIsland": 3,
+      "Campaign.RitualStoneIsland": 4,
       "Campaign.Castles.sha256": "f975470042ccb74902b05ec4b3b73c663c54117fb65081a3ec490a40abb54ac6",
       "Campaign.Income": 500,
       "Campaign.Map.sha256": "13a644e39513f9120ad9e686afdc56e8ed5becf5be7f670eb98631911bdfc83f",
       "Campaign.Gold": 1997450,
-      "Campaign.RitualStonePosition.X": 50,
+      "Campaign.RitualStonePosition.X": 40,
       "Campaign.RitualStonePosition.Y": 10,
       "Campaign.RitualPower": 40,
-      "Campaign.Weeks": 99
+      "Campaign.Weeks": 99,
+      "World.GenerationY": 20,
+      "World.GenerationX": 63
     },
     "calls_at_entry": [
       [
@@ -4163,14 +4105,6 @@
         ]
       ],
       [
-        "KBWORLD",
-        "RelocateArmy",
-        [
-          1,
-          0
-        ]
-      ],
-      [
         "KBINPUT",
         "ReadScanCode",
         []
@@ -4195,7 +4129,7 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
-    "random_seed": 1376306845,
+    "random_seed": 3386732891,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 1,
@@ -4215,13 +4149,16 @@
       ],
       "Campaign.WeeklySpecies": 9,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
-      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
-      "Campaign.RitualStoneIsland": 5,
+      "Campaign.WanderingArmies.sha256": "ed3e22ab6d653bcd4648ca2d7393955f4a615eeff37353024d80944499c6e27a",
+      "Campaign.RitualStoneIsland": 2,
       "Campaign.Gold": 1997450,
       "Campaign.RitualStonePosition.X": 65,
       "Campaign.RitualStonePosition.Y": 65,
       "Campaign.RitualPower": 40,
-      "Campaign.Weeks": 99
+      "Campaign.Weeks": 99,
+      "Campaign.Map.sha256": "31e17ab831cad4eaee9af80608a46c01bd39e0722c492d51b39fa081295b8285",
+      "World.GenerationY": 28,
+      "World.GenerationX": 22
     },
     "calls_at_entry": [
       [
@@ -4396,14 +4333,6 @@
           2,
           304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
-        ]
-      ],
-      [
-        "KBWORLD",
-        "RelocateArmy",
-        [
-          3,
-          0
         ]
       ],
       [
@@ -4431,7 +4360,7 @@
     "result": 0,
     "phase": "ready",
     "exit_code": null,
-    "random_seed": 1376306845,
+    "random_seed": 3386732891,
     "output": "",
     "state_delta": {
       "Runtime.LastScan": 1,
@@ -4451,14 +4380,17 @@
       ],
       "Campaign.WeeklySpecies": 9,
       "Campaign.Towns.sha256": "04465d6450a54dbeb940d720ea776e1ac1d569953d8d081a60d21e86f7c2fc91",
-      "Campaign.WanderingArmies.sha256": "39895fd30819eace69eb0ec17c1634aabb95657070e2cf998a8eca0c36cb1593",
-      "Campaign.RitualStoneIsland": 5,
+      "Campaign.WanderingArmies.sha256": "ed3e22ab6d653bcd4648ca2d7393955f4a615eeff37353024d80944499c6e27a",
+      "Campaign.RitualStoneIsland": 2,
       "Campaign.Gold": 1997450,
-      "Campaign.RitualStonePosition.X": 20,
+      "Campaign.RitualStonePosition.X": 40,
       "Campaign.RitualStonePosition.Y": 10,
       "Campaign.Dwellings.sha256": "4e79ede5076ffbdd2f8642cb7bd6ada2437febf391694d304c8391272233295c",
       "Campaign.RitualPower": 40,
-      "Campaign.Weeks": 99
+      "Campaign.Weeks": 99,
+      "Campaign.Map.sha256": "c1aab0233a0b234e64ae75ae58bc071f70059723082650c548c3a226d9479c74",
+      "World.GenerationY": 28,
+      "World.GenerationX": 22
     },
     "calls_at_entry": [
       [
@@ -4633,14 +4565,6 @@
           2,
           304,
           "\u0413\u043ep\u043e\u0434 \u041b\u042b\u0421\u0415\u0412\u0421\u041a \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u043b\u0441\u044f p\u0430\u0431\u043e\u0442\u043d\u0438\u043a\u0430\u043c\u0438."
-        ]
-      ],
-      [
-        "KBWORLD",
-        "RelocateArmy",
-        [
-          3,
-          0
         ]
       ],
       [

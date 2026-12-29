@@ -162,7 +162,7 @@ def arguments(vm, entry, rich):
     if vm.target == "KBVISIT" and entry["name"] == "WanderingArmyVisit":
         c = vm.game().Campaign
         args = [int(c.Map[c.Island - 1][c.Hero.X][c.Hero.Y] == 5)]
-    if vm.target == "KBMOTION" and entry["name"] == "FindWanderingArmy":
+    if vm.target == "KBWORLD" and entry["name"] == "FindWanderingArmy":
         args = [vm.game().Campaign.Island, 30, 30]
     return args, watch
 
@@ -261,7 +261,6 @@ def cases(module):
         "KBFILES",
         "KBECON",
         "KBRANDOM",
-        "KBWORLD",
         # The asynchronous player is exercised through its public entry point
         # and the DOSBox-X mixer. Its IRQ helpers require internal state.
         "KBMUSIC",
@@ -274,6 +273,8 @@ def cases(module):
     ):
         return
     for entry in INDEX["modules"][module]["entries"]:
+        if module == "KBWORLD" and entry["name"] != "FindWanderingArmy":
+            continue
         if entry["name"] in ("AllocateArtwork", "ReleaseArtwork", "GenerateWorld"):
             continue
         for rich in (False, True):

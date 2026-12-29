@@ -143,6 +143,16 @@ class UnitVM(VM):
         entry = self.functions.get(address)
         if entry and entry[1]["name"] in self.real:
             return
+        if entry and entry[0] == "KBWORLD" and entry[1]["name"] in (
+            "TileFits", "DwellingAt", "ExitAt", "FreeLand", "NearestTile", "RandomLand",
+        ):
+            return
+        if entry and self.target == "KBCAL" and entry[0] == "KBWORLD" and entry[1]["name"] == "RelocateArmy":
+            return
+        if entry and entry[0] == "KBWORLD" and entry[1]["name"] == "FindWanderingArmy" and self.target in (
+            "KBADVENT", "KBMOTION", "KBVISIT", "KBSESS"
+        ):
+            return
         if entry and entry[0] == "KBINPUT" and entry[1]["name"] == "ReadCharCode":
             # Let the original routine consume the bytes supplied by ReadKey.
             return
@@ -159,9 +169,7 @@ class UnitVM(VM):
             return
         if entry and entry[0] == "KBBDMG" and entry[1]["name"] == "CheckDefeat":
             return
-        if entry and entry[0] == "KBMOTION" and self.target in ("KBVISIT", "KBSESS") and entry[1]["name"] in (
-            "FindWanderingArmy", "RemoveWanderingArmy"
-        ):
+        if entry and entry[0] == "KBMOTION" and self.target in ("KBVISIT", "KBSESS") and entry[1]["name"] == "RemoveWanderingArmy":
             return
         if entry and entry[0] == "KBVET":
             return

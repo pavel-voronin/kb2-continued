@@ -6,6 +6,27 @@ from cases import Case, ready
 def cases(module):
     if module != "KBMOTION":
         return
+    for item, full in ((10, False), (10, True), (0, False)):
+        def foreign_army(v, item=item, full=full):
+            g = v.fixture()
+            if full:
+                for col in g.Campaign.Map[0]:
+                    col[:] = [64] * 66
+            g.Campaign.Map[0][30][30] = 8
+            a = g.Campaign.WanderingArmies[0][20]
+            a.X = a.Y = 30
+            v.set_game(g)
+            addr = v.addresses[5][0] + 20
+            v.cpu.mem_write(addr, bytes([item]))
+            ready(v, v.invoke("RemoveWanderingArmy", 1, 20, instructions=8_000_000, seconds=10))
+            if not full:
+                a.X = 255
+                g.Campaign.Map[0][30][29] = item
+            assert bytes(v.game().Campaign) == bytes(g.Campaign)
+            assert v.read(addr, 1) == bytes([item if full else 0])
+
+        yield Case(f"occupancy.departed-army-{item}.full-{full}", foreign_army)
+
     def scout(v):
         g = v.fixture()
         g.Campaign.Island = 5

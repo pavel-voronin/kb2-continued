@@ -494,7 +494,8 @@ def cases(module):
             real = {
                 addr: entry for addr, entry in v.functions.items()
                 if entry[0] in ("KBMOTION", "KBVISIT", "KBADVENT", "KBSCROLL")
-                or entry[1]["name"] in ("VictoryReport", "BoardShipAt", "PlaceShip", "LeaveMageTile", "PlaceRoamingObject")
+                or entry[1]["name"] in ("VictoryReport", "BoardShipAt", "PlaceShip", "LeaveMageTile",
+                                        "PlaceRoamingObject", "FindWanderingArmy")
             }
             for addr in real:
                 del v.functions[addr]

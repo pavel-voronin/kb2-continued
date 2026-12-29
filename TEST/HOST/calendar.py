@@ -33,6 +33,13 @@ def cases(module):
                 assert v.read(address, 1) == bytes([int(garrison)])
                 assert after.Island == current_island
                 assert after.Castles[castle_island - 1][0].Owned == garrison
+                # The weekly reinforcement now runs on the actual map.
+                island, x, y = (3, 22, 28) if garrison else (1, 63, 20)
+                army = after.WanderingArmies[island - 1][0]
+                assert (army.X, army.Y) == (x, y), [
+                    (i, a[0].X, a[0].Y) for i, a in enumerate(after.WanderingArmies, 1)
+                ]
+                g.Campaign.Map[island - 1][x][y] = 5
                 assert bytes(after.Map) == bytes(g.Campaign.Map)
 
             yield Case(f"castle-map.hero-{current_island}.castle-{castle_island}.garrison-{garrison}",
@@ -146,18 +153,7 @@ def cases(module):
             v.set_game(g)
 
             v.cpu.mem_write(v.addresses[9][0], bytes([3]))
-            # Keep native placement and its random draws in the same weekly transition.
-            placement = {
-                address: entry for address, entry in v.functions.items()
-                if entry[0] == "KBWORLD" and entry[1]["name"] == "RelocateArmy"
-            }
-            assert len(placement) == 1
-            for address in placement:
-                del v.functions[address]
-            try:
-                ready(v, v.invoke("EndWeek"))
-            finally:
-                v.functions.update(placement)
+            ready(v, v.invoke("EndWeek"))
 
             after = v.game().Campaign
             actual = after.WanderingArmies[0][0]
@@ -171,6 +167,22 @@ def cases(module):
             assert bytes(after.Map) == bytes(campaign.Map)
 
         yield Case(f"weekly-enemy.{label}", weekly_enemy)
+
+    def no_room(v):
+        g = v.fixture()
+        c = g.Campaign
+        c.UnlockedIslands = 1
+        for col in c.Map[0]:
+            col[:] = [64] * 66
+        c.Map[0][30][30] = 0
+        v.set_game(g)
+        ready(v, v.invoke("EndWeek", instructions=30_000_000, seconds=18))
+        after = v.game().Campaign
+        assert after.Weeks == c.Weeks - 1
+        assert bytes(after.Map) == bytes(c.Map)
+        assert bytes(after.WanderingArmies) == bytes(c.WanderingArmies)
+
+    yield Case("weekly-enemy.no-room", no_room)
 
     from matrix import sample
 

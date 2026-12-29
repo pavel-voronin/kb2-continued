@@ -41,6 +41,7 @@ begin
       begin
         Previous := Game.Campaign.WanderingArmies[Island, I];
         RelocateArmy(Island, I);
+        if Game.Campaign.WanderingArmies[Island, I].X = 255 then goto Finished;
         NewArmy := true;
         goto FoundSlot
       end;

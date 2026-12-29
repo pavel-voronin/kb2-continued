@@ -481,7 +481,7 @@ def cases(module):
             (47, 48, 13),
         ):
             yield sample(module, "NamedSaveFailed", "edit-" + str(keys), keys=keys)
-    if module == "KBMOTION":
+    if module == "KBWORLD":
         yield sample(
             module,
             "FindWanderingArmy",

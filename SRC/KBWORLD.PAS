@@ -5,7 +5,16 @@ interface
 
 uses KBTypes;
 
+type
+  TSpaceKind = (AnyGrass, SafeGrass);
+
 procedure ForgetDiscovery;
+
+function NearestTile(Island, CX, CY: byte; var NX, NY: byte; Kind: TSpaceKind): boolean;
+
+function ExitAt(Island, X, Y: byte): boolean;
+
+function RandomLand(Island, Code: byte; var NX, NY: byte): boolean;
 
 procedure PlaceRoamingObject(Island, Code: byte; var P: TPosition);
 
@@ -14,6 +23,8 @@ procedure LeaveMageTile(Island: byte; var Position: TPosition);
 procedure EnterIsland(Island: byte);
 
 procedure RelocateArmy(Island, Slot: byte);
+
+function FindWanderingArmy(Island, X, Y: byte): shortint;
 
 implementation
 
@@ -27,25 +38,130 @@ begin
   FillChar(Game.Campaign.VisitedTowns, SizeOf(Game.Campaign.VisitedTowns), 0);
 end;
 
+function DwellingAt(Island, X, Y: byte): boolean;
+var
+  I: byte;
+begin
+  for I := 0 to 7 do
+    if (Game.Campaign.Dwellings[Island, I].X = X) and (Game.Campaign.Dwellings[Island, I].Y = Y) then
+    begin
+      DwellingAt := true;
+      Exit;
+    end;
+  DwellingAt := false;
+end;
+
+function ExitAt(Island, X, Y: byte): boolean;
+var
+  I: byte;
+begin
+  ExitAt := true;
+  for I := 1 to 2 do
+    if (Game.Campaign.Underground[Island, I].X + 1 = X) and (Game.Campaign.Underground[Island, I].Y = Y) then Exit;
+  ExitAt := false;
+end;
+
+function FreeLand(Island, X, Y: byte): boolean;
+begin
+  FreeLand := (Game.Campaign.Map[Island, X, Y] = 0) and
+    ((Island <> Game.Campaign.Island) or (X <> Game.Campaign.Hero.X) or (Y <> Game.Campaign.Hero.Y)) and
+    ((Island <> Game.Campaign.HiddenSpellIsland) or (X <> Game.Campaign.HiddenSpellPosition.X) or
+      (Y <> Game.Campaign.HiddenSpellPosition.Y)) and
+    not ExitAt(Island, X, Y);
+end;
+
+function TileFits(Island, X, Y: byte; Kind: TSpaceKind): boolean;
+begin
+  TileFits := (Game.Campaign.Map[Island, X, Y] = 0) and
+    ((Kind = AnyGrass) or (FreeLand(Island, X, Y) and not DwellingAt(Island, X, Y)));
+end;
+
+function NearestTile(Island, CX, CY: byte; var NX, NY: byte; Kind: TSpaceKind): boolean;
+var
+  X, Y, Direction, Span, I: integer;
+
+begin
+  { Спираль по часовой стрелке. Две стороны каждой длины, до края карты 66 на 66. }
+  X := CX;
+  Y := CY;
+  Direction := -1;
+  for Span := 1 to 130 do
+  begin
+    for I := 1 to 2 * Span do
+    begin
+      if I <= Span then Inc(Y, Direction) else Dec(X, Direction);
+      if (X >= 0) and (X <= 65) and (Y >= 0) and (Y <= 65) and TileFits(Island, X, Y, Kind) then
+      begin
+        NX := X;
+        NY := Y;
+        NearestTile := true;
+        Exit;
+      end;
+    end;
+    Direction := -Direction;
+  end;
+  NearestTile := false;
+end;
+
+function RandomLand(Island, Code: byte; var NX, NY: byte): boolean;
+var
+  X, Y, I: byte;
+
+  function Available: boolean;
+  var
+    Tile: byte;
+    Valid: boolean;
+  begin
+    Tile := Game.Campaign.Map[Island, X, Y];
+    if Code = 23 then
+      Valid := ((Tile = 0) or (Tile > 64)) and not DwellingAt(Island, X, Y) and not ExitAt(Island, X, Y) and
+        ((Y = 0) or not (Game.Campaign.Map[Island, X, Y - 1] in [2, 18, 22]))
+    else Valid := (Tile = 0) and ((Code = 0) or (Island <> Game.Campaign.Island) or
+      (X <> Game.Campaign.Hero.X) or (Y <> Game.Campaign.Hero.Y));
+    Available := Valid;
+    if Valid then
+    begin
+      NX := X;
+      NY := Y;
+    end;
+  end;
+
+begin
+  RandomLand := true;
+  for I := 1 to 128 do
+  begin
+    X := Random(65);
+    Y := Random(65);
+    if Available then Exit;
+  end;
+  for X := 0 to 64 do
+    for Y := 0 to 64 do
+      if Available then Exit;
+  RandomLand := false;
+end;
+
 procedure PlaceRoamingObject(Island, Code: byte; var P: TPosition);
 begin
-  repeat
-    P.X := Random(65);
-    P.Y := Random(65);
-  until (Game.Campaign.Map[Island, P.X, P.Y] = 0) and
-    ((Island <> Game.Campaign.Island) or (P.X <> Game.Campaign.Hero.X) or (P.Y <> Game.Campaign.Hero.Y));
+  if not RandomLand(Island, Code, P.X, P.Y) then
+  begin
+    if (Code <> 28) or (Island <> Game.Campaign.Island) or
+      not (Game.Campaign.Map[Island, P.X, P.Y] in [9, 10]) then Exit;
+    MageItem := Game.Campaign.Map[Island, P.X, P.Y];
+  end;
   Game.Campaign.Map[Island, P.X, P.Y] := Code;
 end;
 
 procedure LeaveMageTile(Island: byte; var Position: TPosition);
 begin
+  if Game.Campaign.Map[Island, Position.X, Position.Y] <> 28 then Exit;
   Game.Campaign.Map[Island, Position.X, Position.Y] := MageItem;
   MageItem := 0;
 end;
 
 procedure EnterIsland(Island: byte);
 begin
-  Game.Campaign.Map[Game.Campaign.Island, Game.World.WizardPosition.X, Game.World.WizardPosition.Y] := 0;
+  with Game.World.WizardPosition do
+    if Game.Campaign.Map[Game.Campaign.Island, X, Y] = 12 then Game.Campaign.Map[Game.Campaign.Island, X, Y] := 0;
   LeaveMageTile(Game.Campaign.Island, Game.World.MagePosition);
 
   if Island = 0 then Island := Random(5) + 1;
@@ -59,16 +175,35 @@ end;
 
 procedure RelocateArmy(Island, Slot: byte);
 begin
-  repeat
-    Game.World.GenerationX := Random(65);
-    Game.World.GenerationY := Random(65);
-  until (Game.Campaign.Map[Island, Game.World.GenerationX, Game.World.GenerationY] = 0) and
-    ((Island <> Game.Campaign.Island) or (Game.World.GenerationX <> Game.Campaign.Hero.X) or
-     (Game.World.GenerationY <> Game.Campaign.Hero.Y));
+  if not RandomLand(Island, 5, Game.World.GenerationX, Game.World.GenerationY) then
+  begin
+    with Game.Campaign.WanderingArmies[Island, Slot] do
+      if (X <> 255) and (Game.Campaign.Map[Island, X, Y] in [9, 10]) then
+      begin
+        ArmyItems[Island, Slot] := Game.Campaign.Map[Island, X, Y];
+        Game.Campaign.Map[Island, X, Y] := 5;
+      end;
+    Exit;
+  end;
   Exclude(KnownArmies[Island], Slot);
   Game.Campaign.WanderingArmies[Island, Slot].X := Game.World.GenerationX;
   Game.Campaign.WanderingArmies[Island, Slot].Y := Game.World.GenerationY;
   Game.Campaign.Map[Island, Game.World.GenerationX, Game.World.GenerationY] := 5;
+end;
+
+function FindWanderingArmy(Island, X, Y: byte): shortint;
+var
+  I: shortint;
+
+begin
+  FindWanderingArmy := -1;
+  for I := 0 to 20 do
+    if (Game.Campaign.WanderingArmies[Island, I].X = X) and
+      (Game.Campaign.WanderingArmies[Island, I].Y = Y) then
+    begin
+      FindWanderingArmy := I;
+      Exit;
+    end;
 end;
 
 end.

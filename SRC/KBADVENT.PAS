@@ -38,18 +38,14 @@ begin
 end;
 
 procedure PlaceHiddenSpell;
+var
+  Island: byte;
 begin
   if CountRitualSpells < 8 then
   begin
-    Game.Campaign.HiddenSpellIsland := Random(49) div 10 + 1;
-
-    repeat
-      Game.Campaign.HiddenSpellPosition.X := Random(65);
-      Game.Campaign.HiddenSpellPosition.Y := Random(65);
-    until (Game.Campaign.Map[Game.Campaign.HiddenSpellIsland, Game.Campaign.HiddenSpellPosition.X,
-    Game.Campaign.HiddenSpellPosition.Y] = 0)
-      or (Game.Campaign.Map[Game.Campaign.HiddenSpellIsland, Game.Campaign.HiddenSpellPosition.X,
-    Game.Campaign.HiddenSpellPosition.Y] > 64);
+    Island := Random(49) div 10 + 1;
+    if not RandomLand(Island, 23, Game.Campaign.HiddenSpellPosition.X, Game.Campaign.HiddenSpellPosition.Y) then Exit;
+    Game.Campaign.HiddenSpellIsland := Island;
     repeat
       Game.Campaign.HiddenSpellEffect := Random(79) div 10
     until not Game.Campaign.Flags.SpellAvailable[Game.Campaign.HiddenSpellEffect];
@@ -58,16 +54,14 @@ end;
 
 procedure RandomHeroLanding;
 begin
-  repeat
-    Game.Campaign.Hero.X := Random(65);
-    Game.Campaign.Hero.Y := Random(65);
-  until Game.Campaign.Map[Game.Campaign.Island, Game.Campaign.Hero.X, Game.Campaign.Hero.Y] = 0;
+  RandomLand(Game.Campaign.Island, 0, byte(Game.Campaign.Hero.X), byte(Game.Campaign.Hero.Y));
 end;
 
 procedure AbandonShip;
 begin
-  Game.Campaign.Map[Game.Campaign.ShipIsland, Game.Campaign.Ship.X, Game.Campaign.Ship.Y] :=
-    Game.Campaign.ShipBackground;
+  if Game.Campaign.Map[Game.Campaign.ShipIsland, Game.Campaign.Ship.X, Game.Campaign.Ship.Y] = 14 then
+    Game.Campaign.Map[Game.Campaign.ShipIsland, Game.Campaign.Ship.X, Game.Campaign.Ship.Y] :=
+      Game.Campaign.ShipBackground;
   Game.Campaign.Flags.ShipOwned := false;
 end;
 
@@ -136,6 +130,13 @@ var
   end;
 
 begin
+  if Game.Campaign.Map[Island, Position.X, Position.Y] <> Tile then
+  begin
+    { При прибытии могло не хватить места. Чужую клетку не освобождаем. }
+    if RandomLand(Island, Tile, Position.X, Position.Y) then
+      Game.Campaign.Map[Island, Position.X, Position.Y] := Tile;
+    Exit;
+  end;
   if PRoamingActor(@Position)^.Age > Game.Campaign.Difficulty then
   begin
     PRoamingActor(@Position)^.Age := 0;

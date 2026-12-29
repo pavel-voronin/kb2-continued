@@ -11,14 +11,13 @@ type
   end;
 
 function ClearArrival: byte;
-function FindWanderingArmy(Island, X, Y: byte): shortint;
 procedure RemoveWanderingArmy(Island, Slot: byte);
 function AdvanceNearbyRoamers(FromX, FromY: byte): boolean;
 procedure RevealNearbyTiles;
 
 implementation
 
-uses KBState, KBAdvent;
+uses KBState, KBAdvent, KBWorld;
 
 procedure LocateViewportBuffer(X, Y: byte); assembler;
 asm
@@ -47,27 +46,20 @@ asm
   mov word ptr Game.Runtime.ViewportBufferOffset, di
 end;
 
-function FindWanderingArmy(Island, X, Y: byte): shortint;
-var
-  I: shortint;
-
-begin
-  FindWanderingArmy := -1;
-  for I := 0 to 20 do
-    if (Game.Campaign.WanderingArmies[Island, I].X = X) and
-      (Game.Campaign.WanderingArmies[Island, I].Y = Y) then
-    begin
-      FindWanderingArmy := I;
-      Exit;
-    end;
-end;
-
 procedure RemoveWanderingArmy(Island, Slot: byte);
+var
+  NX, NY: byte;
 begin
   with Game.Campaign.WanderingArmies[Island, Slot] do
   begin
     if X = 255 then Exit;
-    Game.Campaign.Map[Island, X, Y] := ArmyItems[Island, Slot];
+    if Game.Campaign.Map[Island, X, Y] in [0, 5] then
+      Game.Campaign.Map[Island, X, Y] := ArmyItems[Island, Slot]
+    else if ArmyItems[Island, Slot] <> 0 then
+    begin
+      if not NearestTile(Island, X, Y, NX, NY, SafeGrass) then Exit;
+      Game.Campaign.Map[Island, NX, NY] := ArmyItems[Island, Slot];
+    end;
     ArmyItems[Island, Slot] := 0;
     Exclude(KnownArmies[Island], Slot);
     X := 255;
@@ -122,33 +114,6 @@ var
   Island, Actor: byte;
   Step: TRoamerStep;
 
-  function FindSpace: boolean;
-  var
-    X, Y, Direction, Span, I: integer;
-  begin
-    { Спираль по часовой стрелке. Две стороны каждой длины, до края карты 66 на 66. }
-    X := Step.X;
-    Y := Step.Y;
-    Direction := -1;
-    for Span := 1 to 130 do
-    begin
-      for I := 1 to 2 * Span do
-      begin
-        if I <= Span then Inc(Y, Direction) else Dec(X, Direction);
-        if (X >= 0) and (X <= 65) and (Y >= 0) and (Y <= 65) and
-          (Game.Campaign.Map[Island, X, Y] = 0) then
-        begin
-          Step.NX := X;
-          Step.NY := Y;
-          FindSpace := true;
-          Exit;
-        end;
-      end;
-      Direction := -Direction;
-    end;
-    FindSpace := false;
-  end;
-
 begin
   ClearArrival := 0;
   Island := Game.Campaign.Island;
@@ -156,7 +121,7 @@ begin
   Step.Y := Game.Campaign.Hero.Y;
   Actor := Game.Campaign.Map[Island, Step.X, Step.Y];
   if not (Actor in [5, 12, 28]) then Exit;
-  if not FindSpace then Exit;
+  if not NearestTile(Island, Step.X, Step.Y, Step.NX, Step.NY, AnyGrass) then Exit;
 
   if Actor = 12 then
   begin

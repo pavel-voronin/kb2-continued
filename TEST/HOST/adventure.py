@@ -3,10 +3,153 @@
 import ctypes as C
 import struct
 from cases import Case, ready
-from runtime import Creature, linear
+from runtime import Creature, far, linear
 
 
 def cases(module):
+    if module == "KBAPP":
+        for free in (0, 1):
+            def delayed_actor(v, free=free):
+                g = v.fixture()
+                c = g.Campaign
+                c.Woodcutters = 2
+                c.Flags.ShipOwned = g.Runtime.HeroOnShip = True
+                g.World.WizardPosition.X, g.World.WizardPosition.Y = 28, 28
+                g.World.MagePosition.X, g.World.MagePosition.Y = 29, 28
+                c.Map[0][28][28], c.Map[0][29][28], c.Map[0][30][30] = 12, 28, 48
+                for col in c.Map[1]:
+                    col[:] = [64] * 66
+                c.Map[1][3][3], c.Map[1][4][3] = 48, 48
+                c.Map[1][28][28], c.Map[1][29][28] = 8, 7
+                if free:
+                    c.Map[1][21][21] = 0
+                g.Runtime.LastScan = 49
+                v.set_game(g)
+                v.cpu.mem_write(v.addresses[6][0], bytes([9]))
+                v.real.update(("SeaVoyage", "EnterIsland", "PlaceRoamingObject", "LeaveMageTile",
+                               "MoveRoamer", "AdvanceNearbyRoamers", "LocateViewportBuffer"))
+                ready(v, v.invoke("DispatchCommand", keys=[50], instructions=12_000_000, seconds=12))
+                after = v.game().Campaign
+                assert after.Island == 2 and after.Map[0][28][28] == 0 and after.Map[0][29][28] == 9
+                assert after.Map[1][28][28] == 8 and after.Map[1][29][28] == 7
+                assert bytes(after.Map[1]).count(12) == free and bytes(after.Map[1]).count(28) == 0
+                # Clear enough forest for both actors to reappear.
+                v.real.add("WorkersMenu")
+                for direction in (80, 72)[:2 - free]:
+                    v.scans.append(17)
+                    ready(v, v.invoke("WaitForCommand", keys=[50, (direction,)], instructions=5_000_000))
+                    ready(v, v.invoke("DispatchCommand"))
+                assert v.game().Campaign.Woodcutters == free
+                v.scans.append(77)
+                ready(v, v.invoke("WaitForCommand", keys=[27], instructions=5_000_000))
+                ready(v, v.invoke("DispatchCommand"))
+                ready(v, v.invoke("ResolveMovement", instructions=5_000_000))
+                g = v.game()
+                m = g.Campaign.Map[1]
+                assert (g.Campaign.Hero.X, g.Campaign.Hero.Y) == (4, 3)
+                assert m[28][28] == 8 and m[29][28] == 7
+                for p, tile in ((g.World.WizardPosition, 12), (g.World.MagePosition, 28)):
+                    assert bytes(m).count(tile) == 1 and m[p.X][p.Y] == tile
+
+            yield Case(f"occupancy.island-delayed-roamer-{free}", delayed_actor)
+
+    if module == "KBWORLD":
+        for island in (1, 5):
+            for slot in (0, 20, None):
+
+                def boundary(v, island=island, slot=slot):
+                    g = v.fixture()
+                    g.Campaign.Island = 5 if island == 1 else 1
+                    army = g.Campaign.WanderingArmies[island - 1]
+                    army[0].X, army[0].Y = 30, 31
+                    other = g.Campaign.WanderingArmies[1 if island == 1 else 0][0]
+                    other.X = other.Y = 30
+                    if slot is not None:
+                        army[slot].X = army[slot].Y = 30
+                    v.set_game(g)
+                    assert ready(v, v.invoke("FindWanderingArmy", island, 30, 30)) == (
+                        -1 if slot is None else slot)
+                    assert bytes(v.game().Campaign) == bytes(g.Campaign)
+
+                yield Case(f"army-lookup.boundary.island-{island}.slot-{slot}", boundary)
+
+        for current in (1, 5):
+            for island, slot in ((1, 2), (5, 7)):
+
+                def lookup(v, current=current, island=island, slot=slot):
+                    g = v.fixture()
+                    g.Campaign.Island = current
+                    for land, index in ((0, 2), (4, 7)):
+                        g.Campaign.WanderingArmies[land][index].X = 30
+                        g.Campaign.WanderingArmies[land][index].Y = 30
+                    v.set_game(g)
+                    assert ready(v, v.invoke("FindWanderingArmy", island, 30, 30)) == slot
+                    assert v.game().Campaign.Island == current
+
+                yield Case(f"army-lookup.current-{current}.island-{island}", lookup)
+
+        def foreign_tile(v):
+            g = v.fixture()
+            g.World.WizardPosition.X, g.World.WizardPosition.Y = 29, 30
+            g.World.MagePosition.X, g.World.MagePosition.Y = 30, 31
+            g.Campaign.Map[0][29][30], g.Campaign.Map[0][30][31] = 8, 7
+            v.set_game(g)
+            ready(v, v.invoke("EnterIsland", 2))
+            assert bytes(v.game().Campaign.Map[0]) == bytes(g.Campaign.Map[0])
+
+        yield Case("occupancy.departure-preserves-foreign-tiles", foreign_tile)
+
+        def no_wizard_space(v):
+            g = v.fixture()
+            for col in g.Campaign.Map[0]:
+                col[:] = [64] * 66
+            v.set_game(g)
+            p = v.alloc(bytes((29, 30)))
+            ready(v, v.invoke("PlaceRoamingObject", 1, 12, p, instructions=4_000_000))
+            assert bytes(v.game().Campaign) == bytes(g.Campaign)
+            assert v.read(linear(p), 2) == bytes((29, 30))
+
+        yield Case("occupancy.no-wizard-space", no_wizard_space)
+
+        for free in (False, True):
+            def packed(v, free=free):
+                g = v.fixture()
+                for column in g.Campaign.Map[0]:
+                    column[:] = [64] * 66
+                if free:
+                    g.Campaign.Map[0][3][3] = 0
+                v.set_game(g)
+                ready(v, v.invoke("RelocateArmy", 1, 20, instructions=4_000_000))
+                if free:
+                    g.Campaign.Map[0][3][3] = 5
+                    a = g.Campaign.WanderingArmies[0][20]
+                    a.X = a.Y = 3
+                assert bytes(v.game().Campaign) == bytes(g.Campaign)
+
+            yield Case(f"occupancy.random-army.free-{free}", packed)
+
+    if module == "KBHERO":
+        for actor, item in ((5, 9), (28, 10)):
+            def tornado_full(v, actor=actor, item=item):
+                g = v.fixture()
+                for column in g.Campaign.Map[0]:
+                    column[:] = [64] * 66
+                g.Campaign.TornadoCharges = 1
+                g.Campaign.Map[0][30][30] = 0
+                g.Campaign.Map[0][30][29] = actor
+                a = g.Campaign.WanderingArmies[0][20] if actor == 5 else g.World.MagePosition
+                a.X, a.Y = 30, 29
+                v.set_game(g)
+                addr = v.addresses[5][0] + 20 if actor == 5 else v.addresses[6][0]
+                v.cpu.mem_write(addr, bytes([item]))
+                v.real.update(("FindWanderingArmy", "RelocateArmy", "LeaveMageTile", "PlaceRoamingObject"))
+                ready(v, v.invoke("CastTornado", instructions=4_000_000))
+                g.Campaign.TornadoCharges = 0
+                assert bytes(v.game().Campaign) == bytes(g.Campaign)
+                assert v.read(addr, 1) == bytes([item])
+
+            yield Case(f"occupancy.tornado-full.actor-{actor}", tornado_full)
+
     if module == "KBEVENTS":
         for stat, donor, effect, count, expected in (
             ("Attack", 24, 2, 2499, 400),
@@ -74,10 +217,13 @@ def cases(module):
         def change_island(v):
             g = v.fixture()
             g.World.MagePosition.X, g.World.MagePosition.Y = 31, 29
+            g.World.WizardPosition.X, g.World.WizardPosition.Y = 28, 28
+            g.Campaign.Map[0][28][28] = 12
             g.Campaign.Map[0][31][29] = 28
             v.set_game(g)
             v.cpu.mem_write(v.addresses[6][0], bytes([10]))
             ready(v, v.invoke("EnterIsland", 2))
+            assert v.game().Campaign.Map[0][28][28] == 0
             assert v.game().Campaign.Map[0][31][29] == 10
             assert v.read(v.addresses[6][0], 1) == bytes(1)
 
@@ -98,41 +244,6 @@ def cases(module):
 
         yield Case("army.victory-reveals-treasure", victory)
         return
-    if module == "KBMOTION":
-        for island in (1, 5):
-            for slot in (0, 20, None):
-
-                def boundary(v, island=island, slot=slot):
-                    g = v.fixture()
-                    g.Campaign.Island = 5 if island == 1 else 1
-                    army = g.Campaign.WanderingArmies[island - 1]
-                    army[0].X, army[0].Y = 30, 31
-                    other = g.Campaign.WanderingArmies[1 if island == 1 else 0][0]
-                    other.X = other.Y = 30
-                    if slot is not None:
-                        army[slot].X = army[slot].Y = 30
-                    v.set_game(g)
-                    assert ready(v, v.invoke("FindWanderingArmy", island, 30, 30)) == (
-                        -1 if slot is None else slot)
-                    assert bytes(v.game().Campaign) == bytes(g.Campaign)
-
-                yield Case(f"army-lookup.boundary.island-{island}.slot-{slot}", boundary)
-
-        for current in (1, 5):
-            for island, slot in ((1, 2), (5, 7)):
-
-                def lookup(v, current=current, island=island, slot=slot):
-                    g = v.fixture()
-                    g.Campaign.Island = current
-                    for land, index in ((0, 2), (4, 7)):
-                        g.Campaign.WanderingArmies[land][index].X = 30
-                        g.Campaign.WanderingArmies[land][index].Y = 30
-                    v.set_game(g)
-                    assert ready(v, v.invoke("FindWanderingArmy", island, 30, 30)) == slot
-                    assert v.game().Campaign.Island == current
-
-                yield Case(f"army-lookup.current-{current}.island-{island}", lookup)
-
     if module == "KBVISIT":
         for caught in (False, True):
             def refuse(v, caught=caught):
@@ -374,6 +485,57 @@ def cases(module):
         return
     if module != "KBADVENT":
         return
+    def foreign_ship(v):
+        g = v.fixture()
+        g.Campaign.Flags.ShipOwned = True
+        g.Campaign.ShipBackground = 51
+        g.Campaign.Map[0][25][25] = 8
+        v.set_game(g)
+        ready(v, v.invoke("AbandonShip"))
+        g.Campaign.Flags.ShipOwned = False
+        assert bytes(v.game().Campaign) == bytes(g.Campaign)
+
+    yield Case("occupancy.departed-ship", foreign_ship)
+
+    for tile in (12, 28):
+        def foreign_roamer(v, tile=tile):
+            g = v.fixture()
+            g.Campaign.Map[0][28][28] = 8
+            v.set_game(g)
+            p = v.alloc(bytes((28, 28, 0)))
+            v.real.add("LeaveMageTile")
+            ready(v, v.invoke("MoveRoamer", 1, tile, p))
+            assert v.game().Campaign.Map[0][28][28] == 8
+
+        yield Case(f"occupancy.departed-roamer-{tile}", foreign_roamer)
+
+    for reserved in ("dwelling", "exit", 2, 18, 22, "full"):
+        def spell(v, reserved=reserved):
+            g = v.fixture()
+            c = g.Campaign
+            # The standard fixture seed first selects island 2, cell (18, 5).
+            if reserved == "dwelling":
+                d = c.Dwellings[1][7]
+                d.X, d.Y, d.Species = 18, 5, 24
+            elif reserved == "exit":
+                u = c.Underground[1][1]
+                u.X, u.Y = 17, 5
+            elif isinstance(reserved, int):
+                c.Map[1][18][4] = reserved
+            else:
+                for col in c.Map[1]:
+                    col[:] = [64] * 66
+            v.set_game(g)
+            ready(v, v.invoke("PlaceHiddenSpell", instructions=4_000_000))
+            after = v.game().Campaign
+            if reserved == "full":
+                assert bytes(after) == bytes(c)
+            else:
+                assert after.HiddenSpellIsland == 2
+                assert (after.HiddenSpellPosition.X, after.HiddenSpellPosition.Y) == (35, 41)
+
+        yield Case(f"occupancy.spell-{reserved}", spell)
+
     directions = ((-1, -1), (0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0))
     for direction, (dx, dy) in enumerate(directions):
         for blocked in (False, True):

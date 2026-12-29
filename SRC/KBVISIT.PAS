@@ -14,7 +14,7 @@ procedure RegrowMountain;
 
 implementation
 
-uses KBMotion, KBTown, KBAdvent, KBView, KBBattle, KBSess, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBSound,
+uses KBWorld, KBMotion, KBTown, KBAdvent, KBView, KBBattle, KBSess, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBSound,
     KBTypes, KBState, KBWizard, KBEvents;
 
 procedure TreasureVisit;
