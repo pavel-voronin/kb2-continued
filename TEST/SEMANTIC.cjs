@@ -17,7 +17,7 @@ const compile=patch=>S.compile(layout,base,{...spec,...patch});
 const {protectBootSleep}=require('../TOOLS/scenarios/headless.cjs'),mock={},calls=[];let ready=false;const finish=protectBootSleep(mock,()=>ready);mock.sync_sleep=wake=>{calls.push('async');wake();};mock.sync_sleep(()=>calls.push('boot'));assert.deepEqual(calls,['boot']);ready=true;mock.sync_sleep(()=>calls.push('game'));finish();mock.sync_sleep(()=>calls.push('normal'));assert.deepEqual(calls,['boot','async','game','async','normal']);
 const frame=require('../TOOLS/scenarios/frame.cjs'),rgb=Buffer.alloc(640*350*3,7),animated=Buffer.from(rgb);animated[(152*640+528)*3]=1;animated[(211*640+623)*3]=1;assert.deepEqual(frame.normalize(rgb,['magic']),frame.normalize(animated,['magic']));animated[(150*640+510)*3]=1;assert.notDeepEqual(frame.normalize(rgb,['magic']),frame.normalize(animated,['magic']));assert.throws(()=>frame.normalize(rgb,['anything']),/mask/);
 const art=require('../TOOLS/scenarios/art.cjs'),tile=Buffer.from(Array.from({length:2880},(_,i)=>i%256)),original=Buffer.from(tile);art.mirror(tile);assert.notDeepEqual(tile,original);art.mirror(tile);assert.deepEqual(tile,original);
-assert.deepEqual(S.coverage(layout).uncovered,[]);assert.equal(S.coverage(layout).fields,69);
+assert.deepEqual(S.coverage(layout).uncovered,[]);assert.equal(S.coverage(layout).fields,71);
 assert.deepEqual(S.decode(layout,S.encode(layout,base)).bytes,base,'Campaign packing round trip');
 const saved=compile({hero:{veteranMask:512},veterans:{wizards:8,castles:{5:{5:16}}}});
 const decoded=S.decode(layout,S.encode(layout,base,saved.veterans));
@@ -72,13 +72,15 @@ const full=compile({
   economy:{gold:500000,income:400,cargo:{'ЖЕМЧУГ':8},carpenters:9,woodcutters:4,stonecutters:3,diggers:2},
   army:{active:[{species:'ЭЛЬФЫ',count:20}],reserve:[{species:'ДРАКОНЫ',count:2}],siegeEngineOwned:true,mutants:{25:{name:'ТЕСТ',weeks:7,appearance:5,shots:8,retaliations:2,flies:true,defense:80,attack:20}}},
   magic:{magicPower:20,scrolls:{'МОРОЗ':3},scrollCapacity:50,spellAvailable:{$all:true},hiddenSpellIsland:3,hiddenSpellPosition:{x:10,y:20},guardianSpecies:{$all:100}},
-  progress:{unlockedIslands:5,localMapOwned:{1:true},relics:{2:{owned:true}},contracts:{1:{1:{island:2,slot:3}}}},
+  progress:{unlockedIslands:5,localMapOwned:{1:true},visitedGarrisons:{1:16},visitedDwellings:{5:129},relics:{2:{owned:true}},contracts:{1:{1:{island:2,slot:3}}}},
   ancientMaps:{1:true,3:true},calendar:{weeks:8,days:1,extraDays:200},
   world:{map:{1:{12:{12:'water'}}},towns:{1:{1:{x:15,y:15,workers:{1:4}}}}},
   ship:{shipOwned:true,ship:{x:12,y:12},shipIsland:1,shipBackground:48},
   runtime:{goodsStock:{$all:20},goodsBuyPrices:{$all:100},workerRestockPhase:false},roamers:{timeStopAccumulated:200}
 });
 for(const [field,value]of Object.entries({'Hero.X':30,'Hero.Y':31,Difficulty:4,Gold:500000,'Cargo.7':8,'Army.0.Species':5,'Army.5.Species':23,'Flags.ArmyAvailable':1,'Flags.SiegeEngineOwned':1,'Mutants.25.Cost.Price':1287,'Mutants.25.Flags':200,'Scrolls.10':3,'Flags.SpellAvailable.7':1,MapParts:2,'Map.1.15.15':7,'Map.1.12.12':48,'Flags.ShipOwned':1}))assert.equal(full.state.get(field),value,field);
+assert.equal(full.state.get('VisitedGarrisons.1'),16);
+assert.equal(full.state.get('VisitedDwellings.5'),129);
 assert.equal(full.live['Runtime.GoodsStock'].length,7);assert.equal(full.live['Runtime.WorkerRestockPhase'][0],0);
 assert.deepEqual(S.decode(layout,S.encode(layout,full.state.bytes)).bytes,full.state.bytes);
 const removed=compile({world:{wanderingArmies:{1:{0:{x:255}}}}});assert.equal(removed.state.get('WanderingArmies.1.0.X'),255);

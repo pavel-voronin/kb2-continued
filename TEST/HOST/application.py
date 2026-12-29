@@ -286,6 +286,96 @@ def cases(module):
 
         yield Case("help.independent-audio-captions", audio_captions)
     elif module == "KBAPP":
+        def learn_names(v):
+            g = v.fixture()
+            g.Runtime.PicturePage = 802
+            c = g.Campaign
+            # The same slot numbers are already known on a different island.
+            for journal in (c.VisitedTowns, c.VisitedCastles):
+                journal[0].Island, journal[0].Slot = 2, 1
+            c.MagicPower, c.QuestFlags[0] = 2, 0
+            c.Dwellings[0][7].Species = 0
+            c.VisitedDwellings[1] = 128
+            c.VisitedGarrisons[1] = 16
+            for site, x, y, tile in (
+                (c.Towns[0][0], 29, 30, 7), (c.Castles[0][0], 30, 29, 2),
+                (c.Castles[0][4], 31, 29, 18), (c.Dwellings[0][7], 31, 30, 8),
+                (g.World.MagePosition, 30, 31, 28),
+            ):
+                site.X, site.Y = x, y
+                c.Map[0][x][y] = tile
+            c.Castles[0][4].Owned = True
+            v.set_game(g)
+            v.real.update(("RevealNearbyTiles", "LocateViewportBuffer", "MapVisit", "TownVisit",
+                           "CastleVisit", "DwellingVisit", "BlackMage", "ForgetDiscovery",
+                           "PaymentFailed", "PrepareSave", "WriteCampaign", "TransmuteDwellings",
+                           "RefreshDwellings", "RevealDwelling"))
+
+            def command(scan, *scans, keys=(27,)):
+                v.keys.clear()
+                v.scans.extend((scan, *scans))
+                ready(v, v.invoke("WaitForCommand", keys=keys))
+                for name in ("DispatchCommand", "UpdateHeroFacing", "ResolveMovement", "AdvanceAdventureTime"):
+                    ready(v, v.invoke(name, instructions=120_000_000, seconds=30))
+                assert not v.scans
+                after = v.game().Campaign
+                assert (after.Hero.X, after.Hero.Y) == (30, 30)
+                return after
+
+            def names(*scans):
+                v.real.update(e["name"] for owner, e in v.functions.values() if owner == "KBMAP")
+                command(50, *scans, 1)
+                page = v.game().Runtime.PicturePage
+                pixels = [v.ega.pixel(x + 120, y + 72, page) for y in range(198) for x in range(264)]
+                return tuple(pixels.count(ink) for ink in (15, 14, 11))
+
+            def mage(event):
+                seed = next(s for s in range(1000) if (((s * 134775813 + 1) & 0xffffffff) * 119 >> 32) // 10 == event)
+                v.cpu.mem_write(v.addresses[2][0], seed.to_bytes(4, "little"))
+                return command(80, 1)
+
+            assert names(23) == (0, 0, 0)
+            assert command(75).VisitedTowns[1].Island == 1
+            town, castle, dwelling = names()
+            assert town > 0 and castle == dwelling == 0
+            assert command(72, keys=(49, 27)).Flags.LocalMapOwned[0]
+            # The chart names the unvisited garrison but not the dwelling.
+            chart = names()
+            assert chart[0] == town and chart[1] > 0 and chart[2] == 0
+            assert names(57)[2] == 0
+            assert not mage(7).Flags.LocalMapOwned[0]
+            known = names()
+            assert known[0] == town and 0 < known[1] < chart[1] and known[2] == 0
+            after = command(77)
+            assert after.VisitedDwellings[0] == 128 and after.Dwellings[0][7].Count == 40
+            assert names()[2] > 0
+            # The lord changes the creatures before offering a reward.
+            changed = command(72, keys=(50, 49, 27))
+            assert changed.Dwellings[0][7].Species >= 5 and changed.Map[0][31][30] == 8
+            assert changed.VisitedDwellings[1] == 128 and names()[2] == 0
+            command(77)
+            assert names()[2] > 0
+            forgotten = mage(8)
+            assert not any(bytes(forgotten.VisitedDwellings)) and not any(bytes(forgotten.VisitedGarrisons))
+            assert names() == (0, 0, 0)
+            assert command(73).VisitedGarrisons[0] == 16
+            assert not v.game().Campaign.VisitedCastles[0].Island
+            command(77)
+            learned = names()
+            assert learned[0] == 0 and learned[1] > 0 and learned[2] > 0
+            command(31, 28)
+            saved = v.disk["KB2.DAT"]
+            v.fixture()
+            v.disk["KB2.DAT"] = saved
+            v.real.update(("StartupMenu", "ReadCampaign", "PrepareLoadedCampaign", "MapVisit"))
+            v.scans.extend([28, 68, 21, 49])
+            ready(v, v.invoke("RunGame", keys=[27]))
+            assert v.game().Campaign.VisitedDwellings[0] == 128
+            assert v.game().Campaign.VisitedGarrisons[0] == 16
+            assert names(23) == learned
+
+        yield Case("map.names-from-visits-purchase-forgetting-and-save", learn_names)
+
         def scout_and_cast(v):
             g = v.fixture()
             g.Runtime.PicturePage = 802
@@ -932,6 +1022,9 @@ def cases(module):
             module,
             "MapVisit",
             "unsupported-island-zero",
+            # Island zero reads discovery flags before the array, including the
+            # font pointer. Keep the original fixture address for stubbed graphics.
+            changes={"Runtime.FontPointer": 0x15080008},
             values=[0],
             scans=[63, 1],
             printer=True,
@@ -1075,6 +1168,112 @@ def cases(module):
             assert visit() == explored
 
         yield Case("map.remembers-space", remember_map)
+
+        def map_names(v):
+            g = preset(v)
+            g.Runtime.PicturePage = 802
+            c = g.Campaign
+            c.Hero.X, c.Hero.Y = 7, 42
+            tiles = c.Map[0]
+            # Several sites compete for space in the lower right corner.
+            towns = [(5, 5, 1), (56, 60, 8), (60, 60, 3), (60, 38, 7), (60, 47, 4)]
+            castles = [(53, 7, 21), (13, 47, 26), (51, 58, 23), (32, 46, 1), (47, 9, 15)]
+            dwellings = [(47, 32, 9), (39, 28, 2), (49, 59, 6), (40, 56, 7),
+                         (10, 30, 5), (38, 16, 5), (22, 49, 5), (29, 27, 5)]
+            for t, (x, y, name) in zip(c.Towns[0], towns):
+                t.X, t.Y, t.Name = x, y, name
+                tiles[x][y] = 7
+            for z, (x, y, name) in zip(c.Castles[0], castles):
+                z.X, z.Y, z.Name = x, y, name
+                z.Owned = x == 51
+                tiles[x-1][y], tiles[x][y], tiles[x+1][y] = 1, 18 if z.Owned else 2, 3
+            for d, (x, y, species) in zip(c.Dwellings[0], dwellings):
+                d.X, d.Y, d.Species = x, y, species
+                tiles[x][y] = 8
+            for x, y in ((49, 55), (56, 55), (5, 1)):
+                tiles[x][y] = 22
+            c.Flags.Discovery[0][5][5] = True
+            c.VisitedTowns[0].Island, c.VisitedTowns[0].Slot = 2, 2
+            c.VisitedTowns[1].Island = c.VisitedTowns[1].Slot = 1
+            c.VisitedDwellings[0] = 255
+            v.set_game(g)
+
+            def visit(*scans):
+                v.scans.extend((*scans, 1))
+                ready(v, v.invoke("MapVisit", 1, instructions=120_000_000, seconds=30))
+                assert v.game().Runtime.LastScan == 1
+                assert bytes(v.game().Campaign) == bytes(c)
+                assert v.ega.gc[1] == 0 and v.ega.gc[8] == 255
+                return bytes(v.ega.snapshot())
+
+            def pixel(x, y):
+                return v.ega.pixel(120 + x, 72 + y, 802)
+
+            def label(x, y, width, ink, count):
+                pixels = [pixel(x+i, y+j) for j in range(9) for i in range(width)]
+                assert set(pixels) == {0, ink} and pixels.count(ink) == count, (x, y, pixels.count(ink))
+                assert not any(pixels[:width] + pixels[-width:] + pixels[::width] + pixels[width-1::width])
+
+            plain = visit()
+            local = visit(23, 57)
+            assert local != plain and visit() == local
+            label(1, 4, 49, 15, 145)
+            assert not any(pixel(x, y) for x in range(264) for y in range(18, 198))
+            assert visit(23) == plain
+            c.Flags.LocalMapOwned[0] = True
+            v.set_game(g)
+            chart = visit(57)
+            named = visit(23)
+            assert visit() == named
+            # Positions and ink counts from the 5 by 7 preview, including mixed
+            # Cyrillic and Latin names, a hyphen and the captured castle.
+            for ink, bounds in (
+                (15, [(1, 20, 49, 145), (202, 185, 49, 140), (224, 169, 37, 95),
+                      (214, 119, 49, 114), (214, 130, 49, 128)]),
+                (14, [(193, 10, 43, 103), (39, 130, 31, 87), (152, 172, 43, 108),
+                      (115, 127, 31, 88), (166, 34, 49, 145)]),
+                (11, [(169, 85, 43, 110), (137, 73, 43, 111), (163, 183, 37, 97),
+                      (147, 157, 31, 84), (27, 79, 31, 80), (139, 53, 31, 80),
+                      (75, 136, 31, 80), (103, 70, 31, 80)]),
+            ):
+                for x, y, width, count in bounds:
+                    label(x, y, width, ink, count)
+            for x, y, _ in towns + castles + dwellings:
+                assert pixel(4*x, 3*y) == {7: 1, 2: 8, 18: 7, 8: 5}[tiles[x][y]]
+            assert visit(57) == local
+            # Repeated I and Space presses need one layout per view during this visit.
+            placement = next(p["id"] for p in INDEX["points"]
+                             if p["file"] == "KBMAP.PAS" and p["routine"] == "PlaceMapNames")
+            previous = v.hits[placement]
+            assert visit(57, 23, 23, 57, 57) == named
+            assert v.hits[placement] - previous == 2
+            assert visit(23) == chart
+            # A dormant dwelling has a record but no marker, even on a chart.
+            tiles[47][32] = 0
+            v.set_game(g)
+            assert visit(23) != named
+            assert pixel(170, 86) == 10
+            ready(v, v.invoke("ResetMapView"))
+            assert visit() == plain
+
+        yield Case("map.names-and-chart", map_names)
+
+        def map_no_room(v):
+            g = preset(v, rich=True)
+            g.Runtime.PicturePage = 802
+            # No label may hide a bridge, even if no row is free.
+            for column in g.Campaign.Map[0]:
+                column[:] = bytes([4]) * 66
+            g.Campaign.Map[0][8][8] = 7
+            v.set_game(g)
+            v.scans.extend([57, 1])
+            ready(v, v.invoke("MapVisit", 1, seconds=15))
+            plain = v.ega.snapshot()
+            v.scans.extend([23, 1])
+            ready(v, v.invoke("MapVisit", 1, instructions=120_000_000, seconds=30))
+            assert v.ega.snapshot() == plain
+
+        yield Case("map.names-no-room", map_no_room)
 
         def blink(v):
             preset(v)

@@ -92,9 +92,14 @@ def cases(module):
     from matrix import sample
 
     def fresh_map(v):
-        v.fixture()
+        g = v.fixture()
+        g.Campaign.VisitedDwellings[:] = [255] * 5
+        g.Campaign.VisitedGarrisons[:] = [31] * 5
+        v.set_game(g)
         v.cpu.mem_write(v.addresses[9][0], bytes([1]) * 15)
         ready(v, v.invoke("PrepareCampaign", 0))
+        assert not any(v.game().Campaign.VisitedDwellings)
+        assert not any(v.game().Campaign.VisitedGarrisons)
         assert v.read(v.addresses[9][0], 15) == bytes(15)
 
     yield Case("new-game.forgets-armies", fresh_map)

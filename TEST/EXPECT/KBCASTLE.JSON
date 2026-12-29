@@ -4801,6 +4801,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Campaign.Flags.ArmyAvailable": 1,
       "Runtime.LastScan": 48,
       "Runtime.TextBuffer": [
@@ -5051,6 +5058,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Campaign.Flags.ArmyAvailable": 1,
       "Runtime.LastScan": 48,
       "Runtime.TextBuffer": [
@@ -5301,6 +5315,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.TextBuffer": [
         1,
         51,
@@ -5550,6 +5571,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Campaign.Castles.sha256": "590d72bfacd1ee23f1707dd321b9e4d96bd22651be6bc42bb62bd243caf55283",
       "Campaign.Army": [
         {
@@ -6010,6 +6038,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Campaign.Castles.sha256": "590d72bfacd1ee23f1707dd321b9e4d96bd22651be6bc42bb62bd243caf55283",
       "Campaign.Army": [
         {
@@ -6488,6 +6523,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Campaign.Castles.sha256": "56d58d13691d2a2d8b88b8f75af5d782a0bd9fa5533e92545443d92b7fea4152",
       "Campaign.Army": [
         {
@@ -7154,6 +7196,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.TextBuffer": [
         1,
         51,
@@ -7403,6 +7452,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.TextBuffer": [
         1,
         48,
@@ -7847,6 +7903,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Campaign.Castles.sha256": "1e7aed44d269c14c5b0a743ef559557c68c1c9bf2ea748ff9dd77e16a434c6cd",
       "Campaign.Army": [
         {
@@ -8365,6 +8428,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Campaign.Castles.sha256": "2988797427aa2a0783595a448abb1998a051ab55467ec3df3c35419fce2d2c70",
       "Campaign.Army": [
         {
@@ -9089,6 +9159,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Campaign.Castles.sha256": "a834b180fda37bc053549333884cebd2d03d86e4a2e500e140d957ca7323f34a",
       "Campaign.Army": [
         {
@@ -9833,6 +9910,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.TextBuffer": [
         1,
         48,
@@ -10277,6 +10361,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Campaign.Castles.sha256": "1e7aed44d269c14c5b0a743ef559557c68c1c9bf2ea748ff9dd77e16a434c6cd",
       "Campaign.Army": [
         {
@@ -10795,6 +10886,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Campaign.Castles.sha256": "2988797427aa2a0783595a448abb1998a051ab55467ec3df3c35419fce2d2c70",
       "Campaign.Army": [
         {
@@ -11519,6 +11617,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Campaign.Castles.sha256": "a834b180fda37bc053549333884cebd2d03d86e4a2e500e140d957ca7323f34a",
       "Campaign.Army": [
         {
@@ -12263,6 +12368,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.TextBuffer": [
         1,
         48,
@@ -12867,6 +12979,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.TextBuffer": [
         1,
         51,
@@ -13502,6 +13621,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Campaign.Castles.sha256": "153e40f6890dc498b253c331e1df64006085beafffc9e6d190d03d1ff2b7debf",
       "Campaign.Army": [
         {
@@ -14466,6 +14592,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.TextBuffer": [
         1,
         51,
@@ -15414,6 +15547,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.TextBuffer": [
         1,
         48,
@@ -16018,6 +16158,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.TextBuffer": [
         1,
         51,
@@ -16653,6 +16800,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Campaign.Castles.sha256": "153e40f6890dc498b253c331e1df64006085beafffc9e6d190d03d1ff2b7debf",
       "Campaign.Army": [
         {
@@ -17617,6 +17771,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.TextBuffer": [
         1,
         51,
@@ -18565,6 +18726,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Campaign.Castles.sha256": "bfd9c85238856170c3d240f4a1a2bffa4b8d86bdff69c00234e8b24e963aabd7",
       "Campaign.Army": [
         {
@@ -19023,6 +19191,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Campaign.Castles.sha256": "762a07796f8bd97363be5bcaeef922665cfd603919f38ab27d30962e9a0cd017",
       "Campaign.Army": [
         {
@@ -25147,6 +25322,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.LastScan": 48
     },
     "calls_at_entry": [
@@ -25230,6 +25412,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Campaign.Castles.sha256": "762a07796f8bd97363be5bcaeef922665cfd603919f38ab27d30962e9a0cd017",
       "Runtime.TextBuffer": [
         1,
@@ -26154,6 +26343,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.TextBuffer": [
         1,
         48,

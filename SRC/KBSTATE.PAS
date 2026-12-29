@@ -146,7 +146,7 @@ type
     Unknown_70AB: array[1..1] of byte;
     RitualStoneIsland: byte;
     RitualStonePosition: TPosition;
-    Unknown_70AF: array[1..5] of byte;
+    VisitedGarrisons: array[1..5] of byte; { Bits 0..4, one per castle. }
     GuardianSpecies: array[0..4] of byte;
     GuardianCounts: array[0..4] of word;
     Unknown_70C3: array[1..1] of byte;
@@ -193,7 +193,7 @@ type
     WeeklySpecies: byte;
     Unknown_D173: array[1..1] of byte;
     WizardVisited: array[1..5] of byte;
-    Unknown_D179: array[1..5] of byte;
+    VisitedDwellings: array[1..5] of byte; { Bits 0..7, one per dwelling. }
     Income: longint;
     Weeks: word;
     MapParts: byte;

@@ -314,6 +314,7 @@ def cases(module):
             c.Gold = 400000
             c.WizardRelations[0] = 5
             c.QuestFlags[0] = 0
+            c.VisitedDwellings[0] = 255
             for d in c.Dwellings[0]:
                 d.Species = 24
             d.X, d.Y = 30, 29
@@ -339,6 +340,7 @@ def cases(module):
             c = after.Campaign
             assert c.Gold == (0 if module == "KBWIZARD" else 900000)
             assert all(5 <= d.Species <= 14 and c.Map[0][d.X][d.Y] == 8 for d in c.Dwellings[0])
+            assert c.VisitedDwellings[0] == 0
             if module == "KBWIZARD":
                 w = after.World.WizardPosition
                 assert c.Map[0][w.X][w.Y] == 12 and bytes(c.Map).count(12) == 1

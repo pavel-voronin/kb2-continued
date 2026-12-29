@@ -6,6 +6,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedDwellings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         2,
@@ -249,6 +256,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedDwellings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         2,
@@ -492,6 +506,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedDwellings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         1,
@@ -735,6 +756,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedDwellings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         2,
@@ -978,6 +1006,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedDwellings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         1,
@@ -1228,6 +1263,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedDwellings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         2,
@@ -1478,6 +1520,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedDwellings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         1,
@@ -1728,6 +1777,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedDwellings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         1,
@@ -1978,6 +2034,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedDwellings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         2,
@@ -2457,6 +2520,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedDwellings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         2,
@@ -2948,6 +3018,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedDwellings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         2,
@@ -3416,6 +3493,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedDwellings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         2,
@@ -3896,6 +3980,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedDwellings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.LastScan": 28,
       "Runtime.TextBuffer": [
         1,
@@ -4126,6 +4217,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedDwellings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.LastScan": 28,
       "Runtime.TextBuffer": [
         1,
@@ -4356,6 +4454,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedDwellings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         1,
@@ -4599,6 +4704,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedDwellings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         1,
@@ -4842,6 +4954,13 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.VisitedDwellings": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.LastScan": 27,
       "Runtime.TextBuffer": [
         2,

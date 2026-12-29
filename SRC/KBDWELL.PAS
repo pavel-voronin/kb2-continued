@@ -70,6 +70,8 @@ begin
     Inc(DwellingIndex)
   until (Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].X = Game.World.GenerationX) and
     (Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].Y = Game.World.GenerationY);
+  with Game.Campaign do
+    VisitedDwellings[Island] := VisitedDwellings[Island] or (1 shl DwellingIndex);
   if Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].Species <> Game.Runtime.CachedCreatureId then
     LoadCreatureArt(Game.Campaign.Dwellings[Game.Campaign.Island, DwellingIndex].Species);
   DrawTile(BattleCellOffsets[14],

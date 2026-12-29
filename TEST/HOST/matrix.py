@@ -1191,7 +1191,7 @@ def cases(module):
             yield sample(
                 module, "ShowNotice", f"boundary-{notice}", values=[notice], scans=[28]
             )
-        for prompt in range(32):
+        for prompt in range(33):
             yield sample(module, "HeaderPrompt", str(prompt), values=[prompt])
         for notice in range(24):
             yield sample(module, "ShowNotice", str(notice), values=[notice], scans=[28])

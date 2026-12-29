@@ -3,7 +3,7 @@ program WorldScenario;
 {$G+,R-,S-,I+,A+}
 {$M 16384,0,655360}
 
-uses KBGen, KBRandom, Crt, KBTypes, KBState, KBTables, KBWorld, KBAdvent, KBStart, KBSave, KBTown, KBLoad, KBMotion;
+uses KBGen, KBRandom, Crt, KBTypes, KBState, KBTables, KBWorld, KBAdvent, KBStart, KBSave, KBTown, KBLoad, KBMotion, KBMap;
 
 { Stage 0: generated. Stage 1: hero placed. Stage 2: all dwellings revealed. Stage 3: with covered items. }
 procedure CheckWorld(Stage: byte; Seed: longint; Level: byte);
@@ -24,6 +24,77 @@ var
       ' island=', Island, ' x=', X, ' y=', Y);
     Close(F);
     Halt(Id);
+  end;
+
+  { Use the game layout with all objects visible. Check its rectangles independently. }
+  procedure CheckNames;
+  var
+    Rows: TMapRows;
+    Chart, All: TMapPlaces;
+    Printed: array[1..18] of record L, T, R, B: integer end;
+    Count, J, Visited, Col, Row: byte;
+    Owned: boolean;
+
+    procedure CheckName(Pos: TPosition; AX, AY, Wing: byte; const S: string);
+    var
+      L, T, R, B, A, K: integer;
+
+      function ClearOf(Left, Top, Right, Bottom, Gap: integer): boolean;
+      begin
+        ClearOf := (R + Gap <= Left) or (B + Gap <= Top) or
+          (Right + Gap <= L) or (Bottom + Gap <= T);
+      end;
+
+    begin
+      X := AX;
+      Y := AY;
+      L := Pos.X;
+      T := Pos.Y;
+      R := L + Length(S) * 6 + 1;
+      B := T + 9;
+      Require((L > 0) and (T > 0) and (R < 264) and (B < 198), 50);
+      Require(ClearOf(X * 4 - Wing, Y * 3, X * 4 + 4 + Wing, Y * 3 + 3, 2), 51);
+      with Game.Campaign.Hero do Require(ClearOf(X * 4, Y * 3, X * 4 + 4, Y * 3 + 3, 1), 52);
+      Require(ClearOf(128, 2, 136, 10, 1) and ClearOf(128, 188, 136, 196, 1) and
+        ClearOf(256, 100, 264, 108, 1), 53);
+      for A := (L - 1) div 4 to R div 4 do
+        for K := (T - 1) div 3 to B div 3 do
+          Require(not (Game.Campaign.Map[Island, A, K] in [1..31]), 54);
+      for K := 1 to Count do
+        with Printed[K] do Require(ClearOf(L, T, R, B, 2), 55);
+      Inc(Count);
+      Printed[Count].L := L;
+      Printed[Count].T := T;
+      Printed[Count].R := R;
+      Printed[Count].B := B;
+    end;
+
+  begin
+    for Col := 0 to 65 do
+      for Row := 0 to 65 do Rows[Row, Col] := Game.Campaign.Map[Island, Col, Row];
+    Owned := Game.Campaign.Flags.LocalMapOwned[Island];
+    Visited := Game.Campaign.VisitedDwellings[Island];
+    Game.Campaign.Flags.LocalMapOwned[Island] := true;
+    Game.Campaign.VisitedDwellings[Island] := 0;
+    PlaceMapNames(Island, Rows, Chart);
+    Game.Campaign.VisitedDwellings[Island] := 255;
+    PlaceMapNames(Island, Rows, All);
+    Game.Campaign.Flags.LocalMapOwned[Island] := Owned;
+    Game.Campaign.VisitedDwellings[Island] := Visited;
+
+    Count := 0;
+    for J := 1 to 5 do
+    begin
+      with Game.Campaign.Towns[Island, J] do CheckName(All.Towns[J], X, Y, 0, TownNames[Name]);
+      with Game.Campaign.Castles[Island, J] do CheckName(All.Castles[J], X, Y, 4, CastleNames[Name]);
+      with Chart.Towns[J] do Require((X = All.Towns[J].X) and (Y = All.Towns[J].Y), 56);
+      with Chart.Castles[J] do Require((X = All.Castles[J].X) and (Y = All.Castles[J].Y), 57);
+    end;
+    for J := 0 to 7 do
+    begin
+      with Game.Campaign.Dwellings[Island, J] do CheckName(All.Dwellings[J], X, Y, 0, CreatureDefinitions[Species].Name);
+      Require(Chart.Dwellings[J].X = 0, 58);
+    end;
   end;
 
   procedure Reserve(AX, AY: byte);
@@ -111,6 +182,7 @@ begin
           (Game.Campaign.WanderingArmies[Island, I - 1].Y = Y + 1), 39);
       end;
     end;
+    if Stage = 2 then CheckNames;
   end;
   if Stage > 0 then
     Require(Game.Campaign.Map[1, Game.Campaign.Hero.X, Game.Campaign.Hero.Y] = 0, 40);

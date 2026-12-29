@@ -1133,10 +1133,18 @@ def cases(module):
             def transmute(v, power=power):
                 g = v.fixture()
                 g.Campaign.MagicPower = power
+                # With the fixture seed, tier two draws the same species for slot 7.
+                g.Campaign.Dwellings[0][7].Species = 6
+                g.Campaign.VisitedDwellings[:] = [255, 1, 2, 4, 8]
                 old = bytes(g.Campaign.Dwellings)
                 v.set_game(g)
                 ready(v, v.invoke("TransmuteDwellings", 1))
                 d = v.game().Campaign.Dwellings
+                same = sum(1 << i for i, site in enumerate(d[0])
+                           if site.Species == g.Campaign.Dwellings[0][i].Species)
+                if power == 2:
+                    assert same == 128
+                assert list(v.game().Campaign.VisitedDwellings) == [same, 1, 2, 4, 8]
                 if power < 2:
                     assert bytes(d) == old
                 else:

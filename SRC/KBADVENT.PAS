@@ -163,6 +163,8 @@ begin
     Species := WanderingSpeciesBases[Tier] + Random(148) div 10;
 
     if Species > WanderingSpeciesBases[Tier] + 9 then Dec(Species, 5);
+    if Game.Campaign.Dwellings[Island, I].Species <> Species then
+      Game.Campaign.VisitedDwellings[Island] := Game.Campaign.VisitedDwellings[Island] and not (1 shl I);
     Game.Campaign.Dwellings[Island, I].Species := Species;
     Game.Campaign.Dwellings[Island, I].Count := WeeklyDwellingCapacities[Species];
   end;

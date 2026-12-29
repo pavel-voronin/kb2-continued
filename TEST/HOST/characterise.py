@@ -273,6 +273,9 @@ def cases(module):
     ):
         return
     for entry in INDEX["modules"][module]["entries"]:
+        # MapVisit supplies the visible rows, positions and EGA settings for the label tests.
+        if module == "KBMAP" and entry["name"] in ("KnownNames", "NameWidth", "PlaceMapNames", "PaintName"):
+            continue
         if module == "KBWORLD" and entry["name"] != "FindWanderingArmy":
             continue
         if entry["name"] in ("AllocateArtwork", "ReleaseArtwork", "GenerateWorld"):

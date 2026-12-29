@@ -55,6 +55,8 @@ begin
   FillChar(Game.Campaign.CargoMaxPrices, SizeOf(Game.Campaign.CargoMaxPrices), 0);
   FillChar(Game.Campaign.VisitedCastles, SizeOf(Game.Campaign.VisitedCastles), 0);
   FillChar(Game.Campaign.VisitedTowns, SizeOf(Game.Campaign.VisitedTowns), 0);
+  FillChar(Game.Campaign.VisitedGarrisons, SizeOf(Game.Campaign.VisitedGarrisons), 0);
+  FillChar(Game.Campaign.VisitedDwellings, SizeOf(Game.Campaign.VisitedDwellings), 0);
   FillChar(Game.Campaign.QuestFlags, SizeOf(Game.Campaign.QuestFlags), 3);
   FillChar(Game.Campaign.Flags.SpellAvailable, SizeOf(Game.Campaign.Flags.SpellAvailable), 0);
   FillChar(Game.Campaign.Flags.SpellUsed, SizeOf(Game.Campaign.Flags.SpellUsed), 0);

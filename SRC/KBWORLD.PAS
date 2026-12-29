@@ -41,6 +41,8 @@ begin
   FillChar(KnownArmies, SizeOf(KnownArmies), 0);
   FillChar(Game.Campaign.VisitedCastles, SizeOf(Game.Campaign.VisitedCastles), 0);
   FillChar(Game.Campaign.VisitedTowns, SizeOf(Game.Campaign.VisitedTowns), 0);
+  FillChar(Game.Campaign.VisitedGarrisons, SizeOf(Game.Campaign.VisitedGarrisons), 0);
+  FillChar(Game.Campaign.VisitedDwellings, SizeOf(Game.Campaign.VisitedDwellings), 0);
 end;
 
 function DwellingReady(Species: byte): boolean;

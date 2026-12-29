@@ -2,25 +2,25 @@
   "format": 1,
   "scope": "Недостижимые пути при указанных контрактах. Они не считаются выполненными тестами.",
   "modules": {
-    "KBADVENT": "754747e490d4c56441ba838543569c23946afe0decb4c2b0bd15a028cca34911",
+    "KBADVENT": "b24d8773a951d6049780cf8a9022136b5e7a4f024b8df615f27a94e08e0f9ae3",
     "KBBAI": "675d581cf9e746beff3fbaa80aaf38ef2fb5669aa78613df29263401acabeb80",
     "KBBDRAW": "b80b7165adf0f0a550e740529247f7111b4b3680f4b06f4536daac18fbf37ce0",
     "KBBMAGIC": "bfccc2a626baa6ef7011b26fe9a89b67cb689866b65c471333aae06e5c5a3c57",
     "KBBTYPE": "bb6f5be164b353c3a2e1131701954680d93ddcc3d0b8958d007387f618f3b459",
     "KBCAL": "7446744f15730ed59f30809ebccd4db16f619d4787c3632399ffb6aa4ad80b7b",
-    "KBCASTLE": "014fbaa67e7ab70bfa911c99ad0395904e9aa041a8b5adcbb85380de24a6ca05",
+    "KBCASTLE": "a36eac50bc27c9343c4faf3da08b983b4b05be85312e61c9abfb37e101deb003",
     "KBEVENTS": "4b0c21d25243a26f49088b098b2578be9fa6abd0c8a333961f191b8087e7bdfa",
-    "KBGEN": "99c7d91911529ec0d6faf9f24edf270e535a036377c80958bdedae5f30e6e567",
+    "KBGEN": "6d9ddc71c001ec663e74c3e08912d70dbed29374cb1234413cb79028d9b809d5",
     "KBMAGIC": "c58c4eb94c1281941db83d06e588cb16dc67148d3cae23b749032c96462b04df",
     "KBPLAYER": "81413a27c76c933f5e303e3374f0ee27d6b5369522780574dc9fd7727cde4d49",
     "KBSCROLL": "0deacc86198619c466bac0f8c98207322acbbd889c5a5566e934ea151c93ebc6",
     "KBSTART": "52ceb400399f79f9ce12394203789c7d1082afd1043a3a5019151b6b7b6cbec2",
-    "KBSTATE": "b3d0af378c5827a63ccddfc84873121ca785ba69ee63516b9b8a0a2d32c4e0e4",
+    "KBSTATE": "d27e1fd118841c9bd0d06e90a6111267fd039e758c4775473de4237b23fe5946",
     "KBTABLES": "0dd9208f92bd2ef150a767ece11337b112e900daed6e24af752fef46557d7048",
     "KBTOWN": "baa883bc467b50f21f9dd9a7681f298ac537d908b6b7757bf45e99d8e06932e5",
     "KBTYPES": "2ee1c73d93fb50edeff9dd01985c94f9b04fe0500f1bda3a5cb1972fb512e6cb",
     "KBWIZARD": "f154f0fa954af00720ad8597bfb4a850b5e71dc4bf43d9b4fe3402223ab7269d",
-    "KBWORLD": "0896dc3982fc7995014166539dd91e93c924c8c70ef593b805eca28946724dd1"
+    "KBWORLD": "879a382ebd7974cfaa04555dccad346d2681670f268ce108eae54ec036cd340f"
   },
   "compiler": {
     "TPC.EXE": "72211facc2159c758fd6db2a6076517568d82654f1a6b92539745af50274e3f0",
@@ -38,8 +38,8 @@
       "points": [
         {
           "module": "KBADVENT",
-          "local_id": 209,
-          "line": 221,
+          "local_id": 213,
+          "line": 223,
           "shape": {
             "routine": "moveroamer",
             "kind": "case-unmatched",
@@ -628,8 +628,8 @@
       "points": [
         {
           "module": "KBCASTLE",
-          "local_id": 421,
-          "line": 482,
+          "local_id": 423,
+          "line": 485,
           "shape": {
             "routine": "castlevisit",
             "kind": "case-unmatched",

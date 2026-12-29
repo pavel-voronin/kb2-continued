@@ -11,7 +11,7 @@ const groups={
   economy:['Gold','Income','Cargo','CargoMaxPrices','Carpenters','Woodcutters','Stonecutters','Diggers'],
   army:['Army','Mutants','WeeklySpecies','EnemyGrace'],
   magic:['Scrolls','ScrollCapacity','MagicPower','RitualPower','SpellColors','HiddenSpellIsland','HiddenSpellPosition','HiddenSpellEffect','RitualStoneIsland','RitualStonePosition','GuardianSpecies','GuardianCounts','TornadoCharges'],
-  progress:['VisitedCastles','VisitedTowns','Contracts','QuestFlags','WizardRelations','WizardVisited','Relics','ContractIsland','ContractSlot','HighestVisitedIsland','UnlockedIslands','SceneIsland','MapParts','ArchivedIsland','ArchiveMarker'],
+  progress:['VisitedCastles','VisitedTowns','VisitedGarrisons','VisitedDwellings','Contracts','QuestFlags','WizardRelations','WizardVisited','Relics','ContractIsland','ContractSlot','HighestVisitedIsland','UnlockedIslands','SceneIsland','MapParts','ArchivedIsland','ArchiveMarker'],
   calendar:['Weeks','Days','ExtraDays'],
   world:['Map','Castles','Towns','Dwellings','WanderingArmies','Underground'],
   ship:['Ship','ShipIsland','ShipHeading','ShipBackground'],

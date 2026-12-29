@@ -190,6 +190,9 @@ var
   J: byte;
 
 begin
+  { A garrison visit reveals the name but does not change teleport destinations. }
+  with Game.Campaign do
+    VisitedGarrisons[Island] := VisitedGarrisons[Island] or (1 shl (Slot - 1));
   I := 0;
   DialogBegin(10);
   DialogText(false, 0, 0, 'Замок');

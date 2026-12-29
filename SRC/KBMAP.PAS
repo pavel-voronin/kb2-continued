@@ -3,6 +3,18 @@ unit KBMap;
 
 interface
 
+uses KBTypes;
+
+type
+  TMapRow = array[0..65] of byte;
+  TMapRows = array[0..65] of TMapRow;
+  TMapPlaces = record
+    Towns, Castles: array[1..5] of TPosition;
+    Dwellings: array[0..7] of TPosition
+  end;
+
+procedure PlaceMapNames(Island: byte; const Rows: TMapRows; var Places: TMapPlaces);
+
 procedure ResetMapView;
 
 procedure MapVisit(Island: byte);
@@ -11,12 +23,278 @@ implementation
 
 uses KBReport, KBTables, KBUI, KBGfx, KBInput, Crt, KBState;
 
+const
+  NameHeight = 9;
+  LetterStep = 6;
+
 var
-  RevealAll: boolean;
+  RevealAll, ShowNames: boolean;
 
 procedure ResetMapView;
 begin
   RevealAll := false;
+  ShowNames := false;
+end;
+
+procedure KnownNames(Island: byte; var TownsKnown, CastlesKnown: byte);
+
+function Visited(const Journal: array of TContract): byte;
+var
+  K, Mask: byte;
+begin
+  Mask := 0;
+  for K := 0 to High(Journal) do
+  begin
+    if Journal[K].Island = 0 then Break;
+    if Journal[K].Island = Island then Mask := Mask or (1 shl (Journal[K].Slot - 1));
+  end;
+  Visited := Mask;
+end;
+
+begin
+  { Space changes the visible area. Owning the chart supplies the names in either view. }
+  if Game.Campaign.Flags.LocalMapOwned[Island] then
+  begin
+    TownsKnown := $1F;
+    CastlesKnown := $1F;
+  end
+  else
+  begin
+    TownsKnown := Visited(Game.Campaign.VisitedTowns);
+    CastlesKnown := Visited(Game.Campaign.VisitedCastles) or Game.Campaign.VisitedGarrisons[Island];
+  end;
+end;
+
+function NameWidth(const S: string): byte;
+begin
+  NameWidth := Length(S) * LetterStep + 1;
+end;
+
+procedure PlaceMapNames(Island: byte; const Rows: TMapRows; var Places: TMapPlaces);
+type
+  TBlock = record
+    L, T, R, B: integer
+  end;
+
+var
+  Blocks: array[1..4 + 18] of TBlock;
+  Count, J: integer;
+  TownsKnown, CastlesKnown: byte;
+
+  procedure Block(Left, Top, W, H, Pad: integer);
+  begin
+    Inc(Count);
+    with Blocks[Count] do
+    begin
+      L := Left - Pad;
+      T := Top - Pad;
+      R := Left + W + Pad;
+      B := Top + H + Pad;
+    end;
+  end;
+
+  procedure Locate(AX, AY, Wing, W: integer; var Pos: TPosition);
+  var
+    CX, Top, Left, Right, Middle, Center, Best, K: integer;
+
+    { Jump over the whole obstacle when sliding a name along a row. }
+    function Shift(PX, PY: integer; Back: boolean): integer;
+    var
+      A, B: integer;
+    begin
+      for A := 1 to Count do
+        with Blocks[A] do
+          if (PY < B) and (PY + NameHeight > T) and (PX < R) and (PX + W > L) then
+          begin
+            if Back then Shift := L - W else Shift := R;
+            Exit;
+          end;
+
+      for B := (PY - 1) div 3 to (PY + NameHeight) div 3 do
+        for A := (PX - 1) div 4 to (PX + W) div 4 do
+          if Rows[B, A] in [1..31] then
+          begin
+            if Back then Shift := A * 4 - W - 1 else Shift := A * 4 + 5;
+            Exit;
+          end;
+      Shift := PX;
+    end;
+
+    procedure TryRow(PY: integer);
+    var
+      Base: integer;
+
+      procedure Slide(Back: boolean);
+      var
+        PX, Next, Cost: integer;
+      begin
+        PX := Center;
+        while (PX > 0) and (PX + W < 264) do
+        begin
+          Cost := Base + Abs(PX - Center);
+          if PX > Right then Inc(Cost, 4 * (PX - Right))
+          else if PX + W < Left then Inc(Cost, 4 * (Left - PX - W));
+          if Cost >= Best then Exit;
+          Next := Shift(PX, PY, Back);
+          if Next = PX then
+          begin
+            Best := Cost;
+            Pos.X := PX;
+            Pos.Y := PY;
+            Exit;
+          end;
+          PX := Next;
+        end;
+      end;
+
+    begin
+      if (PY < 1) or (PY + NameHeight >= 198) then Exit;
+      Base := Abs(PY - Middle);
+      if Base > 6 then Inc(Base, 4 * (Base - 6));
+      if Base >= Best then Exit;
+      Slide(true);
+      Slide(false);
+    end;
+
+  begin
+    CX := AX * 4 + 2;
+    Top := AY * 3;
+    Left := CX - 2 - Wing;
+    Right := CX + 2 + Wing;
+    Middle := Top - 3;
+    Center := CX - W div 2;
+    if Center < 1 then Center := 1;
+    if Center + W >= 264 then Center := 263 - W;
+    Best := MaxInt;
+    Block(Left, Top, Right - Left, 3, 2);
+    TryRow(Top - NameHeight - 2);
+    if Pos.X <> Center then TryRow(Top + 5);
+    if Pos.X <> Center then
+    begin
+      { The closest available row touches an edge of a tile or a label. }
+      TryRow(Middle);
+      for K := 1 to Count do
+      begin
+        TryRow(Blocks[K].T - NameHeight);
+        TryRow(Blocks[K].B);
+      end;
+      for K := 0 to 65 do
+      begin
+        TryRow(K * 3 - NameHeight - 1);
+        TryRow(K * 3 + 4);
+      end;
+    end;
+    Dec(Count);
+    if Pos.X <> 0 then Block(Pos.X, Pos.Y, W, NameHeight, 2);
+  end;
+
+begin
+  FillChar(Places, SizeOf(Places), 0);
+  Count := 0;
+  Block(128, 2, 8, 8, 1);
+  Block(128, 188, 8, 8, 1);
+  Block(256, 100, 8, 8, 1);
+  with Game.Campaign.Hero do Block(X * 4, Y * 3, 4, 3, 1);
+
+  KnownNames(Island, TownsKnown, CastlesKnown);
+  for J := 1 to 5 do
+    with Game.Campaign.Towns[Island, J] do
+      if (Rows[Y, X] = 7) and (TownsKnown and (1 shl (J - 1)) <> 0) then
+        Locate(X, Y, 0, NameWidth(TownNames[Name]), Places.Towns[J]);
+  for J := 1 to 5 do
+    with Game.Campaign.Castles[Island, J] do
+      if (Rows[Y, X] in [2, 18]) and (CastlesKnown and (1 shl (J - 1)) <> 0) then
+        Locate(X, Y, 4, NameWidth(CastleNames[Name]), Places.Castles[J]);
+  for J := 0 to 7 do
+    with Game.Campaign.Dwellings[Island, J] do
+      if (Rows[Y, X] = 8) and (Game.Campaign.VisitedDwellings[Island] and (1 shl J) <> 0) then
+        Locate(X, Y, 0, NameWidth(CreatureDefinitions[Species].Name), Places.Dwellings[J]);
+end;
+
+procedure PaintName(PX, PY, Ink: byte; const S: string);
+const
+  SmallFont: array[128..160, 0..6] of byte = (
+    (14,17,17,31,17,17,17) { Ä },
+    (31,16,16,30,17,17,30) { Å },
+    (30,17,17,30,17,17,30) { Ç },
+    (31,16,16,16,16,16,16) { É },
+    ( 7, 9, 9, 9, 9,31,17) { Ñ },
+    (31,16,16,30,16,16,31) { Ö },
+    (21,21,21,14,21,21,21) { Ü },
+    (14,17, 1, 6, 1,17,14) { á },
+    (17,17,19,21,25,17,17) { à },
+    (10, 4,17,19,21,25,17) { â },
+    (17,18,20,24,20,18,17) { ä },
+    ( 7, 9, 9, 9, 9, 9,17) { ã },
+    (17,27,21,21,17,17,17) { å },
+    (17,17,17,31,17,17,17) { ç },
+    (14,17,17,17,17,17,14) { é },
+    (31,17,17,17,17,17,17) { è },
+    (30,17,17,30,16,16,16) { ê },
+    (14,17,16,16,16,17,14) { ë },
+    (31, 4, 4, 4, 4, 4, 4) { í },
+    (17,17,17,15, 1,17,14) { ì },
+    ( 4,14,21,21,21,14, 4) { î },
+    (17,17,10, 4,10,17,17) { ï },
+    (18,18,18,18,18,31, 1) { ñ },
+    (17,17,17,15, 1, 1, 1) { ó },
+    (21,21,21,21,21,21,31) { ò },
+    (21,21,21,21,21,31, 1) { ô },
+    ( 0, 0, 0, 0, 0, 0, 0) { ö },
+    (17,17,17,25,21,21,25) { õ },
+    (16,16,16,30,17,17,30) { ú },
+    (14,17, 1, 7, 1,17,14) { ù },
+    (18,21,21,29,21,21,18) { û },
+    (15,17,17,15, 5, 9,17) { ü },
+    ( 0, 0, 0,31, 0, 0, 0) { - });
+var
+  Bits: array[0..8, 0..8] of byte;
+  W, Bit, Column, Last, N, Line, C: byte;
+  Mask, Offset: word;
+  Latch: byte;
+begin
+  W := NameWidth(S);
+  FillChar(Bits, SizeOf(Bits), 0);
+  Bit := (PX and 7) + 1;
+  for N := 1 to Length(S) do
+  begin
+    C := Ord(S[N]);
+    case S[N] of
+      'A': C := Ord('Ä');
+      'C': C := Ord('ë');
+      'H': C := Ord('ç');
+      'K': C := Ord('ä');
+      'M': C := Ord('å');
+      '-': C := 160;
+    end;
+    Column := Bit shr 3;
+    for Line := 1 to 7 do
+    begin
+      Mask := Word(SmallFont[C, Line - 1]) shl (11 - (Bit and 7));
+      Bits[Line, Column] := Bits[Line, Column] or Hi(Mask);
+      Bits[Line, Column + 1] := Lo(Mask);
+    end;
+    Inc(Bit, LetterStep);
+  end;
+
+  { Write the bitmap to the ink planes and zero to the other planes.
+    The EGA latches preserve the pixels outside the two ends. }
+  PortW[$3CE] := (Word(15 xor Ink) shl 8) or 1;
+  Last := ((PX and 7) + W - 1) shr 3;
+  for Column := 0 to Last do
+  begin
+    Mask := 255;
+    if Column = 0 then Mask := Mask shr (PX and 7);
+    if Column = Last then Mask := Mask shl (7 - ((PX + W - 1) and 7));
+    PortW[$3CE] := (Mask shl 8) or 8;
+    Offset := Game.Runtime.PicturePage + (72 + PY) * 80 + 15 + (PX shr 3) + Column;
+    for Line := 0 to NameHeight - 1 do
+    begin
+      Latch := Mem[$A000:Offset];
+      Mem[$A000:Offset] := Bits[Line, Column];
+      Inc(Offset, 80);
+    end;
+  end;
 end;
 
 procedure MapVisit(Island: byte);
@@ -41,12 +319,12 @@ const
      2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
      6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6);
 
-type
-  TMapRow = array[0..65] of byte;
-
 var
   X, Y, Index, Target: word;
   Row: TMapRow;
+  Rows: TMapRows;
+  Places: array[boolean] of TMapPlaces;
+  Positioned: array[boolean] of boolean;
   ShowAll: boolean;
   Color, I: byte;
 
@@ -202,11 +480,38 @@ begin
   for I := 0 to 2 do DrawLine(X, Y + I, X + 3, Y + I, Color);
 end;
 
+{ Cache the coordinates separately for explored terrain and the chart.
+  Reopening the map takes account of new discoveries and moved objects. }
+procedure DrawNames;
+var
+  J: byte;
 begin
+  if not Positioned[ShowAll] then
+  begin
+    PlaceMapNames(Island, Rows, Places[ShowAll]);
+    Positioned[ShowAll] := true;
+  end;
+  PortW[$3C4] := $0F02;
+  PortW[$3CE] := 0;
+  for J := 1 to 5 do
+    with Places[ShowAll].Towns[J] do
+      if X <> 0 then PaintName(X, Y, 15, TownNames[Game.Campaign.Towns[Island, J].Name]);
+  for J := 1 to 5 do
+    with Places[ShowAll].Castles[J] do
+      if X <> 0 then PaintName(X, Y, 14, CastleNames[Game.Campaign.Castles[Island, J].Name]);
+  for J := 0 to 7 do
+    with Places[ShowAll].Dwellings[J] do
+      if X <> 0 then PaintName(X, Y, 11, CreatureDefinitions[Game.Campaign.Dwellings[Island, J].Species].Name);
+  PortW[$3CE] := 1;
+  PortW[$3CE] := $FF08;
+end;
+
+begin
+  FillChar(Positioned, SizeOf(Positioned), 0);
   DrawDialog(104, 56, 392, 286);
 
   if Game.Campaign.Flags.LocalMapOwned[Island] then HeaderPrompt(4)
-  else HeaderPrompt(5);
+  else HeaderPrompt(32);
   DrawLine(105, 70, 391, 70, 15);
   DrawLine(105, 272, 391, 272, 15);
   DrawLine(105, 69, 391, 69, 7);
@@ -227,6 +532,7 @@ Render:
   for Y := 0 to 65 do
   begin
     CollectRow(Y, Row);
+    Move(Row, Rows[Y], SizeOf(Row));
     asm
       lea si, Row
       lea bx, MapColor
@@ -282,6 +588,7 @@ Render:
   DrawText(false, 31, 260, SouthCaption);
   DrawText(false, 14, 172, WestCaption);
   DrawText(false, 47, 172, EastCaption);
+  if ShowNames then DrawNames;
 
   repeat
     Color := 12;
@@ -296,6 +603,12 @@ Render:
       end;
     until I <> 0;
     Game.Runtime.LastScan := ReadScanCode;
+
+    if Game.Runtime.LastScan = 23 then
+    begin
+      ShowNames := not ShowNames;
+      if ShowNames then DrawNames else goto Render;
+    end;
 
     if Game.Runtime.LastScan = 63 then
     begin
