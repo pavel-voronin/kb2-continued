@@ -208,23 +208,22 @@ async function checkArmyApproach(run,file){
 }
 async function checkTunnelReturn(run,file){
   const {key,wait}=await loadPosition(run,fs.readFileSync(file));
-  const beforeGuard=fieldTile(run,1,1);
+  // Use the restored frame. The emulator can update only part of a tile during a move.
+  assert.equal(run.map(12,26),5);
+  const guard=fieldTile(run,2,0),rider=fieldTile(run,0,0);
   await key(72);
   await wait(()=>run.byte('Campaign.Days')===199&&run.map(11,26)===5&&run.summary().hero[1]===25,'approach the tunnel');
-  // Map coordinates can change before the guard appears on the screen.
-  await wait(()=>!fieldTile(run,1,1).equals(beforeGuard),'guard on approach');
-  const enemy=fieldTile(run,1,1);
+  await wait(()=>fieldTile(run,1,1).equals(guard),'guard on approach');
   await key(75);
   await wait(()=>run.byte('Campaign.Days')===198&&run.summary().hero[1]===45&&run.map(10,25)===5,'guard at the tunnel exit');
-  const rider=fieldTile(run,0,0);
   await key(75);
-  await wait(()=>run.summary().hero[1]===25,'come back through the tunnel');
+  await wait(()=>encounterOpen(run)&&fieldTile(run,0,0).equals(rider)&&fieldTile(run,0,-1).equals(guard),
+    'rider at the tunnel exit with the guard one tile above');
   assert.deepEqual(run.summary().hero,[10,25]);
   assert.equal(run.map(10,25),0,'The returning hero must not overlap the guard');
-  await wait(()=>encounterOpen(run),'battle at the tunnel exit');
-  assert.ok(fieldTile(run,0,0).equals(rider),'rider alone at the exit');
-  assert.ok(fieldTile(run,0,-1).equals(enemy),'guard beside the exit');
   assert.equal(run.map(10,24),5);
+  const state=new S.State(run.layout,run.field('Campaign'));
+  assert.deepEqual(['X','Y'].map(k=>state.get('WanderingArmies.1.1.'+k)),[10,24]);
   assert.equal(run.byte('Campaign.Days'),198);
   await key(49,110);
   await wait(()=>frame.blackBattleCursor(run.rgb,{x:0,y:0}),'N starts the forced battle');
@@ -403,6 +402,8 @@ async function testNative(){
     {id:'tunnel-return',title:'Возвращение через подземный ход',seed:36,hero:{leadership:10000,heading:true},
       army:{active:[{species:0,count:100}],reserve:[],enemyGrace:0},
       calendar:{days:200,extraDays:0},location:{island:1,position:{x:10,y:26}},view:{kind:'world'},
+      // Keep fog off the right edge of the guard at (12,26) in the initial frame.
+      progress:{discovery:{1:{13:{25:true,26:true,27:true}}}},
       world:{map:{1:{9:{25:0},10:{24:0,25:0,26:0,27:0},11:{26:0,45:0},12:{26:0,45:0}}},
         underground:{1:{1:{x:9,y:25},2:{x:11,y:45}}},wanderingArmies:{1:{...armySlots(),
           1:{x:12,y:26,species:[0,1,100,100,100],counts:[20,20,0,0,0]}}}}},
