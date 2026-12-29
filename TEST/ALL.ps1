@@ -116,9 +116,13 @@ for module in (capstone, unicorn):
             print(module.__name__, file.relative_to(root), sha256(file.read_bytes()).hexdigest())
 '@
             if ($LASTEXITCODE -ne 0) { throw 'Unable to identify the Pascal test runtime.' }
+            # Git for Windows extends PATH in hooks. Identify the programs used by
+            # the tests, including the pwsh that the Python host starts by name.
+            $childPwsh = (Get-Command pwsh -CommandType Application | Select-Object -First 1).Source
             $runtimeKey = @($pythonRuntime) + @(
-                $env:PATH, $env:PYTHONPATH, $env:PYTHONHOME, $PSVersionTable.GitCommitId,
-                (Get-FileHash -LiteralPath $python).Hash, (Get-FileHash -LiteralPath $env:KB2_DOSBOX).Hash,
+                $env:PYTHONPATH, $env:PYTHONHOME, $PSVersionTable.GitCommitId,
+                $pwsh, $childPwsh, (Get-FileHash -LiteralPath $childPwsh).Hash,
+                $python, (Get-FileHash -LiteralPath $python).Hash, (Get-FileHash -LiteralPath $env:KB2_DOSBOX).Hash,
                 (Get-FileHash -LiteralPath $PSCommandPath).Hash
             )
             $cache = (New-Item -ItemType Directory -Path (Join-Path $env:KB2_TEST_WORK 'ALL-CACHE') -Force).FullName
@@ -138,15 +142,23 @@ for module in (capstone, unicorn):
             $nativeInputs = @('BUILD.BAT', 'CHANGELOG.md', 'SRC', 'PASCAL', 'TEST/HOST/state.py', 'TEST/HOST/dos.ps1', 'TEST/SEMANTIC.cjs', 'TEST/VERSION.ps1', 'WEB/save-files.js', 'WEB/prepare-page.cjs',
                 'RELEASE/dosbox-x.json', 'TOOLS', 'WEB/dev-game.ps1', 'WEB/game-bundle.cjs', 'WEB/assets/classic.jsdos',
                 'WEB/package.json', 'WEB/package-lock.json', 'WEB/runtime/vendor')
-            $nativeRuntime = $runtimeKey + @((Get-FileHash -LiteralPath $node).Hash, $env:NODE_OPTIONS, $env:NODE_PATH,
+            $nativeRuntime = $runtimeKey + @($node, (Get-FileHash -LiteralPath $node).Hash, $env:NODE_OPTIONS, $env:NODE_PATH,
                 (Get-FileHash -LiteralPath $campaign).Hash) + $jsDependencies
             $nativeResult = Join-Path $cache ((Get-TestKey $nativeInputs $nativeRuntime) + '.native')
             if ((Test-Path -LiteralPath $nativeResult -PathType Leaf) -and (Get-Content -LiteralPath $nativeResult -Raw) -ceq 'PASS') {
                 Write-Host 'PASS native snapshot scenarios (cached)'
             } else {
                 if (!$built) { Invoke-Checked $pwsh @('-NoProfile', '-File', 'WEB/dev-game.ps1') }
-                Invoke-Checked $pwsh @('-NoProfile', '-File', 'TEST/VERSION.ps1', '-Work', (Join-Path $workspace 'version'))
-                Invoke-Checked $node @('TEST/SEMANTIC.cjs', '--native', '--base', $campaign)
+                # VERSION rebuilds a private copy. SEMANTIC reads the original build.
+                $version = Start-ThreadJob {
+                    $ErrorActionPreference = 'Stop'
+                    & (Join-Path $using:checkout 'TEST/VERSION.ps1') -Work (Join-Path $using:workspace 'version')
+                }
+                try {
+                    Invoke-Checked $node @('TEST/SEMANTIC.cjs', '--native', '--base', $campaign)
+                } finally {
+                    Receive-Job -Job $version -Wait -AutoRemoveJob -ErrorAction Stop
+                }
                 Write-TestResult $nativeResult 'PASS'
             }
         } finally { Pop-Location }

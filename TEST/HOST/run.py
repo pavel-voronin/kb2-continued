@@ -1,7 +1,7 @@
 """Run short independent module tests and report only their actual coverage."""
 
 import argparse
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from config import WORKERS
 import hashlib
 import inspect
@@ -350,7 +350,7 @@ def run_batch(job):
 
 
 # Keep partitions independent of machine size so cache entries survive CPU changes.
-PARTS = {"RSPACK": 6, "KBMAP": 2, "KBGEN": 2}
+PARTS = {"RSPACK": 6, "KBSAVE": 3, "KBMAP": 2, "KBMUSIC": 2, "KBGEN": 2}
 
 
 def run(modules=None, record=False):
@@ -535,8 +535,20 @@ if __name__ == "__main__":
         action="store_true",
         help="Development only: allow incomplete coverage",
     )
+    parser.add_argument(
+        "--scenarios", action="store_true", help="Run WORLD and COMBAT alongside the module tests"
+    )
     args = parser.parse_args()
-    report = run(args.module, record=args.record)
+    if args.scenarios:
+        import scenarios
+
+        # prepare.py has finished. The DOS scenarios use their own SCENES directory.
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            composed = pool.submit(scenarios.run)
+            report = run(args.module, record=args.record)
+            composed.result()
+    else:
+        report = run(args.module, record=args.record)
     failed = any(r["status"] == "fail" for r in report["tests"])
     if args.require_complete or not args.allow_coverage_gaps:
         if not report["complete"]:

@@ -21,6 +21,26 @@ class CacheTests(unittest.TestCase):
         moved = function("\n\n\ndef f(x):\n    return x + 1\n", "moved.py")
         self.assertEqual(signature(first), signature(moved))
 
+    def test_buffered_coverage_matches_immediate_probes(self):
+        from cases import ready
+        from resources import load, pcx
+        from runtime import UnitVM
+
+        vm = UnitVM("RSPACK")
+        image = pcx(96, 60)
+        vm.fixture()
+        ready(vm, load(vm, image))
+        buffered = vm.hits.copy()
+        point, count = buffered.most_common(1)[0]
+        self.assertGreater(count, 128)
+
+        vm.fixture()
+        seen = []
+        vm.entry_probes[point] = lambda host: seen.append(host.hits[point])
+        ready(vm, load(vm, image))
+        self.assertEqual(seen, list(range(1, count + 1)))
+        self.assertEqual(vm.hits, buffered)
+
     def test_independent_coverage_slots(self):
         def build(module, statements):
             parser = Pascal(f"program P; begin {statements} end.", module + ".PAS").parse()

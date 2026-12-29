@@ -471,7 +471,8 @@ async function testNative(){
   try{
     const selected=process.argv.includes('--case')?process.argv[process.argv.indexOf('--case')+1].split(','):cases.map(c=>c.id);
     const pending=cases.filter(item=>selected.includes(item.id));
-    const parallel=Math.min(3,os.availableParallelism());
+    const cpus=os.availableParallelism();
+    const parallel=Math.min(cpus,6,Math.max(3,Math.floor(cpus/2)));
     async function runCase(item){
       const file=path.join(temporary,item.id+'.recipe.json');
       fs.writeFileSync(file,JSON.stringify({version:1,...item}));

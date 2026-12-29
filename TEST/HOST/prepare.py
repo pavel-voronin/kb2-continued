@@ -23,17 +23,28 @@ function UBranch(Yes, No: word; Value: boolean): boolean;
 procedure UMark(Kind: word; P: pointer);
 procedure UAwait;
 implementation
+var HitBuffer: record
+ Used, Limit: word;
+ Points: array[0..127] of word;
+end;
 procedure UHit(Id: word);
 begin asm
  pushf
  pusha
+ mov bx, Id
+ mov di, HitBuffer.Used
+ mov word ptr HitBuffer.Points[di], bx
+ add di, 2
+ mov HitBuffer.Used, di
+ cmp di, HitBuffer.Limit
+ jb @Done
  push ds
  push es
- mov ax, $f120
- mov bx, Id
+ mov ax, $f121
  int $f0
  pop es
  pop ds
+@Done:
  popa
  popf
 end end;
@@ -46,6 +57,10 @@ procedure UMark(Kind: word; P: pointer);
 begin asm mov ax, Kind; les bx, P; int $f0 end end;
 procedure UAwait;
 begin asm mov ax, $f140; int $f0 end end;
+begin
+ HitBuffer.Used := 0;
+ HitBuffer.Limit := SizeOf(HitBuffer.Points);
+ UMark($f13A, @HitBuffer);
 end.
 """
 IO = """unit UIO;

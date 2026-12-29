@@ -16,6 +16,10 @@ from state import Game, Creature as Creature, Battle as Battle, TYPES as TYPES
 import unicorn as uc
 
 INDEX = json.loads((WORK / "UNIT/INDEX.json").read_text(encoding="utf-8"))
+# UCov registers a record via UMark($F13A). Its first two words hold the
+# used size and flush limit in bytes, followed by 128 Pascal point IDs.
+HIT_BUFFER_SLOT = 10
+HIT_BUFFER_BYTES = 128 * 2
 SCALARS = {
     "byte": 2,
     "shortint": 2,
@@ -204,14 +208,31 @@ class UnitVM(VM):
             )
             self.asm_previous = None
 
+    def flush_hits(self):
+        address = self.addresses.get(HIT_BUFFER_SLOT)
+        if address is None:
+            return
+        address = address[0]
+        size = self.word(address)
+        if size:
+            if size > HIT_BUFFER_BYTES or size % 2:
+                raise RuntimeError("Invalid Pascal coverage buffer size")
+            self.hits.update(memoryview(self.read(address + 4, size)).cast("H"))
+            self.cpu.mem_write(address, b"\0\0")
+
     def interrupt(self, cpu, number, user):
         ax = self.r("ax")
         if number == 0xF0:
-            if ax == 0xF120:
+            if ax in (0xF120, 0xF121):
                 if time.process_time() > self.execution_deadline:
                     self.stop("budget")
                     return
-                self.hits[self.r("bx")] += 1
+                if ax == 0xF121:
+                    self.flush_hits()
+                else:
+                    self.hits[self.r("bx")] += 1
+                if not self.entry_probes:
+                    return
                 probe = self.entry_probes.get(self.r("bx"))
                 if probe:
                     probe(self)
@@ -219,7 +240,7 @@ class UnitVM(VM):
             if ax == 0xF122:
                 self.finish_assembly_edge(self.r("cs") * 16 + self.r("ip") - 12)
                 return
-            if 0xF130 <= ax <= 0xF139:
+            if 0xF130 <= ax <= 0xF13A:
                 self.addresses[ax - 0xF130] = (self.r("es") * 16 + self.r("bx"), 0)
                 return
             if ax == 0xF140:
@@ -386,6 +407,11 @@ class UnitVM(VM):
         self.pending = None
         deadline = time.process_time() + seconds
         self.execution_deadline = deadline
+        # A probe must run at the instruction it observes, before the guest continues.
+        if HIT_BUFFER_SLOT in self.addresses:
+            limit = 2 if self.entry_probes else HIT_BUFFER_BYTES
+            address = self.addresses[HIT_BUFFER_SLOT][0]
+            self.cpu.mem_write(address + 2, struct.pack("<H", limit))
         for _ in range(20000):
             if time.process_time() > deadline:
                 self.pending = {"kind": "budget"}
@@ -397,6 +423,8 @@ class UnitVM(VM):
                 )
             except uc.UcError as error:
                 self.pending = {"kind": "cpu-error", "error": str(error)}
+            # Include a partial batch before a dependency, an early stop or return.
+            self.flush_hits()
             if self.pending is None:
                 self.pending = {"kind": "budget"}
             if self.pending["kind"] != "dependency":

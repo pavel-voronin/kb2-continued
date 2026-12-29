@@ -15,13 +15,10 @@ try {
     if ($LASTEXITCODE -ne 0) {throw 'Unit harness checks failed'}
     $kb2Arguments=@('TEST/HOST/run.py')
     if ($Module.Count) {$kb2Arguments+=@('--module');$kb2Arguments+=$Module}
+    else { $kb2Arguments+='--scenarios' }
     if ($RequireComplete) {$kb2Arguments+='--require-complete'}
     & $Python @kb2Arguments
     if ($LASTEXITCODE -ne 0) {throw 'Unit tests failed'}
-    if (-not $Module.Count) {
-        & $Python TEST/HOST/scenarios.py
-        if ($LASTEXITCODE -ne 0) {throw 'Composed scenarios failed'}
-    }
     exit $LASTEXITCODE
 } finally {
     Pop-Location
