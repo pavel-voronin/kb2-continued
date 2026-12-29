@@ -612,7 +612,7 @@ def cases(module):
                 g.Runtime.RegrowthPosition.X = 30
                 g.Runtime.RegrowthPosition.Y = 30
                 g.Runtime.RegrowthCountdown = 1
-                g.World.GenerationX = 31
+                g.Campaign.Hero.X = g.World.GenerationX = 31
                 g.World.GenerationY = 30
                 for land, slot, x, y in ((0, 2, 30, 30), (4, 2, 25, 25), (4, 7, 30, 30)):
                     army = g.Campaign.WanderingArmies[land][slot]

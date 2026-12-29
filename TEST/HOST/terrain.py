@@ -112,7 +112,159 @@ def cases(module):
 
             yield Case(f"arrival.restore-command-{actor}", arrival)
 
+        for reason in ("hero", "target", "other-island", "army-item"):
+            def occupied(v, reason=reason):
+                g = v.fixture()
+                c = g.Campaign
+                c.Island = 1 if reason == "other-island" else 5
+                g.Runtime.RegrowthPosition.X, g.Runtime.RegrowthPosition.Y = 30, 29
+                g.Runtime.RegrowthCountdown = 1
+                if reason in ("hero", "other-island"):
+                    c.Hero.Y = 29
+                if reason in ("target", "other-island"):
+                    g.World.GenerationY = 29
+                if reason == "army-item":
+                    a = c.WanderingArmies[4][20]
+                    a.X, a.Y = 30, 29
+                    c.Map[4][30][29] = 5
+                    v.cpu.mem_write(v.addresses[5][0] + 104, bytes([9]))
+                v.set_game(g)
+                ready(v, v.invoke("RegrowMountain"))
+                after = v.game()
+                if reason == "other-island":
+                    assert after.Campaign.Map[4][30][29] == 80
+                    assert after.Runtime.RegrowthCountdown == 0
+                else:
+                    assert bytes(after.Campaign) == bytes(c)
+                    assert after.Runtime.RegrowthCountdown == 1
+                    if reason == "army-item":
+                        assert v.read(v.addresses[5][0] + 104, 1) == bytes([9])
+
+            yield Case(f"regrow.defer-{reason}", occupied)
+
+        for tile in (0, 4, 12, 23, 28, 48, 14, 5):
+            def regrow(v, tile=tile):
+                g = v.fixture()
+                c = g.Campaign
+                c.Island = 5
+                c.Map[4][30][29] = tile
+                g.Runtime.RegrowthPosition.X, g.Runtime.RegrowthPosition.Y = 30, 29
+                g.Runtime.RegrowthCountdown = 1
+                if tile == 14:
+                    c.Flags.ShipOwned = True
+                    c.ShipIsland, c.Ship.X, c.Ship.Y, c.ShipBackground = 5, 30, 29, 48
+                elif tile == 5:
+                    a = c.WanderingArmies[4][20]
+                    a.X, a.Y = 30, 29
+                elif tile in (12, 28):
+                    p = g.World.WizardPosition if tile == 12 else g.World.MagePosition
+                    p.X, p.Y = 30, 29
+                elif tile == 23:
+                    c.HiddenSpellIsland = 5
+                    c.HiddenSpellPosition.X, c.HiddenSpellPosition.Y = 30, 29
+                v.set_game(g)
+                v.real.add("AbandonShip")
+                ready(v, v.invoke("RegrowMountain"))
+                after = v.game()
+                if tile in (12, 23, 28):
+                    assert bytes(after.Campaign) == bytes(c)
+                    assert after.Runtime.RegrowthCountdown == 1
+                    assert after.Runtime.RegrowthPosition.X == 30
+                else:
+                    assert after.Campaign.Map[4][30][29] == 80
+                    assert after.Runtime.RegrowthPosition.X == 100
+                    assert not after.Campaign.Flags.ShipOwned
+                    assert after.Campaign.WanderingArmies[4][20].X == 255
+
+            yield Case(f"regrow.tile-{tile}", regrow)
+
     if module == "KBAPP":
+        def flooded_mountain(v, sand=False, parked=False):
+            g = v.fixture()
+            c = g.Campaign
+            c.Island, c.ExtraDays = 5, 20
+            c.Stonecutters, c.Diggers, c.Carpenters = 2, 2, 1
+            c.Hero.X, c.Hero.Y = 29, 28
+            g.Runtime.HeroOnShip = c.Flags.ShipOwned = True
+            m = c.Map[4]
+            # Water west of the mountain already has three connections.
+            m[28][28], m[29][28], m[30][28] = 56, 55, 80
+            m[29][27], m[29][29], m[30][27], m[30][29] = 58, 57, 52, 52
+            m[31][28] = 32 if sand else 48
+            for x in range(5):
+                for y in range(5):
+                    m[x][y] = 63 - 8 * (x == 4) - 2 * (y == 4)
+            m[5][4] = 80
+            g.World.WizardPosition.X, g.World.WizardPosition.Y = 20, 20
+            g.World.MagePosition.X, g.World.MagePosition.Y = 22, 22
+            m[20][20], m[22][22] = 12, 28
+            v.set_game(g)
+            v.real.update({"WorkersMenu", "SeaVoyage", "EnterIsland", "PlaceRoamingObject", "MoveRoamer",
+                           "LeaveMageTile", "RegrowMountain", "AdvanceNearbyRoamers", "LocateViewportBuffer",
+                           "FindWanderingArmy", "PrepareRoamerStep", "ApplyRoamerStep", "EncounterLanding",
+                           "PlaceShip", "BoardShip", "BoardShipAt", "AbandonShip"})
+
+            def command(scan, keys=()):
+                v.scans.append(scan)
+                ready(v, v.invoke("WaitForCommand", keys=keys))
+                for name in ("DispatchCommand", "UpdateHeroFacing", "ResolveMovement", "AdvanceAdventureTime"):
+                    ready(v, v.invoke(name))
+                return v.game()
+
+            def banks(state):
+                tiles = state.Campaign.Map[4]
+                return tiles[29][28], tiles[30][27], tiles[30][29], tiles[31][28]
+
+            # Cut and dig east. Either build a bridge and sail or repeat the work.
+            answers = [49, (77,), 53, 52, (77,)] if sand else [52, (77,), 51, (77,), 53]
+            cut = command(17, [52, (77,), 51, (77,), *answers, 27])
+            assert cut.Campaign.Map[4][30][28] == 0 and cut.Runtime.RegrowthCountdown == 5
+            dug = command(17)
+            assert dug.Campaign.Map[4][30][28] == (55 if sand else 63)
+            assert banks(dug) == (63, 54, 53, 32 if sand else 52)
+            if sand:
+                assert command(17).Campaign.Map[4][30][28] == 4
+                voyage = command(49).Campaign
+                assert (voyage.Hero.X, voyage.Hero.Y, voyage.Map[4][30][28]) == (3, 3, 40)
+                command(33)
+                first = command(33)
+                command(81)
+                second = command(17)
+                assert second.Campaign.Map[4][5][4] == 0 and second.Campaign.Stonecutters == 0
+                for _ in range(5):
+                    last = command(33)
+                # A pending first mountain must not block the next timer.
+                result = (first.Campaign.Map[4][30][28], first.Runtime.RegrowthPosition.X,
+                          first.Runtime.RegrowthCountdown, second.Runtime.RegrowthPosition.X,
+                          second.Runtime.RegrowthCountdown, last.Campaign.Map[4][5][4])
+                assert result == (80, 100, 0, 5, 5, 80), result
+                assert banks(first) == (55, 52, 52, 32)
+                assert last.Runtime.RegrowthCountdown == 0 and last.Runtime.RegrowthPosition.X == 100
+                return
+
+            wait = command(71 if parked else 33)
+            if parked:
+                assert not wait.Runtime.HeroOnShip and wait.Campaign.ShipBackground == 63
+            for _ in range(3):
+                first = command(33)
+            assert first.Campaign.Map[4][30][28] == 80 and first.Runtime.RegrowthCountdown == 0
+            aboard = command(81) if parked else first
+            assert aboard.Runtime.HeroOnShip and aboard.Campaign.Flags.ShipOwned
+            assert command(17).Campaign.Map[4][30][28] == 0
+            again = command(17)
+            voyage = command(49).Campaign
+            # A duplicate east bit changes water 63 to forest 71 and disables N.
+            result = (banks(aboard), banks(again), voyage.Hero.X, voyage.Hero.Y)
+            assert result == ((55, 52, 52, 48), (63, 54, 53, 52), 3, 3), result
+            assert again.Campaign.Map[4][30][28] == 63 and again.Campaign.Diggers == 0
+            if parked:
+                assert first.Campaign.Map[4][29][28] == 14 and first.Campaign.ShipBackground == 55
+                assert not first.Runtime.HeroOnShip and first.Campaign.Flags.ShipOwned
+
+        yield Case("regrow.sand-next-mountain", lambda v: flooded_mountain(v, sand=True))
+        yield Case("regrow.dig-twice-voyage", flooded_mountain)
+        yield Case("regrow.dig-twice-parked-ship", lambda v: flooded_mountain(v, parked=True))
+
         def flooded_dwelling(v, hidden):
             g = v.fixture()
             c = g.Campaign
@@ -190,3 +342,162 @@ def cases(module):
 
         yield Case("dig.dwelling-all-banks-after-save", lambda v: flooded_dwelling(v, True))
         yield Case("dig.open-all-banks-after-save", lambda v: flooded_dwelling(v, False))
+
+        for item in (0, 9, 10):
+            def dwelling_army(v, item=item):
+                g = v.fixture()
+                c = g.Campaign
+                c.Island, c.Difficulty, c.EnemyGrace = 5, 3, 3
+                c.MagicPower, c.WizardRelations[4], c.Stonecutters = 2, 1, 1
+                c.Hero.X, c.Hero.Y = 29, 28
+                g.World.WizardPosition.X, g.World.WizardPosition.Y = 28, 27
+                g.World.MagePosition.X, g.World.MagePosition.Y = 15, 15
+                m = c.Map[4]
+                m[28][27], m[15][15], m[30][28] = 12, 28, 80
+                for island in c.Dwellings:
+                    for d in island:
+                        d.Species = 24
+                d = c.Dwellings[4][0]
+                d.Species, d.X, d.Y = 17, 30, 29
+                for slot, (x, y) in enumerate(((30, 29), (40, 40))):
+                    a = c.WanderingArmies[4][slot]
+                    a.X, a.Y, a.Counts[0] = x, y, 10
+                    a.Species[:] = [0, 100, 100, 100, 100]
+                    m[x][y] = 5
+                v.set_game(g)
+                # Keep a second known army on a treasure as a control.
+                items = bytes(84) + bytes([item, 10]) + bytes(19)
+                v.cpu.mem_write(v.addresses[5][0], items)
+                v.cpu.mem_write(v.addresses[9][0] + 12, bytes([2]))
+                # On the fifth command the wizard appears north of the hero.
+                v.cpu.mem_write(v.addresses[2][0], (15022).to_bytes(4, "little"))
+                common = {"RefreshDwellings", "RevealDwelling", "MoveRoamer", "PlaceRoamingObject",
+                          "LeaveMageTile", "FindWanderingArmy", "RevealNearbyTiles", "LocateViewportBuffer"}
+                v.real.update(common | {"WorkersMenu", "WizardVisit", "PaymentFailed", "RegrowMountain",
+                                        "AdvanceNearbyRoamers", "PrepareRoamerStep", "ApplyRoamerStep",
+                                        "PrepareSave", "WriteCampaign"})
+
+                def command(scan, keys=()):
+                    v.scans.append(scan)
+                    ready(v, v.invoke("WaitForCommand", keys=keys))
+                    for name in ("DispatchCommand", "UpdateHeroFacing", "ResolveMovement", "AdvanceAdventureTime"):
+                        ready(v, v.invoke(name))
+                    return v.game()
+
+                # Change only the reference map below. The VM runs the entire sequence.
+                m[28][27], m[15][15] = 0, 0
+                army = c.WanderingArmies[4][0]
+
+                def check(known):
+                    state = v.game()
+                    actual = state.Campaign
+                    assert (actual.Island, actual.Hero.X, actual.Hero.Y) == (5, 29, 28)
+                    for actor, p in ((12, state.World.WizardPosition), (28, state.World.MagePosition)):
+                        assert actual.Map[4][p.X][p.Y] == actor
+                        actual.Map[4][p.X][p.Y] = 0
+                    assert bytes(actual.Map) == bytes(c.Map)
+                    assert bytes(actual.WanderingArmies) == bytes(c.WanderingArmies)
+                    assert v.read(v.addresses[5][0], 105) == items
+                    assert v.read(v.addresses[9][0], 15) == bytes(12) + bytes([known, 0, 0])
+
+                cut = command(17, [52, (77,), 50, 27])
+                assert cut.Campaign.Stonecutters == 0 and cut.Runtime.RegrowthCountdown == 5
+                m[30][28] = 0
+                check(3)
+                for _ in range(3):
+                    command(33)
+                visit = command(72)
+                assert visit.Campaign.MagicPower == 3 and visit.Campaign.Gold == c.Gold - 5000
+                assert visit.Runtime.RegrowthCountdown == 1
+                m[30][29], m[30][28], army.Y = 8, 5, 28
+                check(3)
+                turn = command(33)
+                if not item:
+                    m[30][28], army.X = 80, 255
+                known = 3 if item else 2
+                assert turn.Runtime.RegrowthCountdown == int(bool(item))
+                assert turn.Runtime.RegrowthPosition.X == (30 if item else 100)
+                check(known)
+                command(31)
+                check(known)
+                saved = v.disk["KB2.DAT"]
+
+                # Continue the saved game in a fresh session, end the week and exit.
+                v.fixture()
+                v.disk["KB2.DAT"] = saved
+                v.real.update(common | {"StartupMenu", "ReadCampaign", "PrepareLoadedCampaign",
+                                        "EndWeek", "RelocateArmy"})
+                # Select the fifth island and five nonempty stacks for the reinforcement.
+                v.cpu.mem_write(v.addresses[2][0], (30).to_bytes(4, "little"))
+                weeks = []
+
+                def field(vm, args):
+                    weeks.append(vm.game().Campaign.Weeks)
+                    if len(weeks) == 2:
+                        new = c.WanderingArmies[4][2 if item else 0]
+                        m[56][22], new.X, new.Y = 5, 56, 22
+                        new.Species[:] = [4, 10, 1, 0, 10]
+                        new.Counts[:] = [142, 16, 125, 500, 16]
+                    check(known)
+                    return 0
+
+                v.responses["DrawAdventureField"] = field
+                v.scans.extend([28, 18, 1, 1, 68, 21, 49])
+                ready(v, v.invoke("RunGame", keys=[27]))
+                assert weeks == [100, 99]
+
+            yield Case(f"regrow.revealed-army-save-reinforce-{item}", dwelling_army)
+
+        for actor, item in ((12, 0), (28, 0), (23, 0), (5, 9), (5, 10)):
+            def release(v, actor=actor, item=item):
+                g = v.fixture()
+                c = g.Campaign
+                c.Island, c.Difficulty = 5, 3
+                g.Runtime.RegrowthCountdown = 1
+                g.Runtime.RegrowthPosition.X, g.Runtime.RegrowthPosition.Y = 30, 29
+                c.Map[4][30][29] = actor
+                for code, p, far in ((12, g.World.WizardPosition, 15), (28, g.World.MagePosition, 20)):
+                    p.X, p.Y = (30, 29) if actor == code else (far, far)
+                    c.Map[4][p.X][p.Y] = code
+                if actor in (12, 28):
+                    # Keep the visitor in place until the player opens the dialog.
+                    for x in (29, 30, 31):
+                        for y in (28, 29, 30):
+                            if (x, y) not in ((30, 29), (30, 30)):
+                                c.Map[4][x][y] = 64
+                if actor == 23:
+                    c.HiddenSpellIsland = 5
+                    c.HiddenSpellPosition.X, c.HiddenSpellPosition.Y = 30, 29
+                if item:
+                    army = c.WanderingArmies[4][20]
+                    army.X, army.Y, army.Counts[0] = 30, 29, 3
+                    v.cpu.mem_write(v.addresses[5][0] + 104, bytes([item]))
+                v.set_game(g)
+                v.real.update({"RegrowMountain", "RitualGuardianVisit", "WizardVisit", "BlackMage",
+                               "MoveRoamer", "LeaveMageTile", "PlaceRoamingObject", "EncounterLanding",
+                               "AdvanceNearbyRoamers", "ApplyRoamerStep", "PrepareRoamerStep",
+                               "LocateViewportBuffer", "FindWanderingArmy"})
+
+                def command(scan, answer=()):
+                    v.scans.append(scan)
+                    v.scans.extend(answer)
+                    ready(v, v.invoke("WaitForCommand", keys=[27]))
+                    for name in ("DispatchCommand", "ResolveMovement", "AdvanceAdventureTime"):
+                        ready(v, v.invoke(name))
+                    return v.game()
+
+                first = command(33)
+                assert first.Campaign.Map[4][30][29] == actor and first.Runtime.RegrowthCountdown == 1
+                if item:
+                    # The army follows the hero and uncovers the item.
+                    moved = command(80)
+                    assert moved.Campaign.Hero.Y == 31 and moved.Campaign.WanderingArmies[4][20].Y == 30
+                    assert v.read(v.addresses[5][0] + 104, 1) == bytes(1)
+                else:
+                    moved = command(72, {12: (), 28: (1,), 23: (21,)}[actor])
+                assert moved.Campaign.Map[4][30][29] == item
+                last = command(33)
+                assert last.Campaign.Map[4][30][29] == (item or 80)
+                assert last.Runtime.RegrowthCountdown == int(bool(item))
+
+            yield Case(f"regrow.after-encounter-{actor}-{item}", release)

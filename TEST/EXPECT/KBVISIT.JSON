@@ -3213,7 +3213,12 @@
     "phase": "ready",
     "exit_code": null,
     "output": "",
-    "state_delta": {},
+    "state_delta": {
+      "Runtime.ShoreTile": 95,
+      "Runtime.RegrowthPosition.X": 100,
+      "Runtime.RegrowthCountdown": 0,
+      "Campaign.Map.sha256": "822c00a50b202e8508e88eefddd23cbf01e73d2c15803c5fb8a15ec66f8ba243"
+    },
     "buffers": {},
     "disk": {},
     "effects": [],

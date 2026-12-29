@@ -247,8 +247,13 @@ var
 begin
   Dec(Game.Runtime.RegrowthCountdown);
   if Game.Runtime.RegrowthCountdown = 0 then
-    if (Game.Runtime.RegrowthPosition.X = Game.World.GenerationX)
-      and (Game.Runtime.RegrowthPosition.Y = Game.World.GenerationY) then Inc(Game.Runtime.RegrowthCountdown)
+    if ((Game.Campaign.Island = 5) and
+      (((Game.Runtime.RegrowthPosition.X = Game.World.GenerationX)
+        and (Game.Runtime.RegrowthPosition.Y = Game.World.GenerationY)) or
+       ((Game.Runtime.RegrowthPosition.X = Game.Campaign.Hero.X)
+        and (Game.Runtime.RegrowthPosition.Y = Game.Campaign.Hero.Y))))
+      or not (Game.Campaign.Map[5, Game.Runtime.RegrowthPosition.X, Game.Runtime.RegrowthPosition.Y]
+        in [0, 4, 5, 14, 32..63]) then Inc(Game.Runtime.RegrowthCountdown)
     else
     begin
       if Game.Campaign.Map[5, Game.Runtime.RegrowthPosition.X, Game.Runtime.RegrowthPosition.Y] = 14 then AbandonShip;
@@ -258,12 +263,17 @@ begin
         Slot := FindWanderingArmy(5, Game.Runtime.RegrowthPosition.X, Game.Runtime.RegrowthPosition.Y);
         if Slot >= 0 then
         begin
+          if ArmyItems[5, Slot] <> 0 then
+          begin
+            Inc(Game.Runtime.RegrowthCountdown);
+            Exit;
+          end;
           Game.Campaign.WanderingArmies[5, Slot].X := 255;
-          ArmyItems[5, Slot] := 0;
           Exclude(KnownArmies[5], Slot);
         end;
       end;
 
+      DisconnectShore(5, Game.Runtime.RegrowthPosition.X, Game.Runtime.RegrowthPosition.Y);
       Game.Runtime.ShoreTile := 80;
       if (Game.Campaign.Map[5, Game.Runtime.RegrowthPosition.X, Game.Runtime.RegrowthPosition.Y - 1] > 79)
         and (Game.Campaign.Map[5, Game.Runtime.RegrowthPosition.X, Game.Runtime.RegrowthPosition.Y - 1] < 96) then
