@@ -131,7 +131,7 @@ begin
   if Game.Runtime.LastScan = 27 then Exit;
   Val(Chr(Game.Runtime.LastScan), Island, Game.World.GenerationLimit);
   if PaymentFailed(5000) then Exit;
-  if Game.Campaign.Flags.ShipOwned then Game.Campaign.ShipIsland := Game.Campaign.Island;
+  if Game.Runtime.HeroOnShip then EncounterLanding;
   EnterIsland(Island);
 
   if Game.Campaign.UnlockedIslands + 1 = Island then Game.Campaign.UnlockedIslands := Island;

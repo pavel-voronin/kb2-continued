@@ -103,6 +103,82 @@ def cases(module):
         yield Case("week.frame-after-gold", weekly)
 
     if module == "KBMAGIC":
+        for space in ("adjacent", "far", "none"):
+            def town_arrival(v, space=space):
+                g = v.fixture()
+                c = g.Campaign
+                c.VisitedTowns[0].Island = c.VisitedTowns[0].Slot = 1
+                c.Scrolls[3] = 1
+                for col in c.Map[0]:
+                    col[:] = [63] * 66
+                c.Map[0][8][8] = 7
+                c.Map[0][9][9] = 10
+                c.Map[0][30][30] = 0
+                if space != "none":
+                    c.Map[0][6][8] = 0
+                if space == "adjacent":
+                    c.Map[0][7][9] = 0
+                v.set_game(g)
+                v.scans.extend([5, 28])
+                ready(v, v.invoke("AdventureMagic", instructions=30_000_000, seconds=18))
+                after = v.game().Campaign
+                expected = {"adjacent": (7, 9), "far": (6, 8), "none": (30, 30)}
+                assert (after.Hero.X, after.Hero.Y) == expected[space]
+                assert after.Scrolls[3] == int(space == "none")
+                assert bytes(after.Map) == bytes(c.Map)
+                assert any(n == "EnterIsland" for _, n, _ in v.calls) == (space != "none")
+
+            yield Case(f"town.safe-arrival-{space}", town_arrival)
+
+        for spaces in (1, 2):
+            def last_land(v, spaces=spaces):
+                g = v.fixture()
+                c = g.Campaign
+                c.VisitedTowns[0].Island, c.VisitedTowns[0].Slot = 2, 1
+                c.Scrolls[3] = 1
+                for col in c.Map[1]:
+                    col[:] = [63] * 66
+                c.Map[1][8][16] = 7
+                c.Map[1][7][15] = 0
+                if spaces == 2:
+                    c.Map[1][6][16] = 0
+                v.set_game(g)
+                v.real.update(name["name"] for owner, name in v.functions.values() if owner == "KBWORLD")
+                v.scans.extend([5, 28])
+                ready(v, v.invoke("AdventureMagic", instructions=30_000_000, seconds=18))
+                b = v.game().Campaign
+                assert b.Island == 2 and (b.Hero.X, b.Hero.Y) == (7, 15) and b.Scrolls[3] == 0
+                assert b.Map[1][7][15] == 0 and b.Map[1][8][16] == 7
+                assert not any(n == "ArrivalEncounter" for _, n, _ in v.calls)
+                if spaces == 2:
+                    assert b.Map[1][6][16] == 12
+
+            yield Case(f"town.last-land-{spaces}", last_land)
+
+        def same_coordinates(v):
+            g = v.fixture()
+            c = g.Campaign
+            c.VisitedTowns[0].Island, c.VisitedTowns[0].Slot = 2, 1
+            c.Scrolls[3] = 1
+            for col in c.Map[1]:
+                col[:] = [63] * 66
+            c.Map[1][8][16] = 7
+            # The two tunnel exits can take the roamers. The only other
+            # grass has the same coordinates as the hero on the first island.
+            for tunnel, y in zip(c.Underground[1], (7, 8)):
+                tunnel.X, tunnel.Y = 5, y
+                c.Map[1][5][y], c.Map[1][6][y] = 11, 0
+            c.Map[1][30][30] = 0
+            v.set_game(g)
+            v.real.update(name["name"] for owner, name in v.functions.values() if owner == "KBWORLD")
+            v.scans.extend([5, 28])
+            ready(v, v.invoke("AdventureMagic", instructions=30_000_000, seconds=18))
+            b = v.game().Campaign
+            assert b.Island == 2 and (b.Hero.X, b.Hero.Y) == (30, 30) and b.Scrolls[3] == 0
+            assert b.Map[1][30][30] == 0 and (b.Map[1][6][7], b.Map[1][6][8]) == (12, 28)
+
+        yield Case("town.same-coordinates-on-other-island", same_coordinates)
+
         def selection(v):
             preset(v, True)
             v.scans.append(1)

@@ -762,6 +762,68 @@ def cases(module):
                            for _, n, a in v.calls) == paid
 
             yield Case(f"contract-hint.active-{active}.gold-{gold}", contract_hint)
+        for aboard, background in ((False, 49), (True, 51), (True, 4)):
+            def travel_ship(v, aboard=aboard, background=background):
+                from runtime import UnitVM
+
+                g = preset(v)
+                c = g.Campaign
+                c.WizardRelations[0] = c.WizardRelations[1] = 2
+                c.Flags.ShipOwned = True
+                c.Ship.X, c.Ship.Y, c.ShipBackground = 30, 30, background
+                g.Runtime.HeroOnShip = aboard
+                if aboard:
+                    c.Ship.X, c.Ship.Y, c.ShipBackground = 22, 25, 59
+                c.Map[0][30][30] = background if aboard else 14
+                c.Map[1][30][30] = 10
+                if not aboard:
+                    c.Hero.X = 31
+                g.World.WizardPosition.X = g.World.GenerationX = 31
+                g.World.WizardPosition.Y = g.World.GenerationY = 29
+                c.Map[0][31][29] = 12
+                g.World.MagePosition.X, g.World.MagePosition.Y = 22, 23
+                c.Map[0][22][23] = 28
+                v.set_game(g)
+                v.real.update({"PaymentFailed", "EncounterLanding", "PlaceShip",
+                               "EnterIsland", "MoveRoamer", "LeaveMageTile",
+                               "PlaceRoamingObject", "RandomHeroLanding"})
+                if aboard:
+                    ready(v, v.invoke("WizardVisit", keys=[51, 27]))
+                    assert v.game().Runtime.HeroOnShip
+                    assert v.game().Campaign.Gold == c.Gold
+                    assert v.game().Campaign.Map[0][30][30] == background
+                for island in (2, 3):
+                    ready(v, v.invoke("WizardVisit", keys=[51, 48 + island]))
+                    state = v.game()
+                    assert state.Campaign.Island == island
+                    assert not state.Runtime.HeroOnShip
+                    assert state.Campaign.Map[0][30][30] == 14
+                    assert state.Campaign.Flags.ShipOwned
+                    assert state.Campaign.ShipBackground == background
+                    assert state.Campaign.Map[1][30][30] == 10
+
+                save = UnitVM("KBSAVE")
+                save.fixture()
+                save.set_game(state)
+                ready(save, save.invoke("PrepareSave"))
+                assert ready(save, save.invoke("WriteCampaign", True)) == 1
+                ready(save, save.invoke("ReadCampaign"))
+                loaded = save.game()
+                town = UnitVM("KBTOWN")
+                town.fixture()
+                target = loaded.Campaign.Towns[2][0]
+                loaded.World.GenerationX, loaded.World.GenerationY = target.X, target.Y
+                town.set_game(loaded)
+                town.real.add("AbandonShip")
+                ready(town, town.invoke("TownVisit", keys=[50, 27]))
+                after = town.game().Campaign
+                assert not after.Flags.ShipOwned
+                assert after.Map[1][30][30] == 10, "sale erased treasure"
+                assert after.Map[0][30][30] == background, "ship left on its first island"
+                assert after.ShipIsland == 1
+
+            yield Case(f"travel-ship.aboard-{aboard}.tile-{background}", travel_ship)
+
         for label, keys, gold, attempted, travelled in (
             ("cancel", [51, 27], 20000, False, False),
             ("locked-then-cancel", [51, 53, 27], 20000, False, False),
@@ -796,7 +858,7 @@ def cases(module):
                     assert list(args) == [2]
                     assert operations == ["payment"]
                     state = vm.game()
-                    assert state.Campaign.ShipIsland == 1
+                    assert state.Campaign.ShipIsland == 5
                     state.Campaign.Island = 2
                     vm.set_game(state)
                     operations.append("enter")
@@ -817,7 +879,7 @@ def cases(module):
                                       ["payment"] if attempted else [])
                 assert after.Gold == gold - (5000 if travelled else 0)
                 assert after.Island == (2 if travelled else 1)
-                assert after.ShipIsland == (1 if travelled else 5)
+                assert after.ShipIsland == 5
                 assert after.UnlockedIslands == (2 if travelled else 1)
                 assert after.HighestVisitedIsland == (2 if travelled else 1)
                 assert (after.Hero.X, after.Hero.Y) == (

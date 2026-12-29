@@ -85,11 +85,26 @@ end;
 
 procedure TownTeleport;
 label
-  Finished, LandingFound;
+  Finished;
 
 var
+  Count, Cursor, Island, X, Y: byte;
+
+function Landing: boolean;
+var
   DX, DY: shortint;
-  Count, Cursor: byte;
+begin
+  Landing := true;
+  for DX := -1 to 1 do
+    for DY := -1 to 1 do
+      if Game.Campaign.Map[Island, Game.World.GenerationX + DX, Game.World.GenerationY + DY] = 0 then
+      begin
+        X := Game.World.GenerationX + DX;
+        Y := Game.World.GenerationY + DY;
+        Exit;
+      end;
+  Landing := NearestTile(Island, Game.World.GenerationX, Game.World.GenerationY, X, Y, SafeGrass);
+end;
 
 begin
   Count := 0;
@@ -116,21 +131,24 @@ begin
     Game.Campaign.VisitedTowns[Cursor].Slot].Name]);
       if Game.Runtime.LastScan = 28 then
       begin
+          Island := Game.Campaign.VisitedTowns[Cursor].Island;
+          with Game.Campaign.Towns[Island, Game.Campaign.VisitedTowns[Cursor].Slot] do
+          begin
+            Game.World.GenerationX := X;
+            Game.World.GenerationY := Y;
+          end;
+          if not Landing then goto Finished;
           Dec(Game.Campaign.Scrolls[3]);
           Game.Runtime.MagicCastSucceeded := true;
-          EnterIsland(Game.Campaign.VisitedTowns[Cursor].Island);
-          Game.World.GenerationX := Game.Campaign.Towns[Game.Campaign.VisitedTowns[Cursor].Island,
-    Game.Campaign.VisitedTowns[Cursor].Slot].X;
-          Game.World.GenerationY := Game.Campaign.Towns[Game.Campaign.VisitedTowns[Cursor].Island,
-    Game.Campaign.VisitedTowns[Cursor].Slot].Y;
-
-          for DX := -1 to 1 do
-            for DY := -1 to 1 do
-              if Game.Campaign.Map[Game.Campaign.Island, Game.World.GenerationX + DX, Game.World.GenerationY + DY]
-    = 0 then goto LandingFound;
-LandingFound:
-          Game.Campaign.Hero.X := Game.World.GenerationX + DX;
-          Game.Campaign.Hero.Y := Game.World.GenerationY + DY;
+          EnterIsland(Island);
+          if not Landing then
+            { Последнее место занял волшебник. MoveRoamer повторит размещение на следующем ходу. }
+            case Game.Campaign.Map[Island, X, Y] of
+              12: Game.Campaign.Map[Island, X, Y] := 0;
+              28: LeaveMageTile(Island, Game.World.MagePosition);
+            end;
+          Game.Campaign.Hero.X := X;
+          Game.Campaign.Hero.Y := Y;
       end;
     until (Game.Runtime.LastScan = 1) or (Game.Runtime.LastScan = 28);
 Finished:

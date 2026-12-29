@@ -18656,7 +18656,6 @@
     "output": "",
     "state_delta": {
       "Campaign.HighestVisitedIsland": 5,
-      "Campaign.ShipIsland": 5,
       "Campaign.UnlockedIslands": 2,
       "World.WizardAge": 4,
       "Runtime.TextBuffer": [

@@ -11,7 +11,7 @@
     "KBCASTLE": "40781f0264b22f1bf6e976fd790ab3d3d097949a77f67434655f9854e9c514e3",
     "KBEVENTS": "4b0c21d25243a26f49088b098b2578be9fa6abd0c8a333961f191b8087e7bdfa",
     "KBGEN": "99c7d91911529ec0d6faf9f24edf270e535a036377c80958bdedae5f30e6e567",
-    "KBMAGIC": "34498e8f91149bfbf089a78c9ee395b5c475478ed35e0d5146f1a29876c5d6cb",
+    "KBMAGIC": "c58c4eb94c1281941db83d06e588cb16dc67148d3cae23b749032c96462b04df",
     "KBPLAYER": "81413a27c76c933f5e303e3374f0ee27d6b5369522780574dc9fd7727cde4d49",
     "KBSCROLL": "0deacc86198619c466bac0f8c98207322acbbd889c5a5566e934ea151c93ebc6",
     "KBSTART": "52ceb400399f79f9ce12394203789c7d1082afd1043a3a5019151b6b7b6cbec2",
@@ -19,7 +19,7 @@
     "KBTABLES": "0dd9208f92bd2ef150a767ece11337b112e900daed6e24af752fef46557d7048",
     "KBTOWN": "baa883bc467b50f21f9dd9a7681f298ac537d908b6b7757bf45e99d8e06932e5",
     "KBTYPES": "2ee1c73d93fb50edeff9dd01985c94f9b04fe0500f1bda3a5cb1972fb512e6cb",
-    "KBWIZARD": "b74497efae397c5b83b5ee63f6253ff30aba863d38b5ae3ae9c3381e36ba2c8c",
+    "KBWIZARD": "f154f0fa954af00720ad8597bfb4a850b5e71dc4bf43d9b4fe3402223ab7269d",
     "KBWORLD": "9f41eb8fb4e895c33ed66205f58dae1f1539fbced97ff82812778cf6715090a9"
   },
   "compiler": {
@@ -770,8 +770,8 @@
       "points": [
         {
           "module": "KBMAGIC",
-          "local_id": 286,
-          "line": 319,
+          "local_id": 306,
+          "line": 337,
           "shape": {
             "routine": "adventuremagic",
             "kind": "case-unmatched",

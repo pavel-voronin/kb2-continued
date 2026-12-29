@@ -729,6 +729,34 @@ def cases(module):
             a.Counts[:2] = [20, 0 if single else 20]
             c.Map[land][x][y] = 5
 
+        for seed, actor, blocked in ((1661, 12, False), (40644, 28, False), (5166, 12, True)):
+            def town_roamer(v, seed=seed, actor=actor, blocked=blocked):
+                g = arrivals(v)
+                c = g.Campaign
+                c.Scrolls[3] = 1
+                c.VisitedTowns[0].Island = c.VisitedTowns[0].Slot = 1
+                for x in range(66):
+                    for y in range(66):
+                        if min(x, y, 65 - x, 65 - y) < 5 or (blocked and 7 <= x <= 9 and 7 <= y <= 9):
+                            c.Map[0][x][y] = 48
+                c.Map[0][8][8] = 7
+                c.Map[0][7][9] = 48
+                v.set_game(g)
+                v.real.add("BlackMage")
+                v.scans.extend([5, 28, 1])
+                v.cpu.mem_write(v.addresses[2][0], seed.to_bytes(4, "little"))
+                after = map_command(v, 22)
+                b, w = after.Campaign, after.World
+                assert b.Gold == c.Gold and b.Scrolls[3] == 0, (b.Gold, b.Scrolls[3])
+                assert not any(n == "WizardVisit" for _, n, _ in v.calls)
+                assert (b.Hero.X, b.Hero.Y) == ((8, 6) if blocked else (7, 8)), (b.Hero.X, b.Hero.Y)
+                assert b.Map[0][b.Hero.X][b.Hero.Y] == 0 and b.Map[0][7][6 if blocked else 7] == actor
+                for tile, p in ((12, w.WizardPosition), (28, w.MagePosition)):
+                    assert b.Map[0][p.X][p.Y] == tile and bytes(b.Map[0]).count(tile) == 1
+                assert b.Map[0][15][15] == b.Map[0][20][20] == 0
+
+            yield Case(f"arrival.town-roamer-{seed}", town_roamer)
+
         def return_to_guard(v):
             g = arrivals(v)
             guard(g.Campaign, 33, 31)
