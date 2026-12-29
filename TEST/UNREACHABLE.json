@@ -8,7 +8,7 @@
     "KBBMAGIC": "bfccc2a626baa6ef7011b26fe9a89b67cb689866b65c471333aae06e5c5a3c57",
     "KBBTYPE": "bb6f5be164b353c3a2e1131701954680d93ddcc3d0b8958d007387f618f3b459",
     "KBCAL": "7446744f15730ed59f30809ebccd4db16f619d4787c3632399ffb6aa4ad80b7b",
-    "KBCASTLE": "40781f0264b22f1bf6e976fd790ab3d3d097949a77f67434655f9854e9c514e3",
+    "KBCASTLE": "014fbaa67e7ab70bfa911c99ad0395904e9aa041a8b5adcbb85380de24a6ca05",
     "KBEVENTS": "4b0c21d25243a26f49088b098b2578be9fa6abd0c8a333961f191b8087e7bdfa",
     "KBGEN": "99c7d91911529ec0d6faf9f24edf270e535a036377c80958bdedae5f30e6e567",
     "KBMAGIC": "c58c4eb94c1281941db83d06e588cb16dc67148d3cae23b749032c96462b04df",
@@ -591,7 +591,7 @@
         {
           "module": "KBCASTLE",
           "local_id": 64,
-          "line": 56,
+          "line": 57,
           "shape": {
             "routine": "castlevisit.audience",
             "kind": "case-unmatched",
@@ -628,8 +628,8 @@
       "points": [
         {
           "module": "KBCASTLE",
-          "local_id": 420,
-          "line": 479,
+          "local_id": 421,
+          "line": 482,
           "shape": {
             "routine": "castlevisit",
             "kind": "case-unmatched",

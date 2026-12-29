@@ -10,6 +10,7 @@ implementation
 uses KBVet, KBAdvent, KBBattle, KBSess, KBEcon, KBHud, KBTables, KBUI, KBArt, KBGfx, KBInput, KBFiles, KBTypes, KBState;
 
 procedure CastleVisit;
+label DrawCastle;
 var
   I: shortint;
   Slot, UnknownLocal: byte;
@@ -434,6 +435,7 @@ begin
         Game.Campaign.VisitedCastles[I].Slot := Slot;
       end;
 
+DrawCastle:
       DialogBegin(DialogMin);
       DialogText(false, 0, 0, 'Замок');
       DialogText(false, 7, 0, CastleNames[Game.Campaign.Castles[Game.Campaign.Island, Slot].Name]);
@@ -462,7 +464,8 @@ begin
             begin
               Game.Campaign.Flags.LocalMapOwned[Game.Campaign.Island] := true;
               MenuItem(1, false, '*) Kаpтa земли куплена        ');
-            end;
+            end
+            else goto DrawCastle;
 
             50: Audience;
             51: begin

@@ -960,6 +960,33 @@ def cases(module):
                 yield Case(f"map-purchase.island-{island}.{mode}", map_purchase)
         if not wizard:
 
+            def castle_map_no_gold(v):
+                g = preset(v)
+                g.Campaign.Gold = 2999
+                v.set_game(g)
+                v.real.update({"PaymentFailed", "ShowNotice"})
+                # Dismiss two notices with Enter and Esc, then visit the ruler.
+                v.scans.extend([28, 1, 1])
+                ready(v, v.invoke("CastleVisit", keys=[13, 13, (80,), 13]))
+
+                first = next(i for i, (_, name, _) in enumerate(v.calls) if name == "Highlight")
+                menu = v.calls[:first + 1]
+                assert menu[-1][2][:2] == [0, 2]
+                waits = [i for i, (_, name, _) in enumerate(v.calls) if name == "ReadScanCode"]
+                assert len(waits) == 3 and not v.keys and not v.scans
+                for i in waits[:2]:
+                    assert v.calls[i - 1][1] == "DrawText"
+                    assert v.calls[i - 1][2][3] == "У вас не хватает денег на покупку."
+                    restored = v.calls[i + 1:i + 1 + len(menu)]
+                    assert restored == menu, restored
+
+                after = v.game().Campaign
+                assert after.Gold == 2999 and not after.Flags.LocalMapOwned[0]
+                assert after.WizardVisited[0] & 1
+                assert after.QuestFlags[0] == g.Campaign.QuestFlags[0]
+
+            yield Case("map-purchase.restore-menu-after-notice", castle_map_no_gold)
+
             def castle_map_reward(v):
                 g = preset(v)
                 g.Campaign.QuestFlags[0] = 0
