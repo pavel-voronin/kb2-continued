@@ -7,13 +7,15 @@ procedure WorkersMenu(Island: byte);
 
 implementation
 
-uses KBState, KBTables, KBUI, KBView, KBGfx, KBInput, Crt;
+uses KBState, KBWorld, KBTables, KBUI, KBView, KBGfx, KBInput, Crt;
 
 procedure WorkersMenu(Island: byte);
 var
   Number: string[5];
 
 procedure EditTerrain(var Stock: word; Base, Span, Replacement: byte);
+label
+  Finished;
 var
   UnknownLocal: word;
   X, Y, Tile: byte;
@@ -37,6 +39,9 @@ begin
           begin
             X := Game.Campaign.Hero.X + WorkerDirections[Game.Runtime.LastScan].X;
             Y := Game.Campaign.Hero.Y + WorkerDirections[Game.Runtime.LastScan].Y;
+            if (Replacement = 48) and
+              (not (X in [1..64]) or not (Y in [1..64]) or
+              (Game.Campaign.Map[Island, X, Y - 1] in [2, 18, 22]) or ExitAt(Island, X, Y)) then goto Finished;
             Tile := Replacement;
 
             if (Island = 5) and (Base = 80) and (Game.Runtime.RegrowthPosition.X = 100) then
@@ -62,36 +67,7 @@ begin
                 Dec(Game.Campaign.Map[Island, X + 1, Y], 4);
             end;
 
-            if Replacement = 48 then
-            begin
-              if (Game.Campaign.Map[Island, X, Y - 1] >= Replacement)
-                and (Game.Campaign.Map[Island, X, Y - 1] < Replacement + 16) then
-              begin
-                Tile := Tile + 1;
-                Game.Campaign.Map[Island, X, Y - 1] := Game.Campaign.Map[Island, X, Y - 1] + 2;
-              end;
-
-              if (Game.Campaign.Map[Island, X, Y + 1] >= Replacement)
-                and (Game.Campaign.Map[Island, X, Y + 1] < Replacement + 16) then
-              begin
-                Tile := Tile + 2;
-                Game.Campaign.Map[Island, X, Y + 1] := Game.Campaign.Map[Island, X, Y + 1] + 1;
-              end;
-
-              if (Game.Campaign.Map[Island, X - 1, Y] >= Replacement)
-                and (Game.Campaign.Map[Island, X - 1, Y] < Replacement + 16) then
-              begin
-                Tile := Tile + 4;
-                Game.Campaign.Map[Island, X - 1, Y] := Game.Campaign.Map[Island, X - 1, Y] + 8;
-              end;
-
-              if (Game.Campaign.Map[Island, X + 1, Y] >= Replacement)
-                and (Game.Campaign.Map[Island, X + 1, Y] < Replacement + 16) then
-              begin
-                Tile := Tile + 8;
-                Game.Campaign.Map[Island, X + 1, Y] := Game.Campaign.Map[Island, X + 1, Y] + 4;
-              end;
-            end;
+            if Replacement = 48 then Tile := FloodTile(Island, X, Y);
 
             Game.Campaign.Map[Island, X, Y] := Tile;
             Dec(Stock);
@@ -100,6 +76,7 @@ begin
     end;
   end;
 
+Finished:
   HeaderPrompt(0);
 end;
 

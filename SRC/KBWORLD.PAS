@@ -6,11 +6,13 @@ interface
 uses KBTypes;
 
 type
-  TSpaceKind = (AnyGrass, SafeGrass);
+  TSpaceKind = (AnyGrass, SafeGrass, ShiftGrass, ShipSpace);
 
 procedure ForgetDiscovery;
 
 function NearestTile(Island, CX, CY: byte; var NX, NY: byte; Kind: TSpaceKind): boolean;
+
+function DwellingReady(Species: byte): boolean;
 
 function ExitAt(Island, X, Y: byte): boolean;
 
@@ -26,9 +28,12 @@ procedure RelocateArmy(Island, Slot: byte);
 
 function FindWanderingArmy(Island, X, Y: byte): shortint;
 
+procedure DisconnectShore(Island, X, Y: byte);
+function FloodTile(Island, X, Y: byte): byte;
+
 implementation
 
-uses KBState, KBMusic, KBMap;
+uses KBState, KBMusic, KBMap, KBGfx;
 
 procedure ForgetDiscovery;
 begin
@@ -38,14 +43,25 @@ begin
   FillChar(Game.Campaign.VisitedTowns, SizeOf(Game.Campaign.VisitedTowns), 0);
 end;
 
-function DwellingAt(Island, X, Y: byte): boolean;
+function DwellingReady(Species: byte): boolean;
+begin
+  case Species of
+    10..14: DwellingReady := Game.Campaign.MagicPower >= 1;
+    15..19: DwellingReady := Game.Campaign.MagicPower >= 3;
+    20..21: DwellingReady := Game.Campaign.MagicPower >= 5;
+    22..24: DwellingReady := Game.Campaign.MagicPower >= 11;
+  else DwellingReady := true;
+  end;
+end;
+
+function DwellingAt(Island, X, Y: byte; AllSites: boolean): boolean;
 var
   I: byte;
 begin
   for I := 0 to 7 do
     if (Game.Campaign.Dwellings[Island, I].X = X) and (Game.Campaign.Dwellings[Island, I].Y = Y) then
     begin
-      DwellingAt := true;
+      DwellingAt := AllSites or DwellingReady(Game.Campaign.Dwellings[Island, I].Species);
       Exit;
     end;
   DwellingAt := false;
@@ -70,10 +86,17 @@ begin
     not ExitAt(Island, X, Y);
 end;
 
+{ При сдвиге заняты лишь те места, где жилища уже открываются. }
 function TileFits(Island, X, Y: byte; Kind: TSpaceKind): boolean;
 begin
-  TileFits := (Game.Campaign.Map[Island, X, Y] = 0) and
-    ((Kind = AnyGrass) or (FreeLand(Island, X, Y) and not DwellingAt(Island, X, Y)));
+  if Kind = ShipSpace then
+    TileFits := (X in [2..63]) and (Y in [2..63]) and
+      (Game.Campaign.Map[Island, X, Y] in [4, 48..63]) and
+      ((Island <> Game.Campaign.Island) or (X <> Game.Campaign.Hero.X) or (Y <> Game.Campaign.Hero.Y)) and
+      ((Island <> 5) or (X <> Game.Runtime.RegrowthPosition.X) or (Y <> Game.Runtime.RegrowthPosition.Y)) and
+      not DwellingAt(Island, X, Y, false)
+  else TileFits := (Game.Campaign.Map[Island, X, Y] = 0) and
+    ((Kind = AnyGrass) or (FreeLand(Island, X, Y) and not DwellingAt(Island, X, Y, Kind = SafeGrass)));
 end;
 
 function NearestTile(Island, CX, CY: byte; var NX, NY: byte; Kind: TSpaceKind): boolean;
@@ -114,7 +137,7 @@ var
   begin
     Tile := Game.Campaign.Map[Island, X, Y];
     if Code = 23 then
-      Valid := ((Tile = 0) or (Tile > 64)) and not DwellingAt(Island, X, Y) and not ExitAt(Island, X, Y) and
+      Valid := ((Tile = 0) or (Tile > 64)) and not DwellingAt(Island, X, Y, true) and not ExitAt(Island, X, Y) and
         ((Y = 0) or not (Game.Campaign.Map[Island, X, Y - 1] in [2, 18, 22]))
     else Valid := (Tile = 0) and ((Code = 0) or (Island <> Game.Campaign.Island) or
       (X <> Game.Campaign.Hero.X) or (Y <> Game.Campaign.Hero.Y));
@@ -204,6 +227,50 @@ begin
       FindWanderingArmy := I;
       Exit;
     end;
+end;
+
+function UpdateShore(Island, X, Y: byte; Flood: boolean): byte;
+var
+  Tile: byte;
+
+  procedure Link(var Neighbor: byte; Here, There: byte);
+  begin
+    if Flood then
+    begin
+      if not (Neighbor in [48..63]) then Exit;
+      Tile := Tile or Here;
+      Neighbor := Neighbor or There;
+    end
+    else if Neighbor in [32..63] then Neighbor := Neighbor and not There;
+  end;
+
+  procedure Update(var Neighbor: byte; Here, There: byte);
+  begin
+    if (Neighbor = 14) and (Game.Campaign.ShipBackground in [48..63]) then
+    begin
+      Link(Game.Campaign.ShipBackground, Here, There);
+      ComposeTile(Game.Campaign.ShipBackground);
+    end
+    else Link(Neighbor, Here, There);
+  end;
+
+begin
+  Tile := 48;
+  Update(Game.Campaign.Map[Island, X, Y - 1], 1, 2);
+  Update(Game.Campaign.Map[Island, X, Y + 1], 2, 1);
+  Update(Game.Campaign.Map[Island, X - 1, Y], 4, 8);
+  Update(Game.Campaign.Map[Island, X + 1, Y], 8, 4);
+  UpdateShore := Tile;
+end;
+
+procedure DisconnectShore(Island, X, Y: byte);
+begin
+  UpdateShore(Island, X, Y, false);
+end;
+
+function FloodTile(Island, X, Y: byte): byte;
+begin
+  FloodTile := UpdateShore(Island, X, Y, true);
 end;
 
 end.

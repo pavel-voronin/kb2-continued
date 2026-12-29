@@ -78,23 +78,34 @@ label
 
 var
   I, J: shortint;
-  Species: byte;
-  UnknownLocal: array[1..5] of byte;
+  Species, X, Y, Tile: byte;
 
 begin
   if (Game.Campaign.Island = Game.Campaign.HiddenSpellIsland) and (Game.World.GenerationX =
     Game.Campaign.HiddenSpellPosition.X)
     and (Game.World.GenerationY = Game.Campaign.HiddenSpellPosition.Y) then
   begin
-    Game.Campaign.Map[Game.Campaign.Island, Game.World.GenerationX, Game.World.GenerationY] := 23;
-
+    Tile := Game.Campaign.Map[Game.Campaign.Island, Game.World.GenerationX, Game.World.GenerationY];
+    if Game.Runtime.HeroOnShip then
+    begin
+      if not (Tile in [4, 48..63]) then Exit;
+      if not NearestTile(Game.Campaign.Island, Game.World.GenerationX, Game.World.GenerationY, X, Y, ShipSpace) then Exit;
+      goto LandingFound;
+    end;
+    if not (Tile in [0, 4, 32..47]) then Exit;
     for I := -1 to 1 do
       for J := -1 to 1 do
-        if Game.Campaign.Map[Game.Campaign.Island, Game.World.GenerationX + I, Game.World.GenerationY + J] = 0 then
-    goto LandingFound;
+      begin
+        X := Game.World.GenerationX + I;
+        Y := Game.World.GenerationY + J;
+        if ((I <> 0) or (J <> 0)) and (Game.Campaign.Map[Game.Campaign.Island, X, Y] = 0) then goto LandingFound;
+      end;
+    if not NearestTile(Game.Campaign.Island, Game.World.GenerationX, Game.World.GenerationY, X, Y, ShiftGrass) then Exit;
 LandingFound:
-    Game.Campaign.Hero.X := Game.World.GenerationX + I;
-    Game.Campaign.Hero.Y := Game.World.GenerationY + J;
+    if Tile <> 0 then DisconnectShore(Game.Campaign.Island, Game.World.GenerationX, Game.World.GenerationY);
+    Game.Campaign.Map[Game.Campaign.Island, Game.World.GenerationX, Game.World.GenerationY] := 23;
+    Game.Campaign.Hero.X := X;
+    Game.Campaign.Hero.Y := Y;
     RandomizeGame;
 
     for I := 0 to 4 do

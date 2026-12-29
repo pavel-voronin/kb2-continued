@@ -2,7 +2,7 @@
   "format": 1,
   "scope": "Недостижимые пути при указанных контрактах. Они не считаются выполненными тестами.",
   "modules": {
-    "KBADVENT": "9b70148a128da542f91a5a0ceb54943dd6e39a1b98f18a0c7fe142a9d6bf5382",
+    "KBADVENT": "754747e490d4c56441ba838543569c23946afe0decb4c2b0bd15a028cca34911",
     "KBBAI": "675d581cf9e746beff3fbaa80aaf38ef2fb5669aa78613df29263401acabeb80",
     "KBBDRAW": "b80b7165adf0f0a550e740529247f7111b4b3680f4b06f4536daac18fbf37ce0",
     "KBBMAGIC": "bfccc2a626baa6ef7011b26fe9a89b67cb689866b65c471333aae06e5c5a3c57",
@@ -20,7 +20,7 @@
     "KBTOWN": "baa883bc467b50f21f9dd9a7681f298ac537d908b6b7757bf45e99d8e06932e5",
     "KBTYPES": "2ee1c73d93fb50edeff9dd01985c94f9b04fe0500f1bda3a5cb1972fb512e6cb",
     "KBWIZARD": "f154f0fa954af00720ad8597bfb4a850b5e71dc4bf43d9b4fe3402223ab7269d",
-    "KBWORLD": "9f41eb8fb4e895c33ed66205f58dae1f1539fbced97ff82812778cf6715090a9"
+    "KBWORLD": "0896dc3982fc7995014166539dd91e93c924c8c70ef593b805eca28946724dd1"
   },
   "compiler": {
     "TPC.EXE": "72211facc2159c758fd6db2a6076517568d82654f1a6b92539745af50274e3f0",
@@ -38,8 +38,8 @@
       "points": [
         {
           "module": "KBADVENT",
-          "local_id": 141,
-          "line": 153,
+          "local_id": 209,
+          "line": 221,
           "shape": {
             "routine": "moveroamer",
             "kind": "case-unmatched",

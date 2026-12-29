@@ -142,7 +142,8 @@
     "result": 0,
     "phase": "ready",
     "state_delta": {
-      "Campaign.Dwellings.sha256": "c3feb4b66ac86380f1e257043145eb569463376b04d3127b91c7533064b6e30d"
+      "Campaign.Dwellings.sha256": "c3feb4b66ac86380f1e257043145eb569463376b04d3127b91c7533064b6e30d",
+      "Campaign.Map.sha256": "dc05f610cf8be035e74b4e0327c593d952c143efa8a6c7560e845204545d08ee"
     },
     "buffers": {},
     "disk": {},
@@ -160,7 +161,8 @@
     "result": 0,
     "phase": "ready",
     "state_delta": {
-      "Campaign.Dwellings.sha256": "0b9a0fc29c79511ed35b70eff4eba765ccf3cb6f6e45a1e211f3c45f425760d9"
+      "Campaign.Dwellings.sha256": "0b9a0fc29c79511ed35b70eff4eba765ccf3cb6f6e45a1e211f3c45f425760d9",
+      "Campaign.Map.sha256": "dc05f610cf8be035e74b4e0327c593d952c143efa8a6c7560e845204545d08ee"
     },
     "buffers": {},
     "disk": {},
@@ -230,10 +232,12 @@
     ],
     "random_seed": 12345
   },
-  "RevealDwellingRange.empty": {
+  "RevealDwelling.empty": {
     "result": 0,
     "phase": "ready",
-    "state_delta": {},
+    "state_delta": {
+      "Campaign.Map.sha256": "19772aa95a920486e7f0fac783322936c945b8ba938f3ef81f017bd55285a0f4"
+    },
     "buffers": {},
     "disk": {},
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
@@ -246,10 +250,12 @@
     "calls_at_entry": [],
     "random_seed": 12345
   },
-  "RevealDwellingRange.army": {
+  "RevealDwelling.army": {
     "result": 0,
     "phase": "ready",
-    "state_delta": {},
+    "state_delta": {
+      "Campaign.Map.sha256": "19772aa95a920486e7f0fac783322936c945b8ba938f3ef81f017bd55285a0f4"
+    },
     "buffers": {},
     "disk": {},
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
@@ -265,7 +271,9 @@
   "RefreshDwellings.empty": {
     "result": 0,
     "phase": "ready",
-    "state_delta": {},
+    "state_delta": {
+      "Campaign.Map.sha256": "4bbcf52e66fc4e032a8c96895be93b221fcd00ba60d1ce164705072e2efcca10"
+    },
     "buffers": {},
     "disk": {},
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
@@ -281,7 +289,9 @@
   "RefreshDwellings.army": {
     "result": 0,
     "phase": "ready",
-    "state_delta": {},
+    "state_delta": {
+      "Campaign.Map.sha256": "4bbcf52e66fc4e032a8c96895be93b221fcd00ba60d1ce164705072e2efcca10"
+    },
     "buffers": {},
     "disk": {},
     "video": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
@@ -412,7 +422,8 @@
     "exit_code": null,
     "output": "",
     "state_delta": {
-      "Campaign.Dwellings.sha256": "f445c3c2a62db2bf72eeb5a1ef2f31ac718d29d0e2118d071d132517bf6123fd"
+      "Campaign.Dwellings.sha256": "f445c3c2a62db2bf72eeb5a1ef2f31ac718d29d0e2118d071d132517bf6123fd",
+      "Campaign.Map.sha256": "dc05f610cf8be035e74b4e0327c593d952c143efa8a6c7560e845204545d08ee"
     },
     "calls_at_entry": [],
     "creature_delta": {},

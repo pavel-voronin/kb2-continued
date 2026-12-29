@@ -65,6 +65,86 @@ begin
   Game.Campaign.Flags.ShipOwned := false;
 end;
 
+procedure RevealDwelling(Island, X, Y, Species: byte);
+var
+  Tile, NX, NY: byte;
+  Slot: shortint;
+  HeroHere: boolean;
+
+  procedure RestoreShore;
+  begin
+    if (Tile = 14) or (HeroHere and Game.Runtime.HeroOnShip) then
+    begin
+      if not NearestTile(Island, X, Y, NX, NY, ShipSpace) then Exit;
+    end
+    else if HeroHere then
+      if not NearestTile(Island, X, Y, NX, NY, ShiftGrass) then Exit;
+
+    DisconnectShore(Island, X, Y);
+
+    if Tile = 14 then
+    begin
+      Game.Campaign.Ship.X := NX;
+      Game.Campaign.Ship.Y := NY;
+      Game.Campaign.ShipBackground := Game.Campaign.Map[Island, NX, NY];
+      Game.Campaign.Map[Island, NX, NY] := 14;
+      ComposeTile(Game.Campaign.ShipBackground);
+    end
+    else if HeroHere then
+    begin
+      Game.Campaign.Hero.X := NX;
+      Game.Campaign.Hero.Y := NY;
+    end;
+    Game.Campaign.Map[Island, X, Y] := 8;
+  end;
+
+begin
+  if not DwellingReady(Species) then Exit;
+
+  Tile := Game.Campaign.Map[Island, X, Y];
+  HeroHere := (Island = Game.Campaign.Island) and (Game.Campaign.Hero.X = X) and (Game.Campaign.Hero.Y = Y);
+  if Tile in [4, 14, 32..63] then
+  begin
+    RestoreShore;
+    Exit;
+  end;
+  if not (Tile in [0, 5, 9, 10, 12, 28]) then Exit;
+  if Tile = 5 then
+  begin
+    Slot := FindWanderingArmy(Island, X, Y);
+    if Slot < 0 then Exit;
+  end;
+  if Tile <> 0 then
+  begin
+    if not NearestTile(Island, X, Y, NX, NY, ShiftGrass) then Exit;
+    Game.Campaign.Map[Island, NX, NY] := Tile;
+  end;
+
+  if HeroHere then
+    if not NearestTile(Island, X, Y, byte(Game.Campaign.Hero.X), byte(Game.Campaign.Hero.Y), ShiftGrass) then
+    begin
+      if Tile <> 0 then Game.Campaign.Map[Island, NX, NY] := 0;
+      Exit;
+    end;
+
+  { Предмет под армией или магом переезжает вместе с ними. }
+  case Tile of
+    5: begin
+      Game.Campaign.WanderingArmies[Island, Slot].X := NX;
+      Game.Campaign.WanderingArmies[Island, Slot].Y := NY;
+    end;
+    12: begin
+      Game.World.WizardPosition.X := NX;
+      Game.World.WizardPosition.Y := NY;
+    end;
+    28: begin
+      Game.World.MagePosition.X := NX;
+      Game.World.MagePosition.Y := NY;
+    end;
+  end;
+  Game.Campaign.Map[Island, X, Y] := 8;
+end;
+
 procedure TransmuteDwellings(Island: byte);
 var
   I, Species, Tier: byte;
@@ -86,6 +166,8 @@ begin
     Game.Campaign.Dwellings[Island, I].Species := Species;
     Game.Campaign.Dwellings[Island, I].Count := WeeklyDwellingCapacities[Species];
   end;
+  for I := 0 to 7 do
+    with Game.Campaign.Dwellings[Island, I] do RevealDwelling(Island, X, Y, Species);
 end;
 
 procedure RefreshRoamingArmyArt;
@@ -95,27 +177,13 @@ begin
   else CopyRecord(0, 5, 2880, Game.Runtime.PictureBanks[13], Game.Runtime.PictureBanks[0]);
 end;
 
-procedure RevealDwellingRange(Minimum, Maximum: byte);
+procedure RefreshDwellings;
 var
   I, Island: byte;
-
 begin
   for Island := 1 to 5 do
     for I := 0 to 7 do
-      if (Game.Campaign.Dwellings[Island, I].Species > Minimum) and
-        (Game.Campaign.Dwellings[Island, I].Species < Maximum) then
-        if not (Game.Campaign.Map[Island, Game.Campaign.Dwellings[Island, I].X, Game.Campaign.Dwellings[Island,
-    I].Y] in [1..3, 7, 18]) then
-          Game.Campaign.Map[Island, Game.Campaign.Dwellings[Island, I].X, Game.Campaign.Dwellings[Island, I].Y] := 8;
-end;
-
-procedure RefreshDwellings;
-begin
-  if Game.Campaign.MagicPower > 10 then RevealDwellingRange(21, 25);
-  if Game.Campaign.MagicPower > 4 then RevealDwellingRange(19, 22);
-
-  if Game.Campaign.MagicPower > 2 then RevealDwellingRange(14, 20);
-  if Game.Campaign.MagicPower > 0 then RevealDwellingRange(9, 15);
+      with Game.Campaign.Dwellings[Island, I] do RevealDwelling(Island, X, Y, Species);
   if Game.Campaign.MagicPower in [1, 3, 5, 11] then PlayCue(5);
 end;
 

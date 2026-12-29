@@ -510,10 +510,81 @@ def cases(module):
             v.set_game(g)
             ready(v, v.invoke("SearchRitualSpell"))
             after = v.game().Campaign
-            assert after.Map[0][after.Hero.X][after.Hero.Y] == 1
-            assert (after.Hero.X, after.Hero.Y) == (31, 31)
+            assert after.Map[0][after.Hero.X][after.Hero.Y] == 0
+            assert max(abs(after.Hero.X - 30), abs(after.Hero.Y - 30)) == 2
+            c.Map[0][30][30] = 23
+            assert bytes(after.Map) == bytes(c.Map)
 
-        yield Case("B011.surrounded-ritual-lands-in-blocked-cell", surrounded)
+        yield Case("B011.surrounded-ritual-finds-land", surrounded)
+
+        for tile in (0, 9, 10, 14, 23, 48):
+            def ritual(v, tile=tile):
+                g = v.fixture()
+                c = g.Campaign
+                c.HiddenSpellIsland = 1
+                c.HiddenSpellPosition.X = c.HiddenSpellPosition.Y = 30
+                c.Map[0][30][30] = tile
+                v.set_game(g)
+                ready(v, v.invoke("SearchRitualSpell"))
+                after = v.game().Campaign
+                if tile == 0:
+                    assert (after.Hero.X, after.Hero.Y) == (29, 29)
+                    assert after.Map[0][30][30] == 23
+                else:
+                    assert bytes(after) == bytes(c)
+            yield Case(f"ritual.keeps-existing-object-{tile}", ritual)
+
+        def ritual_near_future_site(v):
+            # The first grass in the outer ring must work with either hidden site.
+            for site in ((29, 28), (41, 41)):
+                g = v.fixture()
+                c = g.Campaign
+                c.MagicPower, c.Island, c.HiddenSpellIsland = 10, 5, 5
+                c.HiddenSpellPosition.X = c.HiddenSpellPosition.Y = 30
+                d = c.Dwellings[4][0]
+                d.Species, d.X, d.Y = 23, *site
+                for x in range(29, 32):
+                    for y in range(29, 32):
+                        if (x, y) != (30, 30):
+                            c.Map[4][x][y] = 80
+                v.set_game(g)
+                ready(v, v.invoke("SearchRitualSpell"))
+                b = v.game().Campaign
+                assert (b.Hero.X, b.Hero.Y) == (29, 28)
+                assert b.Map[4][30][30] == 23
+
+        yield Case("ritual.landing-near-future-site", ritual_near_future_site)
+
+        for tile in (14, 48):
+            def no_berth(v, tile=tile):
+                g = v.fixture()
+                c = g.Campaign
+                c.HiddenSpellIsland = c.ShipIsland = 1
+                c.HiddenSpellPosition.X = c.HiddenSpellPosition.Y = 30
+                g.Runtime.HeroOnShip = c.Flags.ShipOwned = True
+                for col in c.Map[0]:
+                    col[:] = [64] * 66
+                c.Map[0][30][30] = tile
+                v.set_game(g)
+                ready(v, v.invoke("SearchRitualSpell", instructions=20_000_000, seconds=15))
+                assert bytes(v.game().Campaign) == bytes(c)
+                assert v.game().Runtime.HeroOnShip
+
+            yield Case(f"ritual.no-berth-{tile}", no_berth)
+
+        def no_landing(v):
+            g = v.fixture()
+            c = g.Campaign
+            c.HiddenSpellIsland = 1
+            c.HiddenSpellPosition.X = c.HiddenSpellPosition.Y = 30
+            for col in c.Map[0]:
+                col[:] = [64] * 66
+            c.Map[0][30][30] = 0
+            v.set_game(g)
+            ready(v, v.invoke("SearchRitualSpell", instructions=30_000_000, seconds=18))
+            assert bytes(v.game().Campaign) == bytes(c)
+
+        yield Case("ritual.full-island-keeps-position-and-spell", no_landing)
     elif module == "KBWIZARD":
 
         def wizard_payment(v):

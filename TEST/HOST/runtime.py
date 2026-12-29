@@ -145,6 +145,7 @@ class UnitVM(VM):
             return
         if entry and entry[0] == "KBWORLD" and entry[1]["name"] in (
             "TileFits", "DwellingAt", "ExitAt", "FreeLand", "NearestTile", "RandomLand",
+            "DwellingReady", "DisconnectShore", "FloodTile", "UpdateShore"
         ):
             return
         if entry and self.target == "KBCAL" and entry[0] == "KBWORLD" and entry[1]["name"] == "RelocateArmy":
