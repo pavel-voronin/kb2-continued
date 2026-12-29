@@ -1198,10 +1198,10 @@ def cases(module):
             c.VisitedDwellings[0] = 255
             v.set_game(g)
 
-            def visit(*scans):
-                v.scans.extend((*scans, 1))
+            def visit(*scans, close=1):
+                v.scans.extend((*scans, close))
                 ready(v, v.invoke("MapVisit", 1, instructions=120_000_000, seconds=30))
-                assert v.game().Runtime.LastScan == 1
+                assert v.game().Runtime.LastScan == close
                 assert bytes(v.game().Campaign) == bytes(c)
                 assert v.ega.gc[1] == 0 and v.ega.gc[8] == 255
                 return bytes(v.ega.snapshot())
@@ -1215,7 +1215,7 @@ def cases(module):
                 assert not any(pixels[:width] + pixels[-width:] + pixels[::width] + pixels[width-1::width])
 
             plain = visit()
-            local = visit(23, 57)
+            local = visit(23, 57, close=50)
             assert local != plain and visit() == local
             label(1, 4, 49, 15, 145)
             assert not any(pixel(x, y) for x in range(264) for y in range(18, 198))
@@ -1223,7 +1223,7 @@ def cases(module):
             c.Flags.LocalMapOwned[0] = True
             v.set_game(g)
             chart = visit(57)
-            named = visit(23)
+            named = visit(23, close=50)
             assert visit() == named
             # Positions and ink counts from the 5 by 7 preview, including mixed
             # Cyrillic and Latin names, a hyphen and the captured castle.

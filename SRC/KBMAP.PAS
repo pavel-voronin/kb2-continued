@@ -621,7 +621,7 @@ Render:
       RevealAll := not RevealAll;
       goto Render;
     end;
-  until Game.Runtime.LastScan = 1;
+  until Game.Runtime.LastScan in [1, 50];
   HeaderPrompt(0);
 end;
 
