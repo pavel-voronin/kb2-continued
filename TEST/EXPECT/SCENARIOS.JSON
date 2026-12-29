@@ -2,35 +2,35 @@
   "WORLD": {
     "L0.DAT": {
       "bytes": 27763,
-      "sha256": "ccb72239b0d97da3835143393710f22266b748b45f44404ceb34804f27df003b"
+      "sha256": "fc73bbf6489adcb25ac2552dc615b614640ed6b8e1ebca453d8cf2d4a7bcacdb"
     },
     "R0.DAT": {
       "bytes": 27763,
-      "sha256": "ccb72239b0d97da3835143393710f22266b748b45f44404ceb34804f27df003b"
+      "sha256": "fc73bbf6489adcb25ac2552dc615b614640ed6b8e1ebca453d8cf2d4a7bcacdb"
     },
     "L1.DAT": {
       "bytes": 27763,
-      "sha256": "bd31976dff963a00f6855e7debc3cace585da1ca9e0e076d62a021dda369942d"
+      "sha256": "1ec165120d14364a3b3b6a0fa712bc34f0b1dfb139fd5388248c61a43df2bc56"
     },
     "R1.DAT": {
       "bytes": 27763,
-      "sha256": "bd31976dff963a00f6855e7debc3cace585da1ca9e0e076d62a021dda369942d"
+      "sha256": "1ec165120d14364a3b3b6a0fa712bc34f0b1dfb139fd5388248c61a43df2bc56"
     },
     "L2.DAT": {
       "bytes": 27763,
-      "sha256": "ae02173adb37d27aee12db43a8936f4d9a7dae68f65235bf98705bcf61ab6b06"
+      "sha256": "030607ab651d9acc5d7ea8f63bc6a96cc53cd604ed07ca7c9a6fc1eeaddcb0b4"
     },
     "R2.DAT": {
       "bytes": 27763,
-      "sha256": "ae02173adb37d27aee12db43a8936f4d9a7dae68f65235bf98705bcf61ab6b06"
+      "sha256": "030607ab651d9acc5d7ea8f63bc6a96cc53cd604ed07ca7c9a6fc1eeaddcb0b4"
     },
     "L3.DAT": {
       "bytes": 27763,
-      "sha256": "1597563df348512d980d78b4676841d939a30aea907e3c7d534c9a7ff1103cf0"
+      "sha256": "e4adf66305b2717582e76a67e113f09ef7123e238e79c8a5e6088a6255ad9036"
     },
     "R3.DAT": {
       "bytes": 27763,
-      "sha256": "1597563df348512d980d78b4676841d939a30aea907e3c7d534c9a7ff1103cf0"
+      "sha256": "e4adf66305b2717582e76a67e113f09ef7123e238e79c8a5e6088a6255ad9036"
     }
   },
   "COMBAT": {

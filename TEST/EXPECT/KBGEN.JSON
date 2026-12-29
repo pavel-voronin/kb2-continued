@@ -1130,8 +1130,8 @@
     "exit_code": null,
     "output": "",
     "state_delta": {
-      "Campaign.Hero.Y": 9,
-      "Campaign.Hero.X": 9
+      "Campaign.Hero.Y": 6,
+      "Campaign.Hero.X": 6
     },
     "calls_at_entry": [],
     "creature_delta": {},

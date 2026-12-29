@@ -37,6 +37,28 @@ def cases(module):
 
         yield Case(f"campaign-save.roaming-markers.strip-{strip}", save_markers)
 
+    for wizard, mage in ((63, 63), (12, 23), (14, 28)):
+        def save_unplaced(v, wizard=wizard, mage=mage):
+            g = v.fixture()
+            if wizard != 63:
+                g.World.WizardPosition.X, g.World.WizardPosition.Y = 20, 21
+                g.World.MagePosition.X, g.World.MagePosition.Y = 22, 23
+            m = g.Campaign.Map[0]
+            wp, mp = g.World.WizardPosition, g.World.MagePosition
+            m[wp.X][wp.Y], m[mp.X][mp.Y] = wizard, mage
+            v.set_game(g)
+            ready(v, v.invoke("PrepareSave"))
+            assert ready(v, v.invoke("WriteCampaign", True)) == 1
+            assert bytes(v.game().Campaign.Map) == bytes(g.Campaign.Map)
+            ready(v, v.invoke("ReadCampaign"))
+            if wizard == 12:
+                m[wp.X][wp.Y] = 0
+            if mage == 28:
+                m[mp.X][mp.Y] = 0
+            assert bytes(v.game().Campaign.Map) == bytes(g.Campaign.Map)
+
+        yield Case(f"campaign-save.roaming-ownership.{wizard}-{mage}", save_unplaced)
+
     for failure in ("create", "short-write", "write", "close"):
 
         def save_failure(v, failure=failure):

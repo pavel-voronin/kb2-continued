@@ -46,6 +46,7 @@ class UnitVM(VM):
         self.input_fallback = None
         self.ports = []
         self.mock_own = set()
+        self.real = set()
         self.active_entry = None
         self.asm_hits = set()
         self.asm_edges = set()
@@ -140,6 +141,8 @@ class UnitVM(VM):
 
     def on_code(self, cpu, address, size, user):
         entry = self.functions.get(address)
+        if entry and entry[1]["name"] in self.real:
+            return
         if entry and entry[0] == "KBINPUT" and entry[1]["name"] == "ReadCharCode":
             # Let the original routine consume the bytes supplied by ReadKey.
             return
@@ -409,6 +412,7 @@ class UnitVM(VM):
         self.scans = collections.deque()
         self.directory = collections.deque()
         self.mock_own = set()
+        self.real = set()
         self.heap_cursor = 0
         self.ega.reset()
 

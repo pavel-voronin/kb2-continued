@@ -1195,6 +1195,9 @@ def cases(module):
                         "GenerateWorld", level, instructions=100_000_000, seconds=25
                     ),
                 )
+                from generation import check_island, check_start
+
+                before = v.game().Campaign
                 ready(v, v.invoke("PlaceInitialHero", level))
                 c = v.game().Campaign
                 assert c.Difficulty == 6 - level and 1 <= c.Island <= 5, (
@@ -1240,5 +1243,8 @@ def cases(module):
                 if level == 1:
                     assert any(t.X == 60 and t.Y == 42 for t in c.Towns[4])
                 assert 0 <= c.Hero.X < 66 and 0 <= c.Hero.Y < 66
+                for island in range(5):
+                    check_island(before, island, level)
+                check_start(before, c, level)
 
             yield Case(f"world.level.{level}", generation)

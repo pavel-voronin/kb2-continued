@@ -26,6 +26,7 @@ from shopping import cases as shopping_cases
 from application import cases as application_cases
 from generation import cases as generation_cases
 from bios import cases as bios_cases
+from terrain import cases as terrain_cases
 from report import write_report
 from reachability import audit
 
@@ -145,6 +146,7 @@ FAMILIES = {
         "application",
         "generation",
         "bios",
+        "terrain",
     )
 }
 for name in (
@@ -192,6 +194,7 @@ def run_batch(job):
         + list(application_cases(module))
         + list(generation_cases(module))
         + list(bios_cases(module))
+        + list(terrain_cases(module))
     )
     tests = tests[part::count]
     if not tests:

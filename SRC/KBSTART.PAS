@@ -114,7 +114,7 @@ begin
   GenerateWorld(MenuChoice);
   PlaceInitialHero(MenuChoice);
   PrepareSave;
-  if not WriteCampaign(true) then ShowNotice(25);
+  if not WriteCampaign(false) then ShowNotice(25);
 end;
 
 procedure EnumerateFiles;

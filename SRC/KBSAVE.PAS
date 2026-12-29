@@ -115,10 +115,15 @@ begin
     mov bx, di
     sub bx, LegacySaveBytes
     add bx, WizardCell
+    cmp byte ptr es:[bx], 12
+    jne @Mage
     mov byte ptr es:[bx], 0
+@Mage:
     mov bx, di
     sub bx, LegacySaveBytes
     add bx, MageCell
+    cmp byte ptr es:[bx], 28
+    jne @Items
     mov al, MageItem
     mov byte ptr es:[bx], al
 

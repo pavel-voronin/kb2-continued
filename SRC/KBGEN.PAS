@@ -438,6 +438,119 @@ end;
 procedure GenerateWorld(Level: byte);
 var
   WorldSeed: longint;
+  Reserved: array[0..65] of set of 0..65;
+
+function HasBerth(X, Y, ExceptX, ExceptY: byte): boolean;
+var
+  I, J: byte;
+
+begin
+  HasBerth := true;
+  for I := X - 1 to X + 1 do
+    for J := Y - 1 to Y + 1 do
+      if ((I <> ExceptX) or (J <> ExceptY)) and
+        (Game.Campaign.Map[Game.World.GenerationIsland, I, J] = 48) then Exit;
+  HasBerth := false;
+end;
+
+function CastleFits(CX, CY, Number: byte): boolean;
+var
+  Index: byte;
+
+begin
+  CastleFits := false;
+  if not (Game.Campaign.Map[Game.World.GenerationIsland, CX, CY] in [0, 32, 64, 80]) or
+    (Game.Campaign.Map[Game.World.GenerationIsland, CX - 1, CY] = 48) or
+    (Game.Campaign.Map[Game.World.GenerationIsland, CX + 1, CY] = 48) then Exit;
+
+  for Index := 1 to Number do
+    with Game.Campaign.Castles[Game.World.GenerationIsland, Index] do
+      if (Abs(Integer(X) - CX) < 5) and
+        (Abs(Integer(Y) - CY) < 5) then Exit;
+  for Index := 1 to 5 do
+    with Game.Campaign.Towns[Game.World.GenerationIsland, Index] do
+      if (Abs(Integer(X) - CX) <= 1) and
+        ((Y = CY) or (Y = CY + 1)) then Exit;
+  CastleFits := true;
+end;
+
+{ Keep the first legal roll. Only new conflicts use the nearby search. }
+function SelectSite(Kind, Number: byte): boolean;
+var
+  X, Y, Radius: byte;
+
+function FitsTerrain(X, Y: byte): boolean;
+var
+  Tile: byte;
+
+begin
+  Tile := Game.Campaign.Map[Game.World.GenerationIsland, X, Y];
+  case Kind of
+    2: FitsTerrain := CastleFits(X, Y, Number);
+    5, 11: FitsTerrain := ((Game.World.GenerationIsland = 5) and (Tile = 80)) or
+      ((Game.World.GenerationIsland <> 5) and (Tile <> 48));
+    8, 22: FitsTerrain := (X >= 5) and (X <= 59) and (Y >= 5) and (Y <= 59) and
+      ((Game.World.GenerationIsland <> 5) or (Tile in [0, 80]));
+  else
+    FitsTerrain := ((Game.World.GenerationIsland = 5) and (Tile = 80)) or
+      ((Game.World.GenerationIsland <> 5) and (X >= 5) and (X <= 59) and (Y >= 5) and (Y <= 59) and
+      (Tile in [0, 32, 48, 64, 80]));
+  end;
+end;
+
+function FreeSite(TX, TY: byte): boolean;
+var
+  I, J, Index: byte;
+
+begin
+  FreeSite := false;
+  if Kind = 2 then
+  begin
+    for I := TX - 1 to TX + 1 do
+      for J := TY to TY + 1 do
+        if (J in Reserved[I]) or
+          not (Game.Campaign.Map[Game.World.GenerationIsland, I, J] in [0, 32, 48, 64, 80]) or
+          ((J = TY) and (Game.Campaign.Map[Game.World.GenerationIsland, I, J - 1] = 22)) then Exit;
+    Inc(TY);
+  end
+  else
+  begin
+    if not (Game.Campaign.Map[Game.World.GenerationIsland, TX, TY] in [0, 32, 48, 64, 80]) then Exit;
+    if Kind = 9 then
+    begin
+      for Index := 1 to 2 do
+        if (Game.Campaign.Underground[Game.World.GenerationIsland, Index].X + 1 = TX) and
+          (Game.Campaign.Underground[Game.World.GenerationIsland, Index].Y = TY) then Exit;
+    end
+    else if TY in Reserved[TX] then Exit;
+    if (Kind in [8, 11, 22]) and (Game.Campaign.Map[Game.World.GenerationIsland, TX, TY - 1] = 22) then Exit;
+    if (Kind = 22) and (Game.Campaign.Map[Game.World.GenerationIsland, TX, TY + 1] = 22) then Exit;
+    if (Kind = 11) and not (Game.Campaign.Map[Game.World.GenerationIsland, TX + 1, TY] in
+      [0, 32, 48, 64, 80]) then Exit;
+  end;
+  if (Kind in [2, 9]) and (Game.Campaign.Map[Game.World.GenerationIsland, TX, TY] = 48) then
+    for Index := 1 to 5 do
+      with Game.Campaign.Towns[Game.World.GenerationIsland, Index] do
+        if (Abs(Integer(X) - TX) <= 1) and (Abs(Integer(Y) - TY) <= 1) and
+          not HasBerth(X, Y, TX, TY) then Exit;
+  FreeSite := true;
+end;
+
+begin
+  SelectSite := true;
+  if FreeSite(Game.World.GenerationX, Game.World.GenerationY) then Exit;
+  for Radius := 1 to 3 do
+    for X := Game.World.GenerationX - Radius to Game.World.GenerationX + Radius do
+      for Y := Game.World.GenerationY - Radius to Game.World.GenerationY + Radius do
+        if ((Abs(Integer(X) - Game.World.GenerationX) = Radius) or
+          (Abs(Integer(Y) - Game.World.GenerationY) = Radius)) and FitsTerrain(X, Y) and FreeSite(X, Y) then
+        begin
+          Game.World.GenerationX := X;
+          Game.World.GenerationY := Y;
+          Exit;
+        end;
+  SelectSite := false;
+end;
 
 procedure GenerateCastles;
 label
@@ -454,23 +567,8 @@ begin
     Game.World.GenerationX := Random(65);
     Game.World.GenerationY := Random(65);
 
-    if (Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] = 48) or
-       (Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX - 1, Game.World.GenerationY] = 48) or
-       (Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX + 1, Game.World.GenerationY] = 48)
-    then goto RetrySite;
-    if not (Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] in [0,
-    32, 64, 80]) then goto RetrySite;
-
-    for Index := 1 to Number do
-      if (Game.Campaign.Castles[Game.World.GenerationIsland, Index].X < Game.World.GenerationX + 5) and
-         (Game.Campaign.Castles[Game.World.GenerationIsland, Index].X > Game.World.GenerationX - 5) and
-         (Game.Campaign.Castles[Game.World.GenerationIsland, Index].Y < Game.World.GenerationY + 5) and
-         (Game.Campaign.Castles[Game.World.GenerationIsland, Index].Y > Game.World.GenerationY - 5) then goto
-    RetrySite;
-    for Index := 1 to 5 do
-      with Game.Campaign.Towns[Game.World.GenerationIsland, Index] do
-        if (Abs(Integer(X) - Game.World.GenerationX) <= 1) and
-          ((Y = Game.World.GenerationY) or (Y = Game.World.GenerationY + 1)) then goto RetrySite;
+    if not CastleFits(Game.World.GenerationX, Game.World.GenerationY, Number) then goto RetrySite;
+    if not SelectSite(2, Number) then goto RetrySite;
     Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] := 2;
     Game.Campaign.Castles[Game.World.GenerationIsland, Number].X := Game.World.GenerationX;
     Game.Campaign.Castles[Game.World.GenerationIsland, Number].Y := Game.World.GenerationY;
@@ -546,7 +644,7 @@ label
   RetrySite;
 
 var
-  Number, NameIndex, OfferIndex: byte;
+  Number, NameIndex, OfferIndex, Steps: byte;
   DX, DY: shortint;
 begin
   for Number := 1 to 5 do
@@ -559,9 +657,13 @@ begin
     goto RetrySite;
     DX := 1;
     DY := 1;
+    Steps := 0;
 
     while Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] = 48 do
     begin
+      { A reflected diagonal repeats every 2 * 56 steps. }
+      if Steps = 112 then goto RetrySite;
+      Inc(Steps);
       Game.World.GenerationX := Game.World.GenerationX + DX;
       Game.World.GenerationY := Game.World.GenerationY + DY;
 
@@ -592,6 +694,9 @@ begin
 
     if not (Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] in [0,
     32, 64, 80]) then goto RetrySite;
+    if (Game.World.GenerationY in Reserved[Game.World.GenerationX]) or
+      (Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY - 1] = 22)
+      or not HasBerth(Game.World.GenerationX, Game.World.GenerationY, 0, 0) then goto RetrySite;
     Game.Campaign.Towns[Game.World.GenerationIsland, Number].X := Game.World.GenerationX;
     Game.Campaign.Towns[Game.World.GenerationIsland, Number].Y := Game.World.GenerationY;
     Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] := 7;
@@ -622,36 +727,33 @@ begin
 end;
 
 procedure GenerateUnderground;
-begin
-  if Game.World.GenerationIsland = 5 then
-    repeat
-      Game.World.GenerationX := Random(65);
-      Game.World.GenerationY := Random(65);
-    until Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] = 80
-  else
-    repeat
-      Game.World.GenerationX := Random(65);
-      Game.World.GenerationY := Random(65);
-    until Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] <> 48;
-  Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] := 11;
-  Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX + 1, Game.World.GenerationY] := 0;
-  Game.Campaign.Underground[Game.World.GenerationIsland, 1].X := Game.World.GenerationX;
-  Game.Campaign.Underground[Game.World.GenerationIsland, 1].Y := Game.World.GenerationY;
+label
+  RetrySite;
 
-  if Game.World.GenerationIsland = 5 then
-    repeat
-      Game.World.GenerationX := Random(65);
-      Game.World.GenerationY := Random(65);
-    until Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] = 80
-  else
-    repeat
-      Game.World.GenerationX := Random(65);
-      Game.World.GenerationY := Random(65);
-    until Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] <> 48;
-  Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] := 11;
-  Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX + 1, Game.World.GenerationY] := 0;
-  Game.Campaign.Underground[Game.World.GenerationIsland, 2].X := Game.World.GenerationX;
-  Game.Campaign.Underground[Game.World.GenerationIsland, 2].Y := Game.World.GenerationY;
+var
+  Number: byte;
+
+begin
+  for Number := 1 to 2 do
+  begin
+  RetrySite:
+    if Game.World.GenerationIsland = 5 then
+      repeat
+        Game.World.GenerationX := Random(65);
+        Game.World.GenerationY := Random(65);
+      until Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] = 80
+    else
+      repeat
+        Game.World.GenerationX := Random(65);
+        Game.World.GenerationY := Random(65);
+      until Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] <> 48;
+    if not SelectSite(11, Number) then goto RetrySite;
+    Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] := 11;
+    Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX + 1, Game.World.GenerationY] := 0;
+    Include(Reserved[Game.World.GenerationX + 1], Game.World.GenerationY);
+    Game.Campaign.Underground[Game.World.GenerationIsland, Number].X := Game.World.GenerationX;
+    Game.Campaign.Underground[Game.World.GenerationIsland, Number].Y := Game.World.GenerationY;
+  end;
 end;
 
 procedure GenerateDwellings;
@@ -673,6 +775,8 @@ begin
     if Game.World.GenerationIsland = 5 then
       if not (Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] in [0,
     80]) then goto RetrySite;
+    if not SelectSite(8, Number) then goto RetrySite;
+    Include(Reserved[Game.World.GenerationX], Game.World.GenerationY);
     Game.Campaign.Dwellings[Game.World.GenerationIsland, Number].X := Game.World.GenerationX;
     Game.Campaign.Dwellings[Game.World.GenerationIsland, Number].Y := Game.World.GenerationY;
     Species := WanderingSpeciesBases[Game.World.GenerationIsland] + Random(148) div 10;
@@ -705,17 +809,22 @@ begin
     if Game.World.GenerationIsland = 5 then
       if not (Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] in [0,
     80]) then goto RetrySite;
+    if not SelectSite(22, Number) then goto RetrySite;
     Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] := 22;
   end;
 end;
 
 procedure GenerateWanderingArmies;
+label
+  RetrySite;
+
 var
   Number, Slot, Species: byte;
   Strength: word;
 begin
   for Number := 0 to 20 do
   begin
+  RetrySite:
     if Game.World.GenerationIsland = 5 then
       repeat
         Game.World.GenerationX := Random(65);
@@ -728,6 +837,7 @@ begin
       until Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] <> 48;
     if Number > 4 then
     begin
+      if not SelectSite(5, Number) then goto RetrySite;
       Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] := 5;
       Game.Campaign.WanderingArmies[Game.World.GenerationIsland, Number].X := Game.World.GenerationX;
       Game.Campaign.WanderingArmies[Game.World.GenerationIsland, Number].Y := Game.World.GenerationY;
@@ -750,12 +860,16 @@ begin
 end;
 
 procedure GeneratePaperScrolls;
+label
+  RetrySite;
+
 var
   Number: byte;
 
 begin
   for Number := 1 to 2 do
   begin
+  RetrySite:
     if Game.World.GenerationIsland = 5 then
       repeat
         Game.World.GenerationX := Random(65);
@@ -769,6 +883,7 @@ begin
         Inc(Game.World.GenerationY, 5);
       until Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] in [0,
     32, 48, 64, 80];
+    if not SelectSite(9, Number) then goto RetrySite;
     Game.Campaign.Map[Game.World.GenerationIsland, Game.World.GenerationX, Game.World.GenerationY] := 9;
   end;
 end;
@@ -824,6 +939,7 @@ begin
     if Game.World.GenerationIsland = 5 then PaintDesertRim
     else ScatterSand(Level);
     PaintRiversAndSea(Level);
+    FillChar(Reserved, SizeOf(Reserved), 0);
     GenerateTalkingStones;
     GenerateWanderingArmies;
     GenerateTreasures;
@@ -854,32 +970,73 @@ begin
 end;
 
 procedure PlaceInitialHero(Level: byte);
-label
-  Found;
-
 var
-  DX, DY: shortint;
+  I, J, Radius: integer;
+  CX, CY: byte;
+
+function StartSpace(X, Y: byte): boolean;
+var
+  I: byte;
 
 begin
-  if Level = 0 then
+  StartSpace := false;
+  if Game.Campaign.Map[1, X, Y] <> 0 then Exit;
+  if Level = 1 then
   begin
-    for DX := -1 to 1 do
-      for DY := -1 to 1 do
-        if Game.Campaign.Map[1, Game.Campaign.Towns[1, 1].X + DX, Game.Campaign.Towns[1, 1].Y + DY] = 0 then goto
-    Found;
-  Found:
-    Game.Campaign.Hero.X := Game.Campaign.Towns[1, 1].X + DX;
-    Game.Campaign.Hero.Y := Game.Campaign.Towns[1, 1].Y + DY;
-  end
-  else if Level = 1 then
+    for I := 0 to 7 do
+      if (Game.Campaign.Dwellings[1, I].X = X) and (Game.Campaign.Dwellings[1, I].Y = Y) then Exit;
+    for I := 1 to 2 do
+      if (Game.Campaign.Underground[1, I].X + 1 = X) and (Game.Campaign.Underground[1, I].Y = Y) then Exit;
+  end;
+  StartSpace := true;
+end;
+
+begin
+  if Level > 1 then
   begin
-    Game.Campaign.Hero.X := Game.Campaign.Castles[1, 1].X;
-    Game.Campaign.Hero.Y := Game.Campaign.Castles[1, 1].Y + 1;
-  end
-  else
     repeat
       Game.Campaign.Hero.X := Random(65);
       Game.Campaign.Hero.Y := Random(65);
     until Game.Campaign.Map[1, Game.Campaign.Hero.X, Game.Campaign.Hero.Y] = 0;
+    Exit;
+  end;
+  if Level = 0 then
+  begin
+    CX := Game.Campaign.Towns[1, 1].X;
+    CY := Game.Campaign.Towns[1, 1].Y;
+  end
+  else
+  begin
+    CX := Game.Campaign.Castles[1, 1].X;
+    CY := Game.Campaign.Castles[1, 1].Y + 1;
+  end;
+
+  for Radius := 1 to 60 do
+    for I := CX - Radius to CX + Radius do
+    begin
+      J := CY - Radius;
+      while J <= CY + Radius do
+      begin
+        if (I >= 2) and (I <= 63) and (J >= 2) and (J <= 63) and StartSpace(I, J) then
+        begin
+          if Level = 0 then
+          begin
+            Game.Campaign.Hero.X := I;
+            Game.Campaign.Hero.Y := J;
+          end
+          else
+          begin
+            Game.Campaign.Hero.X := CX;
+            Game.Campaign.Hero.Y := CY;
+            Game.Campaign.Map[1, CX, CY] := 0;
+            Game.Campaign.WanderingArmies[1, 0].X := I;
+            Game.Campaign.WanderingArmies[1, 0].Y := J;
+            Game.Campaign.Map[1, I, J] := 5;
+          end;
+          Exit;
+        end;
+        if Abs(I - CX) = Radius then Inc(J) else Inc(J, Radius * 2);
+      end;
+    end;
 end;
 end.
