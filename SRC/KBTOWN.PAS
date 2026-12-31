@@ -9,10 +9,13 @@ procedure TownVisit;
 
 implementation
 
-uses KBView, KBAdvent, KBEcon, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBFiles, KBTypes, KBState, KBMusic;
+uses {$IFDEF LAPLAND}
+    LapState, LapText, LapGfx,
+    {$ENDIF}KBView, KBAdvent, KBEcon, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBFiles, KBTypes, KBState, KBMusic;
 
 procedure PlaceShip(X, Y: byte);
 begin
+  {$IFDEF LAPLAND}MarkShip;{$ENDIF}
   Game.Campaign.ShipIsland := Game.Campaign.Island;
   Game.Campaign.Ship.X := X;
   Game.Campaign.Ship.Y := Y;
@@ -409,13 +412,25 @@ begin
   Page := Game.Runtime.PicturePage;
   WasBuffered := FieldBuffered and (PanelCovered = 0);
   Game.Runtime.PicturePage := BackPage;
-  if not FieldBuffered and Game.Runtime.TownPictureLoaded then TownState.LoadedTownArtwork := false
+  if not FieldBuffered and Game.Runtime.TownPictureLoaded
+    {$IFDEF LAPLAND}and (InLapland = (Game.Runtime.PictureFileName = LapTownPicture)){$ENDIF}
+    then TownState.LoadedTownArtwork := false
   else
   begin
+    {$IFDEF LAPLAND}if InLapland then Game.Runtime.PictureFileName := LapTownPicture else{$ENDIF}
     Game.Runtime.PictureFileName := TownPictureName;
+    {$IFDEF LAPLAND}
+    if InLapland and LoadLapScreen then
+    begin
+      Game.Runtime.TownPictureLoaded := true;
+      TownState.LoadedTownArtwork := false
+    end
+    else begin
+    {$ENDIF}
     LoadScreenPicture;
     Game.Runtime.TownPictureLoaded := true;
     TownState.LoadedTownArtwork := true;
+    {$IFDEF LAPLAND}end;{$ENDIF}
   end;
 
   SetVideoPage(1);
@@ -427,6 +442,10 @@ begin
     Inc(TownState.Slot)
   until (Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].X = Game.World.GenerationX) and
     (Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Y = Game.World.GenerationY);
+{$IFDEF LAPLAND}
+  if InLapland then RememberLapTown
+  else begin
+{$ENDIF}
   repeat
     Inc(TownState.JournalIndex)
   until ((Game.Campaign.VisitedTowns[TownState.JournalIndex].Island = Game.Campaign.Island)
@@ -440,9 +459,12 @@ begin
     Game.Campaign.VisitedTowns[TownState.JournalIndex].Island := Game.Campaign.Island;
     Game.Campaign.VisitedTowns[TownState.JournalIndex].Slot := TownState.Slot;
   end;
+{$IFDEF LAPLAND}
+  end;
+{$ENDIF}
 
   repeat
-    if (Game.Campaign.Island > 1) and (TownState.Slot = 1) then
+    if {$IFDEF LAPLAND}not InLapland and {$ENDIF}(Game.Campaign.Island > 1) and (TownState.Slot = 1) then
     begin
       HeaderPrompt(9);
       DialogBegin(10);
@@ -453,6 +475,9 @@ begin
       DialogBegin(DialogMin);
     end;
     DialogText(false, 0, 0, TownCaption);
+{$IFDEF LAPLAND}
+    if InLapland then DialogText(false, 7, 0, LapTownName) else
+{$ENDIF}
     DialogText(false, 7, 0, TownNames[Game.Campaign.Towns[Game.Campaign.Island, TownState.Slot].Name]);
     DialogText(false, 40, 0, GoldCaption);
     Str(Game.Campaign.Gold, Game.Runtime.TextBuffer);
@@ -472,7 +497,7 @@ begin
       MenuItem(5, true, SiegeEngineMenuItem);
     MenuItem(6, true, WorkersMenuItem);
     MenuItem(7, true, GoodsMenuItem);
-    if (Game.Campaign.Island > 1) and (TownState.Slot = 1) then
+    if {$IFDEF LAPLAND}not InLapland and {$ENDIF}(Game.Campaign.Island > 1) and (TownState.Slot = 1) then
     begin
       MenuItem(8, not Game.Campaign.Relics[Game.Campaign.Island].Owned, '8) Ритуальный пpедмет');
       Game.Runtime.LastScan := MenuSelect(1, 8, 2, MenuCancel + MenuOnce);
@@ -484,9 +509,12 @@ begin
         Game.Runtime.MusicDisabled := not Game.Runtime.MusicDisabled;
         SyncMusic;
       end;
-      49: OfferContract;
+      49: {$IFDEF LAPLAND}if InLapland then LapPetition else {$ENDIF}OfferContract;
       50: BuyShip;
       51: begin
+{$IFDEF LAPLAND}
+        if InLapland then TownState.Caption := CastleCaption + LapCastleName else
+{$ENDIF}
         TownState.Caption := CastleCaption + CastleNames[Game.Campaign.Castles[Game.Campaign.Island,
     TownState.Slot].Name];
 
@@ -510,7 +538,7 @@ begin
 
       54: WorkerMarket;
       55: GoodsMarket;
-      56: if (Game.Campaign.Island > 1) and (TownState.Slot = 1) and not
+      56: if {$IFDEF LAPLAND}not InLapland and {$ENDIF}(Game.Campaign.Island > 1) and (TownState.Slot = 1) and not
     Game.Campaign.Relics[Game.Campaign.Island].Owned then
       begin
         ShowNotice(18);

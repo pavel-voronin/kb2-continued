@@ -6,6 +6,7 @@ interface
 const
   WarningBack = $40;
   ScreenBytes = 80 * 350;
+  {$IFDEF LAPLAND}LapTownPicture = 'LAPTOWN.PIC';{$ENDIF}
   BackPage = 32768;
   RimLeft = 1;
   RimRight = 2;
@@ -188,6 +189,7 @@ begin
   end;
   with Game.Runtime do
     if (PictureFileName = 'TITL.PIC') or (PictureFileName = 'YOULOSE.PIC') or
+      {$IFDEF LAPLAND}(PictureFileName = LapTownPicture) or{$ENDIF}
       (PictureFileName = 'TOWN.PIC') or (PictureFileName = 'CHARM.PIC') or
       (PictureFileName = 'STATUS.PIC') then
     begin

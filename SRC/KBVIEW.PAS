@@ -8,7 +8,7 @@ procedure RestoreFieldBuffer(WasBuffered: boolean);
 
 implementation
 
-uses KBState, KBGfx, KBUI;
+uses KBState, KBGfx, KBUI{$IFDEF LAPLAND}, LapGfx{$ENDIF};
 
 var
   Buffered: array[-3..3, -3..3] of integer;
@@ -431,6 +431,7 @@ begin
   DialogClose;
   Game.Runtime.PicturePage := BackPage;
   Island := Game.Campaign.Island;
+  {$IFDEF LAPLAND}PrepareLapArt;{$ENDIF}
   { The extra row and column on each side absorb marks beyond the field. }
   FillChar(Changed, SizeOf(Changed), Ord(not FieldBuffered));
   { The tile check below also covers a change of ground under the knight. }
@@ -448,6 +449,9 @@ begin
         Game.Campaign.Flags.Discovery[Island, X, Y]);
       if Visible[DX, DY] then Tile := Game.Campaign.Map[Island, X, Y]
       else Tile := Hidden;
+      {$IFDEF LAPLAND}
+      if Tile in [5, 22] then Tile := LapPicture(Island, X, Y);
+      {$ENDIF}
       { A moving boundary removes old fog from the adjacent tiles. }
       if FieldBuffered and ((Buffered[DX, DY] = Hidden) <> (Tile = Hidden)) then
       begin

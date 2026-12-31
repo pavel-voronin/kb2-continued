@@ -319,8 +319,9 @@ begin
   end;
 end;
 
+procedure PackList(const FileName: string);
 begin
-  Assign(List, 'PACK.LST');
+  Assign(List, FileName);
   Reset(List);
 
   while not Eof(List) do
@@ -346,5 +347,10 @@ begin
   end;
 
   Close(List);
+end;
+
+begin
+  PackList('PACK.LST');
+  {$IFDEF LAPLAND}PackList('LAPLAND\PACK.LST');{$ENDIF}
   WriteLn('Resources built.');
 end.

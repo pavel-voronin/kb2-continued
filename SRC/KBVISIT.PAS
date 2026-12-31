@@ -14,8 +14,10 @@ procedure RegrowMountain;
 
 implementation
 
-uses KBWorld, KBMotion, KBTown, KBAdvent, KBView, KBBattle, KBSess, KBHud, KBReport, KBTables, KBUI, KBGfx, KBInput, KBSound,
-    KBTypes, KBState, KBWizard, KBEvents;
+uses {$IFDEF LAPLAND}
+    LapState, LapWorld,
+    {$ENDIF}KBWorld, KBMotion, KBTown, KBAdvent, KBView, KBBattle, KBSess, KBHud, KBReport, KBTables, KBUI, KBGfx,
+    KBInput, KBSound, KBTypes, KBState, KBWizard, KBEvents;
 
 procedure TreasureVisit;
 begin
@@ -23,6 +25,15 @@ begin
   Game.Campaign.Map[Game.Campaign.Island, Game.World.GenerationX, Game.World.GenerationY] := 0;
   DrawAdventureField;
   Game.World.GenerationCount := Random(IslandFactors[Game.Campaign.Island]);
+  {$IFDEF LAPLAND}
+  if InLapland then
+    case Game.World.GenerationCount of
+      0..7: LapDialog(0, 0);
+      8..14: LapDialog(3, 5);
+      else LapDialog(0, 3)
+    end
+  else
+  {$ENDIF}
   DialogBegin(DialogMin);
 
   if Game.World.GenerationCount < 8 then
@@ -124,6 +135,14 @@ begin
 
   Enemy := @Game.Campaign.WanderingArmies[Game.Campaign.Island, ArmyIndex];
   EnemyVeterans := 0;
+{$IFDEF LAPLAND}
+  { Один уцелевший отряд стражи не предлагает присоединиться. }
+  if InLapland and (ArmyIndex < LapHostiles) then
+  begin
+    if ArmyReport(TReportSpecies(Enemy^.Species), TReportCounts(Enemy^.Counts), '') then;
+  end
+  else
+{$ENDIF}
   if ArmyReport(TReportSpecies(Enemy^.Species), TReportCounts(Enemy^.Counts), ' ') then
   begin
     RemoveWanderingArmy(Game.Campaign.Island, ArmyIndex);

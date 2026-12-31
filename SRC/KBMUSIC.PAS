@@ -13,7 +13,7 @@ procedure SetBattleMusic(Active: boolean);
 
 implementation
 
-uses Crt, Dos, KBState;
+uses {$IFDEF LAPLAND}LapState, {$ENDIF}Crt, Dos, KBState;
 
 const
   OPLStatus = $388;
@@ -38,7 +38,7 @@ const
   EntrySamples = 101769;
 
 type
-  TTheme = (Silent, MapTheme, TownTheme, BattleTheme);
+  TTheme = (Silent, MapTheme, TownTheme, BattleTheme{$IFDEF LAPLAND}, SnowTheme, FinaleTheme, JoyTheme{$ENDIF});
   TTrack = array[0..BattleSize-1] of byte;
   PTrack = ^TTrack;
 
@@ -184,6 +184,27 @@ var
   Count: word;
   PreviousMode: byte;
 begin
+  {$IFDEF LAPLAND}
+  if Selected = SnowTheme then
+  begin
+    TrackSize := 1689;
+    TrackSamples := 1411201;
+    Assign(Source, 'MUSIC\LAPSNOW.MUS');
+  end
+  else if Selected = FinaleTheme then
+  begin
+    TrackSize := 1689;
+    TrackSamples := 705600;
+    Assign(Source, 'MUSIC\LAPWIN.MUS');
+  end
+  else if Selected = JoyTheme then
+  begin
+    TrackSize := 2054;
+    TrackSamples := 1764000;
+    Assign(Source, 'MUSIC\LAPJOY.MUS');
+  end
+  else
+  {$ENDIF}
   if Selected = BattleTheme then
   begin
     TrackSize := BattleSize;
@@ -305,7 +326,7 @@ begin
   SetTimer(0);
   asm sti end;
   SetIntVec(TimerVector, OldTimer);
-  if (Selected = MapTheme) and (InTown or InBattle) then
+  if (Selected in [MapTheme{$IFDEF LAPLAND}, SnowTheme{$ENDIF}]) and (InTown or InBattle) then
   begin
     MapCursor := Cursor;
     MapWait := SamplesToEvent;
@@ -353,7 +374,7 @@ begin
   GetIntVec(TimerVector, OldTimer);
   SetIntVec(TimerVector, @MusicTimer);
   BIOSTicks := 0;
-  if (Selected = MapTheme) and (MapCursor <> 0) then
+  if (Selected in [MapTheme{$IFDEF LAPLAND}, SnowTheme{$ENDIF}]) and (MapCursor <> 0) then
   begin
     Cursor := MapCursor;
     MapCursor := 0;
@@ -385,9 +406,18 @@ begin
   Wanted := Silent;
   if not Game.Runtime.MusicDisabled then
     if InBattle then Wanted := BattleTheme
+    {$IFDEF LAPLAND}
+    else if InLapland then
+    begin
+      if LapAssault and (Game.Runtime.BattleResult = 1) then Wanted := FinaleTheme
+      else if LapWon then Wanted := JoyTheme
+      else Wanted := SnowTheme;
+    end
+    {$ENDIF}
     else if InTown then Wanted := TownTheme
     else if Game.Campaign.Island = 1 then Wanted := MapTheme;
 
+  {$IFDEF LAPLAND}if Wanted = FinaleTheme then MapCursor := 0;{$ENDIF}
   if Wanted = Silent then MapCursor := 0;
   if Wanted = Selected then Exit;
   StopMusic;

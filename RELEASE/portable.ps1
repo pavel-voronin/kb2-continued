@@ -4,6 +4,7 @@ param(
     [Parameter(Mandatory)]
     [ValidatePattern('^[vV][0-9]+(\.[0-9]+){0,2}(-[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?$')]
     [string]$Tag,
+    [switch]$Plain = ($env:KB2_PLAIN -eq '1'),
     [string]$OutputDirectory = (Join-Path ([IO.Path]::GetTempPath()) 'kb2-releases'),
     [string]$WorkDirectory = (Join-Path ([IO.Path]::GetTempPath()) ('kb2-build-' + [guid]::NewGuid().ToString('N')))
 )
@@ -11,6 +12,7 @@ $ErrorActionPreference = 'Stop'
 $repository = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 # Fail before downloads, workspace creation or DOS compilation.
 . (Join-Path $PSScriptRoot 'changelog.ps1')
+. (Join-Path $PSScriptRoot 'game.ps1')
 $changes = Get-ReleaseChanges -Path (Join-Path $repository 'CHANGELOG.md') -Tag $Tag
 $WorkDirectory = [IO.Path]::GetFullPath($WorkDirectory)
 $OutputDirectory = [IO.Path]::GetFullPath($OutputDirectory)
@@ -51,7 +53,8 @@ New-Item -ItemType Directory -Path $source,(Join-Path $build 'PASCAL') -Force | 
 Get-ChildItem -LiteralPath (Join-Path $repository 'SRC') -File |
     Where-Object { $_.Extension -in '.PAS','.INC' } |
     Copy-Item -Destination $source
-foreach ($folder in 'ART','DOC','MUSIC') {
+foreach ($folder in 'ART','DOC','MUSIC','LAPLAND') {
+    if ($Plain -and $folder -eq 'LAPLAND') { continue }
     Copy-Item -LiteralPath (Join-Path $repository "SRC/$folder") -Destination $source -Recurse
 }
 Copy-Item -LiteralPath (Join-Path $repository 'SRC/PACK.LST') -Destination $source
@@ -76,7 +79,7 @@ nosound=true
 mount c "$build"
 c:
 config -securemode
-call BUILD.BAT
+$(Get-GameBuildCommand $Plain)
 exit
 "@
 $start = [Diagnostics.ProcessStartInfo]::new()
@@ -106,22 +109,9 @@ $versionLine = Get-Content -LiteralPath (Join-Path $source 'KBVER.INC') -Encodin
 if ($versionLine.Trim() -cne "const GameVersion = '$($Tag.Substring(1))';") {
     throw 'The release tag does not match the latest version in CHANGELOG.md.'
 }
-$game = Join-Path $source 'DIST'
-$required = @('KB2.EXE','KB2.DOC','MAPS.TXT','MUSIC/RAVNOLES.MUS','MUSIC/ZASTAVA.MUS','MUSIC/TOWN.MUS')
-foreach ($entry in Get-Content -LiteralPath (Join-Path $source 'PACK.LST')) {
-    if ($entry -match '^([TSF])\s+(\w+)\s+\d+\s*$') {
-        $required += if ($Matches[1] -eq 'F') { 'KB2.FNT' } else { $Matches[2] + '.PIC' }
-    }
-}
-foreach ($name in $required) {
-    if (-not (Test-Path -LiteralPath (Join-Path $game $name))) {
-        throw "Incomplete game distribution: $name"
-    }
-}
-
 $package = Join-Path $WorkDirectory 'package'
 New-Item -ItemType Directory -Path $package,(Join-Path $package 'DOSBOX'),(Join-Path $package 'LICENSES') | Out-Null
-Copy-Item -LiteralPath $game -Destination (Join-Path $package 'GAME') -Recurse
+Copy-PortableGame $source (Join-Path $package 'GAME') $Plain
 Copy-Item -LiteralPath (Join-Path $repository 'CHANGELOG.md') -Destination (Join-Path $package 'CHANGELOG.md')
 foreach ($name in 'dosbox-x.exe','inpoutx64.dll','README.txt') {
     Copy-Item -LiteralPath (Join-Path $runtime $name) -Destination (Join-Path $package 'DOSBOX')

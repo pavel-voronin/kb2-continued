@@ -13,7 +13,7 @@ const classic=fs.readFileSync(path.join(web,'assets/classic.jsdos'));
 let current,server,timer,building=false,pending=false;
 const sourceFile=file=>{
   const relative=path.relative(root,file).replaceAll('\\','/');
-  return /^(CHANGELOG\.md|BUILD\.BAT|PASCAL\/(TPC\.EXE|TURBO\.TPL|MKVER\.PAS)|SRC\/[^/]+\.(PAS|INC)|SRC\/PACK\.LST|SRC\/(ART|DOC|MUSIC)\/.*)$/i.test(relative);
+  return /^(CHANGELOG\.md|BUILD\.BAT|PASCAL\/(TPC\.EXE|TURBO\.TPL|MKVER\.PAS)|SRC\/[^/]+\.(PAS|INC)|SRC\/PACK\.LST|SRC\/(ART|DOC|MUSIC|LAPLAND)\/.*)$/i.test(relative);
 };
 function compile() {
   return new Promise((resolve,reject)=>{

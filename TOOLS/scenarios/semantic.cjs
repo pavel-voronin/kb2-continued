@@ -176,8 +176,9 @@ function compile(layout,base,spec){
     }
   }
   const view=spec.view||{kind:'world'};keys(view,['kind','target','slot','offer','report','section'],'view');
-  if(!['world','near','dialog','report','battle'].includes(view.kind))throw Error('Unknown view '+view.kind);
-  const near=spec.location?.near||(view.target?{kind:view.target,slot:view.slot}:null);
+  if(view.kind==='lapland'&&!require('./lapland.cjs').stages.includes(view.target))throw Error('Unknown Lapland checkpoint');
+  if(!['world','near','dialog','report','battle','lapland'].includes(view.kind))throw Error('Unknown view '+view.kind);
+  const near=spec.location?.near||(view.kind!=='lapland'&&view.target?{kind:view.target,slot:view.slot}:null);
   if(near){keys(near,['kind','slot'],'near');if(!Object.hasOwn(targets,near.kind))throw Error('Unknown encounter '+near.kind);if(near.slot!==undefined)integer(near.slot,near.kind==='dwelling'||near.kind==='army'?0:1,near.kind==='army'?20:near.kind==='dwelling'?7:near.kind==='underground'?2:5,'near.slot');}
   if(near?.kind==='ritualStone'&&state.get('RitualStoneIsland')!==island)throw Error('Ritual stone is on island '+state.get('RitualStoneIsland')+'; specify that island');
   if(['near','dialog','battle'].includes(view.kind)&&!near)throw Error('Encounter view needs a target');

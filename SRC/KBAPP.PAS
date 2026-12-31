@@ -7,7 +7,9 @@ procedure RunGame;
 
 implementation
 
-uses KBMotion, KBArmy, KBCastle, KBDwell, KBHelp, KBHero, KBHud, KBLoad, KBMagic, KBMap, KBSaveUI, KBScroll,
+uses {$IFDEF LAPLAND}
+    KBLap, LapState,
+    {$ENDIF}KBMotion, KBArmy, KBCastle, KBDwell, KBHelp, KBHero, KBHud, KBLoad, KBMagic, KBMap, KBSaveUI, KBScroll,
     KBTown, KBVisit, KBWizard, Dos, Crt, KBState, KBGfx, KBInput, KBFiles, KBUI, KBView, KBSave, KBStart, KBWorker,
     KBCal, KBAdvent, KBSess, KBEvents, KBMusic;
 
@@ -114,7 +116,7 @@ begin
       Game.Runtime.MusicDisabled := not Game.Runtime.MusicDisabled;
       SyncMusic;
     end;
-    46: SearchRitualSpell;
+    46: {$IFDEF LAPLAND}if not InLapland then {$ENDIF}SearchRitualSpell;
     47: HeroStatus;
     48: CargoReport;
     49: if Game.Runtime.HeroOnShip and
@@ -151,6 +153,7 @@ var
   Tile: byte;
   ForcedBattle: boolean;
 begin
+  {$IFDEF LAPLAND}LimitNorth;{$ENDIF}
   if Game.Campaign.Map[Game.Campaign.Island, Game.World.GenerationX, Game.World.GenerationY] >= 64 then
   begin
     if not Game.Runtime.SoundDisabled then PlayTone(8, 200);
@@ -176,6 +179,7 @@ begin
 
     if (shortint(Game.Runtime.ActionScratch) > 0) and (Game.Campaign.EnemyGrace = 0) then
       CopyRecord(0, 5, 2880, Game.Runtime.PictureBanks[13], Game.Runtime.PictureBanks[0]);
+    {$IFDEF LAPLAND}if SeasonalVisit(Tile, ForcedBattle) then Exit;{$ENDIF}
     case Game.Campaign.Map[Game.Campaign.Island, Game.World.GenerationX, Game.World.GenerationY] of
       0: EncounterLanding;
       32..47: SandLanding;
@@ -231,7 +235,8 @@ begin
   begin
     Dec(Game.Campaign.Days);
 
-    if Game.Campaign.Days = 0 then EndWeek;
+    if Game.Campaign.Days = 0 then
+      {$IFDEF LAPLAND}if LapCreated then EventWeek else {$ENDIF}EndWeek;
   end;
 
 end;
@@ -260,7 +265,9 @@ begin
   LoadTitle;
   StartupMenu;
   LoadGameArtwork;
+  {$IFDEF LAPLAND}BeforeLapSave;{$ENDIF}
   RefreshDwellings;
+  {$IFDEF LAPLAND}AfterLapSave;{$ENDIF}
   PrepareLoadedCampaign;
   RestoreControls;
   SyncMusic;

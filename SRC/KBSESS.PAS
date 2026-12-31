@@ -18,7 +18,9 @@ procedure GameOver;
 
 implementation
 
-uses KBMotion, KBHud, KBFiles, KBArt, KBUI, KBInput, KBGfx, KBAdvent, KBSound, Crt, KBState;
+uses {$IFDEF LAPLAND}
+    LapState, LapText, LapWorld,
+    {$ENDIF}KBMotion, KBHud, KBFiles, KBArt, KBUI, KBInput, KBGfx, KBAdvent, KBSound, Crt, KBState;
 
 procedure SetGraphicsMode(GameMode: byte);
 var
@@ -86,6 +88,7 @@ end;
 
 procedure VictoryReport(Slot, Kind: byte);
 begin
+  {$IFDEF LAPLAND}if InLapland then LapDialog(0, 5) else{$ENDIF}
   DialogBegin(DialogMin);
   DialogTitle('П О Б Е Д А !');
 
@@ -102,7 +105,7 @@ begin
 
   if Kind = 5 then RemoveWanderingArmy(Game.Campaign.Island, Slot);
 
-  PlayCue(0);
+  {$IFDEF LAPLAND}if not LapAssault then {$ENDIF}PlayCue(0);
   Game.Runtime.LastScan := ReadScanCode;
 end;
 
@@ -112,13 +115,25 @@ var
 
 begin
   Game.Campaign.Flags.ArmyAvailable := false;
+  {$IFDEF LAPLAND}if InLapland then LapDialog(0, 5) else{$ENDIF}
   DialogBegin(DialogMin);
   DialogTitle('П О Р А Ж Е Н И Е !');
+{$IFDEF LAPLAND}
+  if InLapland then
+  begin
+    DialogText(false, DialogCenter, 3, LapDefeatLine);
+    LapLanding;
+  end
+  else begin
+{$ENDIF}
   DialogText(false, DialogCenter, 3, 'Вы пpоигpали в этой битве. И пpотивник загнал Вас неизвестно куда.');
   EncounterLanding;
 
   if Game.Campaign.Flags.ShipOwned then AbandonShip;
   RandomHeroLanding;
+{$IFDEF LAPLAND}
+  end;
+{$ENDIF}
   Game.Runtime.AuthorityChange := Random(Game.Runtime.BattleValue div 400);
   Game.Campaign.EnemyGrace := 40;
   Str(Game.Runtime.AuthorityChange, Game.Runtime.TextBuffer);

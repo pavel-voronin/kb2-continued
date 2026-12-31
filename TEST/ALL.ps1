@@ -93,7 +93,7 @@ try {
             foreach ($suite in 'DISCORD', 'WEB', 'SCENARIOS') { Invoke-Checked $node @("TEST/$suite.cjs") }
             $built = $false
             if (!$env:KB2_DOSBOX) {
-                Invoke-Checked $pwsh @('-NoProfile', '-File', 'WEB/dev-game.ps1')
+                Invoke-Checked $pwsh @('-NoProfile', '-File', 'WEB/dev-game.ps1', '-Plain:$false')
                 $env:KB2_DOSBOX = Join-Path $checkout "WEB/.build/dev/dosbox/$($runtime.directory)/dosbox-x.exe"
                 $built = $true
             }
@@ -139,7 +139,9 @@ for module in (capstone, unicorn):
                 Write-TestResult $unitResult (Get-FileHash -LiteralPath $campaign).Hash
             }
 
-            $nativeInputs = @('BUILD.BAT', 'CHANGELOG.md', 'SRC', 'PASCAL', 'TEST/HOST/state.py', 'TEST/HOST/dos.ps1', 'TEST/SEMANTIC.cjs', 'TEST/VERSION.ps1', 'WEB/save-files.js', 'WEB/prepare-page.cjs',
+            $nativeInputs = @('BUILD.BAT', 'CHANGELOG.md', 'SRC', 'PASCAL', 'TEST/HOST/state.py', 'TEST/HOST/dos.ps1', 'TEST/SEMANTIC.cjs',
+                'RELEASE/game.ps1', 'TEST/PLAIN.cjs', 'TEST/LAPLAND.cjs', 'TEST/LAPWORLD.cjs', 'TEST/LAPSAVE.ps1', 'TEST/SCENARIOS/LAPISLE.PAS', 'TEST/SCENARIOS/LAPSAVE.PAS',
+                'TEST/VERSION.ps1', 'WEB/save-files.js', 'WEB/prepare-page.cjs',
                 'RELEASE/dosbox-x.json', 'TOOLS', 'WEB/dev-game.ps1', 'WEB/game-bundle.cjs', 'WEB/assets/classic.jsdos',
                 'WEB/package.json', 'WEB/package-lock.json', 'WEB/runtime/vendor')
             $nativeRuntime = $runtimeKey + @($node, (Get-FileHash -LiteralPath $node).Hash, $env:NODE_OPTIONS, $env:NODE_PATH,
@@ -148,7 +150,7 @@ for module in (capstone, unicorn):
             if ((Test-Path -LiteralPath $nativeResult -PathType Leaf) -and (Get-Content -LiteralPath $nativeResult -Raw) -ceq 'PASS') {
                 Write-Host 'PASS native snapshot scenarios (cached)'
             } else {
-                if (!$built) { Invoke-Checked $pwsh @('-NoProfile', '-File', 'WEB/dev-game.ps1') }
+                if (!$built) { Invoke-Checked $pwsh @('-NoProfile', '-File', 'WEB/dev-game.ps1', '-Plain:$false') }
                 # VERSION rebuilds a private copy. SEMANTIC reads the original build.
                 $version = Start-ThreadJob {
                     $ErrorActionPreference = 'Stop'
@@ -156,6 +158,9 @@ for module in (capstone, unicorn):
                 }
                 try {
                     Invoke-Checked $node @('TEST/SEMANTIC.cjs', '--native', '--base', $campaign)
+                    Invoke-Checked $node @('TEST/LAPWORLD.cjs')
+                    Invoke-Checked $node @('TEST/LAPLAND.cjs', $campaign)
+                    Invoke-Checked $pwsh @('-NoProfile', '-File', 'TEST/LAPSAVE.ps1')
                 } finally {
                     Receive-Job -Job $version -Wait -AutoRemoveJob -ErrorAction Stop
                 }

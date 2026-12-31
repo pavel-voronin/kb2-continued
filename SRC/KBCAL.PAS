@@ -7,7 +7,9 @@ procedure EndWeek;
 
 implementation
 
-uses KBVet, KBHud, KBState, KBTypes, KBTables, KBUI, KBGfx, KBInput, KBWorld, KBSess;
+uses {$IFDEF LAPLAND}
+    LapState,
+    {$ENDIF}KBVet, KBHud, KBState, KBTypes, KBTables, KBUI, KBGfx, KBInput, KBWorld, KBSess;
 
 procedure EndWeek;
 var
@@ -129,10 +131,12 @@ var
 begin
   Island := Random(49) div 10 + 1;
   Ordinal := Random(49) div 10 + 1;
+  {$IFDEF LAPLAND}Ordinal := StoneOrdinal(Island, Ordinal);{$ENDIF}
 
   for X := 3 to 65 do
     for Y := 3 to 65 do
       if Game.Campaign.Map[Island, X, Y] = 22 then
+      {$IFDEF LAPLAND}if not SnowStone(Island, X, Y) then{$ENDIF}
       begin
         Dec(Ordinal);
 

@@ -6,6 +6,90 @@ from runtime import linear
 
 
 def cases(module):
+    if module == "KBTITLES":
+        def permanent_title(v):
+            v.fixture()
+            assert not ready(v, v.invoke("HasNewYearTitle"))
+            for _ in range(2):
+                ready(v, v.invoke("AwardNewYear"))
+                assert ready(v, v.invoke("HasNewYearTitle"))
+            ready(v, v.invoke("ResetTitles"))
+            assert not ready(v, v.invoke("HasNewYearTitle"))
+
+        yield Case("title.permanent-until-new-game", permanent_title)
+
+        def latest(v):
+            v.fixture()
+            mask = next(addr for addr, name in v.symbols if name == "TitleMask")
+            for award, value in ((2, 68), (0, 5), (4, 149), (2, 149), (5, 149)):
+                ready(v, v.invoke("AwardTitle", award))
+                assert v.read(mask, 1) == bytes([value])
+            # No artwork or award for an unassigned ID.
+            ready(v, v.invoke("DrawBadge", 5, 364))
+            assert not any(name == "DrawLine" for _, name, _ in v.calls)
+
+        yield Case("title.most-recent-distinct-award", latest)
+
+    if module == "KBGEN":
+        def fresh_game(v):
+            v.fixture()
+            mask = next(addr for addr, name in v.symbols if name == "TitleMask")
+            v.cpu.mem_write(mask, bytes([1]))
+            ready(v, v.invoke("PrepareCampaign", 0))
+            assert v.read(mask, 1) == bytes(1)
+
+        yield Case("title.new-campaign", fresh_game)
+
+    if module == "KBHERO":
+        def status(v):
+            g = v.fixture()
+            g.Runtime.TownPictureLoaded = True
+            v.set_game(g)
+            v.real.update(("DrawColorText", "DrawText", "ClearRectangle",
+                           "LoadScreenPicture", "DrawScreenFrame", "DrawLine"))
+            font = v.disk["KB2.FNT"]
+            v.cpu.mem_write(linear(g.Runtime.FontPointer), font)
+            mask = next(addr for addr, name in v.symbols if name == "TitleMask")
+            def pixel(x, y):
+                return v.ega.pixel(x, y, 32768)
+            def profile(bits, scans, caption, selected=None):
+                v.cpu.mem_write(mask, bytes([bits]))
+                v.scans.extend(scans)
+                ready(v, v.invoke("HeroStatus", seconds=12))
+                assert not v.scans and v.game().Runtime.LastScan == scans[-1]
+                assert v.read(mask, 1) == bytes([bits])
+                for x in range(244, 485, 30):
+                    c = 14 if selected == x else 0
+                    assert pixel(x, 215) == c
+                    for dx in (-26, 26):
+                        for y in (174, 212):
+                            assert pixel(x+dx, y) == c
+                text = caption.encode("cp866").center(31)
+                for y in range(8):
+                    row = bytes(font[8 * c + y] for c in text)
+                    for plane, data in enumerate(v.ega.planes):
+                        start = 32768 + (227 + y) * 80 + 30
+                        assert data[start:start+31] == (row if plane else bytes(31))
+            profile(0, [1], "")
+            assert not any(pixel(x, y) for x in range(211, 520) for y in range(170, 235))
+            snow = "СПАСИТЕЛЬ НОВОГО ГОДА"
+            for scan in (75, 77, 28, 1):
+                profile(1, [scan], snow)
+            assert {2, 10, 14, 15} <= {pixel(x,y) for x in range(342,387) for y in range(177,210)}
+            assert pixel(330,193) == pixel(398,193) == 15
+            # Two and three awards stay centered. A new visit selects the latest again.
+            profile(3, [1], snow, 394)
+            profile(13, [75, 75, 1], "ЗАЩИТНИК КОРОНЫ", 304)
+            profile(13, [77, 77, 1], "ВСАДНИК НЕБЕС", 424)
+            profile(13, [1], snow, 364)
+            # A full row, with the newest award on the right.
+            profile(123, [1], "ВСАДНИК НЕБЕС", 394)
+            profile(159, [28, 1], "МАСТЕР КЛИНКА", 484)
+            profile(159, [75, 75, 75, 75, 1], "ДРУГ КОРОЛЯ", 244)
+            profile(159, [75, 77, 1], "МАСТЕР КЛИНКА", 484)
+
+        yield Case("title.profile-and-selection", status)
+
     if module != "KBSAVE":
         return
     def roaming_markers(v):
@@ -329,6 +413,39 @@ def cases(module):
             assert v.game().Campaign.Map[0][17][24] == 9
 
     yield Case("campaign-save.army-sightings", sightings)
+
+    def titles(v):
+        g = v.fixture()
+        g.Campaign.Flags.ShipOwned = True
+        mask = next(addr for addr, name in v.symbols if name == "TitleMask")
+        for extra in (False, True):
+            g.Runtime.HeroOnShip = extra
+            g.Veterans.Wizards = int(extra)
+            v.set_game(g)
+            v.cpu.mem_write(v.addresses[5][0], bytes([9 if extra else 0]))
+            v.cpu.mem_write(v.addresses[9][0], bytes([1 if extra else 0]) + bytes(14))
+            ready(v, v.invoke("PrepareSave"))
+            assert ready(v, v.invoke("WriteCampaign", True))
+            base = v.disk["KB2.DAT"]
+            assert len(base) == (27897 if extra else 27729)
+            title = b"KB2T\x01\x01\x01\x00"
+            event = b"KB2X\x01" + bytes(12000) + (12000).to_bytes(2, "little")
+            v.cpu.mem_write(mask, bytes([1]))
+            assert ready(v, v.invoke("WriteCampaign", True))
+            awarded = v.disk["KB2.DAT"]
+            assert awarded == base + title
+            v.cpu.mem_write(mask, bytes([159]))
+            assert ready(v, v.invoke("WriteCampaign", True))
+            collection = v.disk["KB2.DAT"]
+            assert collection == base + title[:5] + bytes([159]) + title[6:]
+            for data in (base, awarded, base + event, awarded + event, collection + event, base):
+                v.disk["KB2.DAT"] = data
+                ready(v, v.invoke("ReadCampaign"))
+                assert v.read(mask, 1) == bytes([159 if data.startswith(collection) else data.startswith(awarded)])
+                assert ready(v, v.invoke("WriteCampaign", False))
+                assert v.disk["KB2.DAT"] == data.removesuffix(event)
+
+    yield Case("campaign-save.titles-and-skipped-event", titles)
 
     def oversized(v):
         g = v.fixture()

@@ -7,7 +7,9 @@ procedure AdventureMagic;
 
 implementation
 
-uses KBVet, KBWorld, KBTables, KBUI, KBArt, KBGfx, KBInput, KBFiles, Crt, KBState, KBVisit;
+uses {$IFDEF LAPLAND}
+    LapMagic, LapState, KBView,
+    {$ENDIF}KBVet, KBWorld, KBTables, KBUI, KBArt, KBGfx, KBInput, KBFiles, Crt, KBState, KBVisit;
 
 procedure CastTimeStop;
 var
@@ -46,6 +48,13 @@ var
   Count, Cursor: byte;
 
 begin
+  {$IFDEF LAPLAND}
+  if InLapland or LapCastleKnown then
+  begin
+    LapTeleport(true);
+    Exit
+  end;
+  {$ENDIF}
   Count := 0;
   Cursor := 0;
   DialogBegin(DialogMin);
@@ -107,6 +116,13 @@ begin
 end;
 
 begin
+  {$IFDEF LAPLAND}
+  if InLapland or LapTownKnown then
+  begin
+    LapTeleport(false);
+    Exit
+  end;
+  {$ENDIF}
   Count := 0;
   Cursor := 0;
   DialogBegin(DialogMin);
@@ -262,9 +278,11 @@ label
 var
   I, X, Y, OldIsland, Total: byte;
   ToCastle: boolean;
+  {$IFDEF LAPLAND}WasNorth: boolean;{$ENDIF}
 
 procedure AnimateSpell;
 begin
+  {$IFDEF LAPLAND}if WasNorth or InLapland then DrawAdventureField else begin{$ENDIF}
   DrawPictureTile(16161, Game.Campaign.Map[OldIsland, Game.Campaign.Hero.X - 2, Game.Campaign.Hero.Y + 1]);
   DrawPictureTile(16173, Game.Campaign.Map[OldIsland, Game.Campaign.Hero.X - 1, Game.Campaign.Hero.Y + 1]);
   DrawPictureTile(16185, Game.Campaign.Map[OldIsland, Game.Campaign.Hero.X, Game.Campaign.Hero.Y + 1]);
@@ -275,6 +293,7 @@ begin
   DrawPictureTile(20985, Game.Campaign.Map[OldIsland, Game.Campaign.Hero.X, Game.Campaign.Hero.Y + 2]);
   DrawPictureTile(20997, Game.Campaign.Map[OldIsland, Game.Campaign.Hero.X + 1, Game.Campaign.Hero.Y + 2]);
   DrawPictureTile(21009, Game.Campaign.Map[OldIsland, Game.Campaign.Hero.X + 2, Game.Campaign.Hero.Y + 2]);
+  {$IFDEF LAPLAND}end;{$ENDIF}
   DrawMaskedTile(11385, 6, 1);
   Delay(50);
   DrawMaskedTile(11385, 6, 2);
@@ -295,6 +314,7 @@ begin
   DialogBegin(DialogMin);
   HeaderPrompt(2);
   OldIsland := Game.Campaign.Island;
+  {$IFDEF LAPLAND}WasNorth := InLapland;{$ENDIF}
   Game.Runtime.MagicCastSucceeded := false;
   Total := 0;
   DialogText(false, 6, 0, 'èéãäéÇéÑÖñ    -     CíêÄççàä');

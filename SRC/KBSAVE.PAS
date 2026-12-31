@@ -37,7 +37,21 @@ procedure ReadCampaign;
 
 implementation
 
-uses KBTables, KBFiles, KBVet;
+uses KBTables, KBFiles, KBVet, KBTitles{$IFDEF LAPLAND}, LapState{$ENDIF};
+
+{ Новые секции заканчиваются длиной данных, чтобы прочитать их с конца
+  и передать прежнему загрузчику ровно его часть файла. }
+const
+  TitleSignature = $5432;  { KB2T }
+  EventSignature = $5832;  { KB2X }
+  SectionVersion = 1;
+
+type
+  TSaveBuffer = array[0..46799] of byte;
+  TSection = packed record
+    Prefix, Kind: word;
+    Version: byte;
+  end;
 
 procedure PrepareSave;
 var
@@ -54,7 +68,25 @@ function WriteCampaign(StripRoamers: boolean): boolean;
 var
   Written, SaveVeterans, SaveArmies: boolean;
   Island, Slot: byte;
-  WizardCell, MageCell: word;
+  WizardCell, MageCell, SaveBytes: word;
+  Buffer: ^TSaveBuffer;
+{$IFDEF LAPLAND}
+  EventBytes: word;
+{$ENDIF}
+
+procedure FinishSection(Kind, Count: word);
+var
+  Section: TSection;
+
+begin
+  Section.Prefix := ItemSignature;
+  Section.Kind := Kind;
+  Section.Version := SectionVersion;
+  Move(Section, Buffer^[SaveBytes], SizeOf(Section));
+  Inc(SaveBytes, SizeOf(Section) + Count);
+  Move(Count, Buffer^[SaveBytes], SizeOf(Count));
+  Inc(SaveBytes, SizeOf(Count));
+end;
 
 function SavedCell(X, Y: byte): word;
 begin
@@ -64,6 +96,10 @@ end;
 
 begin
   Written := false;
+{$IFDEF LAPLAND}
+  if InLapland then StripRoamers := false;
+  BeforeLapSave;
+{$ENDIF}
   Game.Campaign.DamageBonus := 0;
   SaveVeterans := (Game.Veterans.Player <> 0) or (Game.Veterans.Wizards <> 0);
   for Island := 1 to 5 do
@@ -83,7 +119,7 @@ begin
     mov bx, [di+2]
     mov es, bx
     mov di, ax
-    push di
+    mov SaveBytes, di
     mov cx, LegacyFlagBytes
     xor bh, bh
     inc bh
@@ -168,7 +204,7 @@ begin
 
 @Armies:
     cmp SaveArmies, 0
-    je @CreateFile
+    je @Sections
     mov ax, ItemSignature
     stosw
     mov ax, ArmySignature
@@ -179,7 +215,22 @@ begin
     mov cx, KnownBytes
     rep movsb
 
-@CreateFile:
+@Sections:
+    sub di, SaveBytes
+    mov SaveBytes, di
+  end;
+
+  Buffer := Game.Runtime.PictureBanks[4];
+  if TitleMask <> 0 then
+  begin
+    Buffer^[SaveBytes + SizeOf(TSection)] := TitleMask;
+    FinishSection(TitleSignature, SizeOf(TitleMask));
+  end;
+{$IFDEF LAPLAND}
+  EventBytes := WriteLapData(Buffer^[SaveBytes + SizeOf(TSection)]);
+  if EventBytes <> 0 then FinishSection(EventSignature, EventBytes);
+{$ENDIF}
+  asm
     lea dx, Game.Runtime.DataFileName
     mov bx, dx
     inc dx
@@ -192,15 +243,11 @@ begin
     xor cx, cx
     mov ah, 3ch
     int 21h
-    mov cx, di
-    pop di
     jc @Finished
     mov bx, ax
-    sub cx, di
-    mov dx, di
+    mov cx, SaveBytes
     push ds
-    mov ax, es
-    mov ds, ax
+    lds dx, dword ptr Game.Runtime.PictureBanks[16]
     mov ah, 40h
     push cx
     int 21h
@@ -220,6 +267,9 @@ begin
 @Finished:
   end;
 
+{$IFDEF LAPLAND}
+  AfterLapSave;
+{$ENDIF}
   WriteCampaign := Written;
 
   LoadResourceFile(Game.Runtime.PictureBanks[4], Game.Runtime.IslandPictureFileName);
@@ -228,8 +278,30 @@ end;
 procedure ReadCampaign;
 var
   Loaded, Aboard, HasVeterans: boolean;
-  BytesRead: word;
+  BytesRead, EventBytes, EventStart: word;
   I: byte;
+  Buffer: ^TSaveBuffer;
+
+function TakeSection(Kind: word): word;
+var
+  Count, Start: word;
+  Section: TSection;
+
+begin
+  TakeSection := 0;
+  if BytesRead < LegacySaveBytes + SizeOf(Section) + SizeOf(Count) then Exit;
+  Move(Buffer^[BytesRead - SizeOf(Count)], Count, SizeOf(Count));
+  Start := BytesRead - SizeOf(Section) - SizeOf(Count);
+  if Count > Start - LegacySaveBytes then Exit;
+  Dec(Start, Count);
+  Move(Buffer^[Start], Section, SizeOf(Section));
+  if (Section.Prefix = ItemSignature) and (Section.Kind = Kind) and
+    (Section.Version = SectionVersion) then
+  begin
+    BytesRead := Start;
+    TakeSection := Count;
+  end;
+end;
 
 begin
   Loaded := false;
@@ -268,6 +340,23 @@ begin
     mov BytesRead, ax
     mov ah, 3eh
     int 21h
+    mov ax, es
+    mov ds, ax
+    mov Loaded, 1
+@Finished:
+  end;
+
+  if not Loaded then Exit;
+  Buffer := Game.Runtime.PictureBanks[0];
+  EventBytes := TakeSection(EventSignature);
+  EventStart := BytesRead + SizeOf(TSection);
+  ResetTitles;
+  if TakeSection(TitleSignature) = SizeOf(TitleMask) then
+    TitleMask := Buffer^[BytesRead + SizeOf(TSection)];
+  asm
+    mov ax, ds
+    mov es, ax
+    lds dx, dword ptr Game.Runtime.PictureBanks[0]
     mov si, dx
     lea di, Game.Campaign.Flags.Discovery
     mov cx, LegacyFlagBytes
@@ -390,25 +479,22 @@ begin
 @Loaded:
     mov ax, es
     mov ds, ax
-    mov Loaded, 1
-
-@Finished:
   end;
 
-  if Loaded then
-  begin
-    Game.Runtime.HeroOnShip := Aboard and Game.Campaign.Flags.ShipOwned;
-    MageItem := 0;
-    Game.Campaign.Flags.ArmyAvailable := false;
-    for I := 0 to 9 do
-      if Game.Campaign.Army[I].Species < 100 then
-        if Game.Campaign.Army[I].Count = 0 then
-          Game.Campaign.Army[I].Species := 100
-        else
-          Game.Campaign.Flags.ArmyAvailable := true;
-    if not HasVeterans and (Game.Campaign.DamageBonus <> 0) then I := TrainVeterans;
-    Game.Campaign.DamageBonus := 0;
-  end;
+  Game.Runtime.HeroOnShip := Aboard and Game.Campaign.Flags.ShipOwned;
+  MageItem := 0;
+  Game.Campaign.Flags.ArmyAvailable := false;
+  for I := 0 to 9 do
+    if Game.Campaign.Army[I].Species < 100 then
+      if Game.Campaign.Army[I].Count = 0 then
+        Game.Campaign.Army[I].Species := 100
+      else
+        Game.Campaign.Flags.ArmyAvailable := true;
+  if not HasVeterans and (Game.Campaign.DamageBonus <> 0) then I := TrainVeterans;
+  Game.Campaign.DamageBonus := 0;
+{$IFDEF LAPLAND}
+  ReadLapData(Buffer^[EventStart], EventBytes);
+{$ENDIF}
 end;
 
 end.

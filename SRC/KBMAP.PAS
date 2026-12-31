@@ -21,11 +21,14 @@ procedure MapVisit(Island: byte);
 
 implementation
 
-uses KBReport, KBTables, KBUI, KBGfx, KBInput, Crt, KBState;
+uses KBReport, KBTables, KBUI, KBGfx, KBInput, Crt, KBState{$IFDEF LAPLAND}, LapState, LapText{$ENDIF};
 
 const
   NameHeight = 9;
   LetterStep = 6;
+  {$IFDEF LAPLAND}
+  LapOffset = 33 - 18;  { Center of the overview minus center of Lapland. }
+  {$ENDIF}
 
 var
   RevealAll, ShowNames: boolean;
@@ -52,6 +55,14 @@ begin
 end;
 
 begin
+  {$IFDEF LAPLAND}
+  if InLapland then
+  begin
+    TownsKnown := Ord(LapTownKnown);
+    CastlesKnown := Ord(LapCastleKnown);
+    Exit;
+  end;
+  {$ENDIF}
   { Space changes the visible area. Owning the chart supplies the names in either view. }
   if Game.Campaign.Flags.LocalMapOwned[Island] then
   begin
@@ -200,10 +211,12 @@ begin
   for J := 1 to 5 do
     with Game.Campaign.Towns[Island, J] do
       if (Rows[Y, X] = 7) and (TownsKnown and (1 shl (J - 1)) <> 0) then
+        {$IFDEF LAPLAND}if InLapland then Locate(X, Y, 0, NameWidth(LapTownName), Places.Towns[J]) else{$ENDIF}
         Locate(X, Y, 0, NameWidth(TownNames[Name]), Places.Towns[J]);
   for J := 1 to 5 do
     with Game.Campaign.Castles[Island, J] do
       if (Rows[Y, X] in [2, 18]) and (CastlesKnown and (1 shl (J - 1)) <> 0) then
+        {$IFDEF LAPLAND}if InLapland then Locate(X, Y, 4, NameWidth(LapCastleName), Places.Castles[J]) else{$ENDIF}
         Locate(X, Y, 4, NameWidth(CastleNames[Name]), Places.Castles[J]);
   for J := 0 to 7 do
     with Game.Campaign.Dwellings[Island, J] do
@@ -253,6 +266,13 @@ var
   Mask, Offset: word;
   Latch: byte;
 begin
+  {$IFDEF LAPLAND}
+  if InLapland then
+  begin
+    Inc(PX, LapOffset * 4);
+    Inc(PY, LapOffset * 3);
+  end;
+  {$ENDIF}
   W := NameWidth(S);
   FillChar(Bits, SizeOf(Bits), 0);
   Bit := (PX and 7) + 1;
@@ -260,6 +280,11 @@ begin
   begin
     C := Ord(S[N]);
     case S[N] of
+      {$IFDEF LAPLAND}
+      { The map font has only capitals. Read the mixed-case names in CP866. }
+      #160..#175: Dec(C, 32);
+      #224..#239: Dec(C, 80);
+      {$ENDIF}
       'A': C := Ord('Ä');
       'C': C := Ord('ë');
       'H': C := Ord('ç');
@@ -424,7 +449,8 @@ begin
       1: WriteLn(Game.Runtime.Lst, Name1);
       2: WriteLn(Game.Runtime.Lst, Name2);
       3: WriteLn(Game.Runtime.Lst, Name3);
-      4: WriteLn(Game.Runtime.Lst, Name4);
+      4: {$IFDEF LAPLAND}if InLapland then WriteLn(Game.Runtime.Lst, LapCaption) else{$ENDIF}
+         WriteLn(Game.Runtime.Lst, Name4);
       5: WriteLn(Game.Runtime.Lst, Name5);
     end;
 
@@ -495,10 +521,14 @@ begin
   PortW[$3CE] := 0;
   for J := 1 to 5 do
     with Places[ShowAll].Towns[J] do
-      if X <> 0 then PaintName(X, Y, 15, TownNames[Game.Campaign.Towns[Island, J].Name]);
+      if X <> 0 then
+        {$IFDEF LAPLAND}if InLapland then PaintName(X, Y, 15, LapTownName) else{$ENDIF}
+        PaintName(X, Y, 15, TownNames[Game.Campaign.Towns[Island, J].Name]);
   for J := 1 to 5 do
     with Places[ShowAll].Castles[J] do
-      if X <> 0 then PaintName(X, Y, 14, CastleNames[Game.Campaign.Castles[Island, J].Name]);
+      if X <> 0 then
+        {$IFDEF LAPLAND}if InLapland then PaintName(X, Y, 14, LapCastleName) else{$ENDIF}
+        PaintName(X, Y, 14, CastleNames[Game.Campaign.Castles[Island, J].Name]);
   for J := 0 to 7 do
     with Places[ShowAll].Dwellings[J] do
       if X <> 0 then PaintName(X, Y, 11, CreatureDefinitions[Game.Campaign.Dwellings[Island, J].Species].Name);
@@ -518,6 +548,14 @@ begin
   DrawLine(105, 71, 391, 71, 7);
   DrawLine(105, 271, 391, 271, 7);
   DrawLine(105, 273, 391, 273, 7);
+  {$IFDEF LAPLAND}
+  if InLapland then
+  begin
+    MapColor[0] := 7;
+    DrawText(false, 26, 60, LapCaption);
+  end
+  else
+  {$ENDIF}
   DrawIslandName(Island, 26, 60, true);
   DrawText(false, 20, 276, XCaption);
   Str(Game.Campaign.Hero.X, Game.Runtime.TextBuffer);
@@ -533,6 +571,16 @@ Render:
   begin
     CollectRow(Y, Row);
     Move(Row, Rows[Y], SizeOf(Row));
+    {$IFDEF LAPLAND}
+    if InLapland then
+    begin
+      { Keep Rows in world coordinates for labels. Only the unused ocean
+        beyond the 33 by 33 map wraps around to the top and left. }
+      Move(Rows[Y, 0], Row[LapOffset], 66 - LapOffset);
+      Move(Rows[Y, 66 - LapOffset], Row[0], LapOffset);
+      Target := Game.Runtime.PicturePage + 72 * 80 + 15 + (Y + LapOffset) mod 66 * 240;
+    end;
+    {$ENDIF}
     asm
       lea si, Row
       lea bx, MapColor
@@ -584,6 +632,13 @@ Render:
 
   X := Game.Campaign.Hero.X * 4 + 120;
   Y := Game.Campaign.Hero.Y * 3 + 72;
+  {$IFDEF LAPLAND}
+  if InLapland then
+  begin
+    Inc(X, LapOffset * 4);
+    Inc(Y, LapOffset * 3);
+  end;
+  {$ENDIF}
   DrawText(false, 31, 74, NorthCaption);
   DrawText(false, 31, 260, SouthCaption);
   DrawText(false, 14, 172, WestCaption);
@@ -622,6 +677,7 @@ Render:
       goto Render;
     end;
   until Game.Runtime.LastScan in [1, 50];
+  {$IFDEF LAPLAND}MapColor[0] := 10;{$ENDIF}
   HeaderPrompt(0);
 end;
 

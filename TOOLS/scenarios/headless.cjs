@@ -23,7 +23,7 @@ function sourceLayout(exe) {
   return JSON.parse(result.stdout);
 }
 class Headless {
-  static async start(game,{base,baseBytes}={}) {
+  static async start(game,{base,baseBytes,exe=path.join(ROOT,'WEB/.build/dev/build/SRC/DIST/KB2.EXE')}={}) {
     // Keep the real mixer enabled and the same 44.1 kHz configuration. Only the
     // host audio sink is silent; no browser or audio device is opened by Node.
     globalThis.AudioContext=class {
@@ -34,7 +34,7 @@ class Headless {
     };
     const run=new Headless();
     // Finish synchronous source inspection before entering the native runtime.
-    run.layout=sourceLayout(path.join(ROOT,'WEB/.build/dev/build/SRC/DIST/KB2.EXE'));
+    run.layout=sourceLayout(exe);
     const factory=require(path.join(ROOT,'WEB/runtime/vendor/wdosbox-x.js'));
     run.mod=await factory({noInitialRun:true,noExitRuntime:true,
       locateFile:name=>path.join(ROOT,'WEB/runtime/vendor',name),

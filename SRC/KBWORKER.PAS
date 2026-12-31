@@ -7,7 +7,9 @@ procedure WorkersMenu(Island: byte);
 
 implementation
 
-uses KBState, KBWorld, KBTables, KBUI, KBView, KBGfx, KBInput, Crt;
+uses {$IFDEF LAPLAND}
+    LapState,
+    {$ENDIF}KBState, KBWorld, KBTables, KBUI, KBView, KBGfx, KBInput, Crt;
 
 procedure WorkersMenu(Island: byte);
 var
@@ -39,6 +41,7 @@ begin
           begin
             X := Game.Campaign.Hero.X + WorkerDirections[Game.Runtime.LastScan].X;
             Y := Game.Campaign.Hero.Y + WorkerDirections[Game.Runtime.LastScan].Y;
+            {$IFDEF LAPLAND}if InLapland and (not (X in [2..34]) or not (Y in [2..34])) then goto Finished;{$ENDIF}
             if (Replacement = 48) and
               (not (X in [1..64]) or not (Y in [1..64]) or
               (Game.Campaign.Map[Island, X, Y - 1] in [2, 18, 22]) or ExitAt(Island, X, Y)) then goto Finished;

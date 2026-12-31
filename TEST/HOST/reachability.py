@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 from pascal import Pascal
 
 
@@ -15,7 +16,8 @@ def tokens(text):
 def source_digest(path):
     return hashlib.sha256(
         json.dumps(
-            tokens(path.read_bytes().decode("cp866")), ensure_ascii=True
+            tokens(re.sub(r"\{\$IFDEF LAPLAND\}.*?\{\$ENDIF\}", "",
+                          path.read_bytes().decode("cp866"), flags=re.I | re.S)), ensure_ascii=True
         ).encode()
     ).hexdigest()
 

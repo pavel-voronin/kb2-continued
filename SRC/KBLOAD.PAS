@@ -7,7 +7,9 @@ procedure PrepareLoadedCampaign;
 
 implementation
 
-uses KBAdvent, KBWorld, KBTables, KBArt, KBGfx, KBFiles, Crt, KBTypes, KBState;
+uses {$IFDEF LAPLAND}
+    LapState,
+    {$ENDIF}KBAdvent, KBWorld, KBTables, KBArt, KBGfx, KBFiles, Crt, KBTypes, KBState;
 
 procedure PrepareLoadedCampaign;
 label
@@ -18,8 +20,10 @@ var
   UnknownLocal: word;
 
 begin
+  {$IFDEF LAPLAND}if not InLapland then begin{$ENDIF}
   PlaceRoamingObject(Game.Campaign.Island, 12, Game.World.WizardPosition);
   PlaceRoamingObject(Game.Campaign.Island, 28, Game.World.MagePosition);
+  {$IFDEF LAPLAND}end;{$ENDIF}
 
   for I := 25 to 29 do
   begin

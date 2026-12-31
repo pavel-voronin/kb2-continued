@@ -9,10 +9,11 @@ procedure CopyRecord(SourceIndex, DestinationIndex: byte; Bytes: word; Source, D
 
 implementation
 
-uses Dos;
+uses Dos{$IFDEF LAPLAND}, LapGfx{$ENDIF};
 
 procedure LoadResourceFile(Buffer: pointer; Text: string);
 begin
+  {$IFDEF LAPLAND}LapResource(Text);{$ENDIF}
   asm
     mov dx, sp
     push ds

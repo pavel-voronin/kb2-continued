@@ -33,10 +33,11 @@ function FloodTile(Island, X, Y: byte): byte;
 
 implementation
 
-uses KBState, KBMusic, KBMap, KBGfx;
+uses {$IFDEF LAPLAND}LapState, {$ENDIF}KBState, KBMusic, KBMap, KBGfx;
 
 procedure ForgetDiscovery;
 begin
+  {$IFDEF LAPLAND}ForgetNorth;{$ENDIF}
   FillChar(Game.Campaign.Flags.Discovery, SizeOf(Game.Campaign.Flags.Discovery), 0);
   FillChar(KnownArmies, SizeOf(KnownArmies), 0);
   FillChar(Game.Campaign.VisitedCastles, SizeOf(Game.Campaign.VisitedCastles), 0);

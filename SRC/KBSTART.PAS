@@ -10,7 +10,9 @@ procedure StartupMenu;
 
 implementation
 
-uses KBInit, KBLpt, KBGen, KBRandom, Dos, KBState, KBTables, KBFiles, KBGfx, KBInput, KBSave, KBUI;
+uses {$IFDEF LAPLAND}
+    LapState, LapFlake,
+    {$ENDIF}KBInit, KBLpt, KBGen, KBRandom, Dos, KBState, KBTables, KBFiles, KBGfx, KBInput, KBSave, KBUI;
 
 procedure InitializeRuntime;
 begin
@@ -70,6 +72,7 @@ var
   SaveFileSearch: SearchRec;
   SaveFileNames: array[0..9] of string[12];
   SaveFileCount: byte;
+  {$IFDEF LAPLAND}SnowStarted: boolean;{$ENDIF}
 
 procedure ResetMenuPage;
 begin
@@ -113,6 +116,7 @@ begin
   PrepareCampaign(MenuChoice);
   GenerateWorld(MenuChoice);
   PlaceInitialHero(MenuChoice);
+  {$IFDEF LAPLAND}ResetLap;{$ENDIF}
   PrepareSave;
   if not WriteCampaign(false) then ShowNotice(25);
 end;
@@ -205,12 +209,19 @@ begin
   if DosError = 0 then FirstChoice := 0 else FirstChoice := 1;
   MenuChoice := FirstChoice;
   for I := 0 to 9 do SaveFileNames[I] := '';
+  {$IFDEF LAPLAND}SnowStarted := false;{$ENDIF}
 MenuAgain:
+  {$IFDEF LAPLAND}
+  if SnowStarted then LoadTitle;
+  BeginSnow;
+  SnowStarted := true;
+  {$ENDIF}
   DrawStartupMenu;
 
   repeat
     PictureChoice(MenuChoice, FirstChoice, 2, 65, 7, MainMenu[MenuChoice]);
   until Game.Runtime.LastScan = 28;
+  {$IFDEF LAPLAND}EndSnow;{$ENDIF}
 
   case MenuChoice of
     0: begin

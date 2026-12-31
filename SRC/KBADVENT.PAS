@@ -25,7 +25,9 @@ procedure EncounterLanding;
 
 implementation
 
-uses KBTown, KBFiles, KBGfx, KBTables, KBWorld, KBSound, Crt, KBState;
+uses {$IFDEF LAPLAND}
+    LapState,
+    {$ENDIF}KBTown, KBFiles, KBGfx, KBTables, KBWorld, KBSound, Crt, KBState;
 
 function CountRitualSpells: byte;
 var
@@ -41,6 +43,7 @@ procedure PlaceHiddenSpell;
 var
   Island: byte;
 begin
+  {$IFDEF LAPLAND}if InLapland then Exit;{$ENDIF}
   if CountRitualSpells < 8 then
   begin
     Island := Random(49) div 10 + 1;
@@ -59,6 +62,7 @@ end;
 
 procedure AbandonShip;
 begin
+  {$IFDEF LAPLAND}if ForgetFarShip then Exit;{$ENDIF}
   if Game.Campaign.Map[Game.Campaign.ShipIsland, Game.Campaign.Ship.X, Game.Campaign.Ship.Y] = 14 then
     Game.Campaign.Map[Game.Campaign.ShipIsland, Game.Campaign.Ship.X, Game.Campaign.Ship.Y] :=
       Game.Campaign.ShipBackground;
@@ -200,6 +204,7 @@ var
   end;
 
 begin
+  {$IFDEF LAPLAND}if InLapland then Exit;{$ENDIF}
   if Game.Campaign.Map[Island, Position.X, Position.Y] <> Tile then
   begin
     { При прибытии могло не хватить места. Чужую клетку не освобождаем. }

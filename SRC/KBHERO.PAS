@@ -14,7 +14,8 @@ procedure SeaVoyage;
 
 implementation
 
-uses KBVet, KBView, KBAdvent, KBRandom, KBSess, KBWorld, KBReport, KBMotion, KBTables, KBUI, KBGfx, KBInput, KBFiles, KBState;
+uses {$IFDEF LAPLAND}LapState, LapText, KBLap, LapGfx, {$ENDIF}KBTitles, KBVet, KBView, KBAdvent, KBRandom, KBSess,
+    KBWorld, KBReport, KBMotion, KBTables, KBUI, KBGfx, KBInput, KBFiles, KBState;
 
 procedure FirstSeriesEnding;
 begin
@@ -170,7 +171,7 @@ begin
   DrawText(false, 74, 130, Game.Runtime.TextBuffer);
   Str(Game.Campaign.MapParts: 3, Game.Runtime.TextBuffer);
   DrawText(false, 74, 140, Game.Runtime.TextBuffer);
-  Game.Runtime.LastScan := ReadScanCode;
+  ShowTitles;
   SetVideoPage(0);
 
   RestoreFieldBuffer(WasBuffered);
@@ -219,6 +220,11 @@ begin
     repeat
       for X := X0 to X0 + 4 do
         for Y := Y0 to Y0 + 4 do
+          {$IFDEF LAPLAND}
+          if Game.Campaign.Map[Game.Campaign.Island, X, Y] in [5, 22] then
+            DrawMaskedTile(BattleCellOffsets[(Y - Y0) * 6 + (X - X0)], LapPicture(Game.Campaign.Island, X, Y), Mask)
+          else
+          {$ENDIF}
           DrawMaskedTile(BattleCellOffsets[(Y - Y0) * 6 + (X - X0)],
             Game.Campaign.Map[Game.Campaign.Island, X, Y], Mask);
       Mask := Mask shl 1;
@@ -278,6 +284,7 @@ procedure CurrentContract;
 begin
   if Game.Campaign.ContractIsland < 6 then
   begin
+    {$IFDEF LAPLAND}if InLapland then MainlandContract else{$ENDIF}
     ContractReport(Game.Campaign.Contracts[Game.Campaign.ContractIsland, Game.Campaign.ContractSlot].Island,
       Game.Campaign.Contracts[Game.Campaign.ContractIsland, Game.Campaign.ContractSlot].Slot);
     Game.Runtime.LastScan := ReadCharCode;
@@ -302,6 +309,9 @@ begin
 
   if Game.Campaign.UnlockedIslands > 4 then MenuItem(5, true, '5) Сахаpия');
   if (Game.Campaign.MapParts > 4) and (Game.Campaign.Difficulty = 3) then MenuItem(6, true, '6) Мальгpимия');
+  {$IFDEF LAPLAND}
+  if LapAvailable then MenuItem(7, true, LapDestination);
+  {$ENDIF}
   Game.Runtime.LastScan := MenuSelect(1, 0, 2, MenuCancel);
 
   if Game.Runtime.LastScan = 27 then goto Finished;
@@ -309,6 +319,15 @@ begin
     FirstSeriesEnding;
   Val(Chr(Game.Runtime.LastScan), Island, Game.World.GenerationLimit);
 
+  {$IFDEF LAPLAND}
+  if Island = 7 then
+  begin
+    ArriveNorth(true);
+    if Game.Campaign.ExtraDays = 0 then Game.Campaign.Days := 1;
+    goto Finished
+  end;
+  LeaveNorth;
+  {$ENDIF}
   EnterIsland(Island);
   if Island = 5 then
     for X := 3 to 65 do

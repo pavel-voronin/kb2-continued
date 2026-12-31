@@ -9,7 +9,7 @@ procedure PlaceInitialHero(Level: byte);
 
 implementation
 
-uses KBRandom, KBTables, Crt, KBState;
+uses KBRandom, KBTables, Crt, KBState, KBTitles;
 
 procedure FillIsland(Island, Terrain: byte);
 begin
@@ -85,6 +85,7 @@ begin
   Game.Campaign.RitualStoneIsland := 100;
   Game.Campaign.DamageBonus := 0;
   FillChar(Game.Veterans, SizeOf(Game.Veterans), 0);
+  ResetTitles;
   Game.Campaign.LeadershipBonus := 0;
 
   case Level of

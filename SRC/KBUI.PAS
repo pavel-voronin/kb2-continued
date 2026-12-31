@@ -21,6 +21,7 @@ function ArmyChoice(Peer: boolean; Row: byte): byte;
 procedure Ask(Row: byte; const Question: string);
 
 procedure DialogBegin(Rows: byte);
+{$IFDEF LAPLAND}procedure LapDialog(First, Last: byte);{$ENDIF}
 procedure DialogClose;
 procedure DialogText(Selected: boolean; Column, Row: byte; const Text: string);
 procedure DrawMarkedText(X: byte; Y: word; const Text: string);
@@ -44,7 +45,7 @@ procedure DrawArmyCaption(SelectPeer: boolean; Row: word; const PeerCaption: str
 
 implementation
 
-uses KBState, KBGfx, KBTables, KBInput, Crt, KBHud, KBSess, KBSound;
+uses KBState, KBGfx, KBTables, KBInput, Crt, KBHud, KBSess, KBSound{$IFDEF LAPLAND}, LapState, LapFlake{$ENDIF};
 
 const
   DaysCaption = #132#72#136#58;
@@ -75,6 +76,7 @@ end;
 
 const
   DialogRows: byte = DialogMin;
+  {$IFDEF LAPLAND}DialogExact = 128;{$ENDIF}
   EgaDigits: string[16] = '0123456789ABCDEF';
   DialogWidth = 78;
   TextWidth = DialogWidth - 2;
@@ -160,6 +162,9 @@ var
   Page, Bottom, Padding: word;
 begin
   Page := Game.Runtime.PicturePage;
+  {$IFDEF LAPLAND}
+  if Rows and DialogExact <> 0 then Dec(Rows, DialogExact) else
+  {$ENDIF}
   if Rows < DialogMin then Rows := DialogMin;
   if Rows > 34 then Rows := 34;
   DialogRows := Rows;
@@ -180,6 +185,16 @@ begin
   DrawDialog(8, DialogY - Padding, (DialogWidth + 1) * 8, Bottom);
   Game.Runtime.PicturePage := Page;
 end;
+
+{$IFDEF LAPLAND}
+{ Keep the original line numbers when removing unused rows at either end. }
+procedure LapDialog(First, Last: byte);
+begin
+  DialogBegin(DialogExact + Last - First + 1);
+  Dec(DialogY, First * 8);
+  DialogRows := Last + 1
+end;
+{$ENDIF}
 
 function FitDialog(var Column, Row: byte; N: byte): byte;
 begin
@@ -448,6 +463,7 @@ end;
 procedure PictureChoice(var Cursor: byte; First, Last, Column, Row: byte; const Text: string);
 begin
   DrawText(true, Column, (Row + Cursor) * 10, Text);
+  {$IFDEF LAPLAND}WaitInSnow;{$ENDIF}
   Game.Runtime.LastScan := ReadScanCode;
   DrawText(false, Column, (Row + Cursor) * 10, Text);
   MenuMove(Cursor, First, Last, 0);
@@ -662,6 +678,11 @@ end;
 
 procedure ShowNotice(Notice: byte);
 begin
+  {$IFDEF LAPLAND}
+  if InLapland and (Game.Runtime.PicturePage = FieldOrigin) and (PanelCovered = 0) then
+    LapDialog(0, 0)
+  else
+  {$ENDIF}
   DialogBegin(DialogMin);
   case Notice of
     0: DialogMessage('Вы сейчас не владеете этим волшебством.');

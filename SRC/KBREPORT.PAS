@@ -11,7 +11,7 @@ procedure DrawIslandName(Island, X, Y: byte; OnMap: boolean);
 
 implementation
 
-uses KBVet, KBTables, KBUI, KBArt, KBGfx, KBInput, KBFiles, Crt, KBState;
+uses {$IFDEF LAPLAND}LapState, {$ENDIF}KBVet, KBTables, KBUI, KBArt, KBGfx, KBInput, KBFiles, Crt, KBState;
 
 procedure ContractReport(Island, Slot: byte);
 
@@ -54,8 +54,20 @@ var
   UnknownLocal, Quantity: word;
 
 begin
+  {$IFDEF LAPLAND}
+  if InLapland and (Game.Runtime.PicturePage = FieldOrigin) and
+    ((Caption = '') or (Caption = JoinOfferCaption)) then
+  begin
+    Rows := 0;
+    for I := 0 to 4 do if Species[I] < 100 then Inc(Rows);
+    if Rows = 0 then Rows := 1;
+    LapDialog(2, Rows + 3)
+  end
+  else begin
+  {$ENDIF}
   DialogBegin(DialogMin);
   DialogTitle(Caption);
+  {$IFDEF LAPLAND}end;{$ENDIF}
   Rows := 0;
   I := 0;
 
@@ -78,6 +90,7 @@ begin
     if Caption = JoinOfferCaption then
     begin
       Rows := Random(SummoningSpeciesLimits[Game.Campaign.Island]);
+      {$IFDEF LAPLAND}if InLapland and (Rows = 15) then Rows := 24;{$ENDIF}
       ArmyReport := true;
       if Game.Campaign.Leadership >= LongInt(65535) * CreatureDefinitions[Rows].Defense then
         Quantity := 65535

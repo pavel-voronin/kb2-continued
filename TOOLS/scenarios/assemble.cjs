@@ -134,6 +134,11 @@ async function capture(file,base,specFile){
     const idle=run.byte('Runtime.IdleCounter');await sleep(80);
     assert.equal(run.byte('Runtime.IdleCounter'),idle,'Requested encounter must remain open, not return to the world input loop');
   }else if(plan.view.kind==='report'){await press(run,semantic.reports[plan.view.report]);await sleep(80);}
+  if(plan.view.kind==='lapland'){
+    const kind=await require('./lapland.cjs').reach(run,plan.view.target);
+    plan.view={kind};
+    await sleep(120);
+  }
   // The input loop can start before the EGA scan reaches the new header.
   if(['world','near'].includes(plan.view.kind))await sleep(80);
   const expected=run.summary(),bytes=await run.save();
@@ -182,7 +187,7 @@ async function main(){
   if(args.includes('--capture'))return capture(output,arg('--base'),arg('--spec'));
   if(args.includes('--verify'))return verify(output);
   if(args.includes('--init'))return initialize(directory,arg('--base'));
-  if(args.includes('--catalog')){const layout=sourceLayout(path.join(ROOT,'WEB/.build/dev/build/SRC/DIST/KB2.EXE'));console.log(JSON.stringify({version:1,...semantic.coverage(layout),groups:semantic.groups,flags:semantic.flags,creatures:layout.creatures,catalogs:layout.catalogs,tiles:semantic.tiles,targets:semantic.targets,reports:semantic.reports,sections:semantic.sections,wizardOffers:require('./random.cjs').offers,live:{runtime:semantic.runtime,roamers:semantic.worldRuntime},combat:{fields:require('./combat.cjs').allowed,unitFields:require('./combat.cjs').units,schema:layout.battle},schema:layout.campaign},null,2));return;}
+  if(args.includes('--catalog')){const layout=sourceLayout(path.join(ROOT,'WEB/.build/dev/build/SRC/DIST/KB2.EXE'));console.log(JSON.stringify({version:1,...semantic.coverage(layout),groups:semantic.groups,flags:semantic.flags,creatures:layout.creatures,catalogs:layout.catalogs,tiles:semantic.tiles,targets:semantic.targets,reports:semantic.reports,sections:semantic.sections,lapland:require('./lapland.cjs').stages,wizardOffers:require('./random.cjs').offers,live:{runtime:semantic.runtime,roamers:semantic.worldRuntime},combat:{fields:require('./combat.cjs').allowed,unitFields:require('./combat.cjs').units,schema:layout.battle},schema:layout.campaign},null,2));return;}
   const started=Date.now(),specFile=arg('--spec');if(!specFile)throw Error('Pass --spec <external scenario.json>; --catalog lists semantic fields');
   const spec=JSON.parse(fs.readFileSync(specFile,'utf8'));const base=arg('--base',path.join(directory,'.cache/base.dat'));
   if(!fs.existsSync(base))throw Error('Initialize the reusable world once: node TOOLS/scenarios/assemble.cjs --init [--base existing.sav]');

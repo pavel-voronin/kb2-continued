@@ -193,6 +193,8 @@ try {
   fs.writeFileSync(path.join(input,'MUSIC/TOWN.MUS'),town);
   const battle=Buffer.from('packed battle fixture');
   fs.writeFileSync(path.join(input,'MUSIC/ZASTAVA.MUS'),battle);
+  const seasonal=['LAPSNOW','LAPWIN','LAPJOY'];
+  for(const theme of seasonal)fs.writeFileSync(path.join(input,'MUSIC/'+theme+'.MUS'),theme);
   const exe=Buffer.from('MZ continued release packaging fixture');fs.writeFileSync(path.join(input,'KB2.EXE'),exe);
   const build=tag=>spawnSync(process.execPath,[path.join(web,'build.cjs'),'--game-dir',input,'--tag',tag],{encoding:'utf8',env:{...process.env,NODE_PATH:path.join(root,'WEB/node_modules'),GITHUB_SHA:'fixture-sha'}});
   const result=build('v1.2.3');assert.equal(result.status,0,result.stderr);
@@ -203,6 +205,7 @@ try {
   const continued=unzipSync(fs.readFileSync(path.join(out,'games/continued.jsdos')));
   assert.deepEqual(continued['KB2.EXE'],new Uint8Array(exe));
   assert.deepEqual(continued['MUSIC/RAVNOLES.MUS'],new Uint8Array(music));
+  for(const theme of seasonal)assert.equal(Buffer.from(continued['MUSIC/'+theme+'.MUS']).toString(),theme);
   assert.deepEqual(continued['MUSIC/TOWN.MUS'],new Uint8Array(town));
   assert.deepEqual(continued['MUSIC/ZASTAVA.MUS'],new Uint8Array(battle));
   assert.deepEqual(fs.readFileSync(path.join(out,'games/classic.jsdos')),classic);
@@ -222,6 +225,13 @@ try {
   assert.ok(!fs.readFileSync(path.join(out,'vendor/wdosbox-x.js'),'utf8').includes('kb2-scenario'));
   assert.ok(!fs.readFileSync(path.join(out,'vendor/wdosbox-x.js'),'utf8').includes('kb2-snapshot'));
   assert.notEqual(build('v9.9.9').status,0);assert.equal(fs.readFileSync(path.join(out,'index.html'),'utf8'),html);
+  fs.unlinkSync(path.join(input,'MUSIC/LAPWIN.MUS'));
+  assert.notEqual(build('v1.2.3').status,0,'Reject incomplete seasonal music');
+  for(const theme of ['LAPJOY','LAPSNOW'])fs.unlinkSync(path.join(input,'MUSIC/'+theme+'.MUS'));
+  const plain=build('v1.2.3');
+  assert.equal(plain.status,0,plain.stderr);
+  const files=unzipSync(fs.readFileSync(path.join(out,'games/continued.jsdos')));
+  assert.deepEqual(Object.keys(files).sort(),Object.keys(continued).filter(n=>!n.startsWith('MUSIC/LAP')).sort());
   fs.appendFileSync(path.join(web,'runtime/vendor/wdosbox-x.js'),'tampered');assert.notEqual(build('v1.2.3').status,0);
   console.log('PASS: release selection, fixed classic, exact continued EXE, metadata, licenses, invalid tag/runtime fail before replacing output.');
 } finally {

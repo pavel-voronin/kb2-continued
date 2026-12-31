@@ -266,7 +266,7 @@ KBBRES KBBSCENE KBBTYPE KBCAL KBCASTLE KBDWELL KBECON KBEVENTS KBFILES KBGEN
 KBGFX KBHELP KBHERO KBHUD KBINIT KBINPUT KBLOAD KBLPT KBMAGIC KBMAP
 KBMOTION KBMUSIC KBPLAYER KBRANDOM KBREPORT KBSAVE KBSAVEUI KBSCROLL KBSESS KBSOUND
 KBSTART KBSTATE KBTABLES KBTOWN KBTYPES KBUI KBVIEW KBVISIT KBWIZARD KBWORKER
-KBWORLD RSPACK KBVET
+KBWORLD RSPACK KBVET KBTITLES
 """.split()
 SLOT_SIZE = 1024
 
@@ -290,6 +290,8 @@ def prepare():
     points, modules = [], {}
     for path in sorted((ROOT / "SRC").glob("*.PAS")):
         original = path.read_bytes().decode("cp866").replace("\r\n", "\n")
+        # Instrument the plain build. Native tests exercise the seasonal build and both save readers.
+        original = re.sub(r"\{\$IFDEF LAPLAND\}.*?\{\$ENDIF\}", "", original, flags=re.I | re.S)
         if original.lower().startswith("program "):
             program = Pascal(original, path.name).parse()
             main = program.routines[-1].body

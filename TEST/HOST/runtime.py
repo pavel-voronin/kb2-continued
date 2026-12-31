@@ -176,7 +176,7 @@ class UnitVM(VM):
             return
         if entry and entry[0] == "KBMOTION" and self.target in ("KBVISIT", "KBSESS") and entry[1]["name"] == "RemoveWanderingArmy":
             return
-        if entry and entry[0] == "KBVET":
+        if entry and entry[0] in ("KBVET", "KBTITLES"):
             return
         if entry and entry[0] == "KBRANDOM" and entry[1]["name"] == "RandomLong":
             # Run this pure helper with the caller's actual RandSeed.

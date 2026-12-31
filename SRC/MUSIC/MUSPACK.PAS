@@ -140,4 +140,12 @@ begin
   PackTrack('ZASTAVA', 4980);
   AppendTrack('TOWN', 889, 882000, true);
   PackTrack('TOWN', 1654);
+  {$IFDEF LAPLAND}
+  AppendTrack('LAPSNOW', 924, 1411201, true);
+  PackTrack('LAPSNOW', 1689);
+  AppendTrack('LAPWIN', 924, 705600, true);
+  PackTrack('LAPWIN', 1689);
+  AppendTrack('LAPJOY', 1289, 1764000, true);
+  PackTrack('LAPJOY', 2054);
+  {$ENDIF}
 end.
