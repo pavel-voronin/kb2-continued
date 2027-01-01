@@ -10,14 +10,14 @@
     "KBCAL": "7446744f15730ed59f30809ebccd4db16f619d4787c3632399ffb6aa4ad80b7b",
     "KBCASTLE": "a36eac50bc27c9343c4faf3da08b983b4b05be85312e61c9abfb37e101deb003",
     "KBEVENTS": "4b0c21d25243a26f49088b098b2578be9fa6abd0c8a333961f191b8087e7bdfa",
-    "KBGEN": "a25c38113752664db32f57b25cdfdd98f9b269f075e4b82e13658a4cb9f91f49",
+    "KBGEN": "a4455d2e40a24052286451305dc1d72393eb86b71c382a328d9ee34fc3679e30",
     "KBMAGIC": "c58c4eb94c1281941db83d06e588cb16dc67148d3cae23b749032c96462b04df",
     "KBPLAYER": "81413a27c76c933f5e303e3374f0ee27d6b5369522780574dc9fd7727cde4d49",
     "KBSCROLL": "0deacc86198619c466bac0f8c98207322acbbd889c5a5566e934ea151c93ebc6",
     "KBSTART": "52ceb400399f79f9ce12394203789c7d1082afd1043a3a5019151b6b7b6cbec2",
     "KBSTATE": "d27e1fd118841c9bd0d06e90a6111267fd039e758c4775473de4237b23fe5946",
     "KBTABLES": "0dd9208f92bd2ef150a767ece11337b112e900daed6e24af752fef46557d7048",
-    "KBTOWN": "baa883bc467b50f21f9dd9a7681f298ac537d908b6b7757bf45e99d8e06932e5",
+    "KBTOWN": "60a9dd71ee9d77341445a67e88afa01dd135075c4d20b385d8bdfdfdea96c25a",
     "KBTYPES": "2ee1c73d93fb50edeff9dd01985c94f9b04fe0500f1bda3a5cb1972fb512e6cb",
     "KBWIZARD": "f154f0fa954af00720ad8597bfb4a850b5e71dc4bf43d9b4fe3402223ab7269d",
     "KBWORLD": "879a382ebd7974cfaa04555dccad346d2681670f268ce108eae54ec036cd340f"
@@ -324,7 +324,7 @@
         {
           "module": "KBTOWN",
           "local_id": 287,
-          "line": 379,
+          "line": 380,
           "shape": {
             "routine": "townvisit.offercontract",
             "kind": "branch-true",

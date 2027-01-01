@@ -10,7 +10,12 @@ type
   TMapRows = array[0..65] of TMapRow;
   TMapPlaces = record
     Towns, Castles: array[1..5] of TPosition;
-    Dwellings: array[0..7] of TPosition
+    Dwellings: array[0..7] of TPosition;
+    QuestionCount: byte;
+    Questions: array[1..18] of record
+      Pos: TPosition;
+      Wing, Ink: byte
+    end
   end;
 
 procedure PlaceMapNames(Island: byte; const Rows: TMapRows; var Places: TMapPlaces);
@@ -24,6 +29,8 @@ implementation
 uses KBReport, KBTables, KBUI, KBGfx, KBInput, Crt, KBState{$IFDEF LAPLAND}, LapState, LapText{$ENDIF};
 
 const
+  UnknownName = '?';
+  Crown = #1;
   NameHeight = 9;
   LetterStep = 6;
   {$IFDEF LAPLAND}
@@ -59,7 +66,7 @@ begin
   if InLapland then
   begin
     TownsKnown := Ord(LapTownKnown);
-    CastlesKnown := Ord(LapCastleKnown);
+    CastlesKnown := Ord(LapCastleKnown) or Game.Campaign.VisitedGarrisons[Island];
     Exit;
   end;
   {$ENDIF}
@@ -78,7 +85,8 @@ end;
 
 function NameWidth(const S: string): byte;
 begin
-  NameWidth := Length(S) * LetterStep + 1;
+  { Leave two pixels between the crown and the name. }
+  NameWidth := Length(S) * LetterStep + 1 + Ord(S[1] = Crown);
 end;
 
 procedure PlaceMapNames(Island: byte; const Rows: TMapRows; var Places: TMapPlaces);
@@ -91,6 +99,18 @@ var
   Blocks: array[1..4 + 18] of TBlock;
   Count, J: integer;
   TownsKnown, CastlesKnown: byte;
+
+  procedure Question(AX, AY, Extra, InkColor: byte);
+  begin
+    Inc(Places.QuestionCount);
+    with Places.Questions[Places.QuestionCount] do
+    begin
+      Pos.X := AX;
+      Pos.Y := AY;
+      Wing := Extra;
+      Ink := InkColor;
+    end;
+  end;
 
   procedure Block(Left, Top, W, H, Pad: integer);
   begin
@@ -168,6 +188,7 @@ var
     end;
 
   begin
+    Pos.X := 0;
     CX := AX * 4 + 2;
     Top := AY * 3;
     Left := CX - 2 - Wing;
@@ -210,23 +231,32 @@ begin
   KnownNames(Island, TownsKnown, CastlesKnown);
   for J := 1 to 5 do
     with Game.Campaign.Towns[Island, J] do
-      if (Rows[Y, X] = 7) and (TownsKnown and (1 shl (J - 1)) <> 0) then
+      if Rows[Y, X] = 7 then
+        if TownsKnown and (1 shl (J - 1)) = 0 then Question(X, Y, 0, 15) else
         {$IFDEF LAPLAND}if InLapland then Locate(X, Y, 0, NameWidth(LapTownName), Places.Towns[J]) else{$ENDIF}
         Locate(X, Y, 0, NameWidth(TownNames[Name]), Places.Towns[J]);
   for J := 1 to 5 do
     with Game.Campaign.Castles[Island, J] do
-      if (Rows[Y, X] in [2, 18]) and (CastlesKnown and (1 shl (J - 1)) <> 0) then
+      if Rows[Y, X] in [2, 18] then
+        if CastlesKnown and (1 shl (J - 1)) = 0 then Question(X, Y, 4, 14) else
         {$IFDEF LAPLAND}if InLapland then Locate(X, Y, 4, NameWidth(LapCastleName), Places.Castles[J]) else{$ENDIF}
+        if J = 1 then Locate(X, Y, 4, NameWidth(Crown + CastleNames[Name]), Places.Castles[J]) else
         Locate(X, Y, 4, NameWidth(CastleNames[Name]), Places.Castles[J]);
   for J := 0 to 7 do
     with Game.Campaign.Dwellings[Island, J] do
-      if (Rows[Y, X] = 8) and (Game.Campaign.VisitedDwellings[Island] and (1 shl J) <> 0) then
+      if Rows[Y, X] = 8 then
+        if Game.Campaign.VisitedDwellings[Island] and (1 shl J) = 0 then Question(X, Y, 0, 11) else
         Locate(X, Y, 0, NameWidth(CreatureDefinitions[Species].Name), Places.Dwellings[J]);
+
+  { Keep the positions of known names. Place question marks in the space left. }
+  for J := 1 to Places.QuestionCount do
+    with Places.Questions[J] do
+      Locate(Pos.X, Pos.Y, Wing, NameWidth(UnknownName), Pos);
 end;
 
 procedure PaintName(PX, PY, Ink: byte; const S: string);
 const
-  SmallFont: array[128..160, 0..6] of byte = (
+  SmallFont: array[128..162, 0..6] of byte = (
     (14,17,17,31,17,17,17) { Ä },
     (31,16,16,30,17,17,30) { Å },
     (30,17,17,30,17,17,30) { Ç },
@@ -259,7 +289,9 @@ const
     (14,17, 1, 7, 1,17,14) { ù },
     (18,21,21,29,21,21,18) { û },
     (15,17,17,15, 5, 9,17) { ü },
-    ( 0, 0, 0,31, 0, 0, 0) { - });
+    ( 0, 0, 0,31, 0, 0, 0) { - },
+    (14,17, 1, 2, 4, 0, 4) { ? },
+    ( 4,21,21,31,31, 0,31) { Crown });
 var
   Bits: array[0..8, 0..8] of byte;
   W, Bit, Column, Last, N, Line, C: byte;
@@ -291,6 +323,8 @@ begin
       'K': C := Ord('ä');
       'M': C := Ord('å');
       '-': C := 160;
+      UnknownName: C := 161;
+      Crown: C := 162;
     end;
     Column := Bit shr 3;
     for Line := 1 to 7 do
@@ -300,6 +334,7 @@ begin
       Bits[Line, Column + 1] := Lo(Mask);
     end;
     Inc(Bit, LetterStep);
+    if S[N] = Crown then Inc(Bit);
   end;
 
   { Write the bitmap to the ink planes and zero to the other planes.
@@ -528,10 +563,14 @@ begin
     with Places[ShowAll].Castles[J] do
       if X <> 0 then
         {$IFDEF LAPLAND}if InLapland then PaintName(X, Y, 14, LapCastleName) else{$ENDIF}
+        if J = 1 then PaintName(X, Y, 14, Crown + CastleNames[Game.Campaign.Castles[Island, J].Name]) else
         PaintName(X, Y, 14, CastleNames[Game.Campaign.Castles[Island, J].Name]);
   for J := 0 to 7 do
     with Places[ShowAll].Dwellings[J] do
       if X <> 0 then PaintName(X, Y, 11, CreatureDefinitions[Game.Campaign.Dwellings[Island, J].Species].Name);
+  for J := 1 to Places[ShowAll].QuestionCount do
+    with Places[ShowAll].Questions[J] do
+      if Pos.X <> 0 then PaintName(Pos.X, Pos.Y, Ink, UnknownName);
   PortW[$3CE] := 1;
   PortW[$3CE] := $FF08;
 end;

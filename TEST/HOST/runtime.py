@@ -544,6 +544,10 @@ class UnitVM(VM):
             (14, 0xDC000),
         ):
             g.Runtime.PictureBanks[i] = far(address)
+        if self.target == "KBGEN":
+            # Before loading artwork the generator uses four separate banks.
+            for i in range(1, 5):
+                g.Runtime.PictureBanks[i] = far(0xB0000 + (i - 1) * 0x10000)
         g.Runtime.CalmArmyPicture = far(0xD8000)
         g.Runtime.RegrowthPosition.X = 100
         g.Runtime.CurrentContractOffer = 1

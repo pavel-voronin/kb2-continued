@@ -126,7 +126,8 @@ async function play(file) {
     hero:{leadership:1000000}, economy:{gold:900000,income:5000},
     calendar:{days:140,weeks:60}, progress:{unlockedIslands:1,
       contractIsland:1,contractSlot:1,contracts:{1:{1:{island:4,slot:1}}},
-      visitedTowns:{0:{island:1,slot:1}}, visitedCastles:{0:{island:1,slot:1}}},
+      // The port at (5,33) is the third town in this campaign.
+      visitedTowns:{0:{island:1,slot:3}}, visitedCastles:{0:{island:1,slot:1}}},
     magic:{magicPower:6,scrolls:{2:6,3:6}},
     army:{siegeEngineOwned:true,active:[
       {species:5,count:9000},{species:10,count:2100},{species:18,count:1200},
@@ -150,7 +151,9 @@ async function play(file) {
     await wait(() => pixel(4,top)===0xffffff && pixel(300,top)===0xffffff &&
       pixel(300,top+1)===0xaaaaaa,'panel of '+rows+' rows');
     await sleep(60);
-    assert.ok(pixel(4,top-1)!==0xffffff || pixel(300,top-1)!==0xffffff,'No old panel above the new one');
+    // Snow can be white at both sample points. Check the full width of the border.
+    const above = (top-1)*640;
+    assert.ok(r.rgb.subarray((above+4)*3,(above+635)*3).some(c => c!==255),'No old panel above the new one');
   }
   let townPicture;
   async function petition(lines) {
@@ -305,6 +308,12 @@ async function play(file) {
   assert.ok(forest.equals(terrain()),'Same winter tiles after profile');
   await key('left');
   await petition(3);
+  assert.equal(field('Flags.Discovery.4.18.18'),0);
+  await key(3);
+  await wait(() => field('VisitedGarrisons.4')===1,'Ask about the winter castle');
+  await key('enter');
+  for (let x=14;x<=22;x++) for (let y=14;y<=22;y++)
+    assert.equal(field('Flags.Discovery.4.'+x+'.'+y),Number(x>=15 && x<=21 && y>=15 && y<=21));
   const cached = forest.equals(terrain());
   const started = performance.now();
   await turn('esc');
@@ -316,6 +325,8 @@ async function play(file) {
   await wait(() => pixel(264,221)===0x0000aa && [0xaa0000,0xff5555].includes(pixel(268,221)),
     'Centered Lapland town and player cursor');
   await key('i');
+  await wait(() => pixel(250,171)===0xffff55 && pixel(254,171)===0xffff55,
+    'The castle name starts with the letter П');
   await key('i');
   await turn('esc');
   await key('u');
@@ -327,6 +338,7 @@ async function play(file) {
   await turn('u',4,'enter');
   assert.equal(field('Island'),1);
   assert.equal(field('Flags.ShipOwned'),1);
+  assert.equal(field('VisitedGarrisons.4'),0,'The report stays in Lapland');
   assert.ok(terrain().equals(resources['WOOD.PIC']),'Original forest on the mainland');
   assert.ok(dwelling().equals(resources['SUBJECT1.PIC'].subarray(8*2880,9*2880)),'Original mainland pyramid');
   assert.ok(chest().equals(resources['SUBJECT1.PIC'].subarray(10*2880,11*2880)),'Original mainland chest');
@@ -346,6 +358,8 @@ async function play(file) {
   assert.ok(forest.equals(terrain()),'Same winter tiles after save');
   await start(saved);
   north();
+  assert.equal(field('VisitedGarrisons.4'),1);
+  assert.equal(field('Flags.Discovery.4.18.18'),1);
   assert.ok(forest.equals(terrain()),'Same winter tiles after reload');
   music('LAPSNOW');
   pos(18,30);
@@ -457,7 +471,8 @@ async function play(file) {
   assert.equal(field('Island'),1);
   music('RAVNOLES');
   assert.equal(field('Flags.ShipOwned'),1,'keep the parked ship');
-  pos(5,59);
+  pos(5,32);
+  assert.equal(r.map(5,33),7);
   await turn('u',4,'down','enter');
   assert.equal(field('Island'),1,'no return to the town');
   await turn('down',2,'esc');

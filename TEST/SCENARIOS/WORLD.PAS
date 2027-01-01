@@ -8,7 +8,7 @@ uses KBGen, KBRandom, Crt, KBTypes, KBState, KBTables, KBWorld, KBAdvent, KBStar
 { Stage 0: generated. Stage 1: hero placed. Stage 2: all dwellings revealed. Stage 3: with covered items. }
 procedure CheckWorld(Stage: byte; Seed: longint; Level: byte);
 var
-  Island, I, X, Y, T: byte;
+  Island, I, J, X, Y, T, Steps: byte;
   DX, DY: shortint;
   Dock: boolean;
   Counts: array[0..95] of word;
@@ -51,6 +51,7 @@ var
       L := Pos.X;
       T := Pos.Y;
       R := L + Length(S) * 6 + 1;
+      if (Wing = 4) and (J = 1) then Inc(R, 7);  { Crown and gap. }
       B := T + 9;
       Require((L > 0) and (T > 0) and (R < 264) and (B < 198), 50);
       Require(ClearOf(X * 4 - Wing, Y * 3, X * 4 + 4 + Wing, Y * 3 + 3, 2), 51);
@@ -95,6 +96,22 @@ var
       with Game.Campaign.Dwellings[Island, J] do CheckName(All.Dwellings[J], X, Y, 0, CreatureDefinitions[Species].Name);
       Require(Chart.Dwellings[J].X = 0, 58);
     end;
+    Require(Chart.QuestionCount = 8, 59);
+    Count := 10;  { Keep the shared town and castle rectangles. }
+    for J := 0 to 7 do
+      with Game.Campaign.Dwellings[Island, J] do CheckName(Chart.Questions[J + 1].Pos, X, Y, 0, '?');
+  end;
+
+  function Distance(Town, Castle: byte): byte;
+  var
+    A, B: byte;
+  begin
+    with Game.Campaign.Towns[Island, Town] do
+    begin
+      A := Abs(Integer(X) - Game.Campaign.Castles[Island, Castle].X);
+      B := Abs(Integer(Y) - Game.Campaign.Castles[Island, Castle].Y);
+    end;
+    if A > B then Distance := A else Distance := B;
   end;
 
   procedure Reserve(AX, AY: byte);
@@ -169,6 +186,11 @@ begin
           for DY := -1 to 1 do
             if Game.Campaign.Map[Island, X + DX, Y + DY] in [48..63] then Dock := true;
         Require(Dock, 36);
+        Steps := Distance(I, I);
+        Require(Steps >= 5, 60);
+        for J := 1 to 5 do
+          if J <> I then
+            Require((Steps < Distance(I, J)) and (Steps < Distance(J, I)), 61);
       end;
       with Game.Campaign.Castles[Island, I] do
       begin

@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from run import signature, lookup, remember
-from prepare import instrument, COVERAGE_SLOTS
+from prepare import instrument, COVERAGE_SLOTS, SLOT_SIZE
 from pascal import Pascal
 from scenarios import dependencies, fingerprint
 
@@ -52,6 +52,11 @@ class CacheTests(unittest.TestCase):
         _, changed = build("KBAPP", "X:=1; X:=2")
         self.assertEqual(before, build("RSPACK", "Y:=2"))
         self.assertTrue(changed.isdisjoint(before[1]))
+        _, expanded = build("KBGEN", "X:=1;" * SLOT_SIZE)
+        _, adjacent = build("KBGFX", "Y:=2")
+        self.assertGreater(len(expanded), SLOT_SIZE)
+        self.assertTrue(expanded.isdisjoint(adjacent))
+        self.assertTrue(build("KBGEN", "X:=1")[1] <= expanded)
 
     def test_return_to_previous_result_and_evict_least_recent(self):
         versions = []

@@ -45,6 +45,17 @@ def check_island(c, island, level):
             for a in range(x - 1, x + 2)
             for b in range(y - 1, y + 2)
         ), (level, island, "no berth", x, y)
+
+    def distance(town, castle):
+        return max(abs(town.X - castle.X), abs(town.Y - castle.Y))
+
+    for i, (town, castle) in enumerate(zip(c.Towns[island], c.Castles[island])):
+        steps = distance(town, castle)
+        assert steps >= 5, (level, island, i, steps)
+        for j in range(5):
+            if i != j:
+                assert steps < distance(town, c.Castles[island][j]), (level, island, i, j, "town")
+                assert steps < distance(c.Towns[island][j], castle), (level, island, i, j, "castle")
     castles = locations(c.Castles[island])
     assert castles == positions(2)
     for slot, castle in enumerate(c.Castles[island]):
@@ -90,6 +101,36 @@ def cases(module):
     if module != "KBGEN":
         return
     from matrix import sample
+
+    def terrain_frames(v):
+        for base in (32, 48, 64, 80):
+            for remove in (False, True):
+                g = v.fixture()
+                g.World.GenerationIsland = 5
+                cells = g.Campaign.Map[4]
+                for col in cells:
+                    col[:] = [0] * 66
+                # Include the first and last cells of columns and all four corners.
+                for mask in range(16):
+                    x, y = 1 + 21 * (mask // 4), 1 + 21 * (mask % 4)
+                    cells[x][y] = base
+                    for bit, (a, b) in enumerate(((x, y - 1), (x, y + 1), (x - 1, y), (x + 1, y))):
+                        if mask & (1 << bit):
+                            cells[a][b] = base + 15
+                        else:
+                            cells[a][b] = base - 1 if bit % 2 else base + 16
+                # The border must stay intact even if its cells match the base.
+                cells[0][10] = cells[1][10] = cells[1][11] = base
+                cells[64][65] = cells[65][64] = base
+                v.set_game(g)
+                for mask in range(16):
+                    x, y = 1 + 21 * (mask // 4), 1 + 21 * (mask % 4)
+                    cells[x][y] = 0 if remove and not mask else base + mask
+                cells[1][10], cells[1][11] = base + 6, base + 1
+                ready(v, v.invoke("FrameTerrain", base, int(remove)))
+                assert bytes(v.game().Campaign.Map) == bytes(g.Campaign.Map), (base, remove)
+
+    yield Case("terrain.all-frames-and-border", terrain_frames)
 
     def fresh_map(v):
         g = v.fixture()
@@ -279,7 +320,7 @@ def cases(module):
             vm.cpu.mem_write(vm.addresses[2][0], struct.pack("<I", 20))
 
         def enter(vm, kind):
-            if attempted:
+            if attempted and attempted[-1][0] != 2:
                 c = vm.game().Campaign
                 k, x, y = attempted[-1]
                 assert c.Map[0][x][y] == (22 if k == 5 else 0), (k, x, y)
@@ -288,8 +329,6 @@ def cases(module):
                 if k == 8:
                     assert all((d.X, d.Y) != (x, y) for d in c.Dwellings[0])
                     assert c.Map[0][41][41] != 7
-                if k == 2:
-                    assert c.Map[0][x][y + 1] == 48
             if kind:
                 vm.entry_probes[select] = lambda vm: block_first(vm, kind)
             else:
@@ -305,12 +344,47 @@ def cases(module):
             ("PaintOuterFrame", 0),
         ):
             v.entry_probes[world_point(stage)] = lambda vm, k=kind: enter(vm, k)
+
+        def temporary_berth(vm):
+            # Inspect the temporary town before the final pairing replaces it.
+            kind, x, y = attempted[-1]
+            assert kind == 2
+            cells = vm.game().Campaign.Map[0]
+            assert cells[x][y] == 0 and cells[x][y + 1] == 48 and cells[x][y + 2] == 7
+
+        v.entry_probes[world_point("PairTowns")] = temporary_berth
         v.entry_probes[world_point("GenerateTowns")] = town
         result = v.invoke("GenerateWorld", 0, instructions=20_000_000, seconds=10)
         assert result[1] == {"kind": "all-placed"}, result
         assert [kind for kind, _, _ in attempted] == [22, 5, 11, 8, 2, 9]
 
     yield Case("sites.full-three-rings-retry", crowded)
+
+    def impossible_rings(v):
+        v.fixture()
+        # Also exercise the nonzero replacement for the first island's local seed.
+        v.cpu.mem_write(v.addresses[2][0], struct.pack("<I", 46645897))
+        ready(v, v.invoke("PrepareCampaign", 0))
+        start = world_point("PairTowns")
+        original = []
+
+        def force_conflict(vm):
+            del vm.entry_probes[start]
+            g = vm.game()
+            original.extend((t.Name, t.Scroll) for t in g.Campaign.Towns[0])
+            # The innermost ring has only four cells. No five castles can fit.
+            for castle in g.Campaign.Castles[0]:
+                castle.X = castle.Y = 32
+            vm.set_game(g)
+
+        v.entry_probes[start] = force_conflict
+        ready(v, v.invoke("GenerateWorld", 0, instructions=100_000_000, seconds=35))
+        c = v.game().Campaign
+        assert v.hits[start] > 5
+        assert original == [(t.Name, t.Scroll) for t in c.Towns[0]]
+        check_island(c, 0, 0)
+
+    yield Case("pairs.retry-impossible-rings", impossible_rings)
 
     def paper_collision(v):
         v.fixture()

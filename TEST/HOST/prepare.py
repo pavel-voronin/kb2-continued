@@ -259,14 +259,15 @@ echo OK>DONE.OK
     return folder / "DIST"
 
 
-# UHit takes a word. Append slots, never renumber existing modules.
+# UHit takes a word. Append MODULE.2 to allocate an extra slot.
+# Keep the existing numbers for all other modules.
 COVERAGE_SLOTS = """
 KB2 KBADVENT KBAPP KBARMY KBART KBBAI KBBATTLE KBBDMG KBBDRAW KBBMAGIC
 KBBRES KBBSCENE KBBTYPE KBCAL KBCASTLE KBDWELL KBECON KBEVENTS KBFILES KBGEN
 KBGFX KBHELP KBHERO KBHUD KBINIT KBINPUT KBLOAD KBLPT KBMAGIC KBMAP
 KBMOTION KBMUSIC KBPLAYER KBRANDOM KBREPORT KBSAVE KBSAVEUI KBSCROLL KBSESS KBSOUND
 KBSTART KBSTATE KBTABLES KBTOWN KBTYPES KBUI KBVIEW KBVISIT KBWIZARD KBWORKER
-KBWORLD RSPACK KBVET KBTITLES
+KBWORLD RSPACK KBVET KBTITLES KBGEN.2
 """.split()
 SLOT_SIZE = 1024
 
@@ -274,10 +275,16 @@ SLOT_SIZE = 1024
 def instrument(parser, module):
     if module not in COVERAGE_SLOTS:
         raise ValueError(f"Append {module} to COVERAGE_SLOTS")
-    parser.offset = COVERAGE_SLOTS.index(module) * SLOT_SIZE
-    transformed = parser.instrument()
-    if len(parser.points) > SLOT_SIZE or parser.offset + len(parser.points) > 65535:
-        raise ValueError(f"Coverage slot overflow: {module}")
+    slots = [i for i, name in enumerate(COVERAGE_SLOTS) if name.partition(".")[0] == module]
+    parser.point_ids = (
+        slot * SLOT_SIZE + n for slot in slots for n in range(1, SLOT_SIZE + 1)
+    )
+    try:
+        transformed = parser.instrument()
+    except StopIteration:
+        raise ValueError(f"Coverage slot overflow: {module}") from None
+    if parser.points and parser.points[-1]["id"] > 65535:
+        raise ValueError(f"Coverage word overflow: {module}")
     return transformed
 
 

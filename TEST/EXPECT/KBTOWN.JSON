@@ -2054,6 +2054,14 @@
         0,
         0
       ],
+      "Campaign.Flags.Discovery.sha256": "82087570cdfec02b9eedeac41231fe778b8a7b0e41077b26df8ee6ca30cbbd10",
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Campaign.VisitedTowns": [
         {
           "Island": 1,
@@ -54218,6 +54226,14 @@
     "random_seed": 12345,
     "output": "",
     "state_delta": {
+      "Campaign.Flags.Discovery.sha256": "82087570cdfec02b9eedeac41231fe778b8a7b0e41077b26df8ee6ca30cbbd10",
+      "Campaign.VisitedGarrisons": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
       "Runtime.LastScan": 48,
       "Runtime.TextBuffer": [
         7,

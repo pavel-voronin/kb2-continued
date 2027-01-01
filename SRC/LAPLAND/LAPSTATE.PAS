@@ -165,6 +165,7 @@ begin
     FillChar(Fog, SizeOf(Fog), 0);
     Known := [];
     Visited := 0;
+    Garrisons := 0;
     Chart := false
   end
 end;

@@ -408,6 +408,25 @@ Found:
   end;
 end;
 
+procedure RevealCastle;
+var
+  Island, Slot: byte;
+  I, J: integer;
+begin
+  Island := Game.Campaign.Island;
+  Slot := TownState.Slot;
+  { As for a garrison, remember the name without adding a teleport destination. }
+  with Game.Campaign do
+  begin
+    VisitedGarrisons[Island] := VisitedGarrisons[Island] or (1 shl (Slot - 1));
+    with Castles[Island, Slot] do
+      for I := X - 3 to X + 3 do
+        for J := Y - 3 to Y + 3 do
+          if (I >= 0) and (I <= 65) and (J >= 0) and (J <= 65) then
+            Flags.Discovery[Island, I, J] := true;
+  end;
+end;
+
 begin
   Page := Game.Runtime.PicturePage;
   WasBuffered := FieldBuffered and (PanelCovered = 0);
@@ -512,6 +531,7 @@ begin
       49: {$IFDEF LAPLAND}if InLapland then LapPetition else {$ENDIF}OfferContract;
       50: BuyShip;
       51: begin
+        RevealCastle;
 {$IFDEF LAPLAND}
         if InLapland then TownState.Caption := CastleCaption + LapCastleName else
 {$ENDIF}

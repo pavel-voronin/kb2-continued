@@ -41,7 +41,7 @@ class Pascal:
         ]
         self.routines = []
         self.points = []
-        self.offset = 0
+        self.point_ids = None
 
     def at(self, i):
         return self.tokens[i].text.lower() if i < len(self.tokens) else "<eof>"
@@ -188,7 +188,7 @@ class Pascal:
         return self
 
     def point(self, node, kind, owner):
-        number = self.offset + len(self.points) + 1
+        number = next(self.point_ids) if self.point_ids is not None else len(self.points) + 1
         self.points.append(
             dict(
                 id=number,

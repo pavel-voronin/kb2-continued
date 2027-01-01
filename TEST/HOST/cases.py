@@ -1194,7 +1194,19 @@ def cases(module):
         for level in range(4):
 
             def generation(v, level=level):
+                from generation import check_island, check_start, world_point
+
                 v.fixture()
+                original = []
+
+                def remember_sites(vm):
+                    g = vm.game()
+                    island = g.World.GenerationIsland - 1
+                    if level == 1 and island == 4:
+                        assert any(t.X == 60 and t.Y == 42 for t in g.Campaign.Towns[4])
+                    original.append([(z.X, z.Y) for z in g.Campaign.Castles[island]])
+
+                v.entry_probes[world_point("PairTowns")] = remember_sites
                 v.cpu.mem_write(v.addresses[2][0], struct.pack("<I", 12345 + level))
                 ready(v, v.invoke("PrepareCampaign", level))
                 ready(
@@ -1203,8 +1215,6 @@ def cases(module):
                         "GenerateWorld", level, instructions=100_000_000, seconds=25
                     ),
                 )
-                from generation import check_island, check_start
-
                 before = v.game().Campaign
                 ready(v, v.invoke("PlaceInitialHero", level))
                 c = v.game().Campaign
@@ -1248,8 +1258,14 @@ def cases(module):
                             town.X,
                             town.Y,
                         )
-                if level == 1:
-                    assert any(t.X == 60 and t.Y == 42 for t in c.Towns[4])
+                assert len(original) == 5
+                for island, sites in enumerate(original):
+                    for (x, y), z in zip(sites, c.Castles[island]):
+                        assert min(x, y, 65 - x, 65 - y) == min(z.X, z.Y, 65 - z.X, 65 - z.Y)
+                if level == 2:
+                    # The fourth castle moves along the same ring in Saharia.
+                    z = c.Castles[4][3]
+                    assert original[4][3] == (34, 14) and (z.X, z.Y) == (24, 14)
                 assert 0 <= c.Hero.X < 66 and 0 <= c.Hero.Y < 66
                 for island in range(5):
                     check_island(before, island, level)
